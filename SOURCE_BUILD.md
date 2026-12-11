@@ -48,10 +48,36 @@ bash build.sh host \
 
 Both the SDK inventory and every pinned runtime input are verified before
 compilation. The candidate compiler uses the original command template with
-explicit checkout and SDK paths. The output includes the commands, compiler
+explicit checkout and SDK paths, and explicitly appends `-mtls-dialect=gnu`,
+which the original portable-host compiler wrapper supplied. The wrapper hash
+and the real GCC executable hash identify different files. The output includes the commands, compiler
 logs, ELF inspection and a new CANDIDATE_HOST_BUILD.json receipt. The receipt
 does not qualify the tools for use by the released engine. No historical
 hash or numerical acceptance record is changed.
+
+## Compare rebuilt tools
+
+The first clean-clone build completed all five HOST tools, using the final
+verified SDK. Its initial comparison with the released binaries found 0/5
+byte-identical artifacts, 5/5 matching dynamic export sets, 4/5 matching
+dynamic import sets and 3/5 matching examined dynamic link contracts. That
+initial build omitted the historical wrapper's GNU TLS flag. The revised
+compiler command has not yet been validated by another complete build.
+
+Compare a new candidate with the hash-pinned historical HOST tools from
+before final ELF relocation:
+
+```bash
+python3.12 tools/wheel_release/compare_host.py \
+  --reference /absolute/path/to/pre-relocation-native-prebuilt \
+  --candidate /absolute/path/to/candidate-host-output
+```
+
+The comparison examines ELF section bytes, dynamic symbols, dependencies,
+and diagnostic source-path strings. The historical pre-relocation artifacts
+were linked against a predecessor SDK, so different library names or other
+relocation-related differences may remain. A source match, identical exports,
+or even identical selected sections is not a new numerical qualification.
 
 ## Remaining source-to-wheel work
 
