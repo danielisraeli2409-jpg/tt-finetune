@@ -5,4 +5,4 @@
 - `tools/`: build tooling.
 - `release_support/`: release support and generated packages.
 
-Independent source build and redistribution clearance not established.
+See [independent source-build development](SOURCE_BUILD.md) for the verified-input preflight and isolated local HOST candidate compiler. The full source-to-wheel build and redistribution clearance are not yet established.
