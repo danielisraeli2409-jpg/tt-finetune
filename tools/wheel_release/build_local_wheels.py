@@ -221,7 +221,7 @@ def wheel(dist,version,files,destination,*,requires=(),extras=(),entrypoints=Non
             metadata+=''.join(f'Requires-Dist: {r}\n'for r in requires)
             for extra,deps in extras:
                 metadata+=f'Provides-Extra: {extra}\n'+''.join(f'Requires-Dist: {dep}; extra == "{extra}"\n'for dep in deps)
-            metadata+='Description-Content-Type: text/markdown\nProject-URL: Homepage, https://tt-finetune.is-a.dev\n\nTT-Finetune training component for Tenstorrent Blackhole. Requires CPython 3.12 on supported Linux systems. Install the matching PyTorch CPU build before TT-Finetune.\n'
+            metadata+='Description-Content-Type: text/markdown\nProject-URL: Repository, https://github.com/danielisraeli2409-jpg/tt-finetune\n\nTT-Finetune training component for Tenstorrent Blackhole. Requires CPython 3.12 on supported Linux systems. Install the matching PyTorch CPU build before TT-Finetune.\n'
             # These files describe first-party licensing only; the combined
             # wheel's full license expression is pending third-party review.
             for filename in ('LICENSE-tt-finetune.txt','NOTICE-tt-finetune.txt'):
