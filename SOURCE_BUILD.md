@@ -74,7 +74,12 @@ without accessing those directories. For new builds, `--path-layout canonical`
 uses stable virtual paths under `/usr/src/tt-finetune`. The default `local`
 retains the previous behavior. Both optional layouts use GCC's
 `-ffile-prefix-map`; neither changes runtime linkage or historical acceptance.
-The path-mapped variants still require compilation and comparison tests.
+The first historical-path candidate compiled successfully: 3/5 byte-identical
+artifacts (all three creator/retention executables), 3/5 identical `.text`
+sections, 4/5 identical `.rodata` sections, and 5/5 matching examined dynamic
+imports and exports. Both shared objects still differ and retain the final
+SDK's renamed dependencies. These are maintainer-reported local comparisons,
+not a fresh installed-release or device acceptance result.
 
 Compare a new candidate with the hash-pinned historical HOST tools from
 before final ELF relocation:
@@ -84,6 +89,15 @@ python3.12 tools/wheel_release/compare_host.py \
   --reference /absolute/path/to/pre-relocation-native-prebuilt \
   --candidate /absolute/path/to/candidate-host-output
 ```
+
+For an isolated comparison against the original SDK, use the explicit
+`--sdk-profile historical` option with `--path-layout historical`. Supply the
+original SDK tree and either its exact manifest (`--sdk-manifest`) or the
+hash-pinned local original runtime wheel (`--sdk-runtime-wheel`). The tool
+checks the complete original tree and the original runtime dependency pins;
+the default `final` profile retains the final SDK checks. Historical-profile
+outputs are diagnostic candidates and must not be installed or published as
+final-SDK artifacts.
 
 The comparison examines ELF section bytes, dynamic symbols, dependencies,
 and diagnostic source-path strings. The historical pre-relocation artifacts
