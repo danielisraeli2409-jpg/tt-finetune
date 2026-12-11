@@ -1,42 +1,83 @@
-# tt-finetune
+# TT-Finetune
 
-`tt-finetune` is a Pythonic parameter-efficient trainer for one Tenstorrent
-Blackhole P150a. It presents a Hugging Face/PEFT-style workflow while the
-architecture planner, TT-XLA/PJRT runtime, TT-Metal kernels, persistent compile
-service, and low-memory frozen-weight implementation stay behind the public API.
+**Parameter-efficient LLM fine-tuning on Tenstorrent Blackhole.**
+
+[Website & documentation](https://tt-finetune.is-a.dev/) · [PyPI](https://pypi.org/project/tt-finetune/) · [Issues](https://github.com/danielisraeli2409-jpg/tt-finetune/issues)
+
+TT-Finetune brings a familiar Hugging Face/PEFT-style training interface to Tenstorrent Blackhole accelerators. Its Native engine automatically selects a compatible execution strategy and manages compilation, memory planning, kernels, and runtime execution behind the Python API.
+
+**Current source version:** 0.3 (beta). The initial release targets BF16 parameter-efficient training on one Blackhole P150a per run.
+
+## Installation
+
+```bash
+pip install tt-finetune
+```
+
+The 0.3 distribution is being published as coordinated PyPI packages. Installation requires all matching components to be available; during the rollout, dependency resolution may fail until publication is complete.
+
+For accelerator training, use:
+
+- Linux x86-64 and CPython 3.12.
+- A Tenstorrent Blackhole P150a with a compatible kernel driver and firmware.
+- Configured hugepages and access to `/dev/tenstorrent`.
+- A compatible host runtime. The platform wheels use the `manylinux_2_39_x86_64` tag, so a compatible glibc 2.39-or-newer environment is required for normal wheel selection.
+- `bubblewrap`, `fuser` (usually from `psmisc`), and a C++20 compiler for applicable on-demand linking paths.
+
+Check your environment:
+
+```bash
+tt-finetune doctor
+tt-finetune doctor --smoke
+```
+
+The smoke check requires the appropriate accelerator runtime. See the [host requirements and offline wheelhouse installation guide](staged-public-source/tt_finetune/docs/INSTALL.md).
 
 ## Quick start
 
 ```python
-from tt_finetune import FastTTModel, TTTrainer
+from tt_finetune import FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
 
 model = FastTTModel.from_pretrained(
     "Qwen/Qwen2.5-0.5B",
+    revision="060db6499f32faf8b98477b0a26969ef7d8b9987",
     max_seq_length=128,
 )
-trainer = TTTrainer(
+
+trainer = SFTTrainer(
     model=model,
-    dataset=[
+    train_dataset=[
         {"prompt": "Name a primary color.", "response": "Blue."},
         {"prompt": "What is 2 + 2?", "response": "4"},
     ],
-    rank=8,
-    max_steps=20,
-    learning_rate=2e-4,
-    output_dir="./qwen-lora-run",
+    adapter_config=LoRAConfig(r=8, lora_alpha=16),
+    args=TrainingArguments(
+        output_dir="./qwen-lora-run",
+        max_steps=5,
+        per_device_train_batch_size=1,
+        learning_rate=2e-4,
+    ),
 )
+
 trainer.train()
 trainer.save_pretrained("./qwen-adapter")
 ```
 
-The longer Unsloth-compatible `FastLanguageModel` and `SFTTrainer` interface
-remains supported. Standard LoRA, rsLoRA, LoRA+, DoRA, IA3, selected canonical
-roles/layers, and independently named adapters share the same trainer surface.
+Adapters are exported in standard PEFT format. `TTTrainer` remains an alias for `SFTTrainer`; `FastLanguageModel` provides the tuple-returning compatibility interface.
 
-Before compiling a new geometry, query the public static planner:
+## Features
+
+- **Automatic execution planning:** compatible Full Resident, Bounded Resident, and Layerwise strategies.
+- **Memory-aware training:** architecture discovery, memory admission, resource planning, and automatic execution selection while preserving the requested BF16 precision.
+- **Adapter APIs:** LoRA, rsLoRA, LoRA+, DoRA, IA3, and named adapters, subject to the selected model and execution contract.
+- **Dataset pipeline:** Hugging Face datasets, local files, chat templates, tokenization, loss masks, packing, bucketing, and deterministic preprocessing.
+- **Training lifecycle:** evaluation, checkpointing, optimizer-state resume, and PEFT adapter export.
+- **CPU-only preparation:** inspect and prepare text data without allocating a Blackhole device or loading model weights.
+
+### Check a configuration before compiling
 
 ```python
-support = TTTrainer.supports(
+support = SFTTrainer.supports(
     model="Qwen/Qwen2.5-0.5B",
     rank=16,
     batch_size=1,
@@ -45,142 +86,43 @@ support = TTTrainer.supports(
 print(support.to_dict())
 ```
 
-The result includes canonical semantics, selected targets and execution path,
-memory admission, estimated bytes, and an actionable rejection reason. Its
-`evidence` field distinguishes a static prediction from silicon qualification.
+The static planner reports compatibility, estimated memory, execution strategy, and evidence. A static prediction is not hardware qualification; actual execution can be inspected with `trainer.execution_report()`.
 
-Continue training a standard PEFT adapter directly:
+## Documentation
 
-```python
-model = FastTTModel.from_pretrained(
-    "Qwen/Qwen2.5-0.5B",
-    adapter_path="./qwen-adapter",
-    max_seq_length=128,
-)
-trainer = TTTrainer(model=model, dataset=dataset, max_steps=500)
-trainer.train()
-```
+Start at the **[TT-Finetune website](https://tt-finetune.is-a.dev/)**.
 
-## Install
+| Guide | Description |
+| --- | --- |
+| [Public API reference](staged-public-source/tt_finetune/docs/PUBLIC_API_REFERENCE.md) | Configuration options and supported interfaces |
+| [Installation](staged-public-source/tt_finetune/docs/INSTALL.md) | Host requirements and offline installation |
+| [Supported configurations](staged-public-source/tt_finetune/docs/SUPPORTED.md) | Model semantics and training geometry coverage |
+| [Text data preparation](staged-public-source/tt_finetune/docs/TEXT_DATA.md) | CPU data pipeline and examples |
+| [Evaluation and epochs](staged-public-source/tt_finetune/docs/EVALUATION_AND_EPOCHS.md) | Training and validation lifecycle |
+| [Known limitations](staged-public-source/tt_finetune/docs/LIMITATIONS.md) | Current scope and unsupported workloads |
+| [Historical benchmarks](staged-public-source/tt_finetune/docs/BENCHMARKS.md) | Development measurements, distinct from release qualification |
+| [Extended usage](staged-public-source/tt_finetune/README.md) | Detailed examples and feature descriptions |
 
-The current binary release is `v0.2.1` for CPython 3.12 on Linux x86-64. Install
-the platform wheel directly from the GitHub Release:
+## Repository structure
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.2.1/tt_finetune-0.2.1-cp312-cp312-linux_x86_64.whl
-tt-finetune doctor --smoke
-```
+| Path | Purpose |
+| --- | --- |
+| `staged-public-source/` | Python API, kernels and runtime resources |
+| `native_engine/` | Native training engine |
+| `tools/` | Build and packaging tools |
+| `verification/` | Verification and development tooling |
+| `release_support/` | Release manifests, patches and packaging support |
 
-Release page: <https://github.com/danielisraeli2409-jpg/tt-finetune/releases/latest>
+See [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) and [DEVELOPMENT.md](DEVELOPMENT.md) for development context.
 
-The platform wheel bundles the compatible TT-XLA/PJRT plugin, TTNN, TT-Metal
-user-space libraries, compiler/runtime libraries, Python bindings, custom ops,
-and kernel resources. The Python process and `output_dir` may live in any
-working directory; no source checkout or `PYTHONPATH` is required. An external
-runtime bundle can still be selected explicitly for development, but ordinary
-use does not require one and model names never select a backend.
+The repository contains a recovered 0.3 source snapshot. An independent source build has not yet been established; some historical release and verification scripts still depend on the original development environment. Use the packaged installation path for ordinary usage once publication is complete.
 
-The host must provide the Tenstorrent kernel driver, compatible firmware,
-hugepages, and `/dev/tenstorrent` access. The command `tt-finetune doctor`
-reports which prerequisite is missing. This project does not claim PyPI
-publication.
+## Scope and release status
 
-## Datasets
+This beta focuses on single-device BF16 adapter training. Multi-device training, full-parameter training, and four-bit training are outside its current scope. Consult the release acceptance record for verified configurations; historical development results and static planner estimates are not a substitute for installed-release measurements.
 
-Pass an in-memory sequence or Hugging Face `Dataset`, a Hub dataset ID, or a
-local `.json`, `.jsonl`, `.ndjson`, or text file. The common schemas are
-inferred:
+## License
 
-- `{"messages": [...]}`
-- `{"prompt": "...", "response": "..."}`
-- `{"text": "..."}`
+Original TT-Finetune code is licensed under the [Apache License 2.0](LICENSE-tt-finetune.txt). Third-party components retain their respective license terms; see [NOTICE](NOTICE-tt-finetune.txt).
 
-Use `DataConfig` for custom field names, deterministic truncation, EOS handling,
-sequence packing, length buckets, CPU tokenization workers, and bounded
-prefetch. The default `"auto"` policy packs plain causal text only when EOS
-separators make that semantic safe; it does not concatenate independent chat
-or completion records. The worker creates token IDs, attention masks, minimal
-tile-aligned padding, and model-specific positional behavior; users do not
-create TT tensors.
-
-`trainer.data_plan()` inspects the source distribution, deterministic epoch
-order, packing/padding efficiency, worker pipeline, projected memory, and a
-bounded B/S/gradient-accumulation candidate portfolio without initializing the
-device. Analytical candidates are clearly marked unmeasured until the
-full-step profiler qualifies them.
-
-## Checkpoint and resume
-
-```python
-from tt_finetune import TrainingArguments
-
-args = TrainingArguments(
-    output_dir="./run",
-    max_steps=100,
-    save_strategy="steps",
-    save_steps=10,
-    save_optimizer_state=True,
-)
-trainer = TTTrainer(model=model, dataset=dataset, args=args)
-trainer.train(resume_from_checkpoint=True)
-# or trainer.train(resume_from_checkpoint="./run/checkpoints/checkpoint.pt")
-```
-
-Checkpoints contain adapter weights, AdamW state, global/micro step, epoch, the
-deterministic batch offset, and the exact tokenization/packing/bucketing
-contract. Prefetched batches are pure transformations and are reconstructed
-from the same epoch plan on resume. A mismatched dataset contract fails with an
-actionable error instead of silently continuing on different examples.
-`save_pretrained` produces a normal PEFT adapter directory for standard reload.
-
-## Compilation
-
-The first static geometry compiles before steady-state training. User metrics
-separate compile estimate from step time and record a stable cache identity.
-Lower-level build artifacts can be reused, but PJRT executable deserialization
-is not implemented, so a fresh process may still compile. The trainer never
-reuses model/optimizer state across isolated processes merely to avoid compile.
-
-For repeated notebook jobs, set `runtime_mode="persistent"` in
-`TrainingArguments`. A long-lived local worker may retain compatible compiled
-executables, but each job receives fresh model, optimizer, RNG, dropout, and
-dataset state. A full service restart still cannot deserialize a complete PJRT
-executable; that limitation is reported explicitly rather than hidden.
-
-## Memory modes
-
-`memory_mode="auto"` is the normal default. The planner retains BF16 when it
-fits, then may select native BF8 or a mixed BF8/BF4 frozen-weight representation
-to admit a larger model while adapter and optimizer state remain in training
-precision. Qwen2.5-7B R8/B1/S32 has completed evolving training on one P150a
-through this path. Reduced frozen-weight runs use a separate deterministic,
-finite numerical contract; they are not claimed bit-exact to BF16.
-
-Use `TTTrainer.supports(...)` before compilation to inspect the selected memory
-mode, estimated peak, and an actionable smaller geometry when admission fails.
-
-## Adapter methods
-
-The shared public adapter contract supports:
-
-- LoRA and rsLoRA scaling;
-- LoRA+ A/B learning-rate groups;
-- DoRA magnitude/direction training;
-- IA3 K/V and feed-forward scaling;
-- canonical attention, MLP, Q/V, arbitrary-role, and layer targeting;
-- independent named adapter load, selection, training, save, inspection, and
-  inference merge where standard PEFT supports it.
-
-Prefix/prompt tuning and data-dependent simultaneous adapter routing fail
-closed because they change the resident attention or graph-state ABI. They are
-not approximated by checkpoint-specific wrappers.
-
-See the [installation guide](INSTALL.md), [supported configurations](SUPPORTED.md),
-[known limitations](LIMITATIONS.md), [benchmarks](BENCHMARKS.md), and
-[roadmap](ROADMAP.md). Runnable examples include
-[minimal LoRA](examples/minimal_lora.py),
-[dataset/checkpoint/resume](examples/dataset_and_resume.py),
-[standard PEFT reload](examples/adapter_reload.py), and
-[rsLoRA/LoRA+/DoRA/IA3 configuration](examples/adapter_methods.py).
+The [0.3 release manifest](release_support/release-0.3-manifest.json) records package hashes and release provenance. Redistribution clearance is not established in that manifest.
