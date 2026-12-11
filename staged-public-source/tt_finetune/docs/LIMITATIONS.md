@@ -12,6 +12,11 @@
   workloads. Use the release bundle's acceptance record for exact coverage.
 - Prefix/prompt tuning and data-dependent simultaneous adapter routing are not
   implemented because they alter attention state or graph ABI.
+- Automatic LoRA targeting may select a projection subset that the selected
+  Native numerical owner cannot represent. For intended all-linear LoRA,
+  explicitly set `target_modules="all-linear"`; narrower target sets require
+  compatible owners. Changing the target set changes the training topology and
+  memory use and is not an equivalent fallback or resume configuration.
 - Encoder-only, encoder-decoder, multimodal, and Mamba/state-space models are
   not supported.
 - A compatible strategy needs simultaneous tensor and command allocations,
