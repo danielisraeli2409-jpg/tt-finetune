@@ -60,6 +60,8 @@ jobs:
         run: bash build.sh check
       - name: Verify frozen release metadata
         run: python verification/check_release_manifest.py
+      - name: Test frozen wheel reassembly
+        run: python -m pytest -q verification/test_frozen_rebuild.py
       - name: Test source API and data
         run: |
           export PYTHONPATH="$GITHUB_WORKSPACE/staged-public-source:$GITHUB_WORKSPACE"
