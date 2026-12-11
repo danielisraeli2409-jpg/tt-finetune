@@ -2,7 +2,7 @@
 
 **Parameter-efficient LLM fine-tuning on Tenstorrent Blackhole.**
 
-[Website & documentation](https://tt-finetune.is-a.dev/) · [PyPI](https://pypi.org/project/tt-finetune/) · [Issues](https://github.com/danielisraeli2409-jpg/tt-finetune/issues)
+[PyPI](https://pypi.org/project/tt-finetune/) · [Issues](https://github.com/danielisraeli2409-jpg/tt-finetune/issues)
 
 TT-Finetune brings a familiar Hugging Face/PEFT-style training interface to Tenstorrent Blackhole accelerators. Its Native engine automatically selects a compatible execution strategy and manages compilation, memory planning, kernels, and runtime execution behind the Python API.
 
@@ -123,7 +123,7 @@ The static planner reports compatibility, estimated memory, execution strategy, 
 
 ## Documentation
 
-Start at the **[TT-Finetune website](https://tt-finetune.is-a.dev/)**.
+The guides below cover installation, configuration, and training directly in this repository.
 
 | Guide | Description |
 | --- | --- |
