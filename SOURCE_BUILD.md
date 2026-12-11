@@ -161,7 +161,11 @@ python3.12 tools/wheel_release/build_aux_host.py \
 The maintainer subsequently rebuilt the embedding-backward repair with the
 exact historical pre-relocation SHA-256. All 703 pinned compiler/header/link
 inputs matched before and after compilation. The public-program metadata
-helper failed to compile; its compiler log still needs investigation.
+helper failed to compile because a generated TT-MLIR header was missing from
+the compiler's include search path. The header exists in the verified source
+inventory under `device-headers-002/include`. The diagnostic builder now
+adds that generated include root and its companion runtime include root;
+the revised metadata compile still requires validation.
 The local handoff tree contains candidate compiler-statistics C++ sources,
 including `batch_norm_builder_cow_effects.cpp`, but the exact source identity
 and complete build recipe for the released interposer are not yet confirmed.
@@ -169,8 +173,12 @@ and complete build recipe for the released interposer are not yet confirmed.
 The separate `replay_aux_relocation.py` diagnostic attempts to reconstruct the
 auxiliary ELF transformation on an exact pre-relocation input. It uses the
 hash-pinned original wheel only to inspect the target linkage and compare
-hashes, not as a source of candidate output bytes. The final auxiliary
-relocation has not yet been verified.
+hashes, not as a source of candidate output bytes. The maintainer subsequently reproduced the final embedding-backward ELF
+byte for byte (`c8996a9625f576e571b6a7d3dad541cb66ce2dd2aafdb96617c7f6a250f1ab83`).
+The source and build script for the compiler-statistics interposer were
+located in the historical handoff; their recipe and provenance still need
+inspection before integration. Six of the eight tracked engine HOST and
+auxiliary ELF outputs now match their final released identities.
 
 ## Remaining source-to-wheel work
 
