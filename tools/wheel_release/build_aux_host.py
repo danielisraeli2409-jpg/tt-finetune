@@ -124,6 +124,18 @@ def public_metadata(contract, runtime, compiler, output, environment):
              (old_runtime_file.parents[1], runtime.resolve())]
     command = render(receipt["command"], compiler, output, roots,
                      {str(old_source): live_source.resolve()})
+    # The recovered source inventory stores generated FlatBuffer headers
+    # separately from the old public-header include directory. Both roots
+    # below are already used by the pinned Native runtime build command.
+    generated = native_root / ("dense-performance-campaign-20261027-001/"
+                               "runtime-workspace-repair-source-001/device-headers-002")
+    for relative in ("include", "runtime/include"):
+        directory = generated / relative
+        require(directory.is_dir(), f"Missing generated-header root: {directory}")
+        require(any(row["root"] == "native_source"
+                    and row["path"].startswith(directory.relative_to(native_root).as_posix() + "/")
+                    for row in manifest["files"]), "Generated headers lack source authority")
+        command.extend(["-I", str(directory.resolve())])
     result = compile_one(command, output, environment,
                          expected_paths=[str(old_runtime_file.parent)])
     checked_file(comp, "program_metadata.cpp", receipt["source"]["sha256"])
@@ -138,6 +150,7 @@ def main():
     parser.add_argument("--sdk-root", type=Path, required=True)
     parser.add_argument("--sdk-runtime-wheel", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--component", choices=("both", "metadata", "embedding"), default="both")
     args = parser.parse_args()
     args.sdk_profile = "historical"
     args.sdk_manifest = None
@@ -162,8 +175,11 @@ def main():
         environment["LC_ALL"] = "C"
         output.mkdir(parents=True, exist_ok=False)
         results = {}
-        for name, build in (("public_program_metadata_001.so", public_metadata),
-                            ("embedding_bw_repair.so", embedding)):
+        components = (("metadata", "public_program_metadata_001.so", public_metadata),
+                      ("embedding", "embedding_bw_repair.so", embedding))
+        for component, name, build in components:
+            if args.component not in ("both", component):
+                continue
             try:
                 result = build(contract, runtime, compiler, output / name, environment)
                 results[name] = result
@@ -181,7 +197,7 @@ def main():
                   "artifacts": results, "compiler_statistics_source_recovery_pending": True,
                   "numerical_or_physical_acceptance": False, "published": False}
         (output / "AUXILIARY_BUILD.json").write_text(json.dumps(result, indent=2) + "\n")
-        print("AUXILIARY PRE-RELOCATION EXACT:", sum(r["exact"] for r in results.values()), "/ 2")
+        print("AUXILIARY PRE-RELOCATION EXACT:", sum(r["exact"] for r in results.values()), "/", len(results))
         print("COMPILER STATISTICS: separate source recovery required")
         print("OUTPUT:", output)
         return 0 if all(r["exact"] for r in results.values()) else 1
