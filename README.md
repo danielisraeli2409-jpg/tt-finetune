@@ -8,6 +8,27 @@ TT-Finetune brings a familiar Hugging Face/PEFT-style training interface to Tens
 
 **Current source version:** 0.3 (beta). The initial release targets BF16 parameter-efficient training on one Blackhole P150a per run.
 
+## Model coverage and validation
+
+**50 distinct baseline checkpoints passed historical real-device training qualification.** Development has exercised more than 50 models overall, with a broader 75-case qualification roster comprising 50 baseline checkpoints and 25 additional rank/batch/sequence (R/B/S) configurations.
+
+| Historical development scope | Coverage |
+| --- | --- |
+| Baseline checkpoint qualification | 50 / 50 accepted in the November 2026 development campaign |
+| Broader qualification roster | 75 cases (50 baseline + 25 additional R/B/S cases) |
+| LoRA rank | Reported development tests up to 512 |
+| Physical batch size | Reported development tests up to 32 |
+| Sequence length | Reported development tests up to 16,384 tokens (16K) |
+| Numerical comparisons | Selected workloads matched 24 evolving updates, including losses, adapter parameters and AdamW state |
+
+The R/B/S maxima come from different historical tests; they are not a verified simultaneous R512/B32/S16384 configuration. The 75-case roster is not 75 unique models or a completed fresh acceptance run of the installed 0.3 package.
+
+**Documented model-family coverage includes** Qwen2/Qwen2.5, Qwen3, Llama (including TinyLlama), GPT-2, GPT-Neo, GPT-NeoX/Pythia, OPT, BLOOM, XGLM, CodeGen, StableLM, OLMo/OLMo 2 and SmolLM. Historical training records also include MiniCPM and SantaCoder. Broader architecture research has explored Gemma and Nemotron; inclusion in research does not establish release support.
+
+Representative historical checkpoints include GPT-2 124M, GPT-Neo 125M, SmolLM2 135M, CodeGen 350M/2B/6B, Pythia 410M, Qwen2.5 0.5B/3B, Qwen3 0.6B/1.7B/4B/8B, OLMo 1B, OLMo 2 1B, BLOOM 560M/3B/7.1B, XGLM, MiniCPM 1B and TinyLlama 1.1B. These are representative checkpoints, not the complete baseline ledger.
+
+Historical development qualification, research coverage and installed-release acceptance are separate. See the [supported configurations](staged-public-source/tt_finetune/docs/SUPPORTED.md), [historical benchmarks](staged-public-source/tt_finetune/docs/BENCHMARKS.md), [historical 30-checkpoint fixture](staged-public-source/blackhole_training/fixtures/native_coverage_matrix.json) and [75-case evidence inventory tool](verification/accepted_inventory.py). The 30-checkpoint fixture records selected cases, including explicit historical capacity exclusions; it is not a list of successful runs. The complete per-checkpoint acceptance ledger is not yet published.
+
 ## Installation
 
 ```bash
@@ -18,13 +39,13 @@ The 0.3 distribution is being published as coordinated PyPI packages. Installati
 
 ### GitHub Release alternative
 
-Once the `v0.3` [GitHub Release](https://github.com/danielisraeli2409-jpg/tt-finetune/releases) is published with all 12 wheels, install directly from its assets instead of waiting for the matching PyPI components:
+The `v0.3` [GitHub Release](https://github.com/danielisraeli2409-jpg/tt-finetune/releases/tag/v0.3) provides all 12 wheels. Install directly from its assets instead of waiting for the matching PyPI components:
 
 ```bash
 pip install -r https://raw.githubusercontent.com/danielisraeli2409-jpg/tt-finetune/22dde55c3019e563f3cc7e0798033324b0f7e2bf/requirements-github-0.3.txt
 ```
 
-This version-specific requirements file selects the coordinated release wheels, records their expected SHA-256 hashes, and includes the required CPU PyTorch wheel. It targets CPython 3.12 on Linux x86-64. The command is usable only after the release assets are public.
+This version-specific requirements file selects the coordinated release wheels, records their expected SHA-256 hashes, and includes the required CPU PyTorch wheel. It targets CPython 3.12 on Linux x86-64. A clean installation from these assets has passed dependency checks, package-version checks, public API imports and CLI startup; device training qualification is separate.
 
 For accelerator training, use:
 
@@ -46,7 +67,7 @@ The smoke check requires the appropriate accelerator runtime. See the [host requ
 ## Quick start
 
 ```python
-from tt_finetune import FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
+from tt_finetune import DataConfig, FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
 
 model = FastTTModel.from_pretrained(
     "Qwen/Qwen2.5-0.5B",
@@ -57,9 +78,10 @@ model = FastTTModel.from_pretrained(
 trainer = SFTTrainer(
     model=model,
     train_dataset=[
-        {"prompt": "Name a primary color.", "response": "Blue."},
-        {"prompt": "What is 2 + 2?", "response": "4"},
+        {"text": "A primary color is blue."},
+        {"text": "Two plus two equals four."},
     ],
+    data_config=DataConfig(loss="causal", packing=False),
     adapter_config=LoRAConfig(r=8, lora_alpha=16),
     args=TrainingArguments(
         output_dir="./qwen-lora-run",
@@ -72,6 +94,8 @@ trainer = SFTTrainer(
 trainer.train()
 trainer.save_pretrained("./qwen-adapter")
 ```
+
+This example uses plain-text causal training so base-model tokenizers do not need a chat template. For conversation or prompt/response data, use a tokenizer with a chat template or an explicit compatible named/custom template.
 
 Adapters are exported in standard PEFT format. `TTTrainer` remains an alias for `SFTTrainer`; `FastLanguageModel` provides the tuple-returning compatibility interface.
 
