@@ -15,7 +15,7 @@ DataConfig + LoRAConfig/AdapterConfig**. `TTTrainer` remains an identity alias;
 `tt-finetune` provides a Hugging Face/PEFT-style API for parameter-efficient
 BF16 training on one Tenstorrent Blackhole P150a per run. Ordinary trainer
 requests use the Source-free Native engine to prepare and select Full Resident,
-Bounded Resident or Layerwise execution. [Project documentation](https://tt-finetune.is-a.dev/)
+Bounded Resident or Layerwise execution.
 
 ## Quick start
 
