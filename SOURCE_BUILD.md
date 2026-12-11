@@ -168,10 +168,6 @@ adds that generated include root and its companion runtime include root;
 the revised metadata compile succeeded but its SHA-256 differs from the
 historical pre-relocation ELF. A comparison against the original headers
 and compiler output remains necessary.
-The local handoff tree contains candidate compiler-statistics C++ sources,
-including `batch_norm_builder_cow_effects.cpp`, but the exact source identity
-and complete build recipe for the released interposer are not yet confirmed.
-
 The separate `replay_aux_relocation.py` diagnostic attempts to reconstruct the
 auxiliary ELF transformation on an exact pre-relocation input. It uses the
 hash-pinned original wheel only to inspect the target linkage and compare
@@ -186,8 +182,30 @@ generated headers and the LLVM toolchain include roots. The new
 compilation only, records their observed dependency hashes, and compares the
 outputs against the original ELF identities. No old build script or preload
 control is executed. Independent acquisition of the header inputs and
-source packaging remain open. Six of the eight tracked engine HOST and
-auxiliary ELF outputs now match their final released identities.
+source packaging remain open.
+
+The maintainer subsequently reconstructed the compiler-statistics interposer
+exactly from the recovered source, historical TT-MLIR/LLVM headers, and
+verified SDK. The diagnostic recorded 608 local compiler/header/link
+dependency identities and verified that they remained unchanged. Relocation
+also reproduced the final released SHA-256
+`2d259709b52449c11c20c24788b2564b501edc7887538a5baa5b9e263550e774`.
+The exact 4,316-byte first-party source is now preserved in
+[aux_sources/compiler_statistics_local](tools/wheel_release/aux_sources/compiler_statistics_local/).
+This source recovery does not authorize redistribution of the external
+toolchain/header bundle.
+
+**Seven of the eight tracked engine ELF outputs are now final-release
+byte-identical.** The eighth (public-program metadata) compiles successfully
+with matching section bytes except `.comment`, `.note.gnu.build-id`,
+`.strtab`, and `.symtab`. Its examined dynamic imports, exports, and link
+contract match. The original GCC comment records Red Hat GCC 16.2.1-2
+(20260819), while the current compiler is 16.2.1-3 (20261029). The original
+source basename also differs from the recovered checkout name. The builder
+now stages the same verified source bytes using the original basename, in a
+private build directory. Reproduction with the older compiler/toolchain
+remains a separate diagnostic, not a reason to rewrite the original ELF
+identity. No new device qualification is claimed.
 
 ## Remaining source-to-wheel work
 
