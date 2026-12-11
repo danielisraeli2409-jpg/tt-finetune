@@ -1,0 +1,53 @@
+{
+  "compared_bytes": 535808,
+  "compiler_sha256": "7af604107e0d0de7784ac72b2ceb10946f87aa5b0a9db5c11d7bdff18302ae5e",
+  "component_parity_sha256": "e66d2d2e8eb4e6a4cefaf210dd546e63bdd646d1bc4fcc40b5cd7fd7e7852dc0",
+  "derivation_sha256": "312f65ef806a03ef5b1a16f9e1cc7631a3277bf1302eb01177ef9575bf9eea41",
+  "full_historical_domain_transferred": false,
+  "historical_authorities": [
+    [
+      "_resources/sdk_repairs/qualifications/compiler_statistics_local-authority.json",
+      "e818dc8ca71bd1d35bbbe5aeab467de1eee3b974d5f2c357132006a21572aef0"
+    ],
+    [
+      "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-authority.json",
+      "cec0ef81e83485574658167f99733093fdb238421ef118cf0f545866f1d8b72c"
+    ]
+  ],
+  "kind": "compiler_statistics_local",
+  "manylinux_certified": false,
+  "portable_receipt_sha256": "0f68e95b0099fb9946325e9fd32bb51a7974c122728e3adfff3ce4a926dd58ba",
+  "profiles": [
+    {
+      "affine": "torch.bfloat16",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        32,
+        64
+      ]
+    },
+    {
+      "affine": "torch.bfloat16",
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        128,
+        128
+      ]
+    },
+    {
+      "affine": "torch.float32",
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        128,
+        128
+      ]
+    }
+  ],
+  "repair_dso_sha256": "2d259709b52449c11c20c24788b2564b501edc7887538a5baa5b9e263550e774",
+  "schema": "TTF_BOUNDED_PORTABLE_RELEASE_V1",
+  "scope": "LAYER_NORM_COMPILER_COMPONENT_ONLY",
+  "tensors": 20
+}

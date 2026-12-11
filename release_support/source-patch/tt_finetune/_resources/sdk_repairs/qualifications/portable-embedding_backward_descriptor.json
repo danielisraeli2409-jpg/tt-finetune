@@ -1,0 +1,15 @@
+{
+  "derivation_sha256": "312f65ef806a03ef5b1a16f9e1cc7631a3277bf1302eb01177ef9575bf9eea41",
+  "exports_exact": true,
+  "full_historical_domain_transferred": false,
+  "integrated_evidence_sha256": "573f90815c207712be5ab9bedd0d307a8c40ac7f10a1ee67a9ba57ccb64771e9",
+  "kind": "embedding_backward_descriptor",
+  "losses_exact": 5,
+  "manylinux_certified": false,
+  "physical_bytes_exact": 49152,
+  "physical_sha256": "2c823d2ad8355c42be699e4d3975994e3b2cce3c9e606a3a39ecdaed3f0bfad6",
+  "positive_descriptor_calls": 1,
+  "repair_dso_sha256": "c8996a9625f576e571b6a7d3dad541cb66ce2dd2aafdb96617c7f6a250f1ab83",
+  "schema": "TTF_BOUNDED_PORTABLE_RELEASE_V1",
+  "scope": "COMPACT_TOKEN_ROWS_DIRECT_NATIVE_8X128_BF16"
+}
