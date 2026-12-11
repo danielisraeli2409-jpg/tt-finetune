@@ -16,6 +16,7 @@ import signal
 import subprocess
 import sys
 import time
+from zipfile import BadZipFile, ZipFile
 
 from runtime_resolver import safe_name, sha256, validate_manifest, verify_tree
 
@@ -119,31 +120,59 @@ def source_contract():
     return pins, manifest, derivation, native_root, comp, includes
 
 
+def sdk_bundle_id(pins, profile):
+    if profile == "final":
+        return pins["final_sdk_bundle_id"]
+    require(profile == "historical", "Unknown SDK profile")
+    return pins["old_builder_sdk_bundle_id"]
+
+
+def sdk_input_manifest(args, pins):
+    if args.sdk_runtime_wheel is None:
+        require(args.sdk_manifest is not None, "Supply --sdk-manifest or --sdk-runtime-wheel")
+        return read_json(args.sdk_manifest)
+    require(args.sdk_profile == "historical", "Original runtime wheel requires --sdk-profile historical")
+    authority = read_json(Path(__file__).with_name("sdk-wheels.json"))
+    bundle = sdk_bundle_id(pins, args.sdk_profile)
+    require(authority["bundle_id"] == bundle, "Historical SDK authority differs")
+    row = authority["packages"]["tt-finetune-runtime"]
+    wheel = checked_file(args.sdk_runtime_wheel.parent.resolve(), args.sdk_runtime_wheel.name,
+                         row["sha256"], row["bytes"])
+    require(wheel.name == row["filename"], "Unexpected historical runtime wheel filename")
+    with ZipFile(wheel) as archive:
+        identity = json.loads(archive.read("tt_finetune_runtime/_identity.json"))
+        require(identity["bundle_id"] == bundle, "Historical runtime wheel identity differs")
+        return json.loads(archive.read("tt_finetune_runtime/_manifest.json"))
+
+
 def sdk_contract(args, pins, manifest, derivation):
-    require(args.sdk_root is not None and args.sdk_manifest is not None,
-            "Supply both --sdk-root and --sdk-manifest for an SDK check")
+    require(args.sdk_root is not None, "Supply --sdk-root for an SDK check")
     sdk_root = args.sdk_root.resolve(strict=True)
-    sdk_manifest = read_json(args.sdk_manifest)
-    bundle_id = pins["final_sdk_bundle_id"]
+    sdk_manifest = sdk_input_manifest(args, pins)
+    bundle_id = sdk_bundle_id(pins, args.sdk_profile)
+    if args.sdk_profile == "historical":
+        require(bundle_id == derivation["original_bundle_id"],
+                "Historical SDK does not match the Native predecessor authority")
     validate_manifest(sdk_manifest, bundle_id)
-    require(len(sdk_manifest["entries"]) == pins["final_sdk"]["entries"],
-            "SDK inventory count differs")
+    if args.sdk_profile == "final":
+        require(len(sdk_manifest["entries"]) == pins["final_sdk"]["entries"],
+                "SDK inventory count differs")
     verify_tree(sdk_root, sdk_manifest)
     runtime = sdk_root / safe_name(sdk_manifest["qualified_runtime"]["sdk_root"])
     prefix = "sdk/site-packages/pjrt_plugin_tt/"
     for row in manifest["files"]:
         if row["root"] != "runtime_root":
             continue
-        change = derivation["rows"].get(prefix + row["path"])
+        change = (derivation["rows"].get(prefix + row["path"])
+                  if args.sdk_profile == "final" else None)
         if change is None:
             digest, size = row["sha256"], row["bytes"]
         else:
             require(change["before"] == row["sha256"], "SDK predecessor pin differs")
             digest, size = change["after"], change.get("bytes")
         checked_file(runtime, row["path"], digest, size)
-    print(f"PASS: {bundle_id}; complete SDK tree and all pinned runtime inputs", flush=True)
+    print(f"PASS: {bundle_id}; {args.sdk_profile} SDK tree and all pinned runtime inputs", flush=True)
     return sdk_root, runtime
-
 
 def historical_blockers(derivation):
     expected = {
@@ -285,8 +314,8 @@ def build_host(args, contract):
     require(available_memory() >= 26 * GIB, "HOST build requires 26 GiB available memory")
     sdk = None
     if args.helpers_only:
-        require(args.sdk_root is None and args.sdk_manifest is None,
-                "--helpers-only does not consume SDK inputs")
+        require(args.sdk_root is None and args.sdk_manifest is None and args.sdk_runtime_wheel is None
+                and args.sdk_profile == "final", "--helpers-only does not consume SDK inputs")
     else:
         sdk = sdk_contract(args, pins, manifest, derivation)
         require(not output.is_relative_to(sdk[0]), "Do not build inside the sealed SDK")
@@ -330,7 +359,8 @@ def build_host(args, contract):
         sdk_contract(args, pins, manifest, derivation)
     receipt = {"status": "LOCAL_HOST_CANDIDATE_COMPILED_NOT_RELEASE_QUALIFIED",
                "source_manifest_sha256": pins["native_source_manifest_sha256"],
-               "sdk_bundle_id": pins["final_sdk_bundle_id"] if sdk else None,
+               "sdk_bundle_id": sdk_bundle_id(pins, args.sdk_profile) if sdk else None,
+               "sdk_profile": args.sdk_profile if sdk else None,
                "compiler": {"sha256": compiler_hash,
                             "version": subprocess.check_output([str(compiler), "--version"],
                                                                text=True, env=environment).splitlines()[0]},
@@ -353,7 +383,12 @@ def main():
     for action in ("check", "host"):
         command = sub.add_parser(action)
         command.add_argument("--sdk-root", type=Path)
-        command.add_argument("--sdk-manifest", type=Path)
+        command.add_argument("--sdk-profile", choices=("final", "historical"), default="final",
+                             help="Historical profile is for pre-relocation comparison only")
+        inputs = command.add_mutually_exclusive_group()
+        inputs.add_argument("--sdk-manifest", type=Path)
+        inputs.add_argument("--sdk-runtime-wheel", type=Path,
+                            help="Read the original manifest from the hash-pinned local runtime wheel")
         if action == "host":
             command.add_argument("--output", type=Path, required=True)
             command.add_argument("--helpers-only", action="store_true")
@@ -364,14 +399,15 @@ def main():
         contract = source_contract()
         pins, manifest, derivation = contract[:3]
         if args.action == "check":
-            if args.sdk_root is not None or args.sdk_manifest is not None:
+            if (args.sdk_root is not None or args.sdk_manifest is not None
+                    or args.sdk_runtime_wheel is not None or args.sdk_profile != "final"):
                 sdk_contract(args, pins, manifest, derivation)
             else:
                 print("SDK: NOT PROVIDED (source-only check)")
             historical_blockers(derivation)
         else:
             build_host(args, contract)
-    except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
+    except (ValueError, KeyError, OSError, BadZipFile, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Source build stopped: {error}\n")
 
 
