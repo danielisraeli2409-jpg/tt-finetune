@@ -24,6 +24,7 @@ These are installation and API checks, not a certification of accelerator traini
 Fresh installation of the 0.3 wheels has been verified. Explicit `target_modules="all-linear"` is required for some models (e.g. GPT-2) where the automatic target policy selects an unsupported projection subset.
 
 Historical development evidence and predecessor packaging results are documented in [MODEL_COVERAGE.md](MODEL_COVERAGE.md).
+
 ## Platform and distribution status
 
 - Current wheels target Linux x86-64, CPython 3.12, with platform tags requiring glibc 2.39 or later.
