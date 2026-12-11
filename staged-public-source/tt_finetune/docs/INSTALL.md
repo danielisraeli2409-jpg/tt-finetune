@@ -63,8 +63,7 @@ output directories for concurrent training invocations.
 
 `"tt-finetune==${TT_FINETUNE_VERSION}"` without extras installs the base
 training dependencies.
-See the bundle's `WHEEL_SHA256SUMS`, `DEPENDENCY_WHEELS.json`, `HOST_ABI.json`,
-`ACCEPTANCE.md`, and `CHANGELOG.md` for hashes, platform evidence and coverage.
+For the published 0.3 assets, see the [release manifest](../../../release_support/release-0.3-manifest.json) and [public acceptance record](../../../ACCEPTANCE.md). Historical bundle documentation mentions `WHEEL_SHA256SUMS`, `DEPENDENCY_WHEELS.json`, `HOST_ABI.json` and `CHANGELOG.md`; the full original bundle audit files have not all been published.
 
 ## Verify the installation
 
@@ -75,8 +74,8 @@ See the bundle's `WHEEL_SHA256SUMS`, `DEPENDENCY_WHEELS.json`, `HOST_ABI.json`,
 ```
 
 The example constructs `FastTTModel`, `LoRAConfig`, `TrainingArguments` and
-`SFTTrainer` directly. It uses five prompt-response records, BF16 LoRA at
-R8/B1/S128, and a pinned Qwen2.5-0.5B checkpoint. Model weights, tokenizers and
+`SFTTrainer` directly. It uses five plain-text causal records, explicit `all-linear` LoRA targets,
+BF16 at R8/B1/S128, and a pinned Qwen2.5-0.5B checkpoint. Model weights, tokenizers and
 remote datasets are obtained separately. For offline use, cache the exact
 checkpoint and tokenizer revision or supply local paths through the public API.
 
