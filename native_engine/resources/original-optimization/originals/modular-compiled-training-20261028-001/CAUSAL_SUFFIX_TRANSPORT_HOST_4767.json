@@ -1,0 +1,159 @@
+{
+  "DEVICE_component_or_complete_step_acceptance": false,
+  "cases": [
+    {
+      "KV": 2,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 4,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 128,
+        "window": null
+      },
+      "new_L1_or_DRAM_allocations": 0,
+      "original_CB_bytes_per_core": 274432,
+      "protocol": [
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": false,
+          "reader_and_compute_score_epoch_count": 32
+        },
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": true,
+          "reader_and_compute_score_epoch_count": 24
+        }
+      ]
+    },
+    {
+      "KV": 1,
+      "geometry": {
+        "batch_size": 2,
+        "causal": true,
+        "dimension": 96,
+        "heads": 3,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 160,
+        "score_scale": 0.10206207261596575,
+        "tokens": 160,
+        "window": 65
+      },
+      "new_L1_or_DRAM_allocations": 0,
+      "original_CB_bytes_per_core": 389120,
+      "protocol": [
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": false,
+          "reader_and_compute_score_epoch_count": 50
+        },
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": true,
+          "reader_and_compute_score_epoch_count": 34
+        }
+      ]
+    },
+    {
+      "KV": 1,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 2,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 256,
+        "window": null
+      },
+      "new_L1_or_DRAM_allocations": 0,
+      "original_CB_bytes_per_core": 274432,
+      "protocol": [
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": false,
+          "reader_and_compute_score_epoch_count": 64
+        },
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": true,
+          "reader_and_compute_score_epoch_count": 24
+        }
+      ]
+    },
+    {
+      "KV": 2,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "new_L1_or_DRAM_allocations": 0,
+      "original_CB_bytes_per_core": 389120,
+      "protocol": [
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": false,
+          "reader_and_compute_score_epoch_count": 32768
+        },
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": true,
+          "reader_and_compute_score_epoch_count": 16640
+        }
+      ]
+    },
+    {
+      "KV": 8,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "new_L1_or_DRAM_allocations": 0,
+      "original_CB_bytes_per_core": 389120,
+      "protocol": [
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": false,
+          "reader_and_compute_score_epoch_count": 32768
+        },
+        {
+          "all_rows_control_retires_before_reuse": true,
+          "finite": true,
+          "reader_and_compute_score_epoch_count": 16640
+        }
+      ]
+    }
+  ],
+  "finite_suffix_proof": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/CAUSAL_STATISTICS_SUFFIX_HOST_4757.json",
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/causal_statistics_suffix_4756.py": "ef888cc5128bd695e6b2347ed78359d32f918fbc778fe0efb456377ddfb586be",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/causal_suffix_transport_4766.py": "dbcf2db1e7e1ea6665ec0b3a1a3339b61e01e7468ce48847d89c4068330cc65a",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/check_causal_suffix_transport_4767.py": "d4927dcf58b95d3adffb386f36ace88a91f44c619cf10097e1be1e1cb3e8ba3c"
+  },
+  "status": "HOST_LOCAL_SUFFIX_CONTROL_AND_CREDIT_PROTOCOL_PASS"
+}

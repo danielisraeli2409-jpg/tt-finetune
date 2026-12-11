@@ -1,0 +1,34 @@
+{
+  "BF16_family_not_widened": true,
+  "actual_Source_GlobalTensor_IDs_and_submit_inputs_joined_not_assumed": true,
+  "actual_creator_payload_must_match_source_exact_seed": true,
+  "arbitrary_F32_signedzeros_low_mantissa_word_identity_not_qualified": true,
+  "copy_operation_and_all_physical_buffer_ownership_completion_guards_retained": true,
+  "current_resident_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/resident_engine.py",
+    "sha256": "43debab4c50403453f9f3c94fc2aacceabbd6f8edd3f02ef0faeaac9bdb98606"
+  },
+  "every_actual_use_must_be_original_compact_AdamW_metadata_operand6": true,
+  "exact_selected_AST_sha256": {
+    "_device_seed": "d593bf5ed2127bc170f025e90311ad658ddeeb87f2c04ccea637053d30a57155",
+    "stage_adamw_device_layout": "b19132c9c9382173ae8f4d9ebecbf2268ce44d52da714c7c02fc467ca4e8e3a2"
+  },
+  "no_new_source_or_reference_or_hardware_execution": true,
+  "no_tolerance_or_signedzero_waiver": true,
+  "original_14529_nonidentity_failure": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-F32-scalar-copy-control-14529/RESULT.json",
+    "sha256": "a03852f341816d313b26b06655837a6cebb4fde859fdbea2b0d1f655db7bd243"
+  },
+  "original_four_phase_fulltables_and_fresh_scratch_fullwrite_dependency_proof_required": true,
+  "original_resident_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/resident_engine.py",
+    "sha256": "38fee39a551bd75faaad3c621e521ca750936b255a0fd0dc1699b0a056932baa"
+  },
+  "original_seed_role": "PackedUpdateEngine.denominator_template compactFP32[32,32],nonce46/128+positivezeros;stage destinationnonce63/128",
+  "original_source555_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "schema": "ORIGINAL_SOURCE555_COLD_FP32_WORKSPACE_TEMPLATE_TRANSFORM_PROOF_V1",
+  "state": "PENDING_MAIN_REVIEW_NOT_ACTIVATED"
+}

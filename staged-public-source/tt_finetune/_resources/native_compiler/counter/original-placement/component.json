@@ -1,0 +1,62 @@
+{
+  "NOT_whole_training_STRICT5_FULL_arbitrary_steps_or_performance": true,
+  "actual_native_programs_unchanged": true,
+  "compared_Float32_signed_words": 47104,
+  "first_step_special_fused_path_NOT_replaced": true,
+  "full_two_output_32_by_32_tiles_compared": true,
+  "independent_original_TT_training_reference_NOT_rerun": true,
+  "module": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/dynamic-native-scalar-module-001/DYNAMIC_SCALAR_MODULE_001.json",
+    "sha256": "107481972d82c6175569964d8a60bda1d75ea79bedafc25f66b65f775086433a"
+  },
+  "no_CPU_scalar_pow_divide_sqrt_or_training_reference": true,
+  "reference_scope": "ACCEPTED_NATIVE_SCHEDULE_VARIANTS;NOT_NEW_MODEL_TRAINING_GATE",
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/RESULT.json",
+    "sha256": "39972422568788a000c53c6d97a63d61b24beccacfe9583a727e9b493a72794a"
+  },
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_modular_native_scalar_component_001.py",
+    "sha256": "fa51d9e8d304f483c27a30b7a87247b1520cce246d75ba7c394512a448818c84"
+  },
+  "runtime": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/ACTUAL_LOADED_RUNTIME.json",
+    "sha256": "727788c6b1033f17fd0fabd3c52b8b75aa5c517c03eb53e47497fcc612da9b78"
+  },
+  "saved_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/SCALAR_WORDS.bin",
+    "sha256": "ff10b5e576af0d44544d317c6a31275ad01359e17476010a1cfda915ea125c62"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source557-padded-head-completions-001/SOURCE_557_001.json",
+    "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+  },
+  "status": "UNCHANGED_NATIVE_DYNAMIC_COUNTER_COMPONENT_SIGNED_WORD_PASS",
+  "steps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "wrong_counter_detection": "EXECUTED_SEALED_CXX_ASSERT;negative_bytes_NOT_saved_independently",
+  "zero_sign_bits_preserved": true
+}

@@ -1,0 +1,66 @@
+{
+  "status": "SOURCE_PROBABILITY_MT_STATE_PAGES_COMPONENT_DEVICE_PASS;NOT_MODEL_OR_NATIVE_INTEGRATION_PASS",
+  "updated_utc": "2026-11-06T03:11:15.237667+00:00",
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/probability-state-pages-card1-8864/RESULT.json",
+    "sha256": "e521e4ca9e8fe5908492a4e7fd40d109c1c6cbca6190426210b3a9cbc616d255"
+  },
+  "execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/probability-state-pages-card1-8864/EXECUTION.json",
+    "sha256": "734cb8150ce2415b8bb764b67588ec279b843797150a4627fdb5ed3884173aa0"
+  },
+  "runtime": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/probability-state-pages-card1-8864/ACTUAL_LOADED_RUNTIME.json",
+    "sha256": "cf544e70f10cd949e29d3e2a3f1f23bb4d47bab3b89e7026cae042c45a5c0a24"
+  },
+  "component_scope": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/probability-state-pages-card1-8864/COMPONENT_SCOPE.json",
+    "sha256": "18ddac9fcf1fa06bdd5a8a584c673402143027907e1dc166aeb153ca95a02a25"
+  },
+  "specification": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/probability-state-page-component-cases8851/SPEC.json",
+    "sha256": "1e66dfd6fd9fa8519c3b76f314d5aa01637b53cd7122f4bb3337803240cd7cd9"
+  },
+  "module_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-probability-state-page-module8850/BUILD.json",
+    "sha256": "b7867759be48693fb67ffdedf9f14aa751a1e39ef6ebd6d17fde4cc282cb938f"
+  },
+  "actual_source_probability_sites": 12,
+  "additional_row_major_geometry_cases": 4,
+  "epochs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    63
+  ],
+  "compared_signed_Int32_words": 16076800,
+  "foreign_DRAM_and_source_epoch_unchanged": true,
+  "tiled4096_and_row_major128_DRAM_page_placement_verified": true,
+  "per_participating_core_L1_CB_bytes": 8192,
+  "full_probability_matrix_workspace_bytes": 0,
+  "state_output_sequence_linear": true,
+  "HOST_submissions_between_component_frames": true,
+  "model_training_gradient_optimizer_full_memory_and_lifecycle_acceptance": false,
+  "next_required_work": "BIND_MIXED_SOURCE_LINEAR_AND_PROBABILITY_RNG_IN_UNIFIED_NATIVE_EXECUTOR;SOURCE_DISCOVERY_AND_NATIVE4_24_GATES"
+}

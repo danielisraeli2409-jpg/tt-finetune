@@ -1,0 +1,27 @@
+{
+  "schema": "ACTUAL_SOURCE552_COMPILED_INPUT_AFFINE_SLOT_JOIN_V1",
+  "state": "PENDING_MAIN_EXPLICIT_REVIEW",
+  "shared_independent_math_child_handoff": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source181-affine-gelu-child-20261111/SEALED.json",
+    "sha256": "a712aa4493a96449c9fa70cd2dc1511cc2713b54eef9ffc8b6e848512adb9739"
+  },
+  "shared_math_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source181-affine-gelu-child-20261111/SOURCE_PROOF.json",
+    "sha256": "0c6ca81ffd0db5b81e98e1937eeaf5189a2f0459dd8aaa5ab253b3499198579a"
+  },
+  "actual_later_same_math_authority": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+    "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+  },
+  "old_input_profile": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/bloom-560m-native5-001/train/training_metrics.json",
+    "sha256": "47be94186e90a9c2441b1d5cb5a44c06ad5dad6aa5e79aae46398317a3efaed6"
+  },
+  "exercised_profile_field": "execution.resident.packing_audit.compiled_input_affine_norm: architecture_safe_compiled_tt_input_affine_norm_v1 -> DenseCompiledAffineNorm; earlier native_input_norms is probe-only",
+  "operation_reuse": "Existing actual DenseInputDeviceEdges norm branch calls its selected native_norm_owners[index].forward; no new equations/dispatch/backend.",
+  "new_producer": "Actual input-plan norm slot/raw frozen affine identity + Source552 child context location=input/backward_used=False/separate source retirement.",
+  "actual_typed_affine_roots_and_source_path_epsilon_B_S_H_checked": true,
+  "standalone_analytic_stable_input_and_raw_native_affine_inputs_remain_pending_their_own_exercised_scope": true,
+  "no_Source_reference_or_hardware_execution": true,
+  "physical_peak": "UNKNOWN"
+}

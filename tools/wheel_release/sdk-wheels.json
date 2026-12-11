@@ -1,0 +1,48 @@
+{
+  "bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+  "packages": {
+    "tt-finetune-runtime": {
+      "bytes": 650422,
+      "filename": "tt_finetune_runtime-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "a90a3e06cd871e53604cc496bc0e5e2202b8f7ef50e465b2e5829b13a4a81461",
+      "version": "0.2.1"
+    },
+    "tt-finetune-runtime-payload-001": {
+      "bytes": 89001792,
+      "filename": "tt_finetune_runtime_payload_001-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "faa94050e097949bf83ce4d651fae376d001403f57cd2cb21ae41087cd19c752",
+      "version": "0.2.1"
+    },
+    "tt-finetune-runtime-payload-002": {
+      "bytes": 89001792,
+      "filename": "tt_finetune_runtime_payload_002-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "478840c525d570c2c86b3d5caa8170f3affa1795f9ab007a8b59846a2d68f226",
+      "version": "0.2.1"
+    },
+    "tt-finetune-runtime-payload-003": {
+      "bytes": 89001792,
+      "filename": "tt_finetune_runtime_payload_003-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "be65f5fe1a8dac25f9cca889ae7a5eaf0e372c636a2d6eed353e85b7c2298c3a",
+      "version": "0.2.1"
+    },
+    "tt-finetune-runtime-payload-004": {
+      "bytes": 89001792,
+      "filename": "tt_finetune_runtime_payload_004-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "381451a5c90ae5539fa37f555a3b47c7e7038697e6a4117157656e5db60e7e8b",
+      "version": "0.2.1"
+    },
+    "tt-finetune-runtime-payload-005": {
+      "bytes": 89001792,
+      "filename": "tt_finetune_runtime_payload_005-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "0f540cf0cbaebb42ecfb3b70475cd0ca2e891a9b4eb6e8d31e3a297214600a30",
+      "version": "0.2.1"
+    },
+    "tt-finetune-runtime-payload-006": {
+      "bytes": 66348264,
+      "filename": "tt_finetune_runtime_payload_006-0.2.1-cp312-cp312-linux_x86_64.whl",
+      "sha256": "0c85ce3df84d5bbdfb999dccb7e1ba37f9ffb238b35b272bc1598d6d605e1608",
+      "version": "0.2.1"
+    }
+  },
+  "schema": "tt-finetune-sdk-wheels-v1"
+}

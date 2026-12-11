@@ -1,0 +1,41 @@
+{
+  "schema": "tt-native-qualified-counter-component-resource-v1",
+  "files": {
+    "component.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-scalar-placement-component-card0-330/COUNTER_COMPONENT_REVIEW_001.json",
+      "sha256": "74542359efefc57a04f95e751217fd426bdc2c24fa4a70fdbbf91d7d80c9040b",
+      "bytes": 2971
+    },
+    "definition.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-scalar-component329/COUNTER_COMPONENT_CANDIDATE_001.json",
+      "sha256": "0e6e2b06f04cf074a2fc3cda7514b01f6ea1c038e89841c741472d3181297540",
+      "bytes": 24011
+    },
+    "module.ttnn": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-source558-strict5-HOST-capture-card0-316/binaries/binary-33-16.ttnn",
+      "sha256": "4b8fb152e20cb44fc2b3b85fe8fd4ffbfed13d8aedca79e21ebadd36a5ae2cda",
+      "bytes": 30664
+    },
+    "metadata.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-breadth-metadata-323/module-4b8fb152e20cb44fc2b3b85fe8fd4ffbfed13d8aedca79e21ebadd36a5ae2cda.json",
+      "sha256": "0acdd617db2150bfe24cb8d0607bb1b0cee5092570d5c7c787a6be22571941c6",
+      "bytes": 98799
+    },
+    "signed_words.bin": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-scalar-placement-component-card0-330/SCALAR_WORDS.bin",
+      "sha256": "ff10b5e576af0d44544d317c6a31275ad01359e17476010a1cfda915ea125c62",
+      "bytes": 376832
+    },
+    "result.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-scalar-placement-component-card0-330/RESULT.json",
+      "sha256": "786d421f6cd5f79cc75203bbd2af849b31201a81ead9d1842e962f5f216b549b",
+      "bytes": 11413
+    },
+    "runtime.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt350-scalar-placement-component-card0-330/ACTUAL_LOADED_RUNTIME.json",
+      "sha256": "1d55eb6373e1daac9f72b7727c0ced36d8123a3c5e28f6c558e0c7e49c6ffbda",
+      "bytes": 3859
+    }
+  },
+  "scope": "EXISTING_47104_FP32_SIGNED_WORD_COMPONENT;NOT_NEW_MODEL_QUALIFICATION"
+}

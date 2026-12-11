@@ -1,0 +1,191 @@
+{
+  "14282_actual_independent_cases": "ORDINARY_ALPHA_R_MICRO5_AND6_ONLY_NOT_RSLoRA",
+  "current_actual_owner_and_replay_complete_method_continuity": [
+    {
+      "all_methods_FULL_AST_exact_qualified14275": true,
+      "current_source_sha256": "6ca2836b4bdbbe3e5c4c91b4f68bcfb5be957095dca20432ce875106375707f5",
+      "methods": [
+        {
+          "AST_sha256": "9e8c9e1840cc8496846d9699c9c4a6d46f467d197dc4a86c72ccdcf5c2de22ad",
+          "name": "__init__"
+        },
+        {
+          "AST_sha256": "c2f88c54757edc8a4a985198f2d13aa1b8d2ac8f95e18ffd9cc17e2913082b37",
+          "name": "generation"
+        },
+        {
+          "AST_sha256": "b7a8a598fb91c48e55998a5b8fbbcb3ce3d6df95b508b860703b3fe9e8f1349e",
+          "name": "pending"
+        },
+        {
+          "AST_sha256": "97543c7a7e32d188ef040cfbe6cefe47acf676949e063602a813dabf118cf534",
+          "name": "pending"
+        },
+        {
+          "AST_sha256": "160841c15f553e5b0ceb4641437113f1ee29d5238c843bfc40ceb1d7c3b810ef",
+          "name": "bind_coefficient"
+        },
+        {
+          "AST_sha256": "c4d57b7889c3b46f2f6973d335d32d0fa2844cc31254f8a97bfaddfbc06d2cd3",
+          "name": "refresh"
+        },
+        {
+          "AST_sha256": "2173e103af0c09cb73830c84b9332f5480f674c922caac0cbdb0a74be003778f",
+          "name": "_initial"
+        },
+        {
+          "AST_sha256": "23fb7bd7245f5ec379d9e4794b2d79a2e3eca81575c36aefbc87e1a43ddaf1f7",
+          "name": "bind_forward_input_group"
+        },
+        {
+          "AST_sha256": "7ca9f39925c0a786e459bb50adb52479d694c040ac194979e702ae32c6aec981",
+          "name": "bind_input_gradient_group"
+        },
+        {
+          "AST_sha256": "5212b3e3d373356b859aa1b5707dd501bcc308dbab2f1c76f1d1cb3fdc9090c7",
+          "name": "bind_adjoint_device_leaves"
+        },
+        {
+          "AST_sha256": "047c9580073e28c4be2a302d4260b8d00964e7ca7d27fb092952e45cedf40809",
+          "name": "forward"
+        },
+        {
+          "AST_sha256": "ac922255eda566482a1a5149bb6c4111e8c7e3bb15199d1b80963b53d80c7446",
+          "name": "backward"
+        },
+        {
+          "AST_sha256": "ca82e8221ba29d07a232ad0b8032a300ca3b08b365dc8a5f39a50f689bb44d23",
+          "name": "boundary_tensors"
+        },
+        {
+          "AST_sha256": "6e2dfafad6c89a45f4ed37ed53aba28732ccdb0831ef415f8c321a897086a8c9",
+          "name": "rebind_leaves"
+        }
+      ],
+      "owner": "DenseDoRAProjection",
+      "source": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-direct-storage-literal-norm-source-14275/source/tt_finetune/runtime/dense_dora_projection.py",
+      "source_sha256": "6ca2836b4bdbbe3e5c4c91b4f68bcfb5be957095dca20432ce875106375707f5"
+    },
+    {
+      "all_methods_FULL_AST_exact_qualified14275": true,
+      "current_source_sha256": "9d92488a46750ad831aecc426dbce7620961169f6366c107f13a8b2fc257ed79",
+      "methods": [
+        {
+          "AST_sha256": "95d0af660b55f46a3519fca1f5b721313d1013e6b2d7a28b2bf3f2a4e85548d6",
+          "name": "__init__"
+        },
+        {
+          "AST_sha256": "df38b4aace48bdbd7569626259c7d9f1daf9358784d082941a9ab624b762f0d3",
+          "name": "refresh"
+        },
+        {
+          "AST_sha256": "a1bcfd9b6adfb8b670cfe1276c5ed0d5bf0a0b07c7b3328f43207a4eada78986",
+          "name": "_check"
+        },
+        {
+          "AST_sha256": "a2d5e7d833f7fd7212e7c474639e132d14e66987730e9a71d27750803b94e9e9",
+          "name": "_execute"
+        },
+        {
+          "AST_sha256": "b820765e27341afd72633b5bff6384218e1c761972d0bb7d068b3c15d09d7c15",
+          "name": "forward"
+        },
+        {
+          "AST_sha256": "00c30012fe2b50d12593933aa338e01cfdc61698fd795e9026472d90252f0857",
+          "name": "backward"
+        }
+      ],
+      "owner": "ProjectionExpressionOwner",
+      "source": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-direct-storage-literal-norm-source-14275/source/tt_finetune/runtime/dense_projection_expression.py",
+      "source_sha256": "9d92488a46750ad831aecc426dbce7620961169f6366c107f13a8b2fc257ed79"
+    }
+  ],
+  "current_and_qualified_observer_all_eight_variants_exact": [
+    {
+      "current_graph_sha256": "08e6b2c4020a4245251e2061e9b737bc40c61a926fee7feb83abcf75c2cc141b",
+      "key": "deterministic_2D_no_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "05165f190e8406165af2427b972f5e2a570443cd2f4ef919aabfe0b256701cb0",
+      "key": "deterministic_2D_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "ca3e5f391926d56891446c7a16d52577a8672abdc4623a48cc22184ea10ce4aa",
+      "key": "deterministic_3D_no_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "bdbb169afeabd01c7fb176ecf6d8402764b592ff556a722286734402c5aa1f4b",
+      "key": "deterministic_3D_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "ab9d745285998d47681aa5cb936705002fc9864a91903ef26ef0d08b8e7d6bdf",
+      "key": "ordinal_2D_no_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "91e2586d88a827cdab01415fec306e0c1b0f8bf27378d0bf6f7a85b73a832d41",
+      "key": "ordinal_2D_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "77a5fc9dc8b6b979b09e88479318cc6cc49d5127bf2d410e331a2fe45a389a49",
+      "key": "ordinal_3D_no_bias",
+      "metadata_graph_exact_qualified14275": true
+    },
+    {
+      "current_graph_sha256": "1291441e2b12163bc19de1dfcdbbf8edc158489e0a84cd8744a0ce5b583d47f0",
+      "key": "ordinal_3D_bias",
+      "metadata_graph_exact_qualified14275": true
+    }
+  ],
+  "current_ordinary_and_rsLoRA_scalars_are_source_formula_with_unmoved_three_literal_sites": true,
+  "current_original_source_callable_fingerprints": {
+    "base": {
+      "module": "torch.nn.modules.linear",
+      "qualname": "Linear.forward",
+      "source_sha256": "c0ab8f42cc3bf9489809b19c321cc85f0b1d4eafebacb96bd8e132cb9e95ef76"
+    },
+    "denominator": {
+      "module": "peft.tuners.lora.dora",
+      "qualname": "DoraLinearLayer.get_weight_norm",
+      "source_sha256": "df92c9b862d0abe477c4d3ef55560a67fb9467344fc0c53ebc7d4dfd2584c81f"
+    },
+    "magnitude": {
+      "module": "peft.tuners.lora.dora",
+      "qualname": "DoraLinearLayer.forward",
+      "source_sha256": "749337c074dab8a6d3d7a8fb99c497499789fa352b2e81a08cff9374239b2fa5"
+    },
+    "projection": {
+      "module": "peft.tuners.lora.layer",
+      "qualname": "Linear.forward",
+      "source_sha256": "ec0a80f5c5ce05f5dd90027952bb5d29aaf910e9d2ab40486a90e8a03c7e1cd9"
+    }
+  },
+  "current_unchanged_source_reconstructs_entire_saved_original_math_graph_exactly": true,
+  "frozen_bias_optional_branch_is_original_literal_source_operation_grammar": true,
+  "historical_PEFT_file_SHA_NOT_independently_recorded_by_these_component_receipts": true,
+  "independent_full_graph_anchors": [
+    {
+      "full_graph_exact_symbolic_template": true,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dora-source-first-adjoint-tt-component-14035/EXPRESSION.json",
+      "sha256": "0340684acdfe24d81140777c403a10eca6d68afb4f4f3e6a5c6b340c547675ad"
+    },
+    {
+      "full_graph_exact_symbolic_template": true,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dora-ordinal-components-14282/LORA_EXPRESSION.json",
+      "sha256": "017632faa38bbaa355fb06d631e922cfa3d40264923da8656f439294f28ff67d"
+    }
+  ],
+  "mathematical_domain": "Original out_in Linear, BF16 caller/base/magnitude; deterministic BF16AB or original FP32 ordinal coefficient+FP32AB",
+  "metadata_source": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-direct-storage-literal-norm-source-14275/source/tt_finetune/runtime/dense_projection_expression.py",
+  "metadata_source_sha256": "9d92488a46750ad831aecc426dbce7620961169f6366c107f13a8b2fc257ed79",
+  "no_new_TT_numerical_physical_optimizer_or_whole_model_acceptance": true,
+  "observations_origin": "HOST_META_GRAPH_RECONSTRUCTION_NOT_OLD_PROCESS_CALLBACK_OR_NEW_REFERENCE",
+  "precision_caller_storage_trainable_bias_variants_outside_this_domain_NOT_granted": true,
+  "schema": "SOURCE_VERIFIED_SYMBOLIC_DORA_GRAPH_GRAMMARS_V1",
+  "static_grammar_source_sha256": "aebca7c8170a8ac32b6ae6d93e995b27619524293fc29b4641f2e7a63f4ca782"
+}

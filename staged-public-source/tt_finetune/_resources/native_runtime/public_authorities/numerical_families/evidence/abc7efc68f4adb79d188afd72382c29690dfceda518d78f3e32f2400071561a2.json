@@ -1,0 +1,68 @@
+{
+  "actual_current_shared_instance_acceptance": false,
+  "authority_activated": false,
+  "diagnostic_successor": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-shared-affine-diagnostic-identity-20261112/SEAL.json",
+    "sha256": "00bc02f28e330018af1ab1ae12d7c05bde509b124b75238baf8ac09434cd5549"
+  },
+  "execution_source_fingerprint": "fff4579723fdcb01f8c3c26ecdfd395390a9d7a3c9754773f753e0e01cd707d1",
+  "existing126mathematics_selectors_classes_evidence_preserved": true,
+  "main_focused_regression": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/shared-affine-review-stage-001/MAIN_HOST_RESULT_v2.json",
+    "sha256": "39cd2556300141078f971be6cb9e6774852abfbc2fb37e821b12ce2f016d31fd"
+  },
+  "main_review_integration": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/shared-affine-review-stage-001/INTEGRATION.json",
+    "sha256": "953a7ce7c88c1767904e2b12e15e15f8677f20b8e1b8e40bae7c2e77e3e7868f"
+  },
+  "math_kernel_runtime_tolerance_changes": false,
+  "new_source_family_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-shared-affine-table-joins-20261112/SOURCE_PROOF.json",
+    "sha256": "f9d1b22454df3aa65b83aec701cfd0fa5d8149569a4d30204f1c19ba03054c38"
+  },
+  "prior_review": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/closure-clip011/MAIN_FAMILY_REVIEW_COMPLETED.json",
+    "sha256": "b5cacd6b69ea4eba7401fa8543e2b3834fe261ebbf1e4ff114097d67c4ea419b"
+  },
+  "remaining_domains": [
+    "F32-elected shared head",
+    "nonunity shared grouping",
+    "G>1 shared",
+    "multiple cached shared buckets",
+    "shared stochastic/extra trainables"
+  ],
+  "schema": "SHARED_AFFINE_EXACT_ADMISSION_METADATA_SUCCESSOR_V1",
+  "source_changes": [
+    {
+      "after": "1219f26036f2f58509ebcfe5c3f98491f211bdd251a0608815e8ab9dd6db4b7c",
+      "before": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a",
+      "source": "package:tt_finetune/runtime/native_capture_owner_families.py"
+    },
+    {
+      "after": "b91a193170804fec87c22bab077baa042f8663642dd2ae447b748ad0143f3274",
+      "before": "578f7e89e84f8bbe43a0f08af671a4c0e3b7cb8949ba7ed69583e6c7e6af632c",
+      "source": "package:tt_finetune/runtime/native_compiled_affine_child_family.py"
+    },
+    {
+      "after": "924693284948a978bd16bf4466b8897b11871fc73787bd4dd68f7a7c248282f1",
+      "before": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "source": "package:tt_finetune/runtime/native_owner_families.py"
+    },
+    {
+      "after": "701bb5bbf20aacb8603c02bc4485bd6fa2d792e6857827383073b2bc77c3a095",
+      "before": null,
+      "source": "package:tt_finetune/runtime/native_shared_affine_norm_context.py"
+    },
+    {
+      "after": "10f532afb43a431fb2883c35a80d797c7bb3317164bdb1b024cf57a9cc2ab659",
+      "before": null,
+      "source": "package:tt_finetune/runtime/native_shared_affine_parent_family.py"
+    },
+    {
+      "after": "d998790cba692d0da72215282e17961af3d5b1bac5e278ccb8c030ad2474cb4e",
+      "before": null,
+      "source": "package:tt_finetune/runtime/native_shared_affine_programs.py"
+    }
+  ],
+  "status": "PENDING_MAIN_REVIEW"
+}

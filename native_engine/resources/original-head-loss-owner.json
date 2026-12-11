@@ -1,0 +1,30 @@
+{
+  "source_sha256": "fc14919adce83895ba8f36504b1696800bc222f076524dc9a22efde3fd42c942",
+  "sdk_library_sha256": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+  "authorities": {
+    "compaction": {
+      "path": "modular-compiled-training-20261028-001/compact-uniform-mask-training-5234/0/REVIEW.json",
+      "sha256": "bde72a31b47777a0f9db6191ad7bca8ad8d3830aa3e4515bed17b584208d863c"
+    },
+    "broadcast": {
+      "path": "modular-compiled-training-20261028-001/singleton-repeat-broadcast-training-5245/0/REVIEW.json",
+      "sha256": "4a10106d1c0509fc10eaf71e9fd68b759025addc737ff47c8c95477df4c8fe86"
+    },
+    "owned": {
+      "path": "modular-compiled-training-20261028-001/pointwise-owned-view-training-5331/0/REVIEW.json",
+      "sha256": "34700086d3666f66685ccead689a134d7fdf3fc9c71eddcbb943e9028e10f278"
+    },
+    "observed": {
+      "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/LITERAL_DPS_OBSERVATION.json",
+      "sha256": "213ddc1e729fc1693c7b66cc22a607a13113b4af9c39caa935d4d6b902d56a8e"
+    },
+    "terminal": {
+      "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json",
+      "sha256": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0"
+    },
+    "final_launch_contract": {
+      "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/CONTRACT.json",
+      "sha256": "0cbfde87a0458046eea69a583d0ab9b4abff9bb6e5640e480341b65c6275b935"
+    }
+  }
+}

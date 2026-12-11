@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "cols": 96,
+      "dtype": 2,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/pad-2-64-96.ttnn",
+        "sha256": "11d6342768d0e2e6fa547e6df20ffa015df8e7dcab37a12db7e5442cc3f642dd"
+      },
+      "rows": 64
+    },
+    {
+      "cols": 11008,
+      "dtype": 2,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/pad-2-4096-11008.ttnn",
+        "sha256": "87ca03dde76a2a4fcda25c6b89766d1b4a8fc174c93b102b4f0250772b4c0806"
+      },
+      "rows": 4096
+    },
+    {
+      "cols": 96,
+      "dtype": 0,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/pad-0-64-96.ttnn",
+        "sha256": "358850aa70e31e5b21aec4542ff0457d4843340093087a99db1d5371864f66cc"
+      },
+      "rows": 64
+    },
+    {
+      "cols": 128,
+      "dtype": 0,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/pad-0-65536-128.ttnn",
+        "sha256": "5b81a97629cce90e57c282a0918a05631ade3471da3fa017fec9a1836fe210a4"
+      },
+      "rows": 65536
+    }
+  ],
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/emit_tagged_prefix_pad_3073.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/emit_tagged_prefix_pad"
+  ],
+  "failed_null_location_attempt": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-device-component-card1-3069/EXECUTION.json",
+    "sha256": "4b95edd4c350e5711976b07c6c8129c75fab6cf168f3b3dd29ff25220990802b"
+  },
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/emit_tagged_prefix_pad",
+    "sha256": "308d550fede9ee9b56e99ead86969977da386b2f58812ec118ad3ec89454349d"
+  },
+  "local_executor_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/lib/ttnn/program_executor.cpp",
+    "sha256": "d5dc04773180be4340134e1d1ea863fb947593e75e85a3a484c776ce96dd50c0"
+  },
+  "no_accepted_binary_or_production_source_modified": true,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_prefix_required_metadata_3072.py",
+    "sha256": "f87577110c80976bd9f0d78ba9d2aeff9d647b1f78e7e5723318090e29bbd54d"
+  },
+  "required_runtime_metadata_strings_present": true,
+  "seed": {
+    "binary_id": 185,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-output-rows-complete-CB-candidate-2975/binary-185.ttnn",
+    "sha256": "3d31693099aeff7e5c8f745e92d28bfc7160537d1cbe912006d588dcaadacffd"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/emit_tagged_prefix_pad_3073.cpp",
+    "sha256": "83cfef1405b2b76d662556231713708ecbff8d5f83795015f783cdbd2b582e95"
+  },
+  "status": "HOST_BUILD_PASS;DEVICE_UNTESTED"
+}

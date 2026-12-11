@@ -1,0 +1,653 @@
+{
+  "HOST_compiler_sha256": "ca48a2d27d0796399adc3387225eec4be62974e26fa299710edfde0c1af5aa63",
+  "OriginalTT_FULL_acceptance": false,
+  "Source_transport_is_independent_numerical_reference": false,
+  "capabilities": [
+    "adapter.ia3",
+    "adapter.lora",
+    "adapter.token_rows",
+    "diagnostics.first_gradient",
+    "execution_graph_layout.auto",
+    "input.bounded_source_windows_v1",
+    "optimizer_layout.auto",
+    "optimizer_packing_strategy.contiguous",
+    "precision.bfloat16",
+    "repairs.qualified_sdk_policy",
+    "runtime.fresh_smoke",
+    "runtime.persistent",
+    "storage.auto",
+    "training.device_owned_steps_v1",
+    "training.evaluation",
+    "training.full_modules",
+    "training.periodic_checkpoints"
+  ],
+  "capability_reviews": [
+    {
+      "capability": "adapter.lora",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current adapter.lora under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "diagnostics.first_gradient",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current diagnostics.first_gradient under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "execution_graph_layout.auto",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current execution_graph_layout.auto under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "input.bounded_source_windows_v1",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current input.bounded_source_windows_v1 under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "optimizer_layout.auto",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current optimizer_layout.auto under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "optimizer_packing_strategy.contiguous",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current optimizer_packing_strategy.contiguous under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "precision.bfloat16",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current precision.bfloat16 under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "repairs.qualified_sdk_policy",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current repairs.qualified_sdk_policy under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "storage.auto",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current storage.auto under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "training.device_owned_steps_v1",
+      "evidence_ids": [
+        "qwen3_strict5",
+        "installed_rows",
+        "installed_norm",
+        "runtime_reviewed14520"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Current training.device_owned_steps_v1 under BF16 ordinary LoRA typed family/source-program/transport/ownership guards; automatic repair selection only previously independently qualified actual SDK scope, no full-base FP32/BFP enablement. This is scoped pre-ordinary acceptance, not blanket reachable-profile acceptance.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "runtime.fresh_smoke",
+      "evidence_ids": [
+        "fresh_smoke14246",
+        "fresh_smoke_prefix14246",
+        "ia3_modules_native14246",
+        "lifecycle_source_continuity011"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "A separately initialized real Native prefix on the exact current archived input/RNG/LR prefix; its updates never advance user state. No compiler-probe reuse or independent numerical acceptance. Current per-instance numerical-owner/full SourceNative/state/RNG/capacity checks remain mandatory; no new installed ordinary acceptance. MAIN reviewed against sealed current-source continuity and independently accepted inner owner families; current installed feature acceptance remains a separate obligation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "training.evaluation",
+      "evidence_ids": [
+        "evaluation_steps14064",
+        "evaluation_epoch14472",
+        "lifecycle_source_continuity011"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Separate held-out Native forward at requested start/step/epoch/end completed boundaries; no optimizer or training RNG advances. Actual same-version input/loss owner families, event tape and per-instance signed transport remain required. Current per-instance numerical-owner/full SourceNative/state/RNG/capacity checks remain mandatory; no new installed ordinary acceptance. MAIN reviewed against sealed current-source continuity and independently accepted inner owner families; current installed feature acceptance remains a separate obligation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "training.periodic_checkpoints",
+      "evidence_ids": [
+        "ia3_modules_native14246",
+        "plural_modules_native14214",
+        "evaluation_epoch14472",
+        "lifecycle_source_continuity011",
+        "plural_fresh_resume14216"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Actual CQ-completed singular/plural BF16/internal-FP32 full p/m/v publication with padding and update/micro/data/RNG clocks. The receipt is execution/state evidence, not an independent numerical oracle or automatic model-only resume authority. Current per-instance numerical-owner/full SourceNative/state/RNG/capacity checks remain mandatory; no new installed ordinary acceptance. MAIN reviewed against sealed current-source continuity and independently accepted inner owner families; current installed feature acceptance remains a separate obligation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "runtime.persistent",
+      "evidence_ids": [
+        "persistent_jobs14246",
+        "resume_freshness14223",
+        "ia3_modules_native14246",
+        "lifecycle_source_continuity011"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners"
+      ],
+      "scope": "Existing serial Native worker service with fresh per-job request/parameters/moments/RNG/data; retain reset/card/HOST claims for the full service lifetime and retire before releasing leases. No cached device tensor/workspace or prepared-executable-reuse claim. Current per-instance numerical-owner/full SourceNative/state/RNG/capacity checks remain mandatory; no new installed ordinary acceptance. MAIN reviewed against sealed current-source continuity and independently accepted inner owner families; current installed feature acceptance remains a separate obligation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "adapter.ia3",
+      "evidence_ids": [
+        "ia3_original_component14065",
+        "ia3_modules_native14246",
+        "ia3_current_native14552",
+        "lifecycle_source_continuity011"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners",
+        "typed_ia3_component_owner"
+      ],
+      "scope": "Only source-observed original BF16 frozen-linear plus original FP32 IA3 scale/adjoints admitted by the current independent structured IA3 family and its typed RMS/attention/optimizer/endpoints. No model-name or ABI-only approval. Current per-instance numerical-owner/full SourceNative/state/RNG/capacity checks remain mandatory; no new installed ordinary acceptance. MAIN reviewed against sealed current-source continuity and independently accepted inner owner families; current installed feature acceptance remains a separate obligation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "training.full_modules",
+      "evidence_ids": [
+        "full_embedding_original14107",
+        "full_linear_original14117",
+        "plural_modules_native14214",
+        "ia3_modules_native14246",
+        "lifecycle_source_continuity011",
+        "mixed_full_head_original14508"
+      ],
+      "owner_review_ids": [
+        "historical_bf16_exact_compiled_owners",
+        "typed_full_bf16_module_owners"
+      ],
+      "scope": "Only actual canonical BF16 full embedding/Linear/head trainables and separately qualified internal FP32 callers/affine variants matched by current typed full-graph/module/optimizer/endpoint families. Compact appended-row delta wrappers are a distinct unreviewed graph, not granted by this capability. Current per-instance numerical-owner/full SourceNative/state/RNG/capacity checks remain mandatory; no new installed ordinary acceptance. MAIN reviewed against sealed current-source continuity and independently accepted inner owner families; current installed feature acceptance remains a separate obligation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "capability": "adapter.token_rows",
+      "evidence_ids": [
+        "full_embedding_original14107",
+        "full_linear_original14117",
+        "mixed_full_head_original14508",
+        "installed_rows"
+      ],
+      "owner_review_ids": [
+        "typed_compact_appended_row_composition",
+        "typed_full_bf16_module_owners"
+      ],
+      "scope": "Exact appended-token row deltas under the four compact typed-family graph/literal/endpoint checks. Other trainables and normalization require distinct existing owner joins; current per-instance numerical/physical proof is mandatory. Existing row-only Native transport is not an independent whole-model reference or proof of mixed Router training.",
+      "status": "ACCEPTED_SCOPED"
+    }
+  ],
+  "completed_source_metadata_successors": [
+    {
+      "path": "_resources/native_runtime/public_authorities/evidence/FINAL_METADATA_SUCCESSOR.json",
+      "sha256": "4aded1e5e062c97ed3addf8579a4101b1d56d2df4f91eb8d0662bfb86aea936b"
+    }
+  ],
+  "evidence_identity_map": {
+    "bloom_inplace_native5": {
+      "path": "_resources/native_runtime/public_authorities/evidence/28a8a809059557e9db23b7011dc3be223e418a4f3982b2e631c528333f135e09.json",
+      "sha256": "28a8a809059557e9db23b7011dc3be223e418a4f3982b2e631c528333f135e09"
+    },
+    "evaluation_epoch14472": {
+      "path": "_resources/native_runtime/public_authorities/evidence/c84ec2dcb4d7a7d53b11cab1c9fc92517ee9255aa7b678aad5258963e605deaa.json",
+      "sha256": "c84ec2dcb4d7a7d53b11cab1c9fc92517ee9255aa7b678aad5258963e605deaa"
+    },
+    "evaluation_steps14064": {
+      "path": "_resources/native_runtime/public_authorities/evidence/0a367844cf8e5b97552ddda35db6b204a02e1e2e6f7c4a0ebe4766dcd6207616.json",
+      "sha256": "0a367844cf8e5b97552ddda35db6b204a02e1e2e6f7c4a0ebe4766dcd6207616"
+    },
+    "fresh_smoke14246": {
+      "path": "_resources/native_runtime/public_authorities/evidence/14fd63df83ef876378b4cc236c92267d2130a25d7c776c9b7dfbc29c7c992154.json",
+      "sha256": "14fd63df83ef876378b4cc236c92267d2130a25d7c776c9b7dfbc29c7c992154"
+    },
+    "fresh_smoke_prefix14246": {
+      "path": "_resources/native_runtime/public_authorities/evidence/6067c566abf8805fbb5578808185c8a666ebb9228625e4104acfd1911183c370.json",
+      "sha256": "6067c566abf8805fbb5578808185c8a666ebb9228625e4104acfd1911183c370"
+    },
+    "full_embedding_original14107": {
+      "path": "_resources/native_runtime/public_authorities/evidence/b40edbda5e2d328e38d7211dd9c978cc65e7095f2fd05acae7aafb256bf9c174.json",
+      "sha256": "b40edbda5e2d328e38d7211dd9c978cc65e7095f2fd05acae7aafb256bf9c174"
+    },
+    "full_linear_original14117": {
+      "path": "_resources/native_runtime/public_authorities/evidence/3b49484d267a49c03eb83e07a156333310754a83a3858ba95a72ab8e1d8bc355.json",
+      "sha256": "3b49484d267a49c03eb83e07a156333310754a83a3858ba95a72ab8e1d8bc355"
+    },
+    "gptneo_strict5": {
+      "path": "_resources/native_runtime/public_authorities/evidence/a2d6ef54f09cc23a473a67d6f0c63f2b3911e115c5830b90b217576654ef570e.json",
+      "sha256": "a2d6ef54f09cc23a473a67d6f0c63f2b3911e115c5830b90b217576654ef570e"
+    },
+    "guard_norm": {
+      "path": "_resources/native_runtime/public_authorities/evidence/b51c7941d2d431dc71c32ac52fee23b378a832841f3e663d19c1009425f659cc.json",
+      "sha256": "b51c7941d2d431dc71c32ac52fee23b378a832841f3e663d19c1009425f659cc"
+    },
+    "guard_rows": {
+      "path": "_resources/native_runtime/public_authorities/evidence/910b3489124c01b29db8756fb930d668e318857188472731e07df85158c26646.json",
+      "sha256": "910b3489124c01b29db8756fb930d668e318857188472731e07df85158c26646"
+    },
+    "ia3_current_native14552": {
+      "path": "_resources/native_runtime/public_authorities/evidence/d8c8cf53f90015669767b326e119730e6d4c0d6f13dc55e31cd4e45abf5f08cf.json",
+      "sha256": "d8c8cf53f90015669767b326e119730e6d4c0d6f13dc55e31cd4e45abf5f08cf"
+    },
+    "ia3_modules_native14246": {
+      "path": "_resources/native_runtime/public_authorities/evidence/f220e38f6e122ab29b124fb8459033edd88dd22e3211ba1410cef383aa6dbb1b.json",
+      "sha256": "f220e38f6e122ab29b124fb8459033edd88dd22e3211ba1410cef383aa6dbb1b"
+    },
+    "ia3_original_component14065": {
+      "path": "_resources/native_runtime/public_authorities/evidence/3b0170c1c55f05040671806169d0f4933f63ed27d9f982aec5304ad96724491a.json",
+      "sha256": "3b0170c1c55f05040671806169d0f4933f63ed27d9f982aec5304ad96724491a"
+    },
+    "installed_default14526_ownership": {
+      "path": "_resources/native_runtime/public_authorities/evidence/cb3131952493542fde22de55dd6cc9030b66b36b8c373a500128054ae71cd424.json",
+      "sha256": "cb3131952493542fde22de55dd6cc9030b66b36b8c373a500128054ae71cd424"
+    },
+    "installed_default14528_post": {
+      "path": "_resources/native_runtime/public_authorities/evidence/fea7df4bb27be96b3d1f6a4bc960225ec602b1584b09f25400dd0894da9bf89e.json",
+      "sha256": "fea7df4bb27be96b3d1f6a4bc960225ec602b1584b09f25400dd0894da9bf89e"
+    },
+    "installed_norm": {
+      "path": "_resources/native_runtime/public_authorities/evidence/ebf4b415164c6f06d7cd78f5b72077c3022caa70965b1c7f0f89e965f4a31bbd.json",
+      "sha256": "ebf4b415164c6f06d7cd78f5b72077c3022caa70965b1c7f0f89e965f4a31bbd"
+    },
+    "installed_rows": {
+      "path": "_resources/native_runtime/public_authorities/evidence/a260f7fcb343415013d0e10a0b8d82da7fc797a5bb10cefa1c78c32238172599.json",
+      "sha256": "a260f7fcb343415013d0e10a0b8d82da7fc797a5bb10cefa1c78c32238172599"
+    },
+    "lifecycle_source_continuity011": {
+      "path": "_resources/native_runtime/public_authorities/evidence/975fcbeb27963029c7dfb2a701f24ba9798c228ae806a69ce389f9fc08d059c7.json",
+      "sha256": "975fcbeb27963029c7dfb2a701f24ba9798c228ae806a69ce389f9fc08d059c7"
+    },
+    "mixed_full_head_original14508": {
+      "path": "_resources/native_runtime/public_authorities/evidence/ec7b828956dd93bee38894db1df9d976297c4c2a49663308da08d6c367a3ac81.json",
+      "sha256": "ec7b828956dd93bee38894db1df9d976297c4c2a49663308da08d6c367a3ac81"
+    },
+    "ordinary011_cold_native5": {
+      "path": "_resources/native_runtime/public_authorities/evidence/4e46ae61e534a8341a5106f23031ebba39ed349fb6b4824681be54877837d1f4.json",
+      "sha256": "4e46ae61e534a8341a5106f23031ebba39ed349fb6b4824681be54877837d1f4"
+    },
+    "ordinary011_peft": {
+      "path": "_resources/native_runtime/public_authorities/evidence/47156fe97f3d6c55bece299dc5f1e1f23cab1a8eff4f66efb179fea1db909900.json",
+      "sha256": "47156fe97f3d6c55bece299dc5f1e1f23cab1a8eff4f66efb179fea1db909900"
+    },
+    "ordinary011_resume2": {
+      "path": "_resources/native_runtime/public_authorities/evidence/9881f3e07a43ebea63ff2e45d30c964439d75210e3853871ecec1660fe60616c.json",
+      "sha256": "9881f3e07a43ebea63ff2e45d30c964439d75210e3853871ecec1660fe60616c"
+    },
+    "persistent_jobs14246": {
+      "path": "_resources/native_runtime/public_authorities/evidence/d03eed76688ccb82df2312fa484b7fcc65a2d82021a6371dd01cbc90c608d0d9.json",
+      "sha256": "d03eed76688ccb82df2312fa484b7fcc65a2d82021a6371dd01cbc90c608d0d9"
+    },
+    "plural_fresh_resume14216": {
+      "path": "_resources/native_runtime/public_authorities/evidence/c7b56e66d1510e70a3267761387c419fb258f565a05903533e3d967ad98cc8c4.json",
+      "sha256": "c7b56e66d1510e70a3267761387c419fb258f565a05903533e3d967ad98cc8c4"
+    },
+    "plural_modules_native14214": {
+      "path": "_resources/native_runtime/public_authorities/evidence/12d1eb38bcd98d1ef18fb9dbc645c2963efaba77aee9d963611ff94b4ddb9f8f.json",
+      "sha256": "12d1eb38bcd98d1ef18fb9dbc645c2963efaba77aee9d963611ff94b4ddb9f8f"
+    },
+    "pythia_inplace_native5": {
+      "path": "_resources/native_runtime/public_authorities/evidence/8e923833d4d0c78ff02b9b3d92f766dcc59b283b6cfa9e23202d961f7d473c44.json",
+      "sha256": "8e923833d4d0c78ff02b9b3d92f766dcc59b283b6cfa9e23202d961f7d473c44"
+    },
+    "qwen25_strict5": {
+      "path": "_resources/native_runtime/public_authorities/evidence/e5903e69498fd508a4ff1ba4ad744c32cb2a3ec6e2e1d308128e8641310afe3b.json",
+      "sha256": "e5903e69498fd508a4ff1ba4ad744c32cb2a3ec6e2e1d308128e8641310afe3b"
+    },
+    "qwen3_strict5": {
+      "path": "_resources/native_runtime/public_authorities/evidence/5ddfbe25d9c4197ab247417c3be6080401762b5f0b3b8780c5c64a44d8adefa5.json",
+      "sha256": "5ddfbe25d9c4197ab247417c3be6080401762b5f0b3b8780c5c64a44d8adefa5"
+    },
+    "resume_freshness14223": {
+      "path": "_resources/native_runtime/public_authorities/evidence/bb85e4ceb5ddf1c9a0657fc0e52049a3a8445d999b4326601b2c1592c3bc76a2.json",
+      "sha256": "bb85e4ceb5ddf1c9a0657fc0e52049a3a8445d999b4326601b2c1592c3bc76a2"
+    },
+    "runtime_inplace14565": {
+      "path": "_resources/native_runtime/public_authorities/evidence/a1d2d22098225fc3de0fe9242ad1b25bc12575c5187e9d73c96ecd2ac9af48b0.json",
+      "sha256": "a1d2d22098225fc3de0fe9242ad1b25bc12575c5187e9d73c96ecd2ac9af48b0"
+    },
+    "runtime_reviewed14520": {
+      "path": "_resources/native_runtime/public_authorities/evidence/eb0e8365b0fa4576618fdd6283ed8060f901affca130dba9e172c1e0d17b7866.json",
+      "sha256": "eb0e8365b0fa4576618fdd6283ed8060f901affca130dba9e172c1e0d17b7866"
+    },
+    "source149": {
+      "path": "_resources/native_runtime/public_authorities/evidence/fb93c4f2131a6a26524b42c97643422b880a75a4fa38cb571dc3acc9ea9d55cc.json",
+      "sha256": "fb93c4f2131a6a26524b42c97643422b880a75a4fa38cb571dc3acc9ea9d55cc"
+    },
+    "source557": {
+      "path": "_resources/native_runtime/public_authorities/evidence/1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e.json",
+      "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+    },
+    "source560": {
+      "path": "_resources/native_runtime/public_authorities/evidence/1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab.json",
+      "sha256": "1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab"
+    },
+    "state_norm": {
+      "path": "_resources/native_runtime/public_authorities/evidence/be16661911fed5359fdb12d68fe3236a8228e777e345943d3f2dacf17104ccd8.json",
+      "sha256": "be16661911fed5359fdb12d68fe3236a8228e777e345943d3f2dacf17104ccd8"
+    },
+    "state_rows": {
+      "path": "_resources/native_runtime/public_authorities/evidence/c748f6f9c779c9cceef6da00686ea638a04d44029eb37d027891bbd0e503d796.json",
+      "sha256": "c748f6f9c779c9cceef6da00686ea638a04d44029eb37d027891bbd0e503d796"
+    }
+  },
+  "execution_source_fingerprint": "bdfb088ed02fc685ef9fe766bfb22cea994675737c3bd428941bab2c7810f893",
+  "numerical_family_assembly_review": {
+    "assembly_audit": {
+      "path": "_resources/native_runtime/public_authorities/family_review/8a25b5a9e17b1e6fbfaa6e7b23ffae5feff6e7591cb9cf7969fbb719592ceec2.json",
+      "sha256": "8a25b5a9e17b1e6fbfaa6e7b23ffae5feff6e7591cb9cf7969fbb719592ceec2"
+    },
+    "assembly_build_receipt": {
+      "path": "_resources/native_runtime/public_authorities/family_review/441b8ee389bde00106289aa39e1668e0771b26769dd1e2326f25bdb46d253481.json",
+      "sha256": "441b8ee389bde00106289aa39e1668e0771b26769dd1e2326f25bdb46d253481"
+    },
+    "assembly_review": {
+      "path": "_resources/native_runtime/public_authorities/family_review/e71da7f510d643d67c891b27056b5b2a4df8cff4582f181b154777bf23bf58eb.json",
+      "sha256": "e71da7f510d643d67c891b27056b5b2a4df8cff4582f181b154777bf23bf58eb"
+    }
+  },
+  "numerical_owner_families": {
+    "path": "_resources/native_runtime/public_authorities/numerical_families/NUMERICAL_OWNER_FAMILIES.json",
+    "sha256": "6d35f9d5d7038c0076838284862f0016f286685d3b7869d1e0c5f648429e05c9"
+  },
+  "numerical_owner_reviews": [
+    {
+      "canonical_source_seal_ids": [
+        "source149",
+        "source557",
+        "source560"
+      ],
+      "evidence_ids": [
+        "qwen3_strict5",
+        "qwen25_strict5",
+        "gptneo_strict5"
+      ],
+      "id": "historical_bf16_exact_compiled_owners",
+      "scope": "Original qualified BF16 LoRA projection/attention/RMS/head/loss/clip/AdamW numerical contracts; exact current kernel/selected-method continuity and independently qualified B1 reduction/scalar successors; per-instance current source and complete typed program joins mandatory. No geometry-specific historical PASS relabelled current.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "canonical_source_seal_ids": [
+        "source560"
+      ],
+      "evidence_ids": [
+        "ia3_original_component14065"
+      ],
+      "id": "typed_ia3_component_owner",
+      "scope": "Current accepted structured IA3 source-observed BF16 linear/FP32 scale FW,dX,dScale grammar; Source560 seals shared canonical core only, actual IA3 implementation continuity is independently pinned by current inner family evidence. No broad wholemodel or geometry approval.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "canonical_source_seal_ids": [
+        "source560"
+      ],
+      "evidence_ids": [
+        "full_embedding_original14107",
+        "full_linear_original14117",
+        "mixed_full_head_original14508"
+      ],
+      "id": "typed_full_bf16_module_owners",
+      "scope": "Current independent typed BF16 full Embedding/Linear and source-observed source-first adjoints; other mixed callers/norms require the already separate accepted inner families. Source560 is shared core, not retroactive proof these module wrappers executed there. Compact token-row graphs excluded from this fullmatrix relation.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    {
+      "canonical_source_seal_ids": [
+        "source560"
+      ],
+      "evidence_ids": [
+        "full_embedding_original14107",
+        "full_linear_original14117",
+        "mixed_full_head_original14508"
+      ],
+      "id": "typed_compact_appended_row_composition",
+      "scope": "Independent original BF16 Embedding/Linear and source-first adjoints, composed only through exact original14352 compact wrapper graphs with canonical positive-zero/one-hot tail selector and current cold literal identity. Source560 seals shared primitives, not retroactive row-wrapper execution. Current inner149family review binds original graph/proof; actual numerical/physical instance admission remains mandatory. No mixed Router acceptance inferred.",
+      "status": "ACCEPTED_SCOPED"
+    }
+  ],
+  "ordinary_noenv_cold_cache_acceptance": "POST_ACTIVATION_REQUIRED",
+  "owner_contracts": [
+    "NATIVE_OBSERVED_ORDINAL_INPUTS_V1",
+    "SOURCE_EVOLVING_MODULE_INPUT_V1",
+    "plural_typed_optimizer_arenas_v1",
+    "source_compiler_actual_geometry_numerical_selection_v1",
+    "tt_finetune_resident_adamw_v1"
+  ],
+  "qualified_sdk_repair_policy_identity": {
+    "accepted_authorities": [
+      {
+        "SDK_SHA256": {
+          "lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+          "lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+          "lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+          "lib64/libtt_stl.so": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9",
+          "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation.hpp": "7a3a782978a6ec6c6cfdb8dcee963fbc3efbc870e0595d6e794d385f34cb4c19",
+          "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation_types.hpp": "9b8ba4b86423e5d07c131e55e3f5f60f37b2328d0a789f0971be02c4be0da265",
+          "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_program_descriptor.cpp": "ff6fc2c4d71525961db18a27117fecf592592eb80b346cf0b764f7b27bd647c5",
+          "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/compute/embedding_backward.cpp": "1fe9d7a210aca93e2d35db149f7a5e88f5e6193a7d76f77ce42526b44cd4521b",
+          "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/dataflow/reader_embedding_backward.cpp": "30ba32167505e6c234d2353b347a6692e6630e20a7d3d84c4b1defc05a74f5c3"
+        },
+        "authority_sha256": "b628997696a939e3613b554bbe05572bc358bede3b458f2af5313bd8a89a6b47",
+        "kind": "embedding_backward_descriptor",
+        "repair_dso_sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670"
+      },
+      {
+        "SDK_SHA256": {
+          "compiler": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+        },
+        "authority_sha256": "e818dc8ca71bd1d35bbbe5aeab467de1eee3b974d5f2c357132006a21572aef0",
+        "kind": "compiler_statistics_local",
+        "repair_dso_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a"
+      },
+      {
+        "SDK_SHA256": {
+          "compiler": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+        },
+        "authority_sha256": "cec0ef81e83485574658167f99733093fdb238421ef118cf0f545866f1d8b72c",
+        "kind": "compiler_statistics_local",
+        "repair_dso_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a"
+      }
+    ],
+    "schema": "SOURCE_PINNED_ACCEPTED_SDK_REPAIR_POLICY_V1"
+  },
+  "review_scope": "MAIN scoped16-capability construction review, retaining10 prior caps and all numerical/physical/runtime/SDK/installed gates, adding existing separately qualified smoke/evaluation/checkpoints/persistent/IA3/full-module lifecycle mechanisms.145 explicitly scoped numerical families include the new source-exact shared-affine parent/children. SourceNative transport is not independent numerical proof. Current ordinary installed acceptance, supported actual graph semantics and all unwaived instance gates remain required; compact token rows and other unreviewed capability bits are not granted here. No exact peak, OriginalFULL or unrestricted geometry claim. Current013 successor:9 explicitly reviewed source metadata/row/liveness changes,149 exact inner family proposals and the unchanged16 reviewed capabilities. Per-instance current Native/physical/installed gates remain required; no mixed Router or all-family completion follows. One additional reviewed adapter.token_rows capability uses only exact original wrapper composition and separately independently qualified primitives; final actual ordinary row instance remains required. Exact installed source roster includes both newly packaged immutable historical Python evidence members; unchanged execution-source enumeration remains mandatory. Current014 fixes actual Btrfs mountinfo/subvolume device-number mismatch using actual mounted-path stat; real user-home metadata and59 guard controls pass, with unchanged locks, ownership, reset protocol and all numerical code. Final metadata-only closure successor: same149 mathematical families and17 capabilities; explicit saved-capture continuity, no new arithmetic or feature qualification.",
+  "reviewed_gates": {
+    "installed": {
+      "authority_kind": "ACTUAL_OUTSIDE_CHECKOUT_PUBLIC_ROUTE_REVIEW",
+      "evidence": [
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/a260f7fcb343415013d0e10a0b8d82da7fc797a5bb10cefa1c78c32238172599.json",
+          "sha256": "a260f7fcb343415013d0e10a0b8d82da7fc797a5bb10cefa1c78c32238172599"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/ebf4b415164c6f06d7cd78f5b72077c3022caa70965b1c7f0f89e965f4a31bbd.json",
+          "sha256": "ebf4b415164c6f06d7cd78f5b72077c3022caa70965b1c7f0f89e965f4a31bbd"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/fea7df4bb27be96b3d1f6a4bc960225ec602b1584b09f25400dd0894da9bf89e.json",
+          "sha256": "fea7df4bb27be96b3d1f6a4bc960225ec602b1584b09f25400dd0894da9bf89e"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/4e46ae61e534a8341a5106f23031ebba39ed349fb6b4824681be54877837d1f4.json",
+          "sha256": "4e46ae61e534a8341a5106f23031ebba39ed349fb6b4824681be54877837d1f4"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/9881f3e07a43ebea63ff2e45d30c964439d75210e3853871ecec1660fe60616c.json",
+          "sha256": "9881f3e07a43ebea63ff2e45d30c964439d75210e3853871ecec1660fe60616c"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/47156fe97f3d6c55bece299dc5f1e1f23cab1a8eff4f66efb179fea1db909900.json",
+          "sha256": "47156fe97f3d6c55bece299dc5f1e1f23cab1a8eff4f66efb179fea1db909900"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/FINAL_METADATA_SUCCESSOR.json",
+          "sha256": "4aded1e5e062c97ed3addf8579a4101b1d56d2df4f91eb8d0662bfb86aea936b"
+        }
+      ],
+      "scope": "Successful outside-checkout public row/norm candidates plus separate14528 post-only recovery. Original14526 train call failed at export and remains failed. New ordinary no-env cold/cache/resume required after activation. Actual011 ordinary cold/cache Native5, fresh resume2 and standard PEFT reload are now preserved; later013 metadata successors remain independently source-reviewed and require affected installed controls.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    "numerical_owners": {
+      "authority_kind": "INDEPENDENT_NUMERICAL_OWNER_REVIEW",
+      "evidence": [
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/5ddfbe25d9c4197ab247417c3be6080401762b5f0b3b8780c5c64a44d8adefa5.json",
+          "sha256": "5ddfbe25d9c4197ab247417c3be6080401762b5f0b3b8780c5c64a44d8adefa5"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/e5903e69498fd508a4ff1ba4ad744c32cb2a3ec6e2e1d308128e8641310afe3b.json",
+          "sha256": "e5903e69498fd508a4ff1ba4ad744c32cb2a3ec6e2e1d308128e8641310afe3b"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/a2d6ef54f09cc23a473a67d6f0c63f2b3911e115c5830b90b217576654ef570e.json",
+          "sha256": "a2d6ef54f09cc23a473a67d6f0c63f2b3911e115c5830b90b217576654ef570e"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/FINAL_METADATA_SUCCESSOR.json",
+          "sha256": "4aded1e5e062c97ed3addf8579a4101b1d56d2df4f91eb8d0662bfb86aea936b"
+        }
+      ],
+      "scope": "Historical strict signed losses/raw+clipped gradients/adapters/m/v/padding and original reference gates, composed only through reviewed current typed families; Source transport is separate.",
+      "status": "ACCEPTED_SCOPED"
+    },
+    "physical_execution": {
+      "authority_kind": "ACTUAL_MEMORY_OWNERSHIP_COMPLETION_REVIEW",
+      "evidence": [
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/c748f6f9c779c9cceef6da00686ea638a04d44029eb37d027891bbd0e503d796.json",
+          "sha256": "c748f6f9c779c9cceef6da00686ea638a04d44029eb37d027891bbd0e503d796"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/910b3489124c01b29db8756fb930d668e318857188472731e07df85158c26646.json",
+          "sha256": "910b3489124c01b29db8756fb930d668e318857188472731e07df85158c26646"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/be16661911fed5359fdb12d68fe3236a8228e777e345943d3f2dacf17104ccd8.json",
+          "sha256": "be16661911fed5359fdb12d68fe3236a8228e777e345943d3f2dacf17104ccd8"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/b51c7941d2d431dc71c32ac52fee23b378a832841f3e663d19c1009425f659cc.json",
+          "sha256": "b51c7941d2d431dc71c32ac52fee23b378a832841f3e663d19c1009425f659cc"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/cb3131952493542fde22de55dd6cc9030b66b36b8c373a500128054ae71cd424.json",
+          "sha256": "cb3131952493542fde22de55dd6cc9030b66b36b8c373a500128054ae71cd424"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/a1d2d22098225fc3de0fe9242ad1b25bc12575c5187e9d73c96ecd2ac9af48b0.json",
+          "sha256": "a1d2d22098225fc3de0fe9242ad1b25bc12575c5187e9d73c96ecd2ac9af48b0"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/28a8a809059557e9db23b7011dc3be223e418a4f3982b2e631c528333f135e09.json",
+          "sha256": "28a8a809059557e9db23b7011dc3be223e418a4f3982b2e631c528333f135e09"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/8e923833d4d0c78ff02b9b3d92f766dcc59b283b6cfa9e23202d961f7d473c44.json",
+          "sha256": "8e923833d4d0c78ff02b9b3d92f766dcc59b283b6cfa9e23202d961f7d473c44"
+        },
+        {
+          "path": "_resources/native_runtime/public_authorities/evidence/FINAL_METADATA_SUCCESSOR.json",
+          "sha256": "4aded1e5e062c97ed3addf8579a4101b1d56d2df4f91eb8d0662bfb86aea936b"
+        }
+      ],
+      "scope": "Actual installed CQ-completed complete state plus preserved roots/foreign holders and lifetime guards. Actual whole-execution device peak UNKNOWN, not inferred from reservation. Validation-only runtime14565 also executed realNative5 forBLOOM andPythia; all signedlosses and75497472p/m/vphysicalbytes matched savedSource, with original ownershipguards preserved. This does not claim an execution peak or independent Original wholemodelFULL.",
+      "status": "ACCEPTED_SCOPED"
+    }
+  },
+  "runtime_construction": {
+    "exact_elf_fastpath_sha256": [],
+    "mode": "REVIEWED_SOURCE_SDK_COMPILER_RECIPE_WITH_INSTANCE_PROOF_V1",
+    "normalized_recipe_sha256": "cd0c888249df269107bd7d03a1e640cae71d8f2c89d7e774a3b54d057dcee8f2"
+  },
+  "runtime_elf_sha256": "67597d48edb346618c1461e57d56a6fb090a0687ed673bfed07e82e62430e45f",
+  "runtime_source_manifest_sha256": "f8f8a76691ffab5b79c3cb6f175d6c781f04860323120364e715e04c546b7ffd",
+  "schema": "TT_NATIVE_REVIEWED_PUBLIC_AUTHORITY_V1",
+  "state": "REVIEWED_SCOPED_NATIVE",
+  "whole_execution_peak_claimed": false
+}

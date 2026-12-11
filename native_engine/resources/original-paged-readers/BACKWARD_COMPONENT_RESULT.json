@@ -1,0 +1,170 @@
+{
+  "ATen_delta": {},
+  "actual_original_images": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/binaries/binary-3-1.ttnn",
+      "sha256": "2c39684d3927cd4ee626e8c8d28c45aa636d70103514a81864ac8af71282b9ed"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/binaries/binary-5-2.ttnn",
+      "sha256": "62c22d4763f7b2f96df28537de0be06c14eb8402d7a18af75d7f57fbf9892a73"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/binaries/binary-7-3.ttnn",
+      "sha256": "f71bb614496df2076eb6383716a3174374fa304b42031a2711473c8df010934d"
+    }
+  ],
+  "actual_scheduled_images": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/binaries/binary-9-4.ttnn",
+      "sha256": "573347a01124e860ee4571e1d720b19707c824cb929a72ac4da52f905148cdfd"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/binaries/binary-11-5.ttnn",
+      "sha256": "d0cbb754b0d46b90ec064688ca30bc43cef4be2e98191b9deced74f6cca11e11"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/binaries/binary-13-6.ttnn",
+      "sha256": "ccb0a5d5d6ac413a679bdd2173fa956ff654a094b4a3eaa73bfd614e614f1178"
+    }
+  ],
+  "checks": {
+    "correction": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 57344
+    },
+    "dk": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 3670016
+    },
+    "dq": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 114688
+    },
+    "dv": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 3670016
+    },
+    "forward": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 114688
+    },
+    "inverse": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 57344
+    },
+    "maximum": {
+      "finite": true,
+      "signed_word_differences": 0,
+      "words": 57344
+    }
+  },
+  "diagnostic_compile_inclusive_completed_component_ms_NOT_clean_performance": {
+    "backward_mask_cache": 1315.6886940123513,
+    "original": 4182.602326996857
+  },
+  "geometry": {
+    "B": 1,
+    "D": 64,
+    "H": 14,
+    "Q": 128,
+    "S": 4096,
+    "start": 2048
+  },
+  "no_full_model_numerical_physical_peak_or_performance_acceptance": true,
+  "plans": [
+    {
+      "core_grid": [
+        8,
+        7
+      ],
+      "mode": "original",
+      "phase": "row_correction"
+    },
+    {
+      "core_grid": [
+        8,
+        7
+      ],
+      "mode": "original",
+      "phase": "dq"
+    },
+    {
+      "core_grid": [
+        11,
+        10
+      ],
+      "mode": "original",
+      "phase": "dkdv"
+    },
+    {
+      "core_grid": [
+        8,
+        7
+      ],
+      "mode": "backward_mask_cache",
+      "phase": "row_correction"
+    },
+    {
+      "core_grid": [
+        8,
+        7
+      ],
+      "mode": "backward_mask_cache",
+      "phase": "dq"
+    },
+    {
+      "core_grid": [
+        11,
+        10
+      ],
+      "mode": "backward_mask_cache",
+      "phase": "dkdv"
+    }
+  ],
+  "runtime": {
+    "checks": {
+      "compiler": true,
+      "no_preload": true,
+      "plugin": true,
+      "runtime": true
+    },
+    "libraries": {
+      "/home/danielisraeli/model_zoo/tt-finetune-release/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_core-2-958816ae.1.so.7.0.1": "fbd3c04d491ed6fdffa12fb5b67c73c41bf822a13cdc4b2a0640775c4de2abe0",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_pthreads-2-f52f299e.1.so.7.0.1": "bbd1c48e871af7161ddb81c2c1b778edc6e0e3332114b47e9066cec303908ed0",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libhwloc-61de41b6.so.15.4.1": "71905d9a8f77938a625c770cc804932371c4367718132ffeec75adc1e1ecef67",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libmpi-6d20d447.so.40.40.7": "6c3086e739d788805ab77a73dc8f66114ac92fe164b47438ee58562b6b25cb79",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libopen-pal-d97d729e.so.80.0.5": "eec998c4c1f669b586097a0744572311d9a0da5c165caf490a1a150083be8ccc",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libpmix-76f642c5.so.2.13.5": "0a10e171b408a10f2723b5cace13cdeeae00d28345737e1202385156d76bd726",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnn.so": "c505b534cd0434f34ba11d025d929a451a71672fe47f14f87fb915576a91291d",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libatomic.so.1": "fd000171d141e02f138a4f1ea9e289bfeb7d9cfc0c380806d3dc593a3c6fa77f",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libprotobuf.so.32.0.12": "7b55969fb776114e4a117ca251ff7861158939275a7c51578a11bf8d6405284e",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtracy.so.0.13.3": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt-umd.so.0": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_stl.so": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9"
+    },
+    "qualified": true,
+    "selected_plugin_alias": {
+      "requested": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so",
+      "resolved": "/home/danielisraeli/model_zoo/tt-finetune-release/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so",
+      "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "unique_actual_mapped_plugin_required": true
+    }
+  },
+  "status": "ACTUAL_CURRENT_OUTPUT_SCHEDULE_BACKWARD_MASK_ALL_ADJOINT_SIGNED_WORD_COMPONENT_PASS",
+  "words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/SAVED_COMPONENT_WORDS.pt",
+    "sha256": "521d00bcc2ca54c2c5ae92cad76c3b5f0cb6c3dc2c3d43e346958aad12ce04c0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/compact_uniform_mask_linker_5230.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/compact-uniform-mask-v2-5231/compact-uniform-mask-linker"
+  ],
+  "exit_code": 0,
+  "seconds": 7.179363489151001,
+  "source_sha256": "71e0a3d5beb70b00bacaccfa9b1f4c2fd8e09d3ea71dfbf5d456bc2da353631f",
+  "tool_sha256": "b2b7ac810aba5a6dcc411abdbe90d406df20dd53500dc70712927922b957fc46"
+}

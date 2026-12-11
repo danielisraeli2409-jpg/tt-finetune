@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "B": 1,
+      "D": 128,
+      "FIFO_page_transitions": 0,
+      "H": 4,
+      "KV": 2,
+      "S": 128,
+      "cache": false,
+      "pages": 0,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "FIFO_page_transitions": 336,
+      "H": 4,
+      "KV": 2,
+      "S": 128,
+      "cache": true,
+      "pages": 4,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 96,
+      "FIFO_page_transitions": 0,
+      "H": 3,
+      "KV": 1,
+      "S": 160,
+      "cache": false,
+      "pages": 0,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 96,
+      "FIFO_page_transitions": 378,
+      "H": 3,
+      "KV": 1,
+      "S": 160,
+      "cache": true,
+      "pages": 5,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 2,
+      "D": 64,
+      "FIFO_page_transitions": 0,
+      "H": 3,
+      "KV": 1,
+      "S": 384,
+      "cache": false,
+      "pages": 0,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 2,
+      "D": 64,
+      "FIFO_page_transitions": 4104,
+      "H": 3,
+      "KV": 1,
+      "S": 384,
+      "cache": true,
+      "pages": 12,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "FIFO_page_transitions": 0,
+      "H": 16,
+      "KV": 2,
+      "S": 4096,
+      "cache": false,
+      "pages": 0,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "FIFO_page_transitions": 1185792,
+      "H": 16,
+      "KV": 2,
+      "S": 4096,
+      "cache": true,
+      "pages": 128,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "FIFO_page_transitions": 0,
+      "H": 32,
+      "KV": 8,
+      "S": 4096,
+      "cache": false,
+      "pages": 0,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "FIFO_page_transitions": 2371584,
+      "H": 32,
+      "KV": 8,
+      "S": 4096,
+      "cache": true,
+      "pages": 128,
+      "physical_L1_and_words_and_speed": "UNQUALIFIED"
+    }
+  ],
+  "no_hardware_numerical_or_performance_acceptance": true,
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/check_coordinated_statistics_reuse_5104.py": "c04519aca34f359fe58acbfb61fed545a9814ca246e756885be090caf7a529dd",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/coordinated_statistics_builder_5101.py": "31bbaef68c0fcccfd4a421cfd2162fabe79baf7b35cb64a3e10ca5f6ce130d12",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/coordinated_statistics_reuse_5100.py": "9fd32a866c0fef402771975c3745293bccad44f749e590054a474f240224f84b"
+  },
+  "status": "HOST_LITERAL_ARITHMETIC_RESOURCE_AND_FIFO_PROTOCOL_PASS"
+}

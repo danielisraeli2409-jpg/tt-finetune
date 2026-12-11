@@ -1,0 +1,5038 @@
+{
+  "candidate": {
+    "image": {
+      "binary_id": 4611686018427387939,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.ttnn",
+      "sha256": "39d55040092ea5b32ab6bfcf6dfc51f920b8b9a5c2dd41128eeb73c4e394e062"
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.json",
+      "sha256": "24f2c9d72f40ddc29e3fda9c118b5ddb5d078d454c1362e752438174500c6db6"
+    }
+  },
+  "compiled_regions": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/RESULT.json",
+    "sha256": "62f3a8916cf9b2d557948f9e1be0173fc737802ecbabd6fb33b7ad6759bd61a9"
+  },
+  "component": {
+    "KVheads": 2,
+    "actual_program": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-component-card0-4904/PROGRAM_2.json",
+      "sha256": "8d4e527deeb7ff2b9657a21bbaeb337585568bafd737ae13a6d27244c082ede3"
+    },
+    "cache_proof": {
+      "KVheads": 2,
+      "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+      "added_CB_ids": [
+        32,
+        33,
+        34
+      ],
+      "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+      "compact_payload_bytes": 8388608,
+      "directory_CB_bytes_per_core": 4096,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "grid": [
+        11,
+        10
+      ],
+      "head_repeats": 8,
+      "new_CB_bytes_per_core": 684032,
+      "only_already_expanded_F32_representative_heads_loaded": true,
+      "opaque_directory_bytes": 4096,
+      "original_CB_bytes_per_core": 598016,
+      "padded_private_cache_bytes_per_core": 81920,
+      "per_invocation_refill_and_all_consumers_retired": true,
+      "reader_literal_reverse_projection_pass": true,
+      "role": "dq",
+      "transport_replacements": 3,
+      "typed_repeat_proof_required_for_compression": true,
+      "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+      "whole_step_HOST_autonomy": false,
+      "workers": 110
+    },
+    "component": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-component-card0-4904/RESULT.json",
+      "sha256": "805553ca2611689d1229c309a5e555e20ef5388a0b5e05b81ca93c39dc931741"
+    },
+    "execution": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-component-card0-4904/EXECUTION.json",
+      "sha256": "7888756d357ccf6e343fb06fd22c47e411a692f7045b131280c19a82780caa19"
+    },
+    "flat": {
+      "cache": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-component-card0-4904/xla-cache/74666792395799155134182934195968081604",
+        "sha256": "3a46f5a4803f04f39cf8eede6cdcba0a331d664825cb9f1ab98ac65ed14bdc05"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-flat.ttnn",
+        "sha256": "2c57a3321aed2b086c6bccca22995a850d7ccceaa417ed0bfa5c3904c1919bbb"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-flat.json",
+        "sha256": "abd359d931a1bce4b379e96e8f8434819cbdec53e8d11593fb427f4a6b97eb9e"
+      }
+    },
+    "full_ports": {
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.ttnn",
+        "sha256": "39d55040092ea5b32ab6bfcf6dfc51f920b8b9a5c2dd41128eeb73c4e394e062"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.json",
+        "sha256": "24f2c9d72f40ddc29e3fda9c118b5ddb5d078d454c1362e752438174500c6db6"
+      },
+      "ports": {
+        "internal_directory": {
+          "device": {
+            "global_id": 0
+          },
+          "dtype": "Float32",
+          "layout": "Tile",
+          "memcfg": {
+            "buffer_type": "DRAM",
+            "tensor_memory_layout": "Interleaved"
+          },
+          "out": {
+            "desc": {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                32,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                32,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            "global_id": 9
+          },
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "logical_descriptors": [
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              65536,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              65536,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              65536,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              65536,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              65536,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              65536,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              65536,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              65536,
+              128
+            ],
+            "shard_status": "Unsharded"
+          }
+        ],
+        "logical_inputs": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "logical_outputs": [
+          0
+        ]
+      },
+      "proof": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-bridge.json",
+        "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+      }
+    },
+    "geometry": {
+      "batch_size": 1,
+      "causal": true,
+      "dimension": 128,
+      "heads": 16,
+      "mask_fill": -Infinity,
+      "query_start": 0,
+      "query_tokens": 4096,
+      "reference_query_tokens": 128,
+      "score_scale": 0.08838834764831845,
+      "tokens": 4096,
+      "window": null
+    },
+    "packet_rows": 4,
+    "source_contract": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-component-card0-4904/CONTRACT.json",
+      "sha256": "9ff0e44d15cc8b6d6fba05468abcf28325429f0853ed6905869691f7021ce555"
+    }
+  },
+  "full_training_or_final_accuracy_or_clean_performance": false,
+  "geometry": {
+    "batch_size": 1,
+    "causal": true,
+    "dimension": 128,
+    "heads": 16,
+    "mask_fill": -Infinity,
+    "query_start": 0,
+    "query_tokens": 4096,
+    "reference_query_tokens": 128,
+    "score_scale": 0.08838834764831845,
+    "tokens": 4096,
+    "window": null
+  },
+  "graph_changes": [
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190524,
+          190527,
+          190526,
+          190525,
+          106528,
+          106527,
+          106526,
+          106525
+        ],
+        "kind": "submit",
+        "outputs": [
+          191812
+        ],
+        "program": 0,
+        "source_call": 1152921504606847518
+      },
+      "event": 2615,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190524,
+          190527,
+          190526,
+          190525,
+          106528,
+          106527,
+          106526,
+          106525
+        ],
+        "kind": "submit",
+        "outputs": [
+          191812
+        ],
+        "program": 0,
+        "source_call": 1152921504606847518
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190536,
+          190539,
+          190538,
+          190537,
+          108807,
+          108806,
+          108805,
+          108804
+        ],
+        "kind": "submit",
+        "outputs": [
+          191815
+        ],
+        "program": 0,
+        "source_call": 1152921504606847521
+      },
+      "event": 2909,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190536,
+          190539,
+          190538,
+          190537,
+          108807,
+          108806,
+          108805,
+          108804
+        ],
+        "kind": "submit",
+        "outputs": [
+          191815
+        ],
+        "program": 0,
+        "source_call": 1152921504606847521
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190548,
+          190551,
+          190550,
+          190549,
+          111086,
+          111085,
+          111084,
+          111083
+        ],
+        "kind": "submit",
+        "outputs": [
+          191818
+        ],
+        "program": 0,
+        "source_call": 1152921504606847524
+      },
+      "event": 3203,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190548,
+          190551,
+          190550,
+          190549,
+          111086,
+          111085,
+          111084,
+          111083
+        ],
+        "kind": "submit",
+        "outputs": [
+          191818
+        ],
+        "program": 0,
+        "source_call": 1152921504606847524
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190560,
+          190563,
+          190562,
+          190561,
+          113365,
+          113364,
+          113363,
+          113362
+        ],
+        "kind": "submit",
+        "outputs": [
+          191821
+        ],
+        "program": 0,
+        "source_call": 1152921504606847527
+      },
+      "event": 3497,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190560,
+          190563,
+          190562,
+          190561,
+          113365,
+          113364,
+          113363,
+          113362
+        ],
+        "kind": "submit",
+        "outputs": [
+          191821
+        ],
+        "program": 0,
+        "source_call": 1152921504606847527
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190572,
+          190575,
+          190574,
+          190573,
+          115644,
+          115643,
+          115642,
+          115641
+        ],
+        "kind": "submit",
+        "outputs": [
+          191824
+        ],
+        "program": 0,
+        "source_call": 1152921504606847530
+      },
+      "event": 3791,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190572,
+          190575,
+          190574,
+          190573,
+          115644,
+          115643,
+          115642,
+          115641
+        ],
+        "kind": "submit",
+        "outputs": [
+          191824
+        ],
+        "program": 0,
+        "source_call": 1152921504606847530
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190584,
+          190587,
+          190586,
+          190585,
+          117923,
+          117922,
+          117921,
+          117920
+        ],
+        "kind": "submit",
+        "outputs": [
+          191827
+        ],
+        "program": 0,
+        "source_call": 1152921504606847533
+      },
+      "event": 4085,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190584,
+          190587,
+          190586,
+          190585,
+          117923,
+          117922,
+          117921,
+          117920
+        ],
+        "kind": "submit",
+        "outputs": [
+          191827
+        ],
+        "program": 0,
+        "source_call": 1152921504606847533
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190596,
+          190599,
+          190598,
+          190597,
+          120202,
+          120201,
+          120200,
+          120199
+        ],
+        "kind": "submit",
+        "outputs": [
+          191830
+        ],
+        "program": 0,
+        "source_call": 1152921504606847536
+      },
+      "event": 4379,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190596,
+          190599,
+          190598,
+          190597,
+          120202,
+          120201,
+          120200,
+          120199
+        ],
+        "kind": "submit",
+        "outputs": [
+          191830
+        ],
+        "program": 0,
+        "source_call": 1152921504606847536
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190608,
+          190611,
+          190610,
+          190609,
+          122481,
+          122480,
+          122479,
+          122478
+        ],
+        "kind": "submit",
+        "outputs": [
+          191833
+        ],
+        "program": 0,
+        "source_call": 1152921504606847539
+      },
+      "event": 4673,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190608,
+          190611,
+          190610,
+          190609,
+          122481,
+          122480,
+          122479,
+          122478
+        ],
+        "kind": "submit",
+        "outputs": [
+          191833
+        ],
+        "program": 0,
+        "source_call": 1152921504606847539
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190620,
+          190623,
+          190622,
+          190621,
+          124760,
+          124759,
+          124758,
+          124757
+        ],
+        "kind": "submit",
+        "outputs": [
+          191836
+        ],
+        "program": 0,
+        "source_call": 1152921504606847542
+      },
+      "event": 4967,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190620,
+          190623,
+          190622,
+          190621,
+          124760,
+          124759,
+          124758,
+          124757
+        ],
+        "kind": "submit",
+        "outputs": [
+          191836
+        ],
+        "program": 0,
+        "source_call": 1152921504606847542
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190632,
+          190635,
+          190634,
+          190633,
+          127039,
+          127038,
+          127037,
+          127036
+        ],
+        "kind": "submit",
+        "outputs": [
+          191839
+        ],
+        "program": 0,
+        "source_call": 1152921504606847545
+      },
+      "event": 5261,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190632,
+          190635,
+          190634,
+          190633,
+          127039,
+          127038,
+          127037,
+          127036
+        ],
+        "kind": "submit",
+        "outputs": [
+          191839
+        ],
+        "program": 0,
+        "source_call": 1152921504606847545
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190644,
+          190647,
+          190646,
+          190645,
+          129318,
+          129317,
+          129316,
+          129315
+        ],
+        "kind": "submit",
+        "outputs": [
+          191842
+        ],
+        "program": 0,
+        "source_call": 1152921504606847548
+      },
+      "event": 5555,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190644,
+          190647,
+          190646,
+          190645,
+          129318,
+          129317,
+          129316,
+          129315
+        ],
+        "kind": "submit",
+        "outputs": [
+          191842
+        ],
+        "program": 0,
+        "source_call": 1152921504606847548
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190656,
+          190659,
+          190658,
+          190657,
+          131597,
+          131596,
+          131595,
+          131594
+        ],
+        "kind": "submit",
+        "outputs": [
+          191845
+        ],
+        "program": 0,
+        "source_call": 1152921504606847551
+      },
+      "event": 5849,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190656,
+          190659,
+          190658,
+          190657,
+          131597,
+          131596,
+          131595,
+          131594
+        ],
+        "kind": "submit",
+        "outputs": [
+          191845
+        ],
+        "program": 0,
+        "source_call": 1152921504606847551
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190668,
+          190671,
+          190670,
+          190669,
+          133876,
+          133875,
+          133874,
+          133873
+        ],
+        "kind": "submit",
+        "outputs": [
+          191848
+        ],
+        "program": 0,
+        "source_call": 1152921504606847554
+      },
+      "event": 6143,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190668,
+          190671,
+          190670,
+          190669,
+          133876,
+          133875,
+          133874,
+          133873
+        ],
+        "kind": "submit",
+        "outputs": [
+          191848
+        ],
+        "program": 0,
+        "source_call": 1152921504606847554
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190680,
+          190683,
+          190682,
+          190681,
+          136155,
+          136154,
+          136153,
+          136152
+        ],
+        "kind": "submit",
+        "outputs": [
+          191851
+        ],
+        "program": 0,
+        "source_call": 1152921504606847557
+      },
+      "event": 6437,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190680,
+          190683,
+          190682,
+          190681,
+          136155,
+          136154,
+          136153,
+          136152
+        ],
+        "kind": "submit",
+        "outputs": [
+          191851
+        ],
+        "program": 0,
+        "source_call": 1152921504606847557
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190692,
+          190695,
+          190694,
+          190693,
+          138434,
+          138433,
+          138432,
+          138431
+        ],
+        "kind": "submit",
+        "outputs": [
+          191854
+        ],
+        "program": 0,
+        "source_call": 1152921504606847560
+      },
+      "event": 6731,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190692,
+          190695,
+          190694,
+          190693,
+          138434,
+          138433,
+          138432,
+          138431
+        ],
+        "kind": "submit",
+        "outputs": [
+          191854
+        ],
+        "program": 0,
+        "source_call": 1152921504606847560
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190704,
+          190707,
+          190706,
+          190705,
+          140713,
+          140712,
+          140711,
+          140710
+        ],
+        "kind": "submit",
+        "outputs": [
+          191857
+        ],
+        "program": 0,
+        "source_call": 1152921504606847563
+      },
+      "event": 7025,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190704,
+          190707,
+          190706,
+          190705,
+          140713,
+          140712,
+          140711,
+          140710
+        ],
+        "kind": "submit",
+        "outputs": [
+          191857
+        ],
+        "program": 0,
+        "source_call": 1152921504606847563
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190716,
+          190719,
+          190718,
+          190717,
+          142992,
+          142991,
+          142990,
+          142989
+        ],
+        "kind": "submit",
+        "outputs": [
+          191860
+        ],
+        "program": 0,
+        "source_call": 1152921504606847566
+      },
+      "event": 7319,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190716,
+          190719,
+          190718,
+          190717,
+          142992,
+          142991,
+          142990,
+          142989
+        ],
+        "kind": "submit",
+        "outputs": [
+          191860
+        ],
+        "program": 0,
+        "source_call": 1152921504606847566
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190728,
+          190731,
+          190730,
+          190729,
+          145271,
+          145270,
+          145269,
+          145268
+        ],
+        "kind": "submit",
+        "outputs": [
+          191863
+        ],
+        "program": 0,
+        "source_call": 1152921504606847569
+      },
+      "event": 7613,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190728,
+          190731,
+          190730,
+          190729,
+          145271,
+          145270,
+          145269,
+          145268
+        ],
+        "kind": "submit",
+        "outputs": [
+          191863
+        ],
+        "program": 0,
+        "source_call": 1152921504606847569
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190740,
+          190743,
+          190742,
+          190741,
+          147550,
+          147549,
+          147548,
+          147547
+        ],
+        "kind": "submit",
+        "outputs": [
+          191866
+        ],
+        "program": 0,
+        "source_call": 1152921504606847572
+      },
+      "event": 7907,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190740,
+          190743,
+          190742,
+          190741,
+          147550,
+          147549,
+          147548,
+          147547
+        ],
+        "kind": "submit",
+        "outputs": [
+          191866
+        ],
+        "program": 0,
+        "source_call": 1152921504606847572
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190752,
+          190755,
+          190754,
+          190753,
+          149829,
+          149828,
+          149827,
+          149826
+        ],
+        "kind": "submit",
+        "outputs": [
+          191869
+        ],
+        "program": 0,
+        "source_call": 1152921504606847575
+      },
+      "event": 8201,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190752,
+          190755,
+          190754,
+          190753,
+          149829,
+          149828,
+          149827,
+          149826
+        ],
+        "kind": "submit",
+        "outputs": [
+          191869
+        ],
+        "program": 0,
+        "source_call": 1152921504606847575
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190764,
+          190767,
+          190766,
+          190765,
+          152108,
+          152107,
+          152106,
+          152105
+        ],
+        "kind": "submit",
+        "outputs": [
+          191872
+        ],
+        "program": 0,
+        "source_call": 1152921504606847578
+      },
+      "event": 8495,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190764,
+          190767,
+          190766,
+          190765,
+          152108,
+          152107,
+          152106,
+          152105
+        ],
+        "kind": "submit",
+        "outputs": [
+          191872
+        ],
+        "program": 0,
+        "source_call": 1152921504606847578
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190776,
+          190779,
+          190778,
+          190777,
+          154387,
+          154386,
+          154385,
+          154384
+        ],
+        "kind": "submit",
+        "outputs": [
+          191875
+        ],
+        "program": 0,
+        "source_call": 1152921504606847581
+      },
+      "event": 8789,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190776,
+          190779,
+          190778,
+          190777,
+          154387,
+          154386,
+          154385,
+          154384
+        ],
+        "kind": "submit",
+        "outputs": [
+          191875
+        ],
+        "program": 0,
+        "source_call": 1152921504606847581
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190788,
+          190791,
+          190790,
+          190789,
+          156666,
+          156665,
+          156664,
+          156663
+        ],
+        "kind": "submit",
+        "outputs": [
+          191878
+        ],
+        "program": 0,
+        "source_call": 1152921504606847584
+      },
+      "event": 9083,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190788,
+          190791,
+          190790,
+          190789,
+          156666,
+          156665,
+          156664,
+          156663
+        ],
+        "kind": "submit",
+        "outputs": [
+          191878
+        ],
+        "program": 0,
+        "source_call": 1152921504606847584
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190800,
+          190803,
+          190802,
+          190801,
+          158945,
+          158944,
+          158943,
+          158942
+        ],
+        "kind": "submit",
+        "outputs": [
+          191881
+        ],
+        "program": 0,
+        "source_call": 1152921504606847587
+      },
+      "event": 9377,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190800,
+          190803,
+          190802,
+          190801,
+          158945,
+          158944,
+          158943,
+          158942
+        ],
+        "kind": "submit",
+        "outputs": [
+          191881
+        ],
+        "program": 0,
+        "source_call": 1152921504606847587
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190812,
+          190815,
+          190814,
+          190813,
+          161224,
+          161223,
+          161222,
+          161221
+        ],
+        "kind": "submit",
+        "outputs": [
+          191884
+        ],
+        "program": 0,
+        "source_call": 1152921504606847590
+      },
+      "event": 9671,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190812,
+          190815,
+          190814,
+          190813,
+          161224,
+          161223,
+          161222,
+          161221
+        ],
+        "kind": "submit",
+        "outputs": [
+          191884
+        ],
+        "program": 0,
+        "source_call": 1152921504606847590
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190824,
+          190827,
+          190826,
+          190825,
+          163503,
+          163502,
+          163501,
+          163500
+        ],
+        "kind": "submit",
+        "outputs": [
+          191887
+        ],
+        "program": 0,
+        "source_call": 1152921504606847593
+      },
+      "event": 9965,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190824,
+          190827,
+          190826,
+          190825,
+          163503,
+          163502,
+          163501,
+          163500
+        ],
+        "kind": "submit",
+        "outputs": [
+          191887
+        ],
+        "program": 0,
+        "source_call": 1152921504606847593
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190836,
+          190839,
+          190838,
+          190837,
+          165782,
+          165781,
+          165780,
+          165779
+        ],
+        "kind": "submit",
+        "outputs": [
+          191890
+        ],
+        "program": 0,
+        "source_call": 1152921504606847596
+      },
+      "event": 10259,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190836,
+          190839,
+          190838,
+          190837,
+          165782,
+          165781,
+          165780,
+          165779
+        ],
+        "kind": "submit",
+        "outputs": [
+          191890
+        ],
+        "program": 0,
+        "source_call": 1152921504606847596
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190848,
+          190851,
+          190850,
+          190849,
+          168061,
+          168060,
+          168059,
+          168058
+        ],
+        "kind": "submit",
+        "outputs": [
+          191893
+        ],
+        "program": 0,
+        "source_call": 1152921504606847599
+      },
+      "event": 10553,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190848,
+          190851,
+          190850,
+          190849,
+          168061,
+          168060,
+          168059,
+          168058
+        ],
+        "kind": "submit",
+        "outputs": [
+          191893
+        ],
+        "program": 0,
+        "source_call": 1152921504606847599
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190860,
+          190863,
+          190862,
+          190861,
+          170340,
+          170339,
+          170338,
+          170337
+        ],
+        "kind": "submit",
+        "outputs": [
+          191896
+        ],
+        "program": 0,
+        "source_call": 1152921504606847602
+      },
+      "event": 10847,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190860,
+          190863,
+          190862,
+          190861,
+          170340,
+          170339,
+          170338,
+          170337
+        ],
+        "kind": "submit",
+        "outputs": [
+          191896
+        ],
+        "program": 0,
+        "source_call": 1152921504606847602
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190872,
+          190875,
+          190874,
+          190873,
+          172619,
+          172618,
+          172617,
+          172616
+        ],
+        "kind": "submit",
+        "outputs": [
+          191899
+        ],
+        "program": 0,
+        "source_call": 1152921504606847605
+      },
+      "event": 11141,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190872,
+          190875,
+          190874,
+          190873,
+          172619,
+          172618,
+          172617,
+          172616
+        ],
+        "kind": "submit",
+        "outputs": [
+          191899
+        ],
+        "program": 0,
+        "source_call": 1152921504606847605
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190884,
+          190887,
+          190886,
+          190885,
+          174898,
+          174897,
+          174896,
+          174895
+        ],
+        "kind": "submit",
+        "outputs": [
+          191902
+        ],
+        "program": 0,
+        "source_call": 1152921504606847608
+      },
+      "event": 11435,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190884,
+          190887,
+          190886,
+          190885,
+          174898,
+          174897,
+          174896,
+          174895
+        ],
+        "kind": "submit",
+        "outputs": [
+          191902
+        ],
+        "program": 0,
+        "source_call": 1152921504606847608
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190896,
+          190899,
+          190898,
+          190897,
+          177177,
+          177176,
+          177175,
+          177174
+        ],
+        "kind": "submit",
+        "outputs": [
+          191905
+        ],
+        "program": 0,
+        "source_call": 1152921504606847611
+      },
+      "event": 11729,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190896,
+          190899,
+          190898,
+          190897,
+          177177,
+          177176,
+          177175,
+          177174
+        ],
+        "kind": "submit",
+        "outputs": [
+          191905
+        ],
+        "program": 0,
+        "source_call": 1152921504606847611
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190908,
+          190911,
+          190910,
+          190909,
+          179456,
+          179455,
+          179454,
+          179453
+        ],
+        "kind": "submit",
+        "outputs": [
+          191908
+        ],
+        "program": 0,
+        "source_call": 1152921504606847614
+      },
+      "event": 12023,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190908,
+          190911,
+          190910,
+          190909,
+          179456,
+          179455,
+          179454,
+          179453
+        ],
+        "kind": "submit",
+        "outputs": [
+          191908
+        ],
+        "program": 0,
+        "source_call": 1152921504606847614
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190920,
+          190923,
+          190922,
+          190921,
+          181735,
+          181734,
+          181733,
+          181732
+        ],
+        "kind": "submit",
+        "outputs": [
+          191911
+        ],
+        "program": 0,
+        "source_call": 1152921504606847617
+      },
+      "event": 12317,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190920,
+          190923,
+          190922,
+          190921,
+          181735,
+          181734,
+          181733,
+          181732
+        ],
+        "kind": "submit",
+        "outputs": [
+          191911
+        ],
+        "program": 0,
+        "source_call": 1152921504606847617
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190932,
+          190935,
+          190934,
+          190933,
+          184014,
+          184013,
+          184012,
+          184011
+        ],
+        "kind": "submit",
+        "outputs": [
+          191914
+        ],
+        "program": 0,
+        "source_call": 1152921504606847620
+      },
+      "event": 12611,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190932,
+          190935,
+          190934,
+          190933,
+          184014,
+          184013,
+          184012,
+          184011
+        ],
+        "kind": "submit",
+        "outputs": [
+          191914
+        ],
+        "program": 0,
+        "source_call": 1152921504606847620
+      }
+    },
+    {
+      "block": "body",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190944,
+          190947,
+          190946,
+          190945,
+          186293,
+          186292,
+          186291,
+          186290
+        ],
+        "kind": "submit",
+        "outputs": [
+          191917
+        ],
+        "program": 0,
+        "source_call": 1152921504606847623
+      },
+      "event": 12905,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190944,
+          190947,
+          190946,
+          190945,
+          186293,
+          186292,
+          186291,
+          186290
+        ],
+        "kind": "submit",
+        "outputs": [
+          191917
+        ],
+        "program": 0,
+        "source_call": 1152921504606847623
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190956,
+          190959,
+          190958,
+          190957,
+          106528,
+          106527,
+          106526,
+          106525
+        ],
+        "kind": "submit",
+        "outputs": [
+          191920
+        ],
+        "program": 0,
+        "source_call": 1152921504606847626
+      },
+      "event": 2615,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190956,
+          190959,
+          190958,
+          190957,
+          106528,
+          106527,
+          106526,
+          106525
+        ],
+        "kind": "submit",
+        "outputs": [
+          191920
+        ],
+        "program": 0,
+        "source_call": 1152921504606847626
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190968,
+          190971,
+          190970,
+          190969,
+          108807,
+          108806,
+          108805,
+          108804
+        ],
+        "kind": "submit",
+        "outputs": [
+          191923
+        ],
+        "program": 0,
+        "source_call": 1152921504606847629
+      },
+      "event": 2909,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190968,
+          190971,
+          190970,
+          190969,
+          108807,
+          108806,
+          108805,
+          108804
+        ],
+        "kind": "submit",
+        "outputs": [
+          191923
+        ],
+        "program": 0,
+        "source_call": 1152921504606847629
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190980,
+          190983,
+          190982,
+          190981,
+          111086,
+          111085,
+          111084,
+          111083
+        ],
+        "kind": "submit",
+        "outputs": [
+          191926
+        ],
+        "program": 0,
+        "source_call": 1152921504606847632
+      },
+      "event": 3203,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190980,
+          190983,
+          190982,
+          190981,
+          111086,
+          111085,
+          111084,
+          111083
+        ],
+        "kind": "submit",
+        "outputs": [
+          191926
+        ],
+        "program": 0,
+        "source_call": 1152921504606847632
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190992,
+          190995,
+          190994,
+          190993,
+          113365,
+          113364,
+          113363,
+          113362
+        ],
+        "kind": "submit",
+        "outputs": [
+          191929
+        ],
+        "program": 0,
+        "source_call": 1152921504606847635
+      },
+      "event": 3497,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          190992,
+          190995,
+          190994,
+          190993,
+          113365,
+          113364,
+          113363,
+          113362
+        ],
+        "kind": "submit",
+        "outputs": [
+          191929
+        ],
+        "program": 0,
+        "source_call": 1152921504606847635
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191004,
+          191007,
+          191006,
+          191005,
+          115644,
+          115643,
+          115642,
+          115641
+        ],
+        "kind": "submit",
+        "outputs": [
+          191932
+        ],
+        "program": 0,
+        "source_call": 1152921504606847638
+      },
+      "event": 3791,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191004,
+          191007,
+          191006,
+          191005,
+          115644,
+          115643,
+          115642,
+          115641
+        ],
+        "kind": "submit",
+        "outputs": [
+          191932
+        ],
+        "program": 0,
+        "source_call": 1152921504606847638
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191016,
+          191019,
+          191018,
+          191017,
+          117923,
+          117922,
+          117921,
+          117920
+        ],
+        "kind": "submit",
+        "outputs": [
+          191935
+        ],
+        "program": 0,
+        "source_call": 1152921504606847641
+      },
+      "event": 4085,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191016,
+          191019,
+          191018,
+          191017,
+          117923,
+          117922,
+          117921,
+          117920
+        ],
+        "kind": "submit",
+        "outputs": [
+          191935
+        ],
+        "program": 0,
+        "source_call": 1152921504606847641
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191028,
+          191031,
+          191030,
+          191029,
+          120202,
+          120201,
+          120200,
+          120199
+        ],
+        "kind": "submit",
+        "outputs": [
+          191938
+        ],
+        "program": 0,
+        "source_call": 1152921504606847644
+      },
+      "event": 4379,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191028,
+          191031,
+          191030,
+          191029,
+          120202,
+          120201,
+          120200,
+          120199
+        ],
+        "kind": "submit",
+        "outputs": [
+          191938
+        ],
+        "program": 0,
+        "source_call": 1152921504606847644
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191040,
+          191043,
+          191042,
+          191041,
+          122481,
+          122480,
+          122479,
+          122478
+        ],
+        "kind": "submit",
+        "outputs": [
+          191941
+        ],
+        "program": 0,
+        "source_call": 1152921504606847647
+      },
+      "event": 4673,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191040,
+          191043,
+          191042,
+          191041,
+          122481,
+          122480,
+          122479,
+          122478
+        ],
+        "kind": "submit",
+        "outputs": [
+          191941
+        ],
+        "program": 0,
+        "source_call": 1152921504606847647
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191052,
+          191055,
+          191054,
+          191053,
+          124760,
+          124759,
+          124758,
+          124757
+        ],
+        "kind": "submit",
+        "outputs": [
+          191944
+        ],
+        "program": 0,
+        "source_call": 1152921504606847650
+      },
+      "event": 4967,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191052,
+          191055,
+          191054,
+          191053,
+          124760,
+          124759,
+          124758,
+          124757
+        ],
+        "kind": "submit",
+        "outputs": [
+          191944
+        ],
+        "program": 0,
+        "source_call": 1152921504606847650
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191064,
+          191067,
+          191066,
+          191065,
+          127039,
+          127038,
+          127037,
+          127036
+        ],
+        "kind": "submit",
+        "outputs": [
+          191947
+        ],
+        "program": 0,
+        "source_call": 1152921504606847653
+      },
+      "event": 5261,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191064,
+          191067,
+          191066,
+          191065,
+          127039,
+          127038,
+          127037,
+          127036
+        ],
+        "kind": "submit",
+        "outputs": [
+          191947
+        ],
+        "program": 0,
+        "source_call": 1152921504606847653
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191076,
+          191079,
+          191078,
+          191077,
+          129318,
+          129317,
+          129316,
+          129315
+        ],
+        "kind": "submit",
+        "outputs": [
+          191950
+        ],
+        "program": 0,
+        "source_call": 1152921504606847656
+      },
+      "event": 5555,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191076,
+          191079,
+          191078,
+          191077,
+          129318,
+          129317,
+          129316,
+          129315
+        ],
+        "kind": "submit",
+        "outputs": [
+          191950
+        ],
+        "program": 0,
+        "source_call": 1152921504606847656
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191088,
+          191091,
+          191090,
+          191089,
+          131597,
+          131596,
+          131595,
+          131594
+        ],
+        "kind": "submit",
+        "outputs": [
+          191953
+        ],
+        "program": 0,
+        "source_call": 1152921504606847659
+      },
+      "event": 5849,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191088,
+          191091,
+          191090,
+          191089,
+          131597,
+          131596,
+          131595,
+          131594
+        ],
+        "kind": "submit",
+        "outputs": [
+          191953
+        ],
+        "program": 0,
+        "source_call": 1152921504606847659
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191100,
+          191103,
+          191102,
+          191101,
+          133876,
+          133875,
+          133874,
+          133873
+        ],
+        "kind": "submit",
+        "outputs": [
+          191956
+        ],
+        "program": 0,
+        "source_call": 1152921504606847662
+      },
+      "event": 6143,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191100,
+          191103,
+          191102,
+          191101,
+          133876,
+          133875,
+          133874,
+          133873
+        ],
+        "kind": "submit",
+        "outputs": [
+          191956
+        ],
+        "program": 0,
+        "source_call": 1152921504606847662
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191112,
+          191115,
+          191114,
+          191113,
+          136155,
+          136154,
+          136153,
+          136152
+        ],
+        "kind": "submit",
+        "outputs": [
+          191959
+        ],
+        "program": 0,
+        "source_call": 1152921504606847665
+      },
+      "event": 6437,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191112,
+          191115,
+          191114,
+          191113,
+          136155,
+          136154,
+          136153,
+          136152
+        ],
+        "kind": "submit",
+        "outputs": [
+          191959
+        ],
+        "program": 0,
+        "source_call": 1152921504606847665
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191124,
+          191127,
+          191126,
+          191125,
+          138434,
+          138433,
+          138432,
+          138431
+        ],
+        "kind": "submit",
+        "outputs": [
+          191962
+        ],
+        "program": 0,
+        "source_call": 1152921504606847668
+      },
+      "event": 6731,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191124,
+          191127,
+          191126,
+          191125,
+          138434,
+          138433,
+          138432,
+          138431
+        ],
+        "kind": "submit",
+        "outputs": [
+          191962
+        ],
+        "program": 0,
+        "source_call": 1152921504606847668
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191136,
+          191139,
+          191138,
+          191137,
+          140713,
+          140712,
+          140711,
+          140710
+        ],
+        "kind": "submit",
+        "outputs": [
+          191965
+        ],
+        "program": 0,
+        "source_call": 1152921504606847671
+      },
+      "event": 7025,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191136,
+          191139,
+          191138,
+          191137,
+          140713,
+          140712,
+          140711,
+          140710
+        ],
+        "kind": "submit",
+        "outputs": [
+          191965
+        ],
+        "program": 0,
+        "source_call": 1152921504606847671
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191148,
+          191151,
+          191150,
+          191149,
+          142992,
+          142991,
+          142990,
+          142989
+        ],
+        "kind": "submit",
+        "outputs": [
+          191968
+        ],
+        "program": 0,
+        "source_call": 1152921504606847674
+      },
+      "event": 7319,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191148,
+          191151,
+          191150,
+          191149,
+          142992,
+          142991,
+          142990,
+          142989
+        ],
+        "kind": "submit",
+        "outputs": [
+          191968
+        ],
+        "program": 0,
+        "source_call": 1152921504606847674
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191160,
+          191163,
+          191162,
+          191161,
+          145271,
+          145270,
+          145269,
+          145268
+        ],
+        "kind": "submit",
+        "outputs": [
+          191971
+        ],
+        "program": 0,
+        "source_call": 1152921504606847677
+      },
+      "event": 7613,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191160,
+          191163,
+          191162,
+          191161,
+          145271,
+          145270,
+          145269,
+          145268
+        ],
+        "kind": "submit",
+        "outputs": [
+          191971
+        ],
+        "program": 0,
+        "source_call": 1152921504606847677
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191172,
+          191175,
+          191174,
+          191173,
+          147550,
+          147549,
+          147548,
+          147547
+        ],
+        "kind": "submit",
+        "outputs": [
+          191974
+        ],
+        "program": 0,
+        "source_call": 1152921504606847680
+      },
+      "event": 7907,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191172,
+          191175,
+          191174,
+          191173,
+          147550,
+          147549,
+          147548,
+          147547
+        ],
+        "kind": "submit",
+        "outputs": [
+          191974
+        ],
+        "program": 0,
+        "source_call": 1152921504606847680
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191184,
+          191187,
+          191186,
+          191185,
+          149829,
+          149828,
+          149827,
+          149826
+        ],
+        "kind": "submit",
+        "outputs": [
+          191977
+        ],
+        "program": 0,
+        "source_call": 1152921504606847683
+      },
+      "event": 8201,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191184,
+          191187,
+          191186,
+          191185,
+          149829,
+          149828,
+          149827,
+          149826
+        ],
+        "kind": "submit",
+        "outputs": [
+          191977
+        ],
+        "program": 0,
+        "source_call": 1152921504606847683
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191196,
+          191199,
+          191198,
+          191197,
+          152108,
+          152107,
+          152106,
+          152105
+        ],
+        "kind": "submit",
+        "outputs": [
+          191980
+        ],
+        "program": 0,
+        "source_call": 1152921504606847686
+      },
+      "event": 8495,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191196,
+          191199,
+          191198,
+          191197,
+          152108,
+          152107,
+          152106,
+          152105
+        ],
+        "kind": "submit",
+        "outputs": [
+          191980
+        ],
+        "program": 0,
+        "source_call": 1152921504606847686
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191208,
+          191211,
+          191210,
+          191209,
+          154387,
+          154386,
+          154385,
+          154384
+        ],
+        "kind": "submit",
+        "outputs": [
+          191983
+        ],
+        "program": 0,
+        "source_call": 1152921504606847689
+      },
+      "event": 8789,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191208,
+          191211,
+          191210,
+          191209,
+          154387,
+          154386,
+          154385,
+          154384
+        ],
+        "kind": "submit",
+        "outputs": [
+          191983
+        ],
+        "program": 0,
+        "source_call": 1152921504606847689
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191220,
+          191223,
+          191222,
+          191221,
+          156666,
+          156665,
+          156664,
+          156663
+        ],
+        "kind": "submit",
+        "outputs": [
+          191986
+        ],
+        "program": 0,
+        "source_call": 1152921504606847692
+      },
+      "event": 9083,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191220,
+          191223,
+          191222,
+          191221,
+          156666,
+          156665,
+          156664,
+          156663
+        ],
+        "kind": "submit",
+        "outputs": [
+          191986
+        ],
+        "program": 0,
+        "source_call": 1152921504606847692
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191232,
+          191235,
+          191234,
+          191233,
+          158945,
+          158944,
+          158943,
+          158942
+        ],
+        "kind": "submit",
+        "outputs": [
+          191989
+        ],
+        "program": 0,
+        "source_call": 1152921504606847695
+      },
+      "event": 9377,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191232,
+          191235,
+          191234,
+          191233,
+          158945,
+          158944,
+          158943,
+          158942
+        ],
+        "kind": "submit",
+        "outputs": [
+          191989
+        ],
+        "program": 0,
+        "source_call": 1152921504606847695
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191244,
+          191247,
+          191246,
+          191245,
+          161224,
+          161223,
+          161222,
+          161221
+        ],
+        "kind": "submit",
+        "outputs": [
+          191992
+        ],
+        "program": 0,
+        "source_call": 1152921504606847698
+      },
+      "event": 9671,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191244,
+          191247,
+          191246,
+          191245,
+          161224,
+          161223,
+          161222,
+          161221
+        ],
+        "kind": "submit",
+        "outputs": [
+          191992
+        ],
+        "program": 0,
+        "source_call": 1152921504606847698
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191256,
+          191259,
+          191258,
+          191257,
+          163503,
+          163502,
+          163501,
+          163500
+        ],
+        "kind": "submit",
+        "outputs": [
+          191995
+        ],
+        "program": 0,
+        "source_call": 1152921504606847701
+      },
+      "event": 9965,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191256,
+          191259,
+          191258,
+          191257,
+          163503,
+          163502,
+          163501,
+          163500
+        ],
+        "kind": "submit",
+        "outputs": [
+          191995
+        ],
+        "program": 0,
+        "source_call": 1152921504606847701
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191268,
+          191271,
+          191270,
+          191269,
+          165782,
+          165781,
+          165780,
+          165779
+        ],
+        "kind": "submit",
+        "outputs": [
+          191998
+        ],
+        "program": 0,
+        "source_call": 1152921504606847704
+      },
+      "event": 10259,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191268,
+          191271,
+          191270,
+          191269,
+          165782,
+          165781,
+          165780,
+          165779
+        ],
+        "kind": "submit",
+        "outputs": [
+          191998
+        ],
+        "program": 0,
+        "source_call": 1152921504606847704
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191280,
+          191283,
+          191282,
+          191281,
+          168061,
+          168060,
+          168059,
+          168058
+        ],
+        "kind": "submit",
+        "outputs": [
+          192001
+        ],
+        "program": 0,
+        "source_call": 1152921504606847707
+      },
+      "event": 10553,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191280,
+          191283,
+          191282,
+          191281,
+          168061,
+          168060,
+          168059,
+          168058
+        ],
+        "kind": "submit",
+        "outputs": [
+          192001
+        ],
+        "program": 0,
+        "source_call": 1152921504606847707
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191292,
+          191295,
+          191294,
+          191293,
+          170340,
+          170339,
+          170338,
+          170337
+        ],
+        "kind": "submit",
+        "outputs": [
+          192004
+        ],
+        "program": 0,
+        "source_call": 1152921504606847710
+      },
+      "event": 10847,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191292,
+          191295,
+          191294,
+          191293,
+          170340,
+          170339,
+          170338,
+          170337
+        ],
+        "kind": "submit",
+        "outputs": [
+          192004
+        ],
+        "program": 0,
+        "source_call": 1152921504606847710
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191304,
+          191307,
+          191306,
+          191305,
+          172619,
+          172618,
+          172617,
+          172616
+        ],
+        "kind": "submit",
+        "outputs": [
+          192007
+        ],
+        "program": 0,
+        "source_call": 1152921504606847713
+      },
+      "event": 11141,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191304,
+          191307,
+          191306,
+          191305,
+          172619,
+          172618,
+          172617,
+          172616
+        ],
+        "kind": "submit",
+        "outputs": [
+          192007
+        ],
+        "program": 0,
+        "source_call": 1152921504606847713
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191316,
+          191319,
+          191318,
+          191317,
+          174898,
+          174897,
+          174896,
+          174895
+        ],
+        "kind": "submit",
+        "outputs": [
+          192010
+        ],
+        "program": 0,
+        "source_call": 1152921504606847716
+      },
+      "event": 11435,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191316,
+          191319,
+          191318,
+          191317,
+          174898,
+          174897,
+          174896,
+          174895
+        ],
+        "kind": "submit",
+        "outputs": [
+          192010
+        ],
+        "program": 0,
+        "source_call": 1152921504606847716
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191328,
+          191331,
+          191330,
+          191329,
+          177177,
+          177176,
+          177175,
+          177174
+        ],
+        "kind": "submit",
+        "outputs": [
+          192013
+        ],
+        "program": 0,
+        "source_call": 1152921504606847719
+      },
+      "event": 11729,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191328,
+          191331,
+          191330,
+          191329,
+          177177,
+          177176,
+          177175,
+          177174
+        ],
+        "kind": "submit",
+        "outputs": [
+          192013
+        ],
+        "program": 0,
+        "source_call": 1152921504606847719
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191340,
+          191343,
+          191342,
+          191341,
+          179456,
+          179455,
+          179454,
+          179453
+        ],
+        "kind": "submit",
+        "outputs": [
+          192016
+        ],
+        "program": 0,
+        "source_call": 1152921504606847722
+      },
+      "event": 12023,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191340,
+          191343,
+          191342,
+          191341,
+          179456,
+          179455,
+          179454,
+          179453
+        ],
+        "kind": "submit",
+        "outputs": [
+          192016
+        ],
+        "program": 0,
+        "source_call": 1152921504606847722
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191352,
+          191355,
+          191354,
+          191353,
+          181735,
+          181734,
+          181733,
+          181732
+        ],
+        "kind": "submit",
+        "outputs": [
+          192019
+        ],
+        "program": 0,
+        "source_call": 1152921504606847725
+      },
+      "event": 12317,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191352,
+          191355,
+          191354,
+          191353,
+          181735,
+          181734,
+          181733,
+          181732
+        ],
+        "kind": "submit",
+        "outputs": [
+          192019
+        ],
+        "program": 0,
+        "source_call": 1152921504606847725
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191364,
+          191367,
+          191366,
+          191365,
+          184014,
+          184013,
+          184012,
+          184011
+        ],
+        "kind": "submit",
+        "outputs": [
+          192022
+        ],
+        "program": 0,
+        "source_call": 1152921504606847728
+      },
+      "event": 12611,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191364,
+          191367,
+          191366,
+          191365,
+          184014,
+          184013,
+          184012,
+          184011
+        ],
+        "kind": "submit",
+        "outputs": [
+          192022
+        ],
+        "program": 0,
+        "source_call": 1152921504606847728
+      }
+    },
+    {
+      "block": "cycle_0",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191376,
+          191379,
+          191378,
+          191377,
+          186293,
+          186292,
+          186291,
+          186290
+        ],
+        "kind": "submit",
+        "outputs": [
+          192025
+        ],
+        "program": 0,
+        "source_call": 1152921504606847731
+      },
+      "event": 12905,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191376,
+          191379,
+          191378,
+          191377,
+          186293,
+          186292,
+          186291,
+          186290
+        ],
+        "kind": "submit",
+        "outputs": [
+          192025
+        ],
+        "program": 0,
+        "source_call": 1152921504606847731
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191388,
+          191391,
+          191390,
+          191389,
+          13300,
+          13299,
+          13298,
+          13297
+        ],
+        "kind": "submit",
+        "outputs": [
+          192028
+        ],
+        "program": 0,
+        "source_call": 1152921504606847734
+      },
+      "event": 3445,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191388,
+          191391,
+          191390,
+          191389,
+          13300,
+          13299,
+          13298,
+          13297
+        ],
+        "kind": "submit",
+        "outputs": [
+          192028
+        ],
+        "program": 0,
+        "source_call": 1152921504606847734
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191400,
+          191403,
+          191402,
+          191401,
+          15580,
+          15579,
+          15578,
+          15577
+        ],
+        "kind": "submit",
+        "outputs": [
+          192031
+        ],
+        "program": 0,
+        "source_call": 1152921504606847737
+      },
+      "event": 3739,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191400,
+          191403,
+          191402,
+          191401,
+          15580,
+          15579,
+          15578,
+          15577
+        ],
+        "kind": "submit",
+        "outputs": [
+          192031
+        ],
+        "program": 0,
+        "source_call": 1152921504606847737
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191412,
+          191415,
+          191414,
+          191413,
+          17859,
+          17858,
+          17857,
+          17856
+        ],
+        "kind": "submit",
+        "outputs": [
+          192034
+        ],
+        "program": 0,
+        "source_call": 1152921504606847740
+      },
+      "event": 4033,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191412,
+          191415,
+          191414,
+          191413,
+          17859,
+          17858,
+          17857,
+          17856
+        ],
+        "kind": "submit",
+        "outputs": [
+          192034
+        ],
+        "program": 0,
+        "source_call": 1152921504606847740
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191424,
+          191427,
+          191426,
+          191425,
+          20138,
+          20137,
+          20136,
+          20135
+        ],
+        "kind": "submit",
+        "outputs": [
+          192037
+        ],
+        "program": 0,
+        "source_call": 1152921504606847743
+      },
+      "event": 4327,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191424,
+          191427,
+          191426,
+          191425,
+          20138,
+          20137,
+          20136,
+          20135
+        ],
+        "kind": "submit",
+        "outputs": [
+          192037
+        ],
+        "program": 0,
+        "source_call": 1152921504606847743
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191436,
+          191439,
+          191438,
+          191437,
+          22417,
+          22416,
+          22415,
+          22414
+        ],
+        "kind": "submit",
+        "outputs": [
+          192040
+        ],
+        "program": 0,
+        "source_call": 1152921504606847746
+      },
+      "event": 4621,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191436,
+          191439,
+          191438,
+          191437,
+          22417,
+          22416,
+          22415,
+          22414
+        ],
+        "kind": "submit",
+        "outputs": [
+          192040
+        ],
+        "program": 0,
+        "source_call": 1152921504606847746
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191448,
+          191451,
+          191450,
+          191449,
+          24696,
+          24695,
+          24694,
+          24693
+        ],
+        "kind": "submit",
+        "outputs": [
+          192043
+        ],
+        "program": 0,
+        "source_call": 1152921504606847749
+      },
+      "event": 4915,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191448,
+          191451,
+          191450,
+          191449,
+          24696,
+          24695,
+          24694,
+          24693
+        ],
+        "kind": "submit",
+        "outputs": [
+          192043
+        ],
+        "program": 0,
+        "source_call": 1152921504606847749
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191460,
+          191463,
+          191462,
+          191461,
+          26975,
+          26974,
+          26973,
+          26972
+        ],
+        "kind": "submit",
+        "outputs": [
+          192046
+        ],
+        "program": 0,
+        "source_call": 1152921504606847752
+      },
+      "event": 5209,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191460,
+          191463,
+          191462,
+          191461,
+          26975,
+          26974,
+          26973,
+          26972
+        ],
+        "kind": "submit",
+        "outputs": [
+          192046
+        ],
+        "program": 0,
+        "source_call": 1152921504606847752
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191472,
+          191475,
+          191474,
+          191473,
+          29254,
+          29253,
+          29252,
+          29251
+        ],
+        "kind": "submit",
+        "outputs": [
+          192049
+        ],
+        "program": 0,
+        "source_call": 1152921504606847755
+      },
+      "event": 5503,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191472,
+          191475,
+          191474,
+          191473,
+          29254,
+          29253,
+          29252,
+          29251
+        ],
+        "kind": "submit",
+        "outputs": [
+          192049
+        ],
+        "program": 0,
+        "source_call": 1152921504606847755
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191484,
+          191487,
+          191486,
+          191485,
+          31533,
+          31532,
+          31531,
+          31530
+        ],
+        "kind": "submit",
+        "outputs": [
+          192052
+        ],
+        "program": 0,
+        "source_call": 1152921504606847758
+      },
+      "event": 5797,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191484,
+          191487,
+          191486,
+          191485,
+          31533,
+          31532,
+          31531,
+          31530
+        ],
+        "kind": "submit",
+        "outputs": [
+          192052
+        ],
+        "program": 0,
+        "source_call": 1152921504606847758
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191496,
+          191499,
+          191498,
+          191497,
+          33812,
+          33811,
+          33810,
+          33809
+        ],
+        "kind": "submit",
+        "outputs": [
+          192055
+        ],
+        "program": 0,
+        "source_call": 1152921504606847761
+      },
+      "event": 6091,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191496,
+          191499,
+          191498,
+          191497,
+          33812,
+          33811,
+          33810,
+          33809
+        ],
+        "kind": "submit",
+        "outputs": [
+          192055
+        ],
+        "program": 0,
+        "source_call": 1152921504606847761
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191508,
+          191511,
+          191510,
+          191509,
+          36091,
+          36090,
+          36089,
+          36088
+        ],
+        "kind": "submit",
+        "outputs": [
+          192058
+        ],
+        "program": 0,
+        "source_call": 1152921504606847764
+      },
+      "event": 6385,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191508,
+          191511,
+          191510,
+          191509,
+          36091,
+          36090,
+          36089,
+          36088
+        ],
+        "kind": "submit",
+        "outputs": [
+          192058
+        ],
+        "program": 0,
+        "source_call": 1152921504606847764
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191520,
+          191523,
+          191522,
+          191521,
+          38370,
+          38369,
+          38368,
+          38367
+        ],
+        "kind": "submit",
+        "outputs": [
+          192061
+        ],
+        "program": 0,
+        "source_call": 1152921504606847767
+      },
+      "event": 6679,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191520,
+          191523,
+          191522,
+          191521,
+          38370,
+          38369,
+          38368,
+          38367
+        ],
+        "kind": "submit",
+        "outputs": [
+          192061
+        ],
+        "program": 0,
+        "source_call": 1152921504606847767
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191532,
+          191535,
+          191534,
+          191533,
+          40649,
+          40648,
+          40647,
+          40646
+        ],
+        "kind": "submit",
+        "outputs": [
+          192064
+        ],
+        "program": 0,
+        "source_call": 1152921504606847770
+      },
+      "event": 6973,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191532,
+          191535,
+          191534,
+          191533,
+          40649,
+          40648,
+          40647,
+          40646
+        ],
+        "kind": "submit",
+        "outputs": [
+          192064
+        ],
+        "program": 0,
+        "source_call": 1152921504606847770
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191544,
+          191547,
+          191546,
+          191545,
+          42928,
+          42927,
+          42926,
+          42925
+        ],
+        "kind": "submit",
+        "outputs": [
+          192067
+        ],
+        "program": 0,
+        "source_call": 1152921504606847773
+      },
+      "event": 7267,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191544,
+          191547,
+          191546,
+          191545,
+          42928,
+          42927,
+          42926,
+          42925
+        ],
+        "kind": "submit",
+        "outputs": [
+          192067
+        ],
+        "program": 0,
+        "source_call": 1152921504606847773
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191556,
+          191559,
+          191558,
+          191557,
+          45207,
+          45206,
+          45205,
+          45204
+        ],
+        "kind": "submit",
+        "outputs": [
+          192070
+        ],
+        "program": 0,
+        "source_call": 1152921504606847776
+      },
+      "event": 7561,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191556,
+          191559,
+          191558,
+          191557,
+          45207,
+          45206,
+          45205,
+          45204
+        ],
+        "kind": "submit",
+        "outputs": [
+          192070
+        ],
+        "program": 0,
+        "source_call": 1152921504606847776
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191568,
+          191571,
+          191570,
+          191569,
+          47486,
+          47485,
+          47484,
+          47483
+        ],
+        "kind": "submit",
+        "outputs": [
+          192073
+        ],
+        "program": 0,
+        "source_call": 1152921504606847779
+      },
+      "event": 7855,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191568,
+          191571,
+          191570,
+          191569,
+          47486,
+          47485,
+          47484,
+          47483
+        ],
+        "kind": "submit",
+        "outputs": [
+          192073
+        ],
+        "program": 0,
+        "source_call": 1152921504606847779
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191580,
+          191583,
+          191582,
+          191581,
+          49765,
+          49764,
+          49763,
+          49762
+        ],
+        "kind": "submit",
+        "outputs": [
+          192076
+        ],
+        "program": 0,
+        "source_call": 1152921504606847782
+      },
+      "event": 8149,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191580,
+          191583,
+          191582,
+          191581,
+          49765,
+          49764,
+          49763,
+          49762
+        ],
+        "kind": "submit",
+        "outputs": [
+          192076
+        ],
+        "program": 0,
+        "source_call": 1152921504606847782
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191592,
+          191595,
+          191594,
+          191593,
+          52044,
+          52043,
+          52042,
+          52041
+        ],
+        "kind": "submit",
+        "outputs": [
+          192079
+        ],
+        "program": 0,
+        "source_call": 1152921504606847785
+      },
+      "event": 8443,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191592,
+          191595,
+          191594,
+          191593,
+          52044,
+          52043,
+          52042,
+          52041
+        ],
+        "kind": "submit",
+        "outputs": [
+          192079
+        ],
+        "program": 0,
+        "source_call": 1152921504606847785
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191604,
+          191607,
+          191606,
+          191605,
+          54323,
+          54322,
+          54321,
+          54320
+        ],
+        "kind": "submit",
+        "outputs": [
+          192082
+        ],
+        "program": 0,
+        "source_call": 1152921504606847788
+      },
+      "event": 8737,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191604,
+          191607,
+          191606,
+          191605,
+          54323,
+          54322,
+          54321,
+          54320
+        ],
+        "kind": "submit",
+        "outputs": [
+          192082
+        ],
+        "program": 0,
+        "source_call": 1152921504606847788
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191616,
+          191619,
+          191618,
+          191617,
+          56602,
+          56601,
+          56600,
+          56599
+        ],
+        "kind": "submit",
+        "outputs": [
+          192085
+        ],
+        "program": 0,
+        "source_call": 1152921504606847791
+      },
+      "event": 9031,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191616,
+          191619,
+          191618,
+          191617,
+          56602,
+          56601,
+          56600,
+          56599
+        ],
+        "kind": "submit",
+        "outputs": [
+          192085
+        ],
+        "program": 0,
+        "source_call": 1152921504606847791
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191628,
+          191631,
+          191630,
+          191629,
+          58881,
+          58880,
+          58879,
+          58878
+        ],
+        "kind": "submit",
+        "outputs": [
+          192088
+        ],
+        "program": 0,
+        "source_call": 1152921504606847794
+      },
+      "event": 9325,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191628,
+          191631,
+          191630,
+          191629,
+          58881,
+          58880,
+          58879,
+          58878
+        ],
+        "kind": "submit",
+        "outputs": [
+          192088
+        ],
+        "program": 0,
+        "source_call": 1152921504606847794
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191640,
+          191643,
+          191642,
+          191641,
+          61160,
+          61159,
+          61158,
+          61157
+        ],
+        "kind": "submit",
+        "outputs": [
+          192091
+        ],
+        "program": 0,
+        "source_call": 1152921504606847797
+      },
+      "event": 9619,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191640,
+          191643,
+          191642,
+          191641,
+          61160,
+          61159,
+          61158,
+          61157
+        ],
+        "kind": "submit",
+        "outputs": [
+          192091
+        ],
+        "program": 0,
+        "source_call": 1152921504606847797
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191652,
+          191655,
+          191654,
+          191653,
+          63439,
+          63438,
+          63437,
+          63436
+        ],
+        "kind": "submit",
+        "outputs": [
+          192094
+        ],
+        "program": 0,
+        "source_call": 1152921504606847800
+      },
+      "event": 9913,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191652,
+          191655,
+          191654,
+          191653,
+          63439,
+          63438,
+          63437,
+          63436
+        ],
+        "kind": "submit",
+        "outputs": [
+          192094
+        ],
+        "program": 0,
+        "source_call": 1152921504606847800
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191664,
+          191667,
+          191666,
+          191665,
+          65718,
+          65717,
+          65716,
+          65715
+        ],
+        "kind": "submit",
+        "outputs": [
+          192097
+        ],
+        "program": 0,
+        "source_call": 1152921504606847803
+      },
+      "event": 10207,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191664,
+          191667,
+          191666,
+          191665,
+          65718,
+          65717,
+          65716,
+          65715
+        ],
+        "kind": "submit",
+        "outputs": [
+          192097
+        ],
+        "program": 0,
+        "source_call": 1152921504606847803
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191676,
+          191679,
+          191678,
+          191677,
+          67997,
+          67996,
+          67995,
+          67994
+        ],
+        "kind": "submit",
+        "outputs": [
+          192100
+        ],
+        "program": 0,
+        "source_call": 1152921504606847806
+      },
+      "event": 10501,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191676,
+          191679,
+          191678,
+          191677,
+          67997,
+          67996,
+          67995,
+          67994
+        ],
+        "kind": "submit",
+        "outputs": [
+          192100
+        ],
+        "program": 0,
+        "source_call": 1152921504606847806
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191688,
+          191691,
+          191690,
+          191689,
+          70276,
+          70275,
+          70274,
+          70273
+        ],
+        "kind": "submit",
+        "outputs": [
+          192103
+        ],
+        "program": 0,
+        "source_call": 1152921504606847809
+      },
+      "event": 10795,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191688,
+          191691,
+          191690,
+          191689,
+          70276,
+          70275,
+          70274,
+          70273
+        ],
+        "kind": "submit",
+        "outputs": [
+          192103
+        ],
+        "program": 0,
+        "source_call": 1152921504606847809
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191700,
+          191703,
+          191702,
+          191701,
+          72555,
+          72554,
+          72553,
+          72552
+        ],
+        "kind": "submit",
+        "outputs": [
+          192106
+        ],
+        "program": 0,
+        "source_call": 1152921504606847812
+      },
+      "event": 11089,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191700,
+          191703,
+          191702,
+          191701,
+          72555,
+          72554,
+          72553,
+          72552
+        ],
+        "kind": "submit",
+        "outputs": [
+          192106
+        ],
+        "program": 0,
+        "source_call": 1152921504606847812
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191712,
+          191715,
+          191714,
+          191713,
+          74834,
+          74833,
+          74832,
+          74831
+        ],
+        "kind": "submit",
+        "outputs": [
+          192109
+        ],
+        "program": 0,
+        "source_call": 1152921504606847815
+      },
+      "event": 11383,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191712,
+          191715,
+          191714,
+          191713,
+          74834,
+          74833,
+          74832,
+          74831
+        ],
+        "kind": "submit",
+        "outputs": [
+          192109
+        ],
+        "program": 0,
+        "source_call": 1152921504606847815
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191724,
+          191727,
+          191726,
+          191725,
+          77113,
+          77112,
+          77111,
+          77110
+        ],
+        "kind": "submit",
+        "outputs": [
+          192112
+        ],
+        "program": 0,
+        "source_call": 1152921504606847818
+      },
+      "event": 11677,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191724,
+          191727,
+          191726,
+          191725,
+          77113,
+          77112,
+          77111,
+          77110
+        ],
+        "kind": "submit",
+        "outputs": [
+          192112
+        ],
+        "program": 0,
+        "source_call": 1152921504606847818
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191736,
+          191739,
+          191738,
+          191737,
+          79392,
+          79391,
+          79390,
+          79389
+        ],
+        "kind": "submit",
+        "outputs": [
+          192115
+        ],
+        "program": 0,
+        "source_call": 1152921504606847821
+      },
+      "event": 11971,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191736,
+          191739,
+          191738,
+          191737,
+          79392,
+          79391,
+          79390,
+          79389
+        ],
+        "kind": "submit",
+        "outputs": [
+          192115
+        ],
+        "program": 0,
+        "source_call": 1152921504606847821
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191748,
+          191751,
+          191750,
+          191749,
+          81671,
+          81670,
+          81669,
+          81668
+        ],
+        "kind": "submit",
+        "outputs": [
+          192118
+        ],
+        "program": 0,
+        "source_call": 1152921504606847824
+      },
+      "event": 12265,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191748,
+          191751,
+          191750,
+          191749,
+          81671,
+          81670,
+          81669,
+          81668
+        ],
+        "kind": "submit",
+        "outputs": [
+          192118
+        ],
+        "program": 0,
+        "source_call": 1152921504606847824
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191760,
+          191763,
+          191762,
+          191761,
+          83950,
+          83949,
+          83948,
+          83947
+        ],
+        "kind": "submit",
+        "outputs": [
+          192121
+        ],
+        "program": 0,
+        "source_call": 1152921504606847827
+      },
+      "event": 12559,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191760,
+          191763,
+          191762,
+          191761,
+          83950,
+          83949,
+          83948,
+          83947
+        ],
+        "kind": "submit",
+        "outputs": [
+          192121
+        ],
+        "program": 0,
+        "source_call": 1152921504606847827
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191772,
+          191775,
+          191774,
+          191773,
+          86229,
+          86228,
+          86227,
+          86226
+        ],
+        "kind": "submit",
+        "outputs": [
+          192124
+        ],
+        "program": 0,
+        "source_call": 1152921504606847830
+      },
+      "event": 12853,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191772,
+          191775,
+          191774,
+          191773,
+          86229,
+          86228,
+          86227,
+          86226
+        ],
+        "kind": "submit",
+        "outputs": [
+          192124
+        ],
+        "program": 0,
+        "source_call": 1152921504606847830
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191784,
+          191787,
+          191786,
+          191785,
+          88508,
+          88507,
+          88506,
+          88505
+        ],
+        "kind": "submit",
+        "outputs": [
+          192127
+        ],
+        "program": 0,
+        "source_call": 1152921504606847833
+      },
+      "event": 13147,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191784,
+          191787,
+          191786,
+          191785,
+          88508,
+          88507,
+          88506,
+          88505
+        ],
+        "kind": "submit",
+        "outputs": [
+          192127
+        ],
+        "program": 0,
+        "source_call": 1152921504606847833
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191796,
+          191799,
+          191798,
+          191797,
+          90787,
+          90786,
+          90785,
+          90784
+        ],
+        "kind": "submit",
+        "outputs": [
+          192130
+        ],
+        "program": 0,
+        "source_call": 1152921504606847836
+      },
+      "event": 13441,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191796,
+          191799,
+          191798,
+          191797,
+          90787,
+          90786,
+          90785,
+          90784
+        ],
+        "kind": "submit",
+        "outputs": [
+          192130
+        ],
+        "program": 0,
+        "source_call": 1152921504606847836
+      }
+    },
+    {
+      "block": "first",
+      "candidate": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191808,
+          191811,
+          191810,
+          191809,
+          93066,
+          93065,
+          93064,
+          93063
+        ],
+        "kind": "submit",
+        "outputs": [
+          192133
+        ],
+        "program": 0,
+        "source_call": 1152921504606847839
+      },
+      "event": 13735,
+      "original": {
+        "binary_id": 4611686018427387939,
+        "inputs": [
+          191808,
+          191811,
+          191810,
+          191809,
+          93066,
+          93065,
+          93064,
+          93063
+        ],
+        "kind": "submit",
+        "outputs": [
+          192133
+        ],
+        "program": 0,
+        "source_call": 1152921504606847839
+      }
+    }
+  ],
+  "live_graph_simulations": [
+    {
+      "all_declared_inputs_and_retained_generations_live": true,
+      "instructions": 56695,
+      "real_owner_completion_points_and_periodic_phi_bindings_checked": true,
+      "steps": 4
+    },
+    {
+      "all_declared_inputs_and_retained_generations_live": true,
+      "instructions": 327935,
+      "real_owner_completion_points_and_periodic_phi_bindings_checked": true,
+      "steps": 24
+    }
+  ],
+  "original": {
+    "image": {
+      "binary_id": 4611686018427387939,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.ttnn",
+      "sha256": "fdccfe73350cb551d9d7d63a4a75cffbcca78053404e664156d059afd6fe4d6b"
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.json",
+      "sha256": "4d2b84720617ca59d656cf45a1400a87a4a07ac0ba42413ed9b48abae267acd3"
+    }
+  },
+  "original_state_RNG_optimizer_completion_and_retention_edges_unchanged": true,
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/contiguous-resource-retention-4887/qwen25/RESULT.json",
+    "sha256": "681910f74b8392b0943dd029ef562a42401b9dfeda3b03901ee75cfce15d6966"
+  },
+  "same_allocation_CB_and_internal_directory_extents": true,
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/causal_DQ_zero_exponential_4894.py": "8d14d781a6ed472262dc07f27f2370d23a17e0e0b428da25b563f98553eb662e",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/column_packet_DQ_4900.py": "911c1ab9dc15fb4d5a454c4f334f5718a9cb2953d04311ed42351d2b5ad2a175",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/distributed_KV_cache_3386.py": "ee868a0818edb9eb52979695b1e814eba997ea01e31a35bfac8d1920e069b9bf",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/distributed_KV_internal_3402.py": "25187acee4689289b46934a733278916469b059fdef7e25cccd90fa289719997",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/export_column_DQ_4906.py": "7f79c5b143f7407c572d974dedcbcb64d36d5bc6ccc8cfc64608825c6c6dbce4",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/CAUSAL_DQ_HOST_4895.json": "04f381839d0965d325f8cb04b64ce0cb8b753b975b99b2916d6b3caa9e5a921a",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/COLUMN_DQ_HOST_4901.json": "2bcb18541755c35adcfbdc1b548a263890f217344a39239973829feb3c1f9414",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_column_DQ_4901.py": "bcdd730174611b1ae0a8b7566d24d28388c2a2d163bf9e36986793a78941f47e",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_column_DQ_training_4907.py": "91d4b0341babe2f3d4639249b355dd7c24e9e46a662458caa37ae354e8caf49d",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_packet_DQ_4509.py": "c5534d414e55973dc0f04f53c3d2454b0c67d489ff6d6cc7b23fd8deb4592baa"
+  },
+  "status": "SOURCE_IDENTIFIED_COLUMN_DQ_BOUND_WITH_ALL_EXTERNAL_STATE_EDGES;FULL_MODEL_PENDING"
+}

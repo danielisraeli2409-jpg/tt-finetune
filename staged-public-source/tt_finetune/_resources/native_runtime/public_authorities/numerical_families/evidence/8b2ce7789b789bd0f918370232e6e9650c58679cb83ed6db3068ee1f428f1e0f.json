@@ -1,0 +1,77 @@
+{
+  "schema": "ORIGINAL_COMPILED_TT_BLOCK_SOURCE_COMPOSITION_REVIEW_V1",
+  "status": "COMPONENT_SOURCE_RELATIONS_VERIFIED_NOT_AUTHORITY_PROMOTION",
+  "independent_originalTT_component": {
+    "tensor_leaves": 20,
+    "elements": 786432,
+    "signed_zero_waived": false,
+    "synthetic_incoming_derivative": true,
+    "whole_model_or_geometry_grant": false
+  },
+  "mathematical_helpers": [
+    {
+      "function": "affine_adjoint_pieces",
+      "entire_AST_exact": true,
+      "ast_sha256": "2204f7bae27d957e8d8218022f0c53a1eef649370464510d1e47c0cdc964fe94"
+    },
+    {
+      "function": "gelu_forward",
+      "entire_AST_exact": true,
+      "ast_sha256": "22c9ab39755f2e4debf22532ce6cdc798afa956a18aea67202da8b9bb95c0147"
+    },
+    {
+      "function": "gelu_backward",
+      "entire_AST_exact": true,
+      "ast_sha256": "363cf2514ce9421be02dce6543b95a82117d58c114c785c474c12cf8eddd7168"
+    },
+    {
+      "function": "affine_forward",
+      "all_arithmetic_statements_AST_exact": true,
+      "sole_guard_change": "SOURCE_B1_TO_POSITIVE_BATCH;NOT_ITSELF_NEW_BATCH_NUMERICAL_ACCEPTANCE"
+    }
+  ],
+  "residual_and_split_arrival_order": [
+    {
+      "phase": "forward",
+      "assignment": "residual",
+      "AST_exact": true,
+      "expression": "residual, = self._retire(attention * masks['attention_output'] + source)"
+    },
+    {
+      "phase": "forward",
+      "assignment": "output",
+      "AST_exact": true,
+      "expression": "output, = self._retire(residual + down * masks['mlp_output'])"
+    },
+    {
+      "phase": "backward",
+      "assignment": "fused",
+      "AST_exact": true,
+      "expression": "fused = F.pad(v, (2 * self.hidden, 0)) + F.pad(k, (self.hidden, self.hidden)) + F.pad(q, (0, 2 * self.hidden))"
+    }
+  ],
+  "required_separate_child_authorities": [
+    "current_original_highlevel_norm14405_and_joint_residual14418",
+    "Conv1D_source_first_AB_and_opmath14178",
+    "compact_original_ordinal_MHA_MQA14475_14482",
+    "source_exact_MT_ordinal_inputs_and_current_generation_ownership",
+    "original_logical_clipping_plus_raw_physical_publication",
+    "source_typed_dynamicLR_AdamW_independent13970_14066_14067"
+  ],
+  "source_pins": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/COMPONENT_REVIEW_002.json": "837dc5afa0ea30057d5efdea43bdbbfb273221b211ed702751a1d81f926e74eb",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/CONTRACT.json": "02e709e93f8f709ebdbb2402b3650572c0cf5a0594f6564bdc7813bc00bec275",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/executed_source_promoted_affine_block_candidate_001.py": "20c49e7696f620f655e589228eb5a33eb33fefc052eb6cdff92db45c896e0ece",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_promoted_affine_block.py": "85196bbb6ed264dc7658d44c275f22544baa844a9c647ef765e24fa02d7591c8",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_affine_block.py": "75ac6f2cb267279af0f2999cb0cea8c03bee1aac94a04d39e636eb8e4ede7cc2",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_source_norms.py": "16dd1856f3d9e76fab797e86a512702137f6449e2515cfb7fc60d050571ce1dc",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_affine_engine.py": "3d400d66501f17b27734b5ba9fef1ce6cc7b7d14f5c44819235882770fad29b5",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_partial_engine.py": "608b3b0c6c5c5a0a5a42c6e67dc1e33f4ec2c9873eadce295dce561bb7fcd8e9",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_promoted_engine.py": "f809ab7864d3d40185ebd1ac45a0568667d8647b9f846ee816d1d54103d61294",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_trainable_bridge.py": "9a036bf61638b899f7a80a18bbbf6d1b5be753a5e9495970daa7a3e18a1936ca"
+  },
+  "source_native_signed_state_RNG_and_physical_instance_checks_remain_required": true,
+  "new_hardware_or_Source_execution": false,
+  "production_defaults_changed": false,
+  "created_utc": "2026-11-11T13:39:34.179504+00:00"
+}

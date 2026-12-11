@@ -1,0 +1,39 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-Wno-unknown-pragmas",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular_runtime_program_metadata_001.cpp",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+    "-ldl",
+    "-DREAL_RUNTIME_PATH=\"/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so\"",
+    "-Wl,-rpath,/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so"
+  ],
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so",
+    "sha256": "00d142d2d3cb37a448c17243e915832074c5276de6650f032f948ed495c2e871"
+  },
+  "no_runtime_replacement_or_device_job_or_ABI_acceptance": true,
+  "qualified_runtime": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+    "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_runtime_program_metadata_001.cpp",
+    "sha256": "f222b4e7c6299a904d1407b7da1e85f73831f13201f4e8451dde072237d78aa4"
+  },
+  "status": "PUBLIC_HEADER_ABI_HELPER_COMPILED_NOT_RUN"
+}

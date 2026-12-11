@@ -1,0 +1,69 @@
+{
+  "schema": "EXACT_SOURCE_PUBLISHER_KERNEL_EXTRACTION_REFACTOR_V1",
+  "status": "ALL_SOURCE_RELATIONS_EXACT",
+  "accepted_OriginalTT_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/RESULT.json",
+    "sha256": "a2852cb8b8d98b0dd6307c61c85eff672050a3fb1f43b84a567f35285fa5b368"
+  },
+  "accepted_publisher": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/kernels/tt_lang_physical_state_merge.py",
+    "sha256": "c9a10f9b80f7aa09370f455f1eac44ea5b07a66cbfa107173d2afded3d827e1c"
+  },
+  "current_publisher": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_physical_state_merge.py",
+    "sha256": "5261f788047788d412228b020a017842919ec468ca127e64d8acda0186851777"
+  },
+  "checks": {
+    "same_import_page_and_core_count_and_template_call": true,
+    "same_cpp_source_emitter_for_ALL_rows_and_regions": true,
+    "same_num_tensors_CB_and_return": true,
+    "only_source_expression_refactored_to_pure_kernel_source_method": true,
+    "kernel_source_returns_only_original_generated_cpp": true,
+    "same_constructor_and_mask": true,
+    "same_factory_and_invoke_and_checked_owner": true,
+    "unchanged_kernels/tt_lang_program_composition.py": true,
+    "unchanged_kernels/tt_lang_owner_aligned_copy.py": true,
+    "unchanged_kernels/tt_lang_adamw.py": true
+  },
+  "dependencies": [
+    {
+      "relative": "kernels/tt_lang_program_composition.py",
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/kernels/tt_lang_program_composition.py",
+        "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+      },
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_program_composition.py",
+        "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+      },
+      "exact": true
+    },
+    {
+      "relative": "kernels/tt_lang_owner_aligned_copy.py",
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/kernels/tt_lang_owner_aligned_copy.py",
+        "sha256": "69c0dfea08b7b4a81e41e3654d7ad8f505808cdb700cd5d99b7ad4d97386464f"
+      },
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_owner_aligned_copy.py",
+        "sha256": "69c0dfea08b7b4a81e41e3654d7ad8f505808cdb700cd5d99b7ad4d97386464f"
+      },
+      "exact": true
+    },
+    {
+      "relative": "kernels/tt_lang_adamw.py",
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/kernels/tt_lang_adamw.py",
+        "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+      },
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_adamw.py",
+        "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+      },
+      "exact": true
+    }
+  ],
+  "proof_domain": "ALL values accepted by the unchanged PhysicalStateMergePlan constructor; source generation statements are identical, no tested-geometry inference",
+  "independent_OriginalTT_FULL_acceptance": false,
+  "physical_capacity_and_ownership_gates_unchanged": true
+}

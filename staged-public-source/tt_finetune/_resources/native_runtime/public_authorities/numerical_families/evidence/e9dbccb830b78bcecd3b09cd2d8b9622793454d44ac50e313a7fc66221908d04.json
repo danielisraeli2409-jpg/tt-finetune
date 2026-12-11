@@ -1,0 +1,40 @@
+{
+  "PEFT_reload_NOT_yet_qualified": true,
+  "all_three_packed_categories_compared": true,
+  "checkpoint_hashes": {
+    "resumed": "5b7c9c85a7fe226e2591a6f7ff01acb970c46304ec9a2d00fb2a7e6de82c6586",
+    "uninterrupted": "4d9683c1d5900852ec075e1b1a055ed5140bd54425dd8faa0e652b816e6ff7a2"
+  },
+  "checkpoint_paths": {
+    "resumed": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-full-native-resume10to20-001/train/checkpoints/final_model.pth",
+    "uninterrupted": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-full-native-evolving20-001/train/checkpoints/final_model.pth"
+  },
+  "dtype": "torch.bfloat16",
+  "exact_learning_rate_intervals": true,
+  "full_lifecycle_accepted": false,
+  "full_physical_optimizer_state_byte_exact": true,
+  "padding_NOT_ignored": true,
+  "physical_interval_checks": {
+    "partial": {
+      "absolute_step_count": true,
+      "actual_physical_sequence": true,
+      "completed": true,
+      "finite_interval_losses": true,
+      "physical_tokens": true
+    },
+    "resume": {
+      "absolute_step_count": true,
+      "actual_physical_sequence": true,
+      "completed": true,
+      "finite_interval_losses": true,
+      "physical_tokens": true
+    }
+  },
+  "physical_shape": [
+    1179648,
+    32
+  ],
+  "resume_logical_review_sha256": "da854833dce36820181890c5a984093e9dac03ca6510adb0e25cbe3be615cd37",
+  "reviewer_sha256": "bfe78726de641c3bb00d34f7a88ac9ef768e062ba78a9302342af15140295b98",
+  "source_sha256": "f017a8de33f6b91b07f056a6bdaae6c25a7ff3340fa347134ec3a6a75c1307b8"
+}

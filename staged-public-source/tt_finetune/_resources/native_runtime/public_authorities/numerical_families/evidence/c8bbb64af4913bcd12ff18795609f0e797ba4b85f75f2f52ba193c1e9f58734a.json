@@ -1,0 +1,252 @@
+{
+  "status": "SAVED_ORIGINAL_TT_FX_ADAMW5_COMPONENT_PASS",
+  "results": [
+    {
+      "update": 1,
+      "absolute_step": 8.0,
+      "learning_rate": 0.0,
+      "full_physical_state": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 626688,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9792,
+          32
+        ]
+      },
+      "gradient_upload": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 225280,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3520,
+          32
+        ]
+      },
+      "HOST_fallback": {},
+      "finite": true
+    },
+    {
+      "update": 2,
+      "absolute_step": 9.0,
+      "learning_rate": 8e-05,
+      "full_physical_state": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 626688,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9792,
+          32
+        ]
+      },
+      "gradient_upload": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 225280,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3520,
+          32
+        ]
+      },
+      "HOST_fallback": {},
+      "finite": true
+    },
+    {
+      "update": 3,
+      "absolute_step": 10.0,
+      "learning_rate": 4e-05,
+      "full_physical_state": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 626688,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9792,
+          32
+        ]
+      },
+      "gradient_upload": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 225280,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3520,
+          32
+        ]
+      },
+      "HOST_fallback": {},
+      "finite": true
+    },
+    {
+      "update": 4,
+      "absolute_step": 11.0,
+      "learning_rate": 0.0,
+      "full_physical_state": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 626688,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9792,
+          32
+        ]
+      },
+      "gradient_upload": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 225280,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3520,
+          32
+        ]
+      },
+      "HOST_fallback": {},
+      "finite": true
+    },
+    {
+      "update": 5,
+      "absolute_step": 12.0,
+      "learning_rate": 0.0001,
+      "full_physical_state": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 626688,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          9792,
+          32
+        ]
+      },
+      "gradient_upload": {
+        "exact": true,
+        "mismatched_signed_words": 0,
+        "bytes": 225280,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          3520,
+          32
+        ]
+      },
+      "HOST_fallback": {},
+      "finite": true
+    }
+  ],
+  "frontend": {
+    "requested": true,
+    "eligible_source_fx_graphs_observed": 2,
+    "tt_frontend_backend_invocations": 2,
+    "frontend_options": {
+      "tt_legacy_compile": true,
+      "tt_use_aot_autograd": false,
+      "tt_enable_torch_fx_fusion_pass": true,
+      "enable_const_eval": false,
+      "tt_lazy_execution": true
+    },
+    "fusion_replacement_count": null,
+    "fusion_replacement_count_status": "NOT_REPORTED_BY_SDK",
+    "raw_PJRT_frontend_flag_injection": false,
+    "immutable_literal_numerical_frontends_unchanged": true,
+    "graphs": [
+      {
+        "region": "source_typed_scheduled_adamw",
+        "phase": "original_prefix",
+        "backend": {
+          "module": "tt_torch.backend.backend",
+          "source_file": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-source-exact-FX-source-14521/source/tt_finetune/_runtime/site-packages/tt_torch/backend/backend.py",
+          "source_sha256": "2026aaf19c11774ddc717db8a94285bffb0bcf4a7c8432600266ff7026a1e0bc"
+        },
+        "before_sha256": "bf062c2e48436059510275a957f76cbe8013941ac3796f6d2de5d0fdddc75fd3",
+        "after_frontend_sha256": "bf062c2e48436059510275a957f76cbe8013941ac3796f6d2de5d0fdddc75fd3",
+        "transformations_NOT_attributed_exclusively_to_fusion": true
+      },
+      {
+        "region": "source_typed_scheduled_adamw",
+        "phase": "original_suffix",
+        "backend": {
+          "module": "tt_torch.backend.backend",
+          "source_file": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-source-exact-FX-source-14521/source/tt_finetune/_runtime/site-packages/tt_torch/backend/backend.py",
+          "source_sha256": "2026aaf19c11774ddc717db8a94285bffb0bcf4a7c8432600266ff7026a1e0bc"
+        },
+        "before_sha256": "d10cc68def043f0cf0ca5b8a5b2bd0a36d9d8cfc66deb7896b023538e73dc1f8",
+        "after_frontend_sha256": "d10cc68def043f0cf0ca5b8a5b2bd0a36d9d8cfc66deb7896b023538e73dc1f8",
+        "transformations_NOT_attributed_exclusively_to_fusion": true
+      }
+    ],
+    "source_exact_interphase": {
+      "schema": "UNCHANGED_SOURCE_ADAMW_CONTIGUOUS_STATEMENT_SPLIT_V1",
+      "original_function_AST_sha256": "2590493f6a6192b66590360c2de7a81f3f550341aac7cc565f8f087e5fe35ec0",
+      "phase_statement_AST_sha256": [
+        "73fb657eec4535425e2d94e8eaaf1fa3da92bf0e1ce189276dd97f47de1513b9",
+        "e237da370c46e384bdb67952516941fdcf3f6940acbd2ae463cebb1f5e11068d",
+        "e747da76d55646229da3489ddb06e2b14ea9cce82de4acd448ac9d22d8e41054"
+      ],
+      "complete_original_statements_once_in_order": true,
+      "literal_lerp_source_AST_sha256": "41e8ee38cc5accaefbcfae279e0018da2bf954b463588952dd8fc1c0804f4d3f",
+      "literal_second_moment_source_AST_sha256": "0ef61052b53fa8dddfd06298e89902e64d0910a587e6ce809c731174a7ccb4b2",
+      "equations_copied_or_reassociated": false,
+      "original_XLA_lerp_calls": 10,
+      "original_XLA_addcmul_calls": 10,
+      "actual_first_moment_dtype": "torch.bfloat16",
+      "HOST_numerical_fallback": false,
+      "explicit_completion_or_materialization_added": false
+    },
+    "status": "ACTUAL_TT_FRONTEND_FX_GRAPH_OBSERVED"
+  },
+  "initial_transport": {
+    "exact": true,
+    "mismatched_signed_words": 0,
+    "bytes": 626688,
+    "dtype": "torch.bfloat16",
+    "shape": [
+      9792,
+      32
+    ]
+  },
+  "source_oracle_reexecuted": false,
+  "input_provenance": {
+    "contract": "IMMUTABLE_RETAINED_ORIGINAL_TT13970_TILED_INPUT_WORDS_V1",
+    "initial_and_gradients_retained": true,
+    "reference_arithmetic_reexecuted": false
+  },
+  "state_dtype": "torch.bfloat16",
+  "multipliers": {
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight": 1.0,
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight": 4.0
+  },
+  "original_reference_evidence": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/RESULT.json": "a2852cb8b8d98b0dd6307c61c85eff672050a3fb1f43b84a567f35285fa5b368",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/child.py": "d043d1336a90a0bc0e8aadaa0ba6bf2b966343e850106778bff460f314b8bec8",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/STEP_1_WORDS.pt": "048ac30a643f2c7f68ceb6b9c87b80cca1cd9c3a32b35666d280c17f821c595c",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/STEP_2_WORDS.pt": "9daa071bd7fb1539a4aefde42d15ce034e767056f9b876d30ec646e7f3baeb38",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/STEP_3_WORDS.pt": "220670e6a25f865e282e5316ca9c05cc88a7f48efa41b41311a7cf01abc68718",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/STEP_4_WORDS.pt": "d7aa194a14102280215dd926b8116b10436f5c35ab086422d9d5f53ef58d726a",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/STEP_5_WORDS.pt": "1075abd046879015581df85fb0987cc3f16066ad9a5039c35a083c694879a52b",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/INITIAL_WORDS.pt": "9ca7c25edb86d4ff4d73d8952b60ed2a17c8a6d12981a8a13aa58179acabb5d8"
+  },
+  "physical_device": "/dev/tenstorrent/0",
+  "leases": [
+    {
+      "path": "/home/danielisraeli/model_zoo/all-dense-native-20261004.9dV7FboG/silicon-controller.lock",
+      "mode": "READ",
+      "inherited_fd": 3
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/card-0.lock",
+      "mode": "WRITE",
+      "inherited_fd": 5
+    }
+  ],
+  "actual_loaded_qualified_libraries": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-source-exact-FX-source-14521/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-source-exact-FX-source-14521/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-source-exact-FX-source-14521/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "independent_OriginalTT_reference_inherited_only": true,
+  "whole_model_Native_or_physical_lifecycle_acceptance": false
+}

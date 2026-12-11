@@ -1,0 +1,1065 @@
+{
+  "status": "ACTUAL_BACKWARD_READERS_AND_DUAL_PRIVATE_PAGE_RING_HOST_PASS",
+  "current_modules": [
+    {
+      "binary": 671,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-671.json",
+        "sha256": "e534499d05470b3b5c11de11ccebe2e83c63c606f03a99ed0b1e1db326c65d4c"
+      },
+      "phase": 0,
+      "original_reader_sha256": "c386f1b71c8103ab86025437928e0f3c25c03ac4461d0f8f7c43614faacd4ebd",
+      "candidate_reader_sha256": "7975fb0ac5a86beb962975fb457427f8636c19f6e54d0b501c3e49f020db29c6",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 673,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-673.json",
+        "sha256": "95b769f8952af0242b3d04cdd994b0374d4aa49336ca5ddadd7d2f48a6c8719c"
+      },
+      "phase": 1,
+      "original_reader_sha256": "26f0dcfa93561a4e09fb6e9161c03de41cc55c62b1410445fbbcac33cbb2ba9e",
+      "candidate_reader_sha256": "075c171c7fc3458d0af63e30a0bc43d344a558f10c68b7c636a2227dd2fa7f60",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 675,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-675.json",
+        "sha256": "afbe6d77149c5eff4c48d64d490b477c3af5b8741c6792ac33b31e6bbbdb47f9"
+      },
+      "phase": 2,
+      "original_reader_sha256": "6b7a074da5a4c039ac1d6e4f7d5b5aa8297e9e1e14a4b206b77468aa06307d0b",
+      "candidate_reader_sha256": "761b5adcf4e795420766eb412e8ea1ca078962f19ec7ce2099daea299313a10f",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 685,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-685.json",
+        "sha256": "646b7a36fe6b6a5404164b07ac6258a7370897ec904e888ed07b47c904fd97f0"
+      },
+      "phase": 0,
+      "original_reader_sha256": "d90a665f6fb3b1df33d044233875b15f5db1199e6129fc7e1a5bc19cec1c2fa5",
+      "candidate_reader_sha256": "018abe4a9db22b66a1791d14792671d29b40a9446dd888bf26af4af63ef93b1f",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 687,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-687.json",
+        "sha256": "b4a6bae012c631f6183e790deebe3457a53de9c58597bb4f3a763e8f7f67bdb9"
+      },
+      "phase": 1,
+      "original_reader_sha256": "48b577a2f77c8f3609eb206faf8c30e3f319359e1bd54ba98a02ac12581714ff",
+      "candidate_reader_sha256": "2a1e8d5c84806286b6e267b5759d313bf5b76e4fbec658a626d2a8eeccea3b17",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 689,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-689.json",
+        "sha256": "97e0adeb595c27fc52489bd00fac766cd0600f0a69aebefedf949d8f43bf0216"
+      },
+      "phase": 2,
+      "original_reader_sha256": "ac26e39c6f0ee543131b9ca7380a1809114aff9b5b881476e5f34991b886498d",
+      "candidate_reader_sha256": "9f90edbd1bdd19308f9623918fc0ece4f10b95dae96441885d67d24215060a60",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 695,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-695.json",
+        "sha256": "9680917e2165137e0f013071e695338a145732fe856dc0a449c2010ea52de0d0"
+      },
+      "phase": 0,
+      "original_reader_sha256": "f82013f4e60f1c3b09451c4020b7ee3fa78e47073c476bbb523a7455e854e9f9",
+      "candidate_reader_sha256": "09b4e65d42f8f928b69b42fd49fc0f83114ccea324c7351ecfe7cb9f89d02440",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 697,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-697.json",
+        "sha256": "f37ac95c9330269f2aea2b0dcfce99c657b0da3dfed02fb533b327f8e1f4bc01"
+      },
+      "phase": 1,
+      "original_reader_sha256": "f7097bee9946d8603b281af5277d96edaa415b19935c893fa4a717d4f1e6ad41",
+      "candidate_reader_sha256": "d8d179305554e51cf4b2229483bafaf1fab80479607eda4e51734a53e10d983f",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 699,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-699.json",
+        "sha256": "0e1aea40247882c3cf5cfafadbd242d8b0794867a9d824975378612fe13242e1"
+      },
+      "phase": 2,
+      "original_reader_sha256": "cc1362d8d316a838ef25edb7f0e8c2de05501d7de4360eda661e776ca936a279",
+      "candidate_reader_sha256": "5fff9e3924ec33561c33d4290a1330c0a3783abbe3e80df5916e3a1573b0f846",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 705,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-705.json",
+        "sha256": "0a2064050eafdf45fa8c212c4f13fe1960cf8648ee87a510d988e6e683fcc480"
+      },
+      "phase": 0,
+      "original_reader_sha256": "46f8dccfa306d51e0406d4f3c509574c60d677f48d9d9370fd97ba303782ee86",
+      "candidate_reader_sha256": "2ff3a6d6ee6bde1e73ecd167e896b987668e66fd2a23cf281da64e16c5acdc71",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 707,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-707.json",
+        "sha256": "ccdc58227eb574a560cfac6c571b0ad99ba695f61371928633a94f68cafb75da"
+      },
+      "phase": 1,
+      "original_reader_sha256": "febd28346b5d53a3e4002092e8dd074158957c8ed5caf61b68520918f0e309d0",
+      "candidate_reader_sha256": "b97cc8ee3e227de505ffc60c4a9749f4cd417b2d3a4019dc2f3d9303ea8985bf",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 709,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-709.json",
+        "sha256": "4459de84d4778376438674e7ec3643076438c61ccf7d53ee10fa9dfb10d83ea0"
+      },
+      "phase": 2,
+      "original_reader_sha256": "e1e96a64b4446d080df68a3b95f994291f53d340ace4e949d17a1f4303bde607",
+      "candidate_reader_sha256": "3dc3c4c41ada7819d120c1a364a4093f9b0f306f13ce7d0a0724d1e766b6cb6d",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 715,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-715.json",
+        "sha256": "f93a66f7f8a9d2b9f6cdef102d94a700a6638cf58de9b811597ba6a2eed08e6d"
+      },
+      "phase": 0,
+      "original_reader_sha256": "461c126c0d37e865b400e415e2493aebb82bb4c1793b5157d967c1eec28ad381",
+      "candidate_reader_sha256": "7fc237a0cc195b660a84650c826d2593fcf1296888513506b7a51c2923baa83d",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 717,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-717.json",
+        "sha256": "92b6f750853a3719c984ebb501a70ddbdbbb26df6ec40f88a7c0572444505ffb"
+      },
+      "phase": 1,
+      "original_reader_sha256": "804ac1ab373c3eaff20caccaf628848c44483b61da273b712f711d655f888b58",
+      "candidate_reader_sha256": "f498e0c79547315e24062eca692d02f062fe0670e242b60b2a2ff747387a029b",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 719,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-719.json",
+        "sha256": "27cbb7c6f7000fefe9132f8a7c81455c9b5cfc4e28b21d9ab33580ff488f5979"
+      },
+      "phase": 2,
+      "original_reader_sha256": "7b7799953569c0371d294a0191228eaf2f3f24acae6065588d4d245126b4aaff",
+      "candidate_reader_sha256": "c93f07b348ebc63618b5d44e4e1918a6d466795a7d55304fb1dbf9d45fd7fd57",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 725,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-725.json",
+        "sha256": "91733ae47f3501ee4d6f279fe56f4830d32b879b433498fac2b2e92e33b6beb1"
+      },
+      "phase": 0,
+      "original_reader_sha256": "205b9bcd1ddeac23e3ca51f8a852b0df104e205891e033700d0b06e1516d1be1",
+      "candidate_reader_sha256": "fad7d79734b505b465cf5eddec2d93346f50585772d4dee09260cc9ae92d2fe2",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 727,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-727.json",
+        "sha256": "2074bd9e13b3f47ccb123d8b2ec6a6600677627bcae9a1362a016164766259d2"
+      },
+      "phase": 1,
+      "original_reader_sha256": "1f94ebe8d1b474d35bac9dfd7850e658d612fc122971fed59d053a4a16507344",
+      "candidate_reader_sha256": "215a021d9319e3f283977a6018cd2792b523ec5a1c9a2a1dc19cdb0223d08344",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 729,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-729.json",
+        "sha256": "db3be5b2652b0cba5c9872c4c3d14e36ff38ca7027f89ffeee27a0c69201f365"
+      },
+      "phase": 2,
+      "original_reader_sha256": "431d82d919175b3891ed62d46668ce1eeca461dc89d15d5eb09645ea11335e73",
+      "candidate_reader_sha256": "ef9e8d986d4cec274466855dbe25bfd7133f589b45f6e5cf8fa2a9cbf1955614",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 735,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-735.json",
+        "sha256": "7719c4f44cec4b8fa7c754a3d6bbdc7be7e45ed97f08a63c2aae7021c6ffed08"
+      },
+      "phase": 0,
+      "original_reader_sha256": "0b9f5bdf1abca1bec553de5af63de929debf8deed90797cd99bbd73b46a6653c",
+      "candidate_reader_sha256": "28ed34de6a02a013b40cb71c8da7640e8146f3aed180c02a384db05b6b1236a7",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 737,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-737.json",
+        "sha256": "437b4d8905d1ab61d24d52d99247b7a04f2bdf8b05feba64802ff721fb7e38c1"
+      },
+      "phase": 1,
+      "original_reader_sha256": "3c5c2767f85302b42fc5addfae540a4dc12523380f25ccbf0043d029ee5d7848",
+      "candidate_reader_sha256": "62ffb57a72ca640db1d15d7c4135959024e74a6f2f35fa45f553664926cb7433",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 739,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-739.json",
+        "sha256": "1b3fee03f455a8813331ebef746ad96988c3e77ffd930c471b1c895454845863"
+      },
+      "phase": 2,
+      "original_reader_sha256": "e65ee105b8e25fec64d976ef20d11abd8ee1670049f1689deace500f84d82e7c",
+      "candidate_reader_sha256": "9ad60edd6662a8377c72af0ab4e5408c6e756e2d9018a60389b3fbd5c2dbc7d0",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 745,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-745.json",
+        "sha256": "232fd621ed11735fb554ecd2aa375a768143029990805e1c178b27f883d66982"
+      },
+      "phase": 0,
+      "original_reader_sha256": "e4e3cffb7cea396cf7e92aacf17d1241a47d8960f9bdd8802d168e9a49b332e1",
+      "candidate_reader_sha256": "92d7f6566ba010bc5eb465a89223ff7dfb2ffb134b3f1dad8b3493dee44c5d7d",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 747,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-747.json",
+        "sha256": "556db0c26bce7087b1695c79e2211bd3d18fdc419e0b174c689344620bbd3cdb"
+      },
+      "phase": 1,
+      "original_reader_sha256": "70160e2ffe4ac69477caaf9b24af8dc8c9ebdcad32c521e204b99baec7db1765",
+      "candidate_reader_sha256": "17abb45c1aa425a77036dbf19d75f0589275c7c3c1c409c42a26c1911cfe73ec",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 749,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-749.json",
+        "sha256": "f9a6392e47fd5289ba037b585e5fb0625ec0f369a62605c69a0eb57cfd985c9d"
+      },
+      "phase": 2,
+      "original_reader_sha256": "709713d090dbbc898ea97e70e91966b3b527267440ba3b0dd067834608d14d0f",
+      "candidate_reader_sha256": "9145b56191ad7cba0ab26644d753c7e6ba8751b3aa337f90ff6546eadc120659",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 755,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-755.json",
+        "sha256": "c373e92872e0998e6e3bcf213e56cec19b790e86a80db99aba3690744dcc9f51"
+      },
+      "phase": 0,
+      "original_reader_sha256": "40855cdccff4d2e0c66cfc06e469020f4ceb0358c259dd9a9c1044d814fdb2c0",
+      "candidate_reader_sha256": "0049b61f8e7da4567e9406c5a0955e02a68b579705cb696e75254270de7e23c9",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 757,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-757.json",
+        "sha256": "8fde54627cf5e45d5578a3e9730500c56e6f9818eaf0cfef6c66c51d068e1932"
+      },
+      "phase": 1,
+      "original_reader_sha256": "74d94d6777590481025fd3b4b96cb44979544b216970bae5e18da349d07f974d",
+      "candidate_reader_sha256": "ddc6639a65b1fe23ab78503d4949276b2b5179cdee58487f685ab757cd96b214",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 759,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-759.json",
+        "sha256": "c7a265b22a05d69ac23f4b3dda29d7589f90119f406c08273012fa608e58953f"
+      },
+      "phase": 2,
+      "original_reader_sha256": "e10f64c2b9cc9f236bb6f7fba67d9410eaf4cbfdf72e88b237768d743d0aff67",
+      "candidate_reader_sha256": "fa2776c9a5e19cca3ceacac371c432ff690c2ebebf047b8321770e3726ac166a",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 765,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-765.json",
+        "sha256": "0a16a817651c9b4a05c94234731dc2cfaa3c4baa5f2e871e56817c5b331de44b"
+      },
+      "phase": 0,
+      "original_reader_sha256": "9e2bdf1673375c8b7229644964a2b0f00b9b6720b4097f89ce4895d6361c493c",
+      "candidate_reader_sha256": "6e08184a0fd58e98280d350ed878bf7731d4d481ff95248c0e6d4d684d0273b4",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 767,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-767.json",
+        "sha256": "403111bf0ef56815eaf13bc998c35fb162780414f791a3f737f72a6f65e5c657"
+      },
+      "phase": 1,
+      "original_reader_sha256": "e89e8dd08991047179c90bced6d26b75e424fd0ae50bce6f1956e2f0e99b9a19",
+      "candidate_reader_sha256": "0b88d9be7953cffe97abf8a0e27e7e72f13ac758e3aff76add28cadd1f84fea1",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 769,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-769.json",
+        "sha256": "6056cc223cc21e8dd8adec3cf3851dcfd1599bfbd8257f831d6930f171c19343"
+      },
+      "phase": 2,
+      "original_reader_sha256": "448992873c21fa6d3e64058aea59785370d5243ea362b96c97f1d8ce41205ddd",
+      "candidate_reader_sha256": "d4d8d0dec4ff3c2ad46bf3e2608f8098c7f969355ef0c85a75c13ee85ae2aff2",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 775,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-775.json",
+        "sha256": "5d87cc2977f7cf4031bd0bb0ad8212dd969e3aa46814a6735c83e03474ce95d1"
+      },
+      "phase": 0,
+      "original_reader_sha256": "5ec104a1448d96f5634d7716219f32717c7c3fa649a61def839747a35ff075e2",
+      "candidate_reader_sha256": "ee9a09b3d41dcc291792bae616dc3abee07a4b93306c9f716791b680c9ca4973",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 777,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-777.json",
+        "sha256": "62460df4dfcded6c8ce777005fa9b317a7c9a2927d42bcbf03838849408a8bb4"
+      },
+      "phase": 1,
+      "original_reader_sha256": "a9a358c9543ed05f72d5becacdc7107932649f357cbcc6cc66444a4bf4b3e2ca",
+      "candidate_reader_sha256": "70e22de00d322471ba06d155bd4fdf785fee37b28cf5a518faf42843fd0aac19",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 779,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-779.json",
+        "sha256": "e48d721e906f2d4285aeb60632611073154684e5c4b9e8b6bdba59055ac3c9ca"
+      },
+      "phase": 2,
+      "original_reader_sha256": "d8f6e79e97d928b276656885ff08f54875bd30932ae8931baedfa9964c5872f5",
+      "candidate_reader_sha256": "76bf57236afc65e7506ae744101f2ccbaec08b628a0a92bb65a368057c044b09",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 785,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-785.json",
+        "sha256": "6835b0078c321cf7a889b8fd5f25926001e5e4633c0d18087e1efb0dc345bc45"
+      },
+      "phase": 0,
+      "original_reader_sha256": "3bf6872bb90b1f2ef292a6cbcfc7a14203fbc2637506abac3d4866dc9c873e99",
+      "candidate_reader_sha256": "edd0b2f166efdf5366736c9527071002a8181213b77233d10695f5c4e832cbe5",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 787,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-787.json",
+        "sha256": "15d9b4961aa8a1b5243f608c9770703c144dcdaa0a7958714df6d15c647553c3"
+      },
+      "phase": 1,
+      "original_reader_sha256": "ef6ac0552ee23993fe94168b2b069c06136faa1eadfa65ab5db589220e4ab47d",
+      "candidate_reader_sha256": "6db2574888a996ba2d1fca86ef9d22e416a4e2ee2284e008fd50345b9ce1abfc",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 789,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-789.json",
+        "sha256": "2dea55b2de1bf9d224504b63462e9e0aa641117f0dba03fa329374e13880cf73"
+      },
+      "phase": 2,
+      "original_reader_sha256": "653012cbb9e30eade463ef1a018dabdeef9562d65ef96eae1d138a830728426f",
+      "candidate_reader_sha256": "af8318d3a34d1681c8a8a6c9938bf3458ab2974a9128e1d17220e913fd294c67",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 795,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-795.json",
+        "sha256": "6447ff098f81a8fd657c08e6fcd3669fbddf07f55fb949d725d7bc20fed5077d"
+      },
+      "phase": 0,
+      "original_reader_sha256": "e7c0e2cc61d73de6e8f675776d1af9fa2e6d18bbc57f859e7281c4738b158699",
+      "candidate_reader_sha256": "429e810a8b22e1af5275541c68f78d6d0f252a7b6ef038f475e2e05269282536",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 797,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-797.json",
+        "sha256": "8531fde3de07955a9607f6a3fb952c9dc3a05b9b4df3515dfa64cdfcd99bce88"
+      },
+      "phase": 1,
+      "original_reader_sha256": "360b7ef3a78910f7ba04d596822ad01050d40fe275ac8f56146849fd9e7e619c",
+      "candidate_reader_sha256": "f0e6dd37fc247a7c2f57b10e48a3d8ae394dc0aa877adbbab870777a5af27105",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 799,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-799.json",
+        "sha256": "8212e28772284f7281d7a9bd58656392741dead1576aa11bcf532a3abcb86297"
+      },
+      "phase": 2,
+      "original_reader_sha256": "d96b34bd5de44a4081556a085d5c65cd02a832ea4e08f6f3035b4488cfe58fe3",
+      "candidate_reader_sha256": "d0e96c513271c3a8419496a543c5d7ce47b1d8a141b3605e817f3463c9cb89f8",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 805,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-805.json",
+        "sha256": "50ad2b1959cca2b8fd69b28c8c05fa594ee6ada4ac79f587d26c978fe1e10624"
+      },
+      "phase": 0,
+      "original_reader_sha256": "8d6435367c1bc8dfd74d6f2d0ffd6e032d871d80257db5e8a72ca3f6c3ff5b11",
+      "candidate_reader_sha256": "acc9d2ab368f9710496ddc20fac4cd3f968cb5010e6ab6a0a4b9605bd5af9276",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 807,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-807.json",
+        "sha256": "40b5bd2a4f09a3cdd3b2d5fc297d514a14b8d064ed49177cbc2e140e5fff4c19"
+      },
+      "phase": 1,
+      "original_reader_sha256": "a19cbbcce5f710d61b5cd279e09f59d9c4a7024c7e21c73d917b54c1ce10085c",
+      "candidate_reader_sha256": "c40430ccde963011c17fa38b9df53885e4790450da85a9e389fb85030578a070",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 809,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-809.json",
+        "sha256": "38b5c48973ed0ef96da155402c2f3be0d53fb0d266bfcd9f64fe72566e5033e1"
+      },
+      "phase": 2,
+      "original_reader_sha256": "9db19c8494557bd15c1c957d6e7c1c0f2b28e3fce23d7388e4d246ffa9abf669",
+      "candidate_reader_sha256": "0f67a9fdf4fabfdd134313068e60fb21ab152ace1c5281d00a9c670bd64d66b8",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 815,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-815.json",
+        "sha256": "9dda400b1cc051ac220c523af31bd030b45f3d77328c1831c47fc436f424aa85"
+      },
+      "phase": 0,
+      "original_reader_sha256": "f233456ef5aee0c5489c7a3f228f2763e61e233099c8e61e63b5a6814f8cac4c",
+      "candidate_reader_sha256": "25baa4b3db546ac47274543f0d45538a9bfb29f068cd85b642304980847ae640",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 817,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-817.json",
+        "sha256": "708e6ca4a8175ff99fc4e487ad8da3177aec251807cff75e332773ddc5624ef0"
+      },
+      "phase": 1,
+      "original_reader_sha256": "2b44f0dcb4862453bc494e84cdbb02b2fe1bc29597bc2cb776f282a1b6627a3c",
+      "candidate_reader_sha256": "b666816eddc79998d7beecc94e09e412767266553b6ff7debabbe84769bee2ed",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 819,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-819.json",
+        "sha256": "a18e52dd6ffbbdb9906b8e3032239d3d99fd283b02acf0fe956ab222da2519f3"
+      },
+      "phase": 2,
+      "original_reader_sha256": "d6e48ae0507a50efcfce0c30ba97c5f11c992201e737bda500a070682693d311",
+      "candidate_reader_sha256": "4f3dca435a9d7a1181d98cd684bc6b45cd6c544a9e5979efca89afc6aac47e0c",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 825,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-825.json",
+        "sha256": "d38329f1025d06bc722526880fcd36764389b806d0235b0c5adf3a2976b604a5"
+      },
+      "phase": 0,
+      "original_reader_sha256": "f88c8f6f792a7098a2761c25613ed160299bb0ec51f6ba47e92e77e9ea6ba8bc",
+      "candidate_reader_sha256": "2f6cd05cd263fb0265e37bd92ef50b11e189353baa167d45e5a2569538e6023c",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 827,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-827.json",
+        "sha256": "2a907d2ac66bd1e1cb39f01114404223e6c31924a60c3d4b4883b5e471bb9c64"
+      },
+      "phase": 1,
+      "original_reader_sha256": "13b3dd589dc7c5a0597200cb2b6f936921f363a1a11ae0aa79fbf381db7d51c3",
+      "candidate_reader_sha256": "d9a74e7b7c61c50d324a9338b83856a3dc89a8feb5d043c353ad07b519e651fc",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 829,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-829.json",
+        "sha256": "c0f791ae796c9056c1d1ee2542ef1e130eab28ee92695856b187c35d04e77193"
+      },
+      "phase": 2,
+      "original_reader_sha256": "501eb2bcbbfaf0c8a066728dff3b20bde469fc6fd830ccf91c7b800f01616437",
+      "candidate_reader_sha256": "6f03b577205f85a671b7e3c1aa26d0d642cb6087ff3f3a37b8d9e0a253fe1f92",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 835,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-835.json",
+        "sha256": "9aaef2eaad0040d05e7d104b05ac42750b3b0771b02226da9da5b64a97d56625"
+      },
+      "phase": 0,
+      "original_reader_sha256": "f48b6f0f357e743a2e4b22ba4a32178ca23f3e032b265eeab8fbaca5278ba800",
+      "candidate_reader_sha256": "bacd41cc9a30aa2f15a273a78840fa8ff233ad097362e39845fb1bac90fb81fb",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 837,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-837.json",
+        "sha256": "a781a21608f360609db81bcaa70cdc9f51cf4b8c8ee27b3155c88c6ee8e5b720"
+      },
+      "phase": 1,
+      "original_reader_sha256": "abaa540d9fea123bf507b9329e5615d8be2cb620be7c13bc79559549703c50c8",
+      "candidate_reader_sha256": "87f8c112c856769c3ecc0b2bc09094c5a4aa3a9c47d6991cac9b29547139b750",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 839,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-839.json",
+        "sha256": "00429815cd59b5040c27bfb63831c975a78fafa371722ffb5860e23b16a663e6"
+      },
+      "phase": 2,
+      "original_reader_sha256": "92c4280e2900f54530d851691646945c212fde7bdf2a83ae6c447a0da8cd193f",
+      "candidate_reader_sha256": "1d46be8f8fff78e3a14dc67a2564147e58d6b5d4c3a134918dead25f528dcd19",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 845,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-845.json",
+        "sha256": "68974f99e1910de66988a5179cc2cfc018a9ac430f02169952a6478964aa96a4"
+      },
+      "phase": 0,
+      "original_reader_sha256": "a5beda587f0c8b1bcee579268be973c3da737704e52b3df8931358fcc5a51df0",
+      "candidate_reader_sha256": "2f7612643ad17be64b09b8f7ee28ca30efa0aec2f7bed80c411500defb0dd193",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 847,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-847.json",
+        "sha256": "6e490cc6262e316e6b18ff1a4a777e5d577af406f2e04c06e183d44bfb95837f"
+      },
+      "phase": 1,
+      "original_reader_sha256": "5f8f3ec6e06b494a7faa4af9bd276ff3bc0cce43994725ddfbf4140839fcbcee",
+      "candidate_reader_sha256": "992efe1752dd7b3c73217ee7ac18189678793c1005f6376a37d4510a8ff7e96b",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 849,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-849.json",
+        "sha256": "9b216526c2c254a2ebeb3f1949e9de659d549076ef403d3ad3433aceeb9a85e1"
+      },
+      "phase": 2,
+      "original_reader_sha256": "b80fb191f83346b6d93fca02c096131cccd773113d926902144a1d6a0c31d22f",
+      "candidate_reader_sha256": "3ef2dfb832114ed412a6f048ebde7fd17d93e90b9abe71c5023b445ceff62956",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 855,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-855.json",
+        "sha256": "dc62b5485c291090f6de0e86bf4ec832663d351e689e164ee04427e3f23e1002"
+      },
+      "phase": 0,
+      "original_reader_sha256": "33c897184f6c3dfdaadd0619a02e6d070da3c696b2f61ecd3c78125e5774e2f2",
+      "candidate_reader_sha256": "f0dc7bbd475782127d315c3bb78b41129bee22bd06d68266443c08919e005d78",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 857,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-857.json",
+        "sha256": "a4227ad09a6a7b9b1332c2b650b5d1e3a755d49d62fbf43dae0a3b3726993f66"
+      },
+      "phase": 1,
+      "original_reader_sha256": "9acd323218863d231801bf15851b1765ee77978eec8a7f6528fe69a4ddb11990",
+      "candidate_reader_sha256": "f8fb123c57f151fb893af414ff16e2ace4ee4c1fafd48323fd421cb961e3c1ee",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 859,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-859.json",
+        "sha256": "2f952ea898ef83c422423b36049febe9cef26304082176c379d9771ef9ac53ca"
+      },
+      "phase": 2,
+      "original_reader_sha256": "e46bc563194a1a185589935e6b1bc195b595958e90a26d3d8f7d899ebe106922",
+      "candidate_reader_sha256": "5a5112e5fef13d1850d6285269aec445f2e195cd13294e1971edd6497d8530e0",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 865,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-865.json",
+        "sha256": "77c032ff4785d146a766efbc627a033771a7705c83e0a7edb0c333c5e2e67fa1"
+      },
+      "phase": 0,
+      "original_reader_sha256": "2b94f45ff7b027fd3e33ec48469286e4c64d7dfa757a30e14da662f00451beab",
+      "candidate_reader_sha256": "08057666a66e0ba8d7e30303541b74824146b1c7fe404721bcb4e0f280674d2f",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 867,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-867.json",
+        "sha256": "d804368c4737dc8f25e9ed6260a2c2557e108985e53ab7451b249a88b142e5fc"
+      },
+      "phase": 1,
+      "original_reader_sha256": "ad838aba4851f4cab5448aed1cfc7e9a316863e391a177e8d246c20902ecc69b",
+      "candidate_reader_sha256": "358dcfe7e39f23d0665b38f674d8430a21fc0e7371144620e3d7fe833a9b0fea",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 869,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-869.json",
+        "sha256": "a75c0efb4e2ac8762400ec5d79329061941897b96ab15751a8d36a9a97559304"
+      },
+      "phase": 2,
+      "original_reader_sha256": "49ffa6a1eeea2deda0da37d73c1328f048251849b022b9d273e48495bd7fb051",
+      "candidate_reader_sha256": "2143ab6d176aeb050ee3f711deab1a715f74fb224828d09998d7e933fe6d3806",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 875,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-875.json",
+        "sha256": "2ebed47ae121f72ed99da9426036471778de818169db39743b0d02bcb8141988"
+      },
+      "phase": 0,
+      "original_reader_sha256": "c1492f963296191fb3de5cedb9c4735ed51dec3e094e698b2642a48fd4294fc4",
+      "candidate_reader_sha256": "e4ea169da5c5be0d64658f7854c39dbbf7069aa3efa9ff26d3ab9128be2942f6",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 877,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-877.json",
+        "sha256": "3fae901b4d348c65fba6d41e39d14fe576fc26a86aee5735435c454029517635"
+      },
+      "phase": 1,
+      "original_reader_sha256": "a08475216c3199e388d0f430c8b707c682d030c73e0897462722da28f900a5a0",
+      "candidate_reader_sha256": "89ccb4373cd7aa9da1af885f125d99c0677eb1a58735a7e4a8e670932f841da8",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 879,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-879.json",
+        "sha256": "33d6fd675ec98b72a5733f0ba314cf2d03d089d2061f551c3378ce301975181d"
+      },
+      "phase": 2,
+      "original_reader_sha256": "36a447ae219bb5514a7eb8bce7ac5bf22f167e389a5a61ea318ad51e3de7e6ce",
+      "candidate_reader_sha256": "20010c21d35322bcf27106d5722c7888b568fedb1ad4d302bef81b9fe118f754",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 885,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-885.json",
+        "sha256": "210ef42687215f4e1068d1c2e88fb215adacf0cb88a750557af8654bbb8647e5"
+      },
+      "phase": 0,
+      "original_reader_sha256": "647493637576f2ca1ef4784f71d56234ef1cb1ebcc391c17a382c4fabe3a7bfb",
+      "candidate_reader_sha256": "b9f72d0a821dc8ea47490cac3933670fe7914a4d31176eabe946aa1ab210562e",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 887,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-887.json",
+        "sha256": "78543a0e32c787c02dd8e5cfb9bcd48ccd3414eccffd6d5acbf9c0f7dd61c2ab"
+      },
+      "phase": 1,
+      "original_reader_sha256": "6d89c020aa0411e3643a67b35d3b85adf61b6fee6978a5814699759ea41b59ac",
+      "candidate_reader_sha256": "3b6d2be4f1e62c669503898967d9c7cfd3a405cd7eeb6faa4f757868f19f4270",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 889,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-889.json",
+        "sha256": "6b58c398c3ff583d2eec9e81cbc7960ef1ebdb80b2a187bae19fc1d0ad49ae25"
+      },
+      "phase": 2,
+      "original_reader_sha256": "5769fd94e2123acd3560e2600dc1f7feca1a7a84106997d04f6450c40271a39b",
+      "candidate_reader_sha256": "2f4b1820488495e4bd1ec3e8911f04854cea79cdbe7aa217d7ebe5e067079429",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 895,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-895.json",
+        "sha256": "16db1f808e02a4c86ccfef5af16626c5121f0dea57977c3effcf9f9c48c0840b"
+      },
+      "phase": 0,
+      "original_reader_sha256": "75f93613e65ec27edca85db29861cecd8607336c2dc2307fa1bf1b48a2ed2d4b",
+      "candidate_reader_sha256": "d74d4e1b963d3b9b69c8f35582c008e9c48d838b1e48f71bc41b760a88670692",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 897,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-897.json",
+        "sha256": "1ae559d7c3aaa1e87909b3afbe60baed1feefe9eb8781863910bcb44f516d192"
+      },
+      "phase": 1,
+      "original_reader_sha256": "ff517e5d647bee7ec1c23d2a63149ab7aa65e1e44f95e3ca6bca869ac797d031",
+      "candidate_reader_sha256": "c872839aceb8c6a3ef8a0966a6e8c13214f0a330d79773b7a52f1dcebb3d94cf",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 899,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-899.json",
+        "sha256": "78d8a5ee6eb80372f2db81ba8c5dd972fd42a381bc8bdc403a0da39bb42484b4"
+      },
+      "phase": 2,
+      "original_reader_sha256": "6147d168af5c3d6d019d6581b1de7ec30bfa7e1cec61707584340e706bfc48bb",
+      "candidate_reader_sha256": "156d9ee62ed8051151fc8ac4baa10ae214c85cd471faadde787f5a619ad9b8db",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 905,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-905.json",
+        "sha256": "0f12293ea63c7981c65113ab30d74e5a8532d9fd8c8c879718749d21a8df1c19"
+      },
+      "phase": 0,
+      "original_reader_sha256": "d26e3ff3c4ae1c0cf2f0ac8a8ded945a59a3a708cded897be5c44cb20ec38a36",
+      "candidate_reader_sha256": "c6f93b372c0b5b4fb323d5c1bec3f5cbdb9629cd64935ca602a86a69868e2521",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 907,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-907.json",
+        "sha256": "a128c6df02deb60341b0f7516910d01fe12bd41f2f7ba4a3451a65f86d30b237"
+      },
+      "phase": 1,
+      "original_reader_sha256": "459cfd760d5c2dbe2b8abdbbdeb58b2bf6cd41eeaf4738a6d92db4bc647f8c94",
+      "candidate_reader_sha256": "cca82b121e39b70e01a0ea1d2dd0333b604213008326311bd01ee158f04af54a",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 909,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-909.json",
+        "sha256": "fcb7bb295811a011d99908da24abfccce5f24541ec328d303f08b6069a6028f7"
+      },
+      "phase": 2,
+      "original_reader_sha256": "3c133515e6f19b62925fb3f42d21d83d66828e1b3ff632ca2060421bb157e271",
+      "candidate_reader_sha256": "bec6fd251d5acb7418b5f412a41dc39e881a689cdde3f5caf002f98bea0c816f",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 915,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-915.json",
+        "sha256": "4c41e38004e15690b804b14da847cfc5bb87d5cb7dcc74b40a9d96505a5fb341"
+      },
+      "phase": 0,
+      "original_reader_sha256": "9077db488894fd48a017b1364374081b841442ebb65115d3b2465255e074f29c",
+      "candidate_reader_sha256": "0f0d49182dc6b8790da842724e6f16f0be7cde4a6d3554a3e5668930bdaae381",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 917,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-917.json",
+        "sha256": "75beda57ed5d417b194e3fa3436057fc912bd8c3446fd41a81bfa3c712f01bf5"
+      },
+      "phase": 1,
+      "original_reader_sha256": "50cb8d06e163dfc1fb45eabf58fc71d1655cd4de44e036ac8a8782d915a4942a",
+      "candidate_reader_sha256": "0446b221878008b8f8bb7ff6e198af263ef5072bca46a1f8d4fdc00049d1af1e",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 919,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-919.json",
+        "sha256": "e83f5ad6c01a95f76dbc83b92b0627f25f04d7d7664f94c78ff7562fb91f0072"
+      },
+      "phase": 2,
+      "original_reader_sha256": "47421645f478d51dd17adc321b1d222e3f7be6ccfee29b6e7b787497deca7655",
+      "candidate_reader_sha256": "50919d28606a65681593d955c8e6784443ad6a3868b98298a7b35ce99b9e6bcb",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 925,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-925.json",
+        "sha256": "c1b4e1719ffd18843b836d6b3f527fd1adc6a4949aac3984fd2a12ef53270ea8"
+      },
+      "phase": 0,
+      "original_reader_sha256": "a891a77b217075485d921e5b43d5134642f1554c38a45835054ec8a6f4059561",
+      "candidate_reader_sha256": "ea7c15b6bf13ed713bf4d73951eb9d333d12fd436376508d862d1126e7de79ed",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 927,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-927.json",
+        "sha256": "257ebd91428c9adc68987bd251f87c515eebba0bcf1204305384ae66269eb5c7"
+      },
+      "phase": 1,
+      "original_reader_sha256": "dc235639bf0629e70c90d91aa2d29f99254ed3bc92271b4d2a2ccdce65e0c8ff",
+      "candidate_reader_sha256": "289221c9a00a04c3a3fae19d001b876d96168ffb86fd559c9a7a2b7c81091a61",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 929,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-929.json",
+        "sha256": "eac16e2100f05079adeb7052b685834ec1668881cf967a927e1e83e1cdf3a012"
+      },
+      "phase": 2,
+      "original_reader_sha256": "4bfe1ca7b983f27c4d584063cdf288253aedc8b5b260268f55d6f44b58e82380",
+      "candidate_reader_sha256": "df14b4978989d919246416255fefe9a78b870dac92814b6b7552c3a29b5b02d0",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 935,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-935.json",
+        "sha256": "79ab0cb198130086ef250f31694920bf014820533da53f93f3698bf758080e52"
+      },
+      "phase": 0,
+      "original_reader_sha256": "5433400f84004f2a34528b1db8e8502f25e6277a2bb2089e64dac72f8e791ea1",
+      "candidate_reader_sha256": "1e0e7c29c3394e79cba7ec288a3e281819edd3539a64e9d6df3a46b9fc2d2cf2",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 937,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-937.json",
+        "sha256": "4ddd02f123e3d9784a54ebe3241f93d22c8ce887b47b3b584fc46c8f8a8a9a76"
+      },
+      "phase": 1,
+      "original_reader_sha256": "66ae4c26e4f76ccf132a4640b5fa49f9b26fc18a4958888ad356e326e1d2f434",
+      "candidate_reader_sha256": "5dc10bf16da606594e71b7d2db92719450332d8b7a4b6ad9895ba34ccf8b3d06",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 939,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-939.json",
+        "sha256": "d24d50b2ba8b5e6f0dfbcb683d9844c0eea6f27ef1f140db57b6cee20aebb89b"
+      },
+      "phase": 2,
+      "original_reader_sha256": "ecd813ca303c31085731c41ad51c282c5da53bc253543838817b7e78bb825525",
+      "candidate_reader_sha256": "53d1b5b3da157de00397b917e844100c3c108af3eb3ff16211515e046904249a",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 945,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-945.json",
+        "sha256": "06965429d1039d21169414e03b60cf4dc0bd68d2fa9e53bd28160b1091f90e4c"
+      },
+      "phase": 0,
+      "original_reader_sha256": "3bf8c6cd86ca7d6089235350e444db2d37e509873459c57731a81ab72d33fa77",
+      "candidate_reader_sha256": "b09bf4585c68c77bcfc6484f1544300156432b3e441279b78ed9249aab3c64a1",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 947,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-947.json",
+        "sha256": "fda1b32c7185c0fa98303ca6054f497015c7762643ffbf9ee5f4d7a6f011dce5"
+      },
+      "phase": 1,
+      "original_reader_sha256": "ebc42c4e4346cfe053f2a10c05cce52fecf10aa460c8519be5e6091df1592e56",
+      "candidate_reader_sha256": "5116b5debc7a13e8e4e00ee876e3cdaae2c5951a4f730f999bd896b9a4859c4a",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 949,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-949.json",
+        "sha256": "6cec934a8790104b2e0519836851da4034c302bbbe9efc351a544b0174fd82b5"
+      },
+      "phase": 2,
+      "original_reader_sha256": "08e1d1c4edfbec6d682ffcf0d955e33576cdb21c4ba985f04fb4e46d9710668b",
+      "candidate_reader_sha256": "7a8761fecb752b15f4cb26053cc1045971c9854274ad23e5794388c37a27cb17",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 955,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-955.json",
+        "sha256": "64d7392574e816f93f08bb5cdb9dc9fe4d4342e5f61f56156fe640537e70d039"
+      },
+      "phase": 0,
+      "original_reader_sha256": "db2fa74ec1da29e8ff03a96bc9009bb4225aa7a77ae3f4525660124e42b23011",
+      "candidate_reader_sha256": "a720fa37fa3fa011fbde011fe49cfc6be510cbbc3fea62dd709c3bbc37961689",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 957,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-957.json",
+        "sha256": "53846e83285a64b946eed87d88d58e165bab14129387a961e399c15f0941238c"
+      },
+      "phase": 1,
+      "original_reader_sha256": "e0531a5d346b44d41ef24bea2e54f2264fe4975413447770c5407980f4873508",
+      "candidate_reader_sha256": "278513b64745db1a36063c112e17b7fc131ac95a752893c6bded7954ecc84cd1",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 959,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-959.json",
+        "sha256": "e00bf4b47ca8da7346a3daafe567996ea0028a58f6a0441fb152ce7bbc7e6de0"
+      },
+      "phase": 2,
+      "original_reader_sha256": "59d4c56e6e27d061ff486b92a1f5e83b0d56c36b165b17798da5c6b7ac4faf16",
+      "candidate_reader_sha256": "ab336dbb746b5bb6b8696e8b90b6ac0876dcb43b17df18614d3c5950681c3d15",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 965,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-965.json",
+        "sha256": "66485d4c822d42cf1cbac42664a7741f8a93ea68a8f957c492956591c2130ecc"
+      },
+      "phase": 0,
+      "original_reader_sha256": "187fa041cab53977feabd27bd0f3da5d94770c8693074c55d6f9e2716784b5af",
+      "candidate_reader_sha256": "fb972acc244fed85fbf4f2dc2db35d2ff83d0db64899ea38df96787245c49e87",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 967,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-967.json",
+        "sha256": "a461935d38006ca1afa20c0f977f75087d631230524830b29907b18f1ccd7c0f"
+      },
+      "phase": 1,
+      "original_reader_sha256": "81d2228026f335cd1b77400a5b65caa212d7efe58ad4e91fb5d5d9f95c1dac19",
+      "candidate_reader_sha256": "1272d5a642aa6e41ce2d61e024bee023d1226ce702327266f759a6d92ea00f70",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 969,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-969.json",
+        "sha256": "fc2551bb1da2bf7d3a2a48a8a7f77e03e8ab2202c9547c177256222ed9266881"
+      },
+      "phase": 2,
+      "original_reader_sha256": "6802f3c1379a3a4ae1cac105471de764568c2d556ceaa0e207d7f938195dcf6e",
+      "candidate_reader_sha256": "38fb38a0149c85a1d1e6cc82e51b2cd230328e5e88946ac87737e4dee0c572b4",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 975,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-975.json",
+        "sha256": "0d3eea23e51efec07e5befacd7955958ac5d13d702cdb19dcdc8a88d24444d0d"
+      },
+      "phase": 0,
+      "original_reader_sha256": "efb9db0581b5874c6e94435b272c1d807e609be040f8e0ccdb469f0310c0b22a",
+      "candidate_reader_sha256": "3492d7d9efb15ad048d298106e21e90d161d45abe261b41dc16e689c8df62885",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 977,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-977.json",
+        "sha256": "c2f93320f28918a0aaf594d94248465ec191dafc60efcaefc2d616096762976e"
+      },
+      "phase": 1,
+      "original_reader_sha256": "5d76394b2c598b9179f9b300ea44717381d3a77f6e003c397534630a7e041749",
+      "candidate_reader_sha256": "f4f4c2d245a5144ad6ca318d878698348a53f1a9d90ed65d741b7952bbff52a9",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 979,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-979.json",
+        "sha256": "050549be1270c04b0b0a7948d7025ea864f77d2d76c9cb28783967a28577e82a"
+      },
+      "phase": 2,
+      "original_reader_sha256": "309e9019d1a73040e0d7312e11891440093f0026e28aaa8a216feb9d92c65b7f",
+      "candidate_reader_sha256": "e3eb4a6a13665ce4ecb2a4c7488b8d8e41cd5d414199d8458743604dd90eaa08",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 985,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-985.json",
+        "sha256": "039554d8f8412222a999d2e69425c9bee1884147669d44934ea65efcf27fc88d"
+      },
+      "phase": 0,
+      "original_reader_sha256": "7ff670b0891f59143f92e004bf6548ee18756860f25f4c122419706757291d81",
+      "candidate_reader_sha256": "f6ed90aa4576154b3d04f93f54d2a6dbca27370ea65b9ac5b162ae05a90b44df",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 987,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-987.json",
+        "sha256": "1b6a86ccaece614b737d045253d50ba8fce9e844f6102133550b7a5085a06c98"
+      },
+      "phase": 1,
+      "original_reader_sha256": "425717c9a39b63471d323158a9e84ebf6ef611780b06b73916fca24644d2a829",
+      "candidate_reader_sha256": "9e975e5256332f16004ee90a3804bac73daebe4bfe27ceefe573fd32d1d5a090",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    },
+    {
+      "binary": 989,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-989.json",
+        "sha256": "e89c5e44de6ce58707a31aa90d68ed4033ebf08544d94b7551fe84c1d60d6e56"
+      },
+      "phase": 2,
+      "original_reader_sha256": "6e82b8b92deee5ec3746b6da71497ec5a79843c0a5b38b7e614457f23194af54",
+      "candidate_reader_sha256": "81ec20600c745cca3c45ea8ee53aa573141c83f10c3f7c4b404f87cad4bd9e3a",
+      "both_mask_CBs_private_and_consumer_read_only": true
+    }
+  ],
+  "independent_ring_simulations": 72,
+  "steps_per_simulation": 300,
+  "forward_classification_reused_without_numerical_change": true,
+  "no_device_or_numerical_acceptance": true
+}

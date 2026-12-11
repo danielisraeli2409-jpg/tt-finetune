@@ -1,0 +1,29 @@
+{
+  "raw_module_sha256": "92892d11624ece46ef004ef51d982a46f2fa89e49e4051d1dea09d6846033a68",
+  "modified_image_sha256": {
+    "first": "d70d3ac9d88170b489e4ac011aab1b2b762a3298cc852190f63360f1cf835619",
+    "recurrent": "69fbe8cb3fea65d91893b2c80a19537541801a4145d7776b2feb065e4e6397ce"
+  },
+  "sources": {
+    "producer": {
+      "path": "prepare_audited_caller_workspace_891.py",
+      "sha256": "8f1664e44c06dc45606dd8e7716010329f115d5d88d1034a5a553f254606e00d"
+    },
+    "certificate_producer": {
+      "path": "certify_packed_workspace_775.py",
+      "sha256": "bf9e02344a501bca077f4f75aaa2d25fd2e93e5324ffb1aaa1aa8e9b122aac41"
+    },
+    "certificate_template": {
+      "path": "modular-compiled-training-20261028-001/packed-update-workspace-source-inspection-774/ORIGINAL_METADATA.json",
+      "sha256": "a3179a1654e73062d18029e3abae1eea8f889f44c06efae6262caa6bdd8a2a9d"
+    },
+    "rewriter": {
+      "path": "expose_module_workspace_777",
+      "sha256": "d44b55b49de27d66534a9297095c1736b784de1cbbd128c554faae0d34079563"
+    },
+    "raw_copier": {
+      "path": "modular_flatbuffer_raw_field_override_776.h",
+      "sha256": "5b102d26092747131259eb3df0241075e9d237ebbd5a0821e457b025c0804cc2"
+    }
+  }
+}

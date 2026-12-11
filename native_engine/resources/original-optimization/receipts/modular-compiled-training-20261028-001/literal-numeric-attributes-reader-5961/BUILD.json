@@ -1,0 +1,50 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/literal_numeric_attributes_5961.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/literal_numeric_attributes"
+  ],
+  "exit_code": 0,
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/literal_numeric_attributes",
+    "sha256": "ac2c9ac0f24c27b4f668bde30c5b83628656d73b63dfb94ad3bd3f75cdf392f9"
+  },
+  "no_device_or_compiler_runtime_loaded": true,
+  "numerical_programs_unchanged": true,
+  "parent_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/forward-ports-linker-5916/BUILD.json",
+    "sha256": "3a86990845954fafabb19785db706420631359a2cb9b9ab8ab1c5e4e7790f634"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_literal_numeric_attributes_5961.py",
+    "sha256": "82022b2e9b22288c9622dc2ea055b5d5ff51b97bc1e0ae67a005e4c1d5ed608a"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/literal_numeric_attributes_5961.cpp",
+    "sha256": "6d1dac10f8e4412b14088fe27c8652b1f52219d5243a3e3df28a77d3e81e671f"
+  },
+  "status": "HOST_BUILD_PASS"
+}

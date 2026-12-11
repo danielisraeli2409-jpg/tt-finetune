@@ -1,0 +1,1149 @@
+{
+  "actual_peak_or_final_accuracy_or_clean_performance": false,
+  "all_external_instructions_state_optimizer_RNG_and_owners_unchanged": true,
+  "all_non_target_module_operations_and_root_IO_preserved": true,
+  "changes": [
+    {
+      "candidate": {
+        "image": {
+          "binary_id": 4611686018427387943,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.ttnn",
+          "sha256": "c74021a8e556c98e65d8b4f8321866dbfeed10ba6cadab30443500bf35d9c0cc"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.metadata.json",
+          "sha256": "297b72a174013b6760b574b6f095e5d573281e9f2f90f19debfaf9f6a574f70d"
+        }
+      },
+      "geometry": {
+        "batch": 1,
+        "dimension": 128,
+        "heads": 16,
+        "kv_heads": 2,
+        "tokens": 4096
+      },
+      "original": {
+        "image": {
+          "binary_id": 4611686018427387943,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-whole-dq-candidate-3311/literal-post-concat-tail-507.ttnn",
+          "sha256": "8916e669162bc726c6f8563d496751be25175899832d9b8779998977a92e6821"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-whole-dq-candidate-3311/literal-post-concat-tail-507.json",
+          "sha256": "c9d284dc16b5eec7797987f24869a67cfa535fdedf0a9ec92c338d490c8418c1"
+        }
+      },
+      "replacements": [
+        {
+          "all_non_target_ops_signed_exact": true,
+          "component": {
+            "CB_bytes_per_core": 57344,
+            "actual_program": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/PROGRAM_0.json",
+              "sha256": "9c098eb5da5dc284eee5f1a935100d7507c09d45b5868e1c7f3b6ce295d47829"
+            },
+            "component": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/RESULT.json",
+              "sha256": "4c7db13544dd628f77cb44980343b15542e4eb3f05258c1d0c07171ae23770c6"
+            },
+            "descriptor": {
+              "cbs": [
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 0,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 1,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 2,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 3,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 4,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 32768
+                }
+              ],
+              "kernels": [
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "ReaderKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\"\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc0(0);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n constexpr uint32_t st=4096u/32,dt=128u/32;\n const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer packed(0),scaler(1),stage(4);\n dataflow_kernel_lib::calculate_and_prepare_reduce_scaler<1,ckernel::PoolType::SUM,ckernel::ReduceDim::REDUCE_COL>();\n for(uint32_t job=node;job<1024u;job+=110u){\n  const uint32_t d=job%dt,row=(job/dt)%st,kv=job/(dt*st),batch=kv/2u,head=(kv%2u)*8u;\n  stage.reserve_back(8u);\n  const uint32_t stage_base=stage.get_write_ptr();\n  for(uint32_t member=0;member<8u;++member){\n   const uint32_t page=((batch*16u+head+member)*st+row)*dt+d;\n   noc0.async_read(input,CoreLocalMem<uint32_t>(stage_base+member*4096u),4096,{.page_id=page},{});\n  }\n  noc0.async_read_barrier();stage.push_back(8u);stage.wait_front(8u);\n  for(uint32_t logical_row=0;logical_row<32;++logical_row)for(uint32_t group_tile=0;group_tile<1u;++group_tile){\n   packed.reserve_back(1);noc0.async_write_zeros(packed,4096);noc0.write_zeros_l1_barrier();\n   const uint32_t destination=packed.get_write_ptr();\n   for(uint32_t member=group_tile*32;member<8u&&member<(group_tile+1)*32;++member)for(uint32_t right=0;right<2;++right){\n    noc_async_write(stage_base+member*4096u+face_offset(logical_row,right),get_noc_addr(destination+face_offset(member%32,right)),64);\n   }\n   noc_async_write_barrier();packed.push_back(1);\n  }\n  // All NoC reads of private staged tiles completed before the final push.\n  stage.pop_front(8u);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": []
+                  },
+                  "config": {
+                    "bfp8_pack_precise": false,
+                    "dst_full_sync_en": false,
+                    "fp32_dest_acc_en": true,
+                    "math_approx_mode": true,
+                    "math_fidelity": "HiFi4",
+                    "unpack_to_dest_modes": [
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default"
+                    ]
+                  },
+                  "config_type": "ComputeKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#define FP32_DEST_ACC_EN 1\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\"\n#include \"api/compute/common.h\"\n#include \"api/compute/compute_kernel_hw_startup.h\"\n#include \"api/dataflow/circular_buffer.h\"\ntemplate <uint32_t packed_rows_id, uint32_t scaler_id, uint32_t reduced_rows_id>\nFORCE_INLINE void exact_gqa_h_reduce(uint32_t tiles) {\n    for (uint32_t tile = 0; tile < tiles; ++tile) {\n        compute_kernel_lib::reduce<\n            PoolType::SUM, ReduceDim::REDUCE_COL,\n            packed_rows_id, scaler_id, reduced_rows_id,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile,\n            compute_kernel_lib::ReduceDataFormatReconfigMode::INPUT,\n            ReduceFp32Mode::Fast>(\n                compute_kernel_lib::ReduceInputBlockShape::single(),\n                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\n                compute_kernel_lib::NoAccumulation{});\n    }\n}\nvoid kernel_main(){\n const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n compute_kernel_hw_startup(0,1,2);\n for(uint32_t job=node;job<1024u;job+=110u)exact_gqa_h_reduce<0,1,2>(32);\n CircularBuffer scaler(1);scaler.pop_front(1);\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "WriterKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc1(1);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer reduced(2),assembled(3);\n for(uint32_t job=node;job<1024u;job+=110u){\n  assembled.reserve_back(1);const uint32_t destination=assembled.get_write_ptr();\n  for(uint32_t row=0;row<32;++row){\n   reduced.wait_front(1);const uint32_t source=reduced.get_read_ptr();\n   for(uint32_t right=0;right<2;++right)noc_async_write(source+face_offset(0,right),get_noc_addr(destination+face_offset(row,right)),64);\n   noc_async_write_barrier();reduced.pop_front(1);\n  }\n  assembled.push_back(1);assembled.wait_front(1);\n  noc1.async_write(CoreLocalMem<uint32_t>(assembled.get_read_ptr()),output,4096,{},{.page_id=job});\n  noc1.async_write_barrier();assembled.pop_front(1);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                }
+              ],
+              "semaphores": []
+            },
+            "execution": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/EXECUTION.json",
+              "sha256": "7fb01cc57c9f897c8e2e2c5fa5c46b6f8c4aa083cf7893109a130b5642db9c00"
+            },
+            "geometry": {
+              "batch": 1,
+              "dimension": 128,
+              "heads": 16,
+              "kv_heads": 2,
+              "tokens": 4096
+            },
+            "image": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/H16-KV2.ttnn",
+              "sha256": "16ca997405089be903793f5c4d877e0bb6409ac234837a828c48fd8f31885700"
+            },
+            "metadata": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/H16-KV2.json",
+              "sha256": "9871550529166481bb4d3be8a1105bc62e62eff025a3efcde49cd83ccc5e5a55"
+            },
+            "source_contract": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/CONTRACT.json",
+              "sha256": "61b8832cac376a395c767e1de8e7a42835a9eb11fea28b45bdf1dfd26165639d"
+            }
+          },
+          "log": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-0.log",
+            "sha256": "34cc4a601ecca0fa1cab98851425620d2312162fe291d7992b168600a3c8eb21"
+          },
+          "original": {
+            "debug_info": "%40 = \"ttnn.sum\"(%39) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, dim_arg = [2 : i32], keep_dim = false}> : (tensor<1x2x8x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3, d4) -> (d0 * 65536 + d1 * 32768 + d2 * 4096 + d3, d4), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x2x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"reduce.53\")",
+            "loc_info": "loc(\"reduce.53\")",
+            "type": {
+              "compute_config": {
+                "dst_full_sync_en": null,
+                "fp32_dest_acc_en": true,
+                "math_approx_mode": null,
+                "math_fidelity": "HiFi4",
+                "packer_l1_acc": null
+              },
+              "dim_arg": [
+                2
+              ],
+              "in": {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 74
+              },
+              "keep_dim": false,
+              "out": {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 75
+              },
+              "type": "Sum"
+            },
+            "type_type": "ReductionOp"
+          },
+          "proof": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-0.json",
+            "sha256": "4f70346780ce848fdc3dbf8c60ef106286bedc88e0ec622a1a44ab6655bb900c"
+          },
+          "receipt": {
+            "all_original_bytes_preserved": true,
+            "checkpoint_outputs": 0,
+            "new_operations": 20,
+            "original_bytes": 42568,
+            "original_payload_offset": 6848,
+            "removed_operations": 1,
+            "status": "FP32_GROUP_REDUCE_LINK_HOST_PASS_DEVICE_PENDING"
+          },
+          "selected_device_reference_added": true
+        },
+        {
+          "all_non_target_ops_signed_exact": true,
+          "component": {
+            "CB_bytes_per_core": 57344,
+            "actual_program": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/PROGRAM_0.json",
+              "sha256": "9c098eb5da5dc284eee5f1a935100d7507c09d45b5868e1c7f3b6ce295d47829"
+            },
+            "component": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/RESULT.json",
+              "sha256": "4c7db13544dd628f77cb44980343b15542e4eb3f05258c1d0c07171ae23770c6"
+            },
+            "descriptor": {
+              "cbs": [
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 0,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 1,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 2,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 3,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 4,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 32768
+                }
+              ],
+              "kernels": [
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "ReaderKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\"\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc0(0);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n constexpr uint32_t st=4096u/32,dt=128u/32;\n const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer packed(0),scaler(1),stage(4);\n dataflow_kernel_lib::calculate_and_prepare_reduce_scaler<1,ckernel::PoolType::SUM,ckernel::ReduceDim::REDUCE_COL>();\n for(uint32_t job=node;job<1024u;job+=110u){\n  const uint32_t d=job%dt,row=(job/dt)%st,kv=job/(dt*st),batch=kv/2u,head=(kv%2u)*8u;\n  stage.reserve_back(8u);\n  const uint32_t stage_base=stage.get_write_ptr();\n  for(uint32_t member=0;member<8u;++member){\n   const uint32_t page=((batch*16u+head+member)*st+row)*dt+d;\n   noc0.async_read(input,CoreLocalMem<uint32_t>(stage_base+member*4096u),4096,{.page_id=page},{});\n  }\n  noc0.async_read_barrier();stage.push_back(8u);stage.wait_front(8u);\n  for(uint32_t logical_row=0;logical_row<32;++logical_row)for(uint32_t group_tile=0;group_tile<1u;++group_tile){\n   packed.reserve_back(1);noc0.async_write_zeros(packed,4096);noc0.write_zeros_l1_barrier();\n   const uint32_t destination=packed.get_write_ptr();\n   for(uint32_t member=group_tile*32;member<8u&&member<(group_tile+1)*32;++member)for(uint32_t right=0;right<2;++right){\n    noc_async_write(stage_base+member*4096u+face_offset(logical_row,right),get_noc_addr(destination+face_offset(member%32,right)),64);\n   }\n   noc_async_write_barrier();packed.push_back(1);\n  }\n  // All NoC reads of private staged tiles completed before the final push.\n  stage.pop_front(8u);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": []
+                  },
+                  "config": {
+                    "bfp8_pack_precise": false,
+                    "dst_full_sync_en": false,
+                    "fp32_dest_acc_en": true,
+                    "math_approx_mode": true,
+                    "math_fidelity": "HiFi4",
+                    "unpack_to_dest_modes": [
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default"
+                    ]
+                  },
+                  "config_type": "ComputeKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#define FP32_DEST_ACC_EN 1\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\"\n#include \"api/compute/common.h\"\n#include \"api/compute/compute_kernel_hw_startup.h\"\n#include \"api/dataflow/circular_buffer.h\"\ntemplate <uint32_t packed_rows_id, uint32_t scaler_id, uint32_t reduced_rows_id>\nFORCE_INLINE void exact_gqa_h_reduce(uint32_t tiles) {\n    for (uint32_t tile = 0; tile < tiles; ++tile) {\n        compute_kernel_lib::reduce<\n            PoolType::SUM, ReduceDim::REDUCE_COL,\n            packed_rows_id, scaler_id, reduced_rows_id,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile,\n            compute_kernel_lib::ReduceDataFormatReconfigMode::INPUT,\n            ReduceFp32Mode::Fast>(\n                compute_kernel_lib::ReduceInputBlockShape::single(),\n                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\n                compute_kernel_lib::NoAccumulation{});\n    }\n}\nvoid kernel_main(){\n const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n compute_kernel_hw_startup(0,1,2);\n for(uint32_t job=node;job<1024u;job+=110u)exact_gqa_h_reduce<0,1,2>(32);\n CircularBuffer scaler(1);scaler.pop_front(1);\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "WriterKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc1(1);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer reduced(2),assembled(3);\n for(uint32_t job=node;job<1024u;job+=110u){\n  assembled.reserve_back(1);const uint32_t destination=assembled.get_write_ptr();\n  for(uint32_t row=0;row<32;++row){\n   reduced.wait_front(1);const uint32_t source=reduced.get_read_ptr();\n   for(uint32_t right=0;right<2;++right)noc_async_write(source+face_offset(0,right),get_noc_addr(destination+face_offset(row,right)),64);\n   noc_async_write_barrier();reduced.pop_front(1);\n  }\n  assembled.push_back(1);assembled.wait_front(1);\n  noc1.async_write(CoreLocalMem<uint32_t>(assembled.get_read_ptr()),output,4096,{},{.page_id=job});\n  noc1.async_write_barrier();assembled.pop_front(1);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                }
+              ],
+              "semaphores": []
+            },
+            "execution": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/EXECUTION.json",
+              "sha256": "7fb01cc57c9f897c8e2e2c5fa5c46b6f8c4aa083cf7893109a130b5642db9c00"
+            },
+            "geometry": {
+              "batch": 1,
+              "dimension": 128,
+              "heads": 16,
+              "kv_heads": 2,
+              "tokens": 4096
+            },
+            "image": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/H16-KV2.ttnn",
+              "sha256": "16ca997405089be903793f5c4d877e0bb6409ac234837a828c48fd8f31885700"
+            },
+            "metadata": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/H16-KV2.json",
+              "sha256": "9871550529166481bb4d3be8a1105bc62e62eff025a3efcde49cd83ccc5e5a55"
+            },
+            "source_contract": {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/CONTRACT.json",
+              "sha256": "61b8832cac376a395c767e1de8e7a42835a9eb11fea28b45bdf1dfd26165639d"
+            }
+          },
+          "log": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.log",
+            "sha256": "a69abbd1a6f203e3de709259993290052dc24981f2e65f2b9c6287e331d939fd"
+          },
+          "original": {
+            "debug_info": "%36 = \"ttnn.sum\"(%35) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, dim_arg = [2 : i32], keep_dim = false}> : (tensor<1x2x8x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3, d4) -> (d0 * 65536 + d1 * 32768 + d2 * 4096 + d3, d4), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x2x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"reduce.43\")",
+            "loc_info": "loc(\"reduce.43\")",
+            "type": {
+              "compute_config": {
+                "dst_full_sync_en": null,
+                "fp32_dest_acc_en": true,
+                "math_approx_mode": null,
+                "math_fidelity": "HiFi4",
+                "packer_l1_acc": null
+              },
+              "dim_arg": [
+                2
+              ],
+              "in": {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 70
+              },
+              "keep_dim": false,
+              "out": {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 71
+              },
+              "type": "Sum"
+            },
+            "type_type": "ReductionOp"
+          },
+          "proof": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.json",
+            "sha256": "a9b78b9c01473065bc5b1c3a6eb9ed83edcf7cf4999a8744ccef15f23d12c42d"
+          },
+          "receipt": {
+            "all_original_bytes_preserved": true,
+            "checkpoint_outputs": 0,
+            "new_operations": 21,
+            "original_bytes": 49416,
+            "original_payload_offset": 6720,
+            "removed_operations": 1,
+            "status": "FP32_GROUP_REDUCE_LINK_HOST_PASS_DEVICE_PENDING"
+          },
+          "selected_device_reference_added": false
+        }
+      ]
+    }
+  ],
+  "device_contract_source": {
+    "image": {
+      "binary_id": 99,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/module-99.ttnn",
+      "sha256": "801906981aa33cbfba3e40f07f6641e453495ce16a7128879bf65e8b0092f9a0"
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/module-99.json",
+      "sha256": "be2e5503fed4357fd9f809982d54cd1acd7437221da812861a015560b71890d4"
+    }
+  },
+  "export": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/RESULT.json",
+    "sha256": "f91324d3a97a990cb065cbbfecd9938756b2f3294c1bde7d679c4ff9159888e6"
+  },
+  "no_model_name_production_dispatch": true,
+  "original_FP32_group_FPU_reduce_and_BF16_cast_boundaries_preserved": true,
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-raw-token-DQ-packet-plan-4526/RESULT.json",
+    "sha256": "a9387bf0343d3db19a62d32584b3d6a7febb79a5278ca730d41d2ef9cbd54e35"
+  },
+  "simulations": [
+    {
+      "all_future_inputs_phi_sources_and_cache_pins_available": true,
+      "final_cells": 1599,
+      "maximum_defined_cells": 2701,
+      "retired_handles": 79790,
+      "steps": 4
+    },
+    {
+      "all_future_inputs_phi_sources_and_cache_pins_available": true,
+      "final_cells": 1599,
+      "maximum_defined_cells": 2701,
+      "retired_handles": 158274,
+      "steps": 8
+    }
+  ],
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/check_resident_FP32_group_reduce_4557.py": "18d7d1ccd98daecaae5fd200c4d4176b23c70d9d55fd2da912693d04b1a4f587",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/link_FP32_group_component_4565.cpp": "1d102d642fd085189d25e0c88b4ade5c31282cfbee275f9a2becaa37fd8f5da5",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-linker-4565/BUILD.json": "def10f4fcae440b908256cd75fec79e91460829f424d231b9eb92846a278b8e8",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-linker-4565/link_FP32_group_component": "a2d8d2080e3c0a2622bbd10ee156747c9f835c14abac80360961a2d568aa3314",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/RESULT.json": "f91324d3a97a990cb065cbbfecd9938756b2f3294c1bde7d679c4ff9159888e6",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_copy_003.h": "5fd099ba148a96673415dc7c348ab54bcc7399b7f107802c2392ec722df90737",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_FP32_group_training_4566.py": "5ab46442ba140fb239c9425d2c21cdd87c51b25ad987ca7c78e50d5e46a413bf",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/resident_FP32_group_control_4558.py": "cdc65ceea380e3b0374e27ef08528a3a35a468383372a6ef96f4d96dab5e824b",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/resident_FP32_group_reduce_4557.py": "8ec3cffc6c06373cb7040a558401d8c84a0e1109a4c6ec6d1c251088a79f4162"
+  },
+  "status": "EXACT_COMPONENT_FP32_GROUP_REDUCTION_LINKED;FULL_MODEL_PENDING"
+}

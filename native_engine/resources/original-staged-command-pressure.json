@@ -1,0 +1,170 @@
+[
+  {
+    "runtime_sha256": "6961dcf25750307bc74b2d3b2b7acab5ff77454e4bedb1791b045b2746476391",
+    "source_manifest_sha256": "96cc905aed4b9b2382d17279d1e26e84c8b102b21d39b2f027143358f51ad84c",
+    "preparation_scope": {
+      "isolated": true,
+      "steps": 24,
+      "initial_step": 0,
+      "save_strategy": "none",
+      "eval_strategy": "none",
+      "compile_options": {
+        "requested": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_trace": false,
+          "enable_const_eval_on_cpu": false
+        },
+        "used": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_const_eval_on_cpu": false
+        }
+      }
+    },
+    "numerical_input_identity": "1955a97df8b3a0b622942a8f312d5f0e1fd8bd77ddc029022e2642295ff80d7e",
+    "pre_model_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/19c85d8421c1444db065aa13a994c251/lowered/original-allocator-preflight/RESULT.json",
+      "sha256": "6eb7faaf232f75fcea676cced40136ed7470b418c4367ed042537ea8bd8430ba"
+    },
+    "terminal_command_failure": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/19c85d8421c1444db065aa13a994c251/verification-workspace-interval-1-retirement/execution/native_program_metrics.json",
+      "sha256": "775f645d1eb38b791edd9ae4849fe682412efa4ee573b56a602f3f8affe78b38"
+    },
+    "empty_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/19c85d8421c1444db065aa13a994c251/verification-workspace-interval-1-retirement/execution/NATIVE_STEP_WORDS.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized_output_sha256": "5a097de5de23872a06c889456a6bff0b7ff36aa78c95e012f9d926e7e8ffb1da"
+  },
+  {
+    "runtime_sha256": "e0d29ff71b6c61e1188ec4f99663f4631a15f957906e5aeaebe446b1d2424251",
+    "source_manifest_sha256": "edb9d64c65644f2cd4978341ed9706049b56041b3e4076b64fb70ec73f7b82cc",
+    "preparation_scope": {
+      "isolated": true,
+      "steps": 24,
+      "initial_step": 0,
+      "save_strategy": "none",
+      "eval_strategy": "none",
+      "compile_options": {
+        "requested": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_trace": false,
+          "enable_const_eval_on_cpu": false
+        },
+        "used": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_const_eval_on_cpu": false
+        }
+      }
+    },
+    "numerical_input_identity": "b45175ae4eb21933f376ef591aff0a79097381d833774e7ae0f3e55d00e3d6d2",
+    "optimized_output_sha256": "69150e644a5e0c7200e535440cd5d6f862d132eab1759e1e21d36a70d9ce4203",
+    "pre_model_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/1cc988f871c340deb8ae0a8060fbd438/lowered/original-allocator-preflight/RESULT.json",
+      "sha256": "4eb136880fdf566c09406bac5791d3444970c2c71eeed445f75b2dc4eec61ee2"
+    },
+    "terminal_command_failure": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/1cc988f871c340deb8ae0a8060fbd438/verification-workspace-interval-2-retirement/execution/native_program_metrics.json",
+      "sha256": "c54314da369a036c9a7d9632326a43ab0e5945d7c6045f0c348941ca16d40e72"
+    },
+    "empty_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/1cc988f871c340deb8ae0a8060fbd438/verification-workspace-interval-2-retirement/execution/NATIVE_STEP_WORDS.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "runtime_sha256": "57df72950c110828a90975b1a55cccdb89dfda2656cc8f74ee72c9fa2d9b94cb",
+    "source_manifest_sha256": "d5e0c98af243d799212e8027f05bda847fe93a43f4405f71acda2b8013e98d2c",
+    "preparation_scope": {
+      "isolated": true,
+      "steps": 24,
+      "initial_step": 0,
+      "save_strategy": "none",
+      "eval_strategy": "none",
+      "compile_options": {
+        "requested": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_trace": false,
+          "enable_const_eval_on_cpu": false
+        },
+        "used": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_const_eval_on_cpu": false
+        }
+      }
+    },
+    "numerical_input_identity": "3a5d932e154cfa9f1a13d5ebb79de671a4a5f21c3867c59a8b5a7d52b2ed9b25",
+    "pre_model_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/86e071121c134706adf88c5bb8dc10eb/lowered/original-allocator-preflight/RESULT.json",
+      "sha256": "fa6eac01aad5d2705188b81cd17861000e7c88a1d4a94497f5458bb7c9cea9a2"
+    },
+    "terminal_command_failure": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/86e071121c134706adf88c5bb8dc10eb/verification/execution/native_program_metrics.json",
+      "sha256": "c9552e946b29e3cc7b047b418067118cdaaa6bccb375b8d87700ae6b00406c4f"
+    },
+    "empty_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/86e071121c134706adf88c5bb8dc10eb/verification/execution/NATIVE_STEP_WORDS.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optimized_output_sha256": "15339b7c0f70e060d5596422c063495eba82bda10e8ddb21e92046cb37a93efd",
+    "source_request": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/86e071121c134706adf88c5bb8dc10eb/capture/request.json",
+      "sha256": "86f3e58a178c7a0dd29b5f747a2918ee7d509e008300fbf4b02af0b2e4fbc9c4"
+    }
+  },
+  {
+    "runtime_sha256": "8370925c8dc9c05b46b2fcc72536e4f4a7a662436b7963c1174465ae6b5605c4",
+    "source_manifest_sha256": "c956ea60690ef62a5588db3fcc1a73df771f95aaa30629d7c4c8df85e91c71b6",
+    "preparation_scope": {
+      "isolated": true,
+      "steps": 24,
+      "initial_step": 0,
+      "save_strategy": "none",
+      "eval_strategy": "none",
+      "compile_options": {
+        "requested": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_trace": false,
+          "enable_const_eval_on_cpu": false
+        },
+        "used": {
+          "optimization_level": 1,
+          "math_fidelity": "hifi4",
+          "fp32_dest_acc_en": true,
+          "enable_const_eval_on_cpu": false
+        }
+      }
+    },
+    "numerical_input_identity": "b25ec074e5154fd83967e09a19c2b6c8010fe039e3171e12d70b24fcf8014710",
+    "optimized_output_sha256": "9a3e5acb3f227d119f214a50daed8b0af92998e2569c34b12967693be1a60015",
+    "pre_model_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/662194d1d3ff4891800ebea881979db5/lowered/original-allocator-preflight/RESULT.json",
+      "sha256": "6bceca077cc95a541a1869f10b4f00bc9419ba511383d0b2cbfe74562d2e0d47"
+    },
+    "terminal_command_failure": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/662194d1d3ff4891800ebea881979db5/verification/execution/native_program_metrics.json",
+      "sha256": "17ca9eaaee327f9c2088b29548fa692f5f10ca66388d52d867d9ca1539d0c6c3"
+    },
+    "empty_observation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/662194d1d3ff4891800ebea881979db5/verification/execution/NATIVE_STEP_WORDS.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_request": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/662194d1d3ff4891800ebea881979db5/capture/request.json",
+      "sha256": "d58da1a189d3b859d38dc0d2b0489e7372dba941c59c931ef38951962f004177"
+    }
+  }
+]

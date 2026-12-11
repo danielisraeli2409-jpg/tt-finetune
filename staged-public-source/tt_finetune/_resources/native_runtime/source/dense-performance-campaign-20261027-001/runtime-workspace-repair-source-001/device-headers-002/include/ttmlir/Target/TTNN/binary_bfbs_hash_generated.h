@@ -1,0 +1,7 @@
+// Auto-generated do not edit directly
+#ifndef TTMLIR_SHA256_INCLUDE_GEN_TT_TARGET_TTNN_BINARY_BFBS_SCHEMA_HASH
+#define TTMLIR_SHA256_INCLUDE_GEN_TT_TARGET_TTNN_BINARY_BFBS_SCHEMA_HASH
+namespace tt::target::ttnn {
+static constexpr char binary_bfbs_schema_hash[] = "33bb759b936c9f12ce8f5d413fa9a99659b79523937f7591d5fd2be11521f778";
+}
+#endif // TTMLIR_SHA256_INCLUDE_GEN_TT_TARGET_TTNN_BINARY_BFBS_SCHEMA_HASH

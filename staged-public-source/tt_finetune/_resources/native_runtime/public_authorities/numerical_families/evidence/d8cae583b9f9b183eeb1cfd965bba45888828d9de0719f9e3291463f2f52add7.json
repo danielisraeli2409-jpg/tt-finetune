@@ -1,0 +1,72 @@
+{
+  "status": "SOURCE_MATH_GQA_RETAINED_ORIGINAL_COMPONENT_PASS",
+  "cases": [
+    {
+      "label": "attention_B2",
+      "comparisons": {
+        "output": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "query_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "key_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "value_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "fallback": {}
+    }
+  ],
+  "physical_device": "/dev/tenstorrent/1",
+  "loaded_libraries": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-bfp-audit-gqa-source-14323/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-bfp-audit-gqa-source-14323/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-bfp-audit-gqa-source-14323/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "geometry": {
+    "B": 2,
+    "S": 128,
+    "H": 128,
+    "Hq": 2,
+    "Hkv": 1,
+    "D": 64
+  },
+  "retained_independent_OriginalTT": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-attention-component-14304/SIGNED_attention_B2.pt",
+    "sha256": "81b3e6d925d08ffa8fd991b985a9edfb9f49dd9d400c6b13c6aa906747ce763e"
+  },
+  "OriginalTT_reference_rerun": false,
+  "exact_scope": "actual full-width BF16 rotary plus original FP32 math-SDPA/GQA output+dQ/dK/dV; B2/S128/Hq2/Hkv1/D64",
+  "unused_SDK_FLOAT32_SDPA_not_the_reference": true,
+  "norm_NOT_rerun": true,
+  "model_Native5_or_optimizer_or_lifecycle_acceptance": false,
+  "measured_peak": "UNKNOWN"
+}

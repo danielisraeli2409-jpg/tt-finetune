@@ -1,0 +1,40 @@
+{
+  "schema": "ORIGINAL_SOURCE552_TYPED_WORD_WIDEN_SOURCE_COMPOSITION_V1",
+  "qualified_source552": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+    "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+  },
+  "source_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/SOURCE_552_001.json",
+    "sha256": "36d4e673fd90afd049fb20bab731a2cf914ded500002fe9cc2199570fb3b02a4"
+  },
+  "whole_original_python_reader_writer_bytes_exact": {
+    "kernels/tt_lang_bf16_widen.py": "1f7d8f7fb97f64dc774118329b5de1ee2a86a5eadf22c7ed81b4fdf19ddfc62f",
+    "kernels/cpp/bf16_widen_reader.cpp": "065868bfaddfcc5b1f80d61714ed0ba21bf570064c7de7f2d5af558267624030",
+    "kernels/cpp/bf16_widen_writer.cpp": "91ffa6b09e2cf149c40e5ca71054c5b20b8a3cf6196b867c082be1e4b815881e",
+    "kernels/tt_lang_adamw.py": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6",
+    "kernels/tt_lang_frozen_linear_lora.py": "e4f397891b9c4adaf31e7b98a58b838e3fc311fbd9a45b7a0ff167558342dafa"
+  },
+  "independent_authority_scope": "Source552 actual model forward+gradient/VJP widen CPP/CB/root-join proofs; strict5 directOriginal275 and source551exact24. No new independentcampaign/geometry/nativepeakacceptance.",
+  "actual_forward_review": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/FORWARD_WIDEN_MODEL_LAYOUT_REVIEW_001.json",
+    "sha256": "eecb97493310459b41a0a53a88c13d99e342c1853f8428f360e808a35ead4e98"
+  },
+  "actual_VJP_review": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/JOINED_GRADIENT_MODEL_LAYOUT_REVIEW_001.json",
+    "sha256": "1ae0742288d0f6cdf89b5742bd039a089b161012379417b208ff75662964e912"
+  },
+  "strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "98c37b118f9c8c1186f32902d1ad1236da75d89a9448654a1918eb9acf04ce1a"
+  },
+  "symbolic_parameterization": "positive tiled matrix rows/columns; existing exactsourcejobs=rows/32*columns/32,110workers,ceil(jobs/110),2048B BF16inputpage\u21924096B FP32outputpage,sourceword<<16",
+  "physical_scope": "Existing original rawreader/writer, CB/CQ/ownership/capacity guards and currentrealSourceNative fullstates remain mandatory; no peak/alias exemption",
+  "distinct_failed_SFPU_FP32_copy14529": "PRESERVED_UNWAIVED_NOT_THIS_TYPED_WIDEN_OPERATOR",
+  "metadata_consumer_only_sources": {
+    "source/tt_finetune/runtime/native_affine_widen_family.py": "4a3dd1ab16d8bb53663c2b526ef9daac9eba45cea4828d2e4af5a0e4543b28fd",
+    "source/tt_finetune/runtime/native_source555_children_family.py": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a"
+  },
+  "code_does_not_execute_TT_client_or_numerics": true,
+  "no_default_activation": true
+}

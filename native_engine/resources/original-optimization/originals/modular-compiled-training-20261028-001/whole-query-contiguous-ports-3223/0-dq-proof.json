@@ -1,0 +1,67 @@
+{
+  "contract": "CONTIGUOUS_FP32_INTERLEAVED_TILE_INPUT_RANK_COLLAPSE_V1",
+  "kernel_source_accessor_arguments_layout_dtype_and_all_arithmetic_unchanged": true,
+  "physical_tile_page_order": "leading product, sequence tile, feature tile; S and D aligned",
+  "ports": [
+    {
+      "global_id": 8,
+      "logical_port": 0,
+      "new_shape": [
+        1,
+        4,
+        128,
+        64
+      ],
+      "old_shape": [
+        512,
+        64
+      ],
+      "port": 7
+    },
+    {
+      "global_id": 7,
+      "logical_port": 1,
+      "new_shape": [
+        1,
+        4,
+        128,
+        64
+      ],
+      "old_shape": [
+        512,
+        64
+      ],
+      "port": 6
+    },
+    {
+      "global_id": 6,
+      "logical_port": 2,
+      "new_shape": [
+        1,
+        4,
+        128,
+        64
+      ],
+      "old_shape": [
+        512,
+        64
+      ],
+      "port": 5
+    },
+    {
+      "global_id": 5,
+      "logical_port": 3,
+      "new_shape": [
+        1,
+        4,
+        128,
+        64
+      ],
+      "old_shape": [
+        512,
+        64
+      ],
+      "port": 4
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "HOST_SERIALIZED;SILICON_NUMERICAL_AND_PERFORMANCE_PENDING",
+  "parent_binding": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-case01-native24-bound12123/RESULT.json",
+    "sha256": "92fcf89699894869af6333dfe0492c4c70974900b8436123ee186f5d17a1d72c"
+  },
+  "parent_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-case01-native24-bound12123/PROGRAM.json",
+    "sha256": "53263ae2de58fdf894e459b9fe13d1d72700932add6bc3ea697ad02006d463f5"
+  },
+  "original_module": {
+    "image": {
+      "binary_id": 515,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/final-qwen25-medium-sparse-filebacked-r128-b1-s4096-native5-card1-2869/binaries/binary-515-257.ttnn",
+      "sha256": "6481296f147efd60829db2a64bc72b1eac1d1ce3f61d20c47dd872938fe79ae4"
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/final-qwen25-medium-metadata-2876/module-6481296f147efd60829db2a64bc72b1eac1d1ce3f61d20c47dd872938fe79ae4.json",
+      "sha256": "7a8bd774d9345df7bdeb290c2a18faae01b7f82bd6b78ceae433ea92c0003631"
+    }
+  },
+  "replacement": {
+    "image": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-native12268/optimizer.ttnn",
+      "sha256": "5e0156f3f6d6f6389a157594ca11dfce94942484a639fef9871fbbb5036192e1",
+      "binary_id": 515
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-native12268/optimizer.json",
+      "sha256": "bf702bfbbc0b21344763e12823e6152d1ae3c9ac79026a738e776b7a304bfdc5"
+    }
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-native24-12276/PROGRAM.json",
+    "sha256": "cd13e59569074078675f2b658591d6e6f83cc908af9939dc179341c304d184cd"
+  },
+  "module_index": 257,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_bounded_optimizer_native12268.py",
+    "sha256": "7bd68c3acc68c1b816e0155a961c4a5f3149d4b680935e8cb8e933ef984bdc0a"
+  },
+  "HOST_plan": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-HOST12266/PLAN.json",
+    "sha256": "08f501c8776982defe7fd088f28ef7d24385b80473b1b9a915c63e25c0f638ed"
+  },
+  "range_programs": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-HOST12266/PROGRAMS.json",
+    "sha256": "04d4fbf64fb1b5ea0905a93466f3c30cce5691828207fad07859c8066d191d38"
+  },
+  "address_proof": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-HOST12266/ADDRESS_PROOF.json",
+    "sha256": "9e2d9b3252b272f57769052c4608b46c372ece7abc682df1e5a982cf050a9801"
+  },
+  "external_inputs_outputs_unchanged": true,
+  "all_other_program_fields_inverse_exact": true,
+  "phases_before": 4,
+  "phases_after": 16,
+  "private_workspace_before_bytes": 3831496704,
+  "private_workspace_after_bytes": 957874176,
+  "private_workspace_reduction_bytes": 2873622528,
+  "unchanged_original_owner_compute_and_CB_per_range": true,
+  "no_HOST_dispatch_inside_training": true,
+  "physical_peak_savings_NOT_yet_measured": true
+}

@@ -1,0 +1,155 @@
+{
+  "HOST_parameterization_control": {
+    "actual_existing_PEFT_source_meta_observer": true,
+    "geometry": {
+      "batch_size": 3,
+      "inputs": 96,
+      "outputs": 160,
+      "rank": 7,
+      "sequence": 65
+    },
+    "numerical_training_or_TT_execution": false,
+    "same_exact_operation_graph_relation": true
+  },
+  "actual_four_expression_recovery": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/source14490-projection-expression-map-v1/OFFLINE_PROJECTION_GRAPHS.json",
+    "sha256": "db06ccc6b4a0f02f05379e663ad083fd8937fc02f5621bfaa1a1e57c84420c37"
+  },
+  "all_four_graph_relations": {
+    "down": {
+      "all_forward_backward_nodes_edges_shapes_dtypes_and_order_verified": true,
+      "batch_size": 1,
+      "contract": "ORIGINAL_CONV1D_IN_OUT_FROZEN_BF16_F32_CALLER_SOURCE_FIRST_LORA_SCALE_ONE_V1",
+      "frozen_base_and_bias_dtype": "torch.bfloat16",
+      "input_adapter_output_and_adjoint_dtype": "torch.float32",
+      "inputs": 256,
+      "model_names_graph_hashes_or_geometry_allowlists_used": false,
+      "original_storage_layout": "in_out",
+      "outputs": 128,
+      "projection_reduction_rows": 128,
+      "rank": 8,
+      "sequence": 128,
+      "source_coefficient_runtime_root": "dropout_coefficient",
+      "source_lora_scale": 1.0
+    },
+    "o": {
+      "all_forward_backward_nodes_edges_shapes_dtypes_and_order_verified": true,
+      "batch_size": 1,
+      "contract": "ORIGINAL_CONV1D_IN_OUT_FROZEN_BF16_F32_CALLER_SOURCE_FIRST_LORA_SCALE_ONE_V1",
+      "frozen_base_and_bias_dtype": "torch.bfloat16",
+      "input_adapter_output_and_adjoint_dtype": "torch.float32",
+      "inputs": 128,
+      "model_names_graph_hashes_or_geometry_allowlists_used": false,
+      "original_storage_layout": "in_out",
+      "outputs": 128,
+      "projection_reduction_rows": 128,
+      "rank": 8,
+      "sequence": 128,
+      "source_coefficient_runtime_root": "dropout_coefficient",
+      "source_lora_scale": 1.0
+    },
+    "qkv": {
+      "all_forward_backward_nodes_edges_shapes_dtypes_and_order_verified": true,
+      "batch_size": 1,
+      "contract": "ORIGINAL_CONV1D_IN_OUT_FROZEN_BF16_F32_CALLER_SOURCE_FIRST_LORA_SCALE_ONE_V1",
+      "frozen_base_and_bias_dtype": "torch.bfloat16",
+      "input_adapter_output_and_adjoint_dtype": "torch.float32",
+      "inputs": 128,
+      "model_names_graph_hashes_or_geometry_allowlists_used": false,
+      "original_storage_layout": "in_out",
+      "outputs": 384,
+      "projection_reduction_rows": 128,
+      "rank": 8,
+      "sequence": 128,
+      "source_coefficient_runtime_root": "dropout_coefficient",
+      "source_lora_scale": 1.0
+    },
+    "up": {
+      "all_forward_backward_nodes_edges_shapes_dtypes_and_order_verified": true,
+      "batch_size": 1,
+      "contract": "ORIGINAL_CONV1D_IN_OUT_FROZEN_BF16_F32_CALLER_SOURCE_FIRST_LORA_SCALE_ONE_V1",
+      "frozen_base_and_bias_dtype": "torch.bfloat16",
+      "input_adapter_output_and_adjoint_dtype": "torch.float32",
+      "inputs": 128,
+      "model_names_graph_hashes_or_geometry_allowlists_used": false,
+      "original_storage_layout": "in_out",
+      "outputs": 256,
+      "projection_reduction_rows": 128,
+      "rank": 8,
+      "sequence": 128,
+      "source_coefficient_runtime_root": "dropout_coefficient",
+      "source_lora_scale": 1.0
+    }
+  },
+  "core_source_continuity": {
+    "ProjectionExpressionOwner.backward": {
+      "AST_exact": true,
+      "current_AST_sha256": "00c30012fe2b50d12593933aa338e01cfdc61698fd795e9026472d90252f0857"
+    },
+    "ProjectionExpressionOwner.forward": {
+      "AST_exact": true,
+      "current_AST_sha256": "b820765e27341afd72633b5bff6384218e1c761972d0bb7d068b3c15d09d7c15"
+    },
+    "ProjectionExpressionOwner.refresh": {
+      "AST_exact": true,
+      "current_AST_sha256": "df38b4aace48bdbd7569626259c7d9f1daf9358784d082941a9ab624b762f0d3"
+    },
+    "_compiled_tt_linear_weight_adjoint": {
+      "AST_exact": true,
+      "current_AST_sha256": "b91e32585e89ce479aa073818bc41074aa907251178ddfd648dd18c93a346939"
+    },
+    "_source_first_weight_gradient": {
+      "AST_exact": true,
+      "current_AST_sha256": "aa0d81cb9cc01f6fc8c68aa304dce190ea30eef3c76cfc31763b25df1b85d7c7"
+    },
+    "compiled_tt_fp32_linear_weight_adjoint": {
+      "AST_exact": true,
+      "current_AST_sha256": "6e483cf23110e4752c898383e922573e8ac042393b8231f7e2375dbe37c49185"
+    },
+    "compiled_tt_observed_linear_weight_adjoint": {
+      "AST_exact": true,
+      "current_AST_sha256": "f2c66208963a8a336fd0e9c4fced2d36a7e9855f098316df6efe6fdde6884364"
+    },
+    "observe_lora_input_dropout_projection": {
+      "AST_exact": true,
+      "current_AST_sha256": "704f18a50f820d6f41d86202ab204e34325653b08f2215d0558ce3d9c6c8b807"
+    }
+  },
+  "current_opmath": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_addmm_opmath.py",
+    "sha256": "5e175f90358f5c5e240ec74459445e8d7966a6c8a1dd5f35da1990cd44fbb766"
+  },
+  "fixed_relation_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/conv1d-source-projection-family-v1/source/tt_finetune/runtime/native_source_projection_family.py",
+    "sha256": "5f84d367753e88c3a450cc2a1c87a1a69d25c148ee3c9782d98f00bc620452a7"
+  },
+  "independent_reference_observation": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-opmath-14178/mlp_down_OBSERVATION.json",
+    "sha256": "15b5a385183e3bf49f9c407e8ff0a6c5ca86e89b1f76ae3a42f28ed15abfd525"
+  },
+  "independent_result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-opmath-14178/RESULT.json",
+    "sha256": "508f100878fa9b052a609a5dd92b637704cf1210cf306fce5ff75a7226793bcb"
+  },
+  "not_original_process_implementation_attestation": true,
+  "opmath_byte_exact": true,
+  "original_frontend": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-opmath-14178/REFERENCE_FRONTEND.json",
+    "sha256": "949c91dfcf963759507d5ce60bfed91a97f53b679649f5bd029fae96c4b0a63d"
+  },
+  "production_or_default_activation": false,
+  "reference_opmath": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-window-source-14174/source/tt_finetune/runtime/dense_compiled_addmm_opmath.py",
+    "sha256": "5e175f90358f5c5e240ec74459445e8d7966a6c8a1dd5f35da1990cd44fbb766"
+  },
+  "schema": "FIXED_SOURCE_CONV1D_PROJECTION_GRAPH_AND_REDUCTION_PROOF_V1",
+  "source_delta_scope": [
+    "Ordinary frozenbias projection excludes newer trainable nn.Linear bias-boundary tag; fixed grammar requires exactlythree original source-adjoint tags.",
+    "Existing selector refactors identical source-first F32 A/B selection followed by scoped in_out frozenaddmmopmath; fixedgraph has those exact nodes/order.",
+    "Current JointPort adds otherowner dispatches, but actualordinaryflags plus completeobserved child triple restrict this family to ordinarydropout projection; DoRA/FullModule/IA3 are separate.",
+    "All41actual graph nodes are checked, including B*S views/reductions, root matrix orientation, FP32 casts, BF16 frozenbase dX and original input-cotangent summation order.",
+    "Shapes vary symbolically only through B,S,I,O,R. LoRA scale remains exactactual independentlyqualified literal1.0; other scales stay pending for this family.",
+    "ActualGraphSHA is integritymetadata, never an admission allowlist.",
+    "Source-to-Native transport and physicalallocator/CQ/RNG qualification remain independentlyrequired."
+  ]
+}

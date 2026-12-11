@@ -1,0 +1,48 @@
+{
+  "schema": "COMPLETE_SOURCE552_METADATA_CENSUS_AND_PARENT_JOIN_REVIEW_V1",
+  "conditional_original_source14544_not_relabelled": true,
+  "actual_normal_import_full_conditional": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/COMPLETE_v9/NORMAL_IMPORT_FULL_RESULT.json",
+    "sha256": "a68da0e5f2675e1340e43d74b600ab4b567b00d19bd5db9729bf4b9fcfdca348"
+  },
+  "historical_frozen_conditional_pass": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/LEGACY_REGION_ORDER_v8/LIVE_CONDITIONAL_RESULT.json",
+    "sha256": "1972e6ea240577c90e4434f7e1b660dddc3972c40d988be59d5665e65f442bd3"
+  },
+  "old_failures_preserved": true,
+  "source552_typed_widen_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/WIDEN_v1/SOURCE_PROOF.json",
+    "sha256": "4446fe54ac5cdf06710bf440d15e0ad0bd4e0e350ff9bfed2e72f7cdd62d20fe"
+  },
+  "source552_pure_residual_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/RESIDUAL_v2/SOURCE_PROOF.json",
+    "sha256": "a4cadc385bef324774d0f06294506042feac385b54292dfb0b4d982031ebbb9d"
+  },
+  "passive_workspace_separate_already_integrated": true,
+  "endpoint_source_closure": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/PARENT_CLOSURE_v4/SOURCE_CLOSURE_PROOF.json",
+    "sha256": "1bba16632c2f9c0f49bb34a5b7888662a1d09293259580dda7682a136ff4238e"
+  },
+  "constructor_contract": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/CONSTRUCTOR_CONTRACT_v7/SOURCE_CONSTRUCTOR_PROOF.json",
+    "sha256": "b37651135fcd0e40ff2ebd738ee809a5544c3322a201982d73653a30ebaa5e2d"
+  },
+  "main_explicit_core_successor_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/FINAL_CORE_SOURCE_CONTINUITY_v2/SOURCE_PROOF.json",
+    "sha256": "639f1dddf7b5e348717d95762035860b0a77d737c04bedb8cdac3bdc75b68947"
+  },
+  "metadata_consumer_sources": {
+    "runtime/native_affine_widen_family.py": "4a3dd1ab16d8bb53663c2b526ef9daac9eba45cea4828d2e4af5a0e4543b28fd",
+    "runtime/native_affine_residual_family.py": "f78a84f08ef2842677db74f17bbf8758a4c79b88da27f1616e09e1860f270ad1",
+    "runtime/native_source555_projection_family.py": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+    "runtime/native_compiled_affine_parent_family.py": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+    "runtime/native_capture_owner_families.py": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+    "runtime/native_source555_children_family.py": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a"
+  },
+  "invocation_census_relation": "One complete invocationcensus joins all actually observed post-update owner contexts; per-parent checks retain selected B/S/named source roots.",
+  "reused_program_relation": "Every compatible actual selected projection context must match exact constructor identity, typedports, complete closure and whole originaltables; first-resultABI retained; no per-layer callback attestation fabricated.",
+  "pointwise_order_relation": "Only independently verified unclipped legacy elementwiseAdamW: preserve canonical modelorder and physicalregionorder separately, prove complete named logical-shape/pagebijection; do not infer old undeclared normorder. Active/scheduled/declaredsource-order checks remain strict.",
+  "current_tests": "29 normal-import HOST controls, including actualS128/S160 fulltables and negative contract/group/order/table cases; no TTclient",
+  "no_new_numerical_kernel_precision_RNG_optimizer_operation_or_production_default": true,
+  "INDEX_ACTIVATION": false
+}

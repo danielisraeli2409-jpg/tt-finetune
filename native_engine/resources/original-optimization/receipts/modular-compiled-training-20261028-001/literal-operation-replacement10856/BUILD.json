@@ -1,0 +1,40 @@
+{
+  "exit_code": 0,
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/literal_operation_replacement10855.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-operation-replacement10856/literal_replace"
+  ],
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/literal_operation_replacement10855.cpp",
+    "sha256": "47359d2cf1ad64d48ece37c1a4ac0c4ac6e659a4a578ad68d582996b404fa6e6"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-operation-replacement10856/literal_replace",
+    "sha256": "9bf6361161df9237892145c54946422c18ae6c234869f2b1be7a51c8fad2f0af"
+  },
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/private-import-prefix-tool10745/BUILD.json",
+    "sha256": "0e9d515c5f8dbb1da2cd08d036f05d6eb358e0ce612fa0999cba95dd96b3d3e6"
+  },
+  "scope": "LITERAL_TABLE_REPLACEMENT;ALL_OTHER_OPERATIONS_PRIVATE_PROGRAMS_AND_BOTH_PAYLOADS_PRESERVED"
+}

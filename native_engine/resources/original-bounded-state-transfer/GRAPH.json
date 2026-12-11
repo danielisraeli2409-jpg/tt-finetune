@@ -1,0 +1,58 @@
+{
+  "status": "ACTUAL_CPP_CAPTURED_PHI_GRAPH_INDEPENDENT_PROOF_PASS",
+  "positive": {
+    "actual_source_transfers": 5,
+    "acyclic_groups": 1,
+    "bounded_cycles": 1,
+    "DRAM_snapshot_bytes": 0,
+    "all_original_parallel_assignments_proven": true
+  },
+  "negative_cases": [
+    "missing_acyclic_group",
+    "missing_cycle",
+    "wrong_node_address",
+    "missing_cycle_node",
+    "wrong_epoch",
+    "unplanned_DRAM_owner",
+    "hidden_reserved_snapshot",
+    "wrong_L1_scratch_contract"
+  ],
+  "seconds": 2.4165817469911417,
+  "command": [
+    "/usr/bin/g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/export_bounded_phi_plan12839.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bounded-phi-actual-graph-HOST12840/actual_planner"
+  ],
+  "measured_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/MEASURED_RESIDENT_MEMORY_BLOCKERS_AND_NEXT_PLAN12826.json",
+    "sha256": "0ad6d3206cb321a722699ab7be7b5a882b3c2fdb01e188c8d934544cbf60335f"
+  },
+  "actual_graph": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bounded-phi-actual-graph-HOST12840/ACTUAL_CAPTURED_GRAPH.json",
+    "sha256": "5bff7589805be8095203d562eeac593553f32f8e6aa65807e393e2f169678487"
+  },
+  "actual_CPP_plan": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bounded-phi-actual-graph-HOST12840/ACTUAL_CPP_PLAN.json",
+    "sha256": "d19a7da9cff2e443f3d4091becd44f9b25d1d7a60810302a7810f11d743c2d31"
+  },
+  "planner": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/bounded_phi_cycle_plan12828.hpp",
+    "sha256": "3a7aedd14df3344b1c4da828ac951a544b5c3cea73a52e24529b542d313ac1ef"
+  },
+  "validator": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/validate_bounded_physical_phi12837.py",
+    "sha256": "ff358c2c0b292d75f216278451e11ac2ca869d57caeda285fc5ca83f4ade3609"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/check_bounded_phi_actual_graph12840.py",
+    "sha256": "ae6e0af1b1cdd0808d7641737f92148d2264f1eb399f9b38c5f79d9956c564b3"
+  },
+  "model_acceptance": "PENDING"
+}

@@ -1,0 +1,273 @@
+{
+  "DRAM_snapshot_bytes": 0,
+  "actual_physical_padding_exercised": true,
+  "all65536_raw16bit_encodings_in_sources": true,
+  "cases": [
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 0,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 1,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 2,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 3,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 23,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 0,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 1,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 2,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 3,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 23,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 0,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 1,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 2,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 3,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 23,
+      "page_bytes": 2048
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 0,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 1,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 2,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 3,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2
+      ],
+      "epoch": 23,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 0,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 1,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 2,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 3,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        3
+      ],
+      "epoch": 23,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 0,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 1,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 2,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 3,
+      "page_bytes": 10240
+    },
+    {
+      "all_physical_raw_words_and_padding_exact": true,
+      "cycle_lengths": [
+        2,
+        3
+      ],
+      "epoch": 23,
+      "page_bytes": 10240
+    }
+  ],
+  "compared_physical_bytes": 19660800,
+  "declared_CB_bytes_per_core": 20480,
+  "device_closed": true,
+  "device_cycle_lengths_tested": [
+    2,
+    3
+  ],
+  "epoch_state_not_mutated": true,
+  "foreign_DRAM_holder_preserved": true,
+  "foreign_L1_holder_preserved": true,
+  "no_model_training_or_numerical_acceptance": true,
+  "physical_device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "status": "BOUNDED_PHYSICAL_PHI_CYCLES_RAW_WORDS_PADDING_AND_EPOCH_PASS"
+}

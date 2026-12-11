@@ -1,0 +1,27 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/pointwise_owner_token_linker_5327.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pointwise-owner-token-regions-5328/literal-region-linker"
+  ],
+  "exit_code": 0,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_pointwise_owner_tokens_5328.py",
+    "sha256": "ca7470120888009832118b60d22dba1fa89ef93ca7bbc893aabfc1e9bc8fa232"
+  },
+  "seconds": 4.425734910008032,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pointwise_owner_token_linker_5327.cpp",
+    "sha256": "406164a991701bf6d0cad055d358ad76145e0cdfadbb3a11f3b4bb1df10b8287"
+  },
+  "tool": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pointwise-owner-token-regions-5328/literal-region-linker",
+    "sha256": "62dee8bcdc679cdc666124673aa7311cc783258d3e85ee86f8aed841d2799c97"
+  }
+}

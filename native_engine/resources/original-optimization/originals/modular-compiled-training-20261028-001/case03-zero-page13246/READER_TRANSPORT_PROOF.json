@@ -1,0 +1,124 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-FP32-flow13232/RUN.json",
+    "sha256": "db3cd6022b2ea27c946c1f54dafc3e1e6d5e902a39e2cf7a7be14bcc2baa6fb4"
+  },
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-FP32-flow13232/PROGRAM.json",
+    "sha256": "03eadcb51e471e2655f462989bc4960672c55e181067c421fa9ef7fd3958b6cd"
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/PROGRAM.json",
+    "sha256": "51de4ecea7bd599aab3f7a4c7afbbb77fd78f8162d2f07019185440a90276237"
+  },
+  "changes": [
+    {
+      "original": {
+        "image": {
+          "binary_id": 303,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-303-150.ttnn",
+          "sha256": "4413307813eb5dbfa3bef90fa5b3721293dca5204c23941cd4e90962b119b266"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-4413307813eb5dbfa3bef90fa5b3721293dca5204c23941cd4e90962b119b266.json",
+          "sha256": "0e340a22ff9d045405590c6952ec93974c2c0aa6a821611e5d5297f81ae135c4"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 303,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/module-303.ttnn",
+          "sha256": "7f9424d309a91181707453b9418bad62655deac24cbcca482620033a77ad3b61"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/module-303.json",
+          "sha256": "8c1cf67c8e86a2007dd4c795df177174e461277ab2269b5c673c15ee6a39344e"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/source-303/before.cpp",
+        "sha256": "fa31f94aa8fac08f9d29a6634607d38a2478d24780d964767d709d6f8f0f57ff"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/source-303/after.cpp",
+        "sha256": "cb363f7e58213851fcb8f49ebca1828208f9855ff0d5699879be936f23518675"
+      },
+      "geometry_proof": {
+        "rows": 4094,
+        "vocabulary": 250880,
+        "pages": 1003520,
+        "nonhot_pages_positive_zero_exact": true,
+        "hot_pages_literal_original": true,
+        "no_math_or_reduction_change": true,
+        "original_output_publication_count_preserved": true,
+        "zero_fill_completed_before_output_publication": true,
+        "unused_input_reads_omitted": true,
+        "original_Compute_Writer_and_CB_descriptors_unchanged": true,
+        "actual_device_acceptance": "PENDING"
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 305,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-305-151.ttnn",
+          "sha256": "b844271790da36b7c4d4510ac7af62f6f30df43f2605ba16d8fa16a9c06a2198"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-b844271790da36b7c4d4510ac7af62f6f30df43f2605ba16d8fa16a9c06a2198.json",
+          "sha256": "ffea269cd5ed7608a2fb167ab9f4de1a0e247ab1b79924b5970d7178d4438e00"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 305,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/module-305.ttnn",
+          "sha256": "b65380304b0ea950351a9f69183044681b7f21232258e3418a6c0a15c32f1660"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/module-305.json",
+          "sha256": "610b87b6cb017605430aec8cf927ee415ba598eef4ea4651206b9b8ac91a99e6"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/source-305/before.cpp",
+        "sha256": "4081e3f9ae72d46f6097c0102a34cb2f15e3cbb175e9d94a499e4368e35cf5f0"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-zero-page13246/source-305/after.cpp",
+        "sha256": "4526f19022ff5008137a099c795679252c93cfb3b16de7d651093f0471b27839"
+      },
+      "geometry_proof": {
+        "rows": 4094,
+        "vocabulary": 250880,
+        "pages": 1003520,
+        "nonhot_pages_positive_zero_exact": true,
+        "hot_pages_literal_original": true,
+        "no_math_or_reduction_change": true,
+        "original_output_publication_count_preserved": true,
+        "zero_fill_completed_before_output_publication": true,
+        "unused_input_reads_omitted": false,
+        "original_Compute_Writer_and_CB_descriptors_unchanged": true,
+        "actual_device_acceptance": "PENDING"
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    }
+  ],
+  "tool_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-reader-tool12935/BUILD.json",
+    "sha256": "98374a37554ab7ecd6ccc8857d0976c966cc4fd6e5bd5e1229a0635e7aa2ec34"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_nonhot_nll_strict13029.py",
+    "sha256": "c26065f876861ebf8fa47a90bffa42e5605745c27ab1e2d9268a2b1d322ec674"
+  },
+  "transformer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/nonhot_nll_zero_tiles_strict13028.py",
+    "sha256": "fac8a00164d5403bc68523ee7683c5325d9ef3bcbcc945d590134849c6e63ded"
+  },
+  "inverse_original_program_exact": true,
+  "no_model_name_dispatch": true,
+  "no_new_allocation_or_FP_math_or_reduction_change": true,
+  "actual_speed_and_model_accuracy": "PENDING"
+}

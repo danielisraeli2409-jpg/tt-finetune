@@ -1,0 +1,239 @@
+{
+  "status": "JOINT_TYPED_PROJECTION_ORIGINAL_COMPILED_TT_FRONTEND_COMPONENT_PASS",
+  "cases": [
+    {
+      "role": "qkv",
+      "caller": {
+        "shape": [
+          1,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "source_path": "base_model.model.transformer.h.0.attn.c_attn",
+      "ordinal_path": "base_model.model.transformer.h.0.attn.c_attn.lora_dropout.default",
+      "original_ordinal": 0,
+      "absolute_microstep": 5,
+      "source_fallback": {},
+      "fallback": {},
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "a_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "b_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "expression_sha256": "295a10232c2be9e32c3fb45423edcee30e44b53d9aaac8ca0c352a23b9ad9716"
+    },
+    {
+      "role": "qkv",
+      "caller": {
+        "shape": [
+          1,
+          32,
+          128
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "source_path": "base_model.model.transformer.h.0.attn.c_attn",
+      "ordinal_path": "base_model.model.transformer.h.0.attn.c_attn.lora_dropout.default",
+      "original_ordinal": 0,
+      "absolute_microstep": 6,
+      "source_fallback": {},
+      "fallback": {},
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "a_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "b_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "expression_sha256": "295a10232c2be9e32c3fb45423edcee30e44b53d9aaac8ca0c352a23b9ad9716"
+    },
+    {
+      "role": "mlp_down",
+      "caller": {
+        "shape": [
+          1,
+          32,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_path": "base_model.model.transformer.h.0.mlp.c_proj",
+      "ordinal_path": "base_model.model.transformer.h.0.mlp.c_proj.lora_dropout.default",
+      "original_ordinal": 5,
+      "absolute_microstep": 5,
+      "source_fallback": {},
+      "fallback": {},
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "a_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "b_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "expression_sha256": "d490fa0868ae982eceac3bd0bdbe580c8b7712f387124dbce110dd53fb3ce890"
+    },
+    {
+      "role": "mlp_down",
+      "caller": {
+        "shape": [
+          1,
+          32,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_path": "base_model.model.transformer.h.0.mlp.c_proj",
+      "ordinal_path": "base_model.model.transformer.h.0.mlp.c_proj.lora_dropout.default",
+      "original_ordinal": 5,
+      "absolute_microstep": 6,
+      "source_fallback": {},
+      "fallback": {},
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "a_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "b_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "expression_sha256": "d490fa0868ae982eceac3bd0bdbe580c8b7712f387124dbce110dd53fb3ce890"
+    }
+  ],
+  "physical_device": "/dev/tenstorrent/1",
+  "loaded_libraries": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-window-source-14174/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-window-source-14174/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-window-source-14174/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "source_coefficients": "ORIGINAL_ORDINAL_FP32_WORDS",
+  "BF16_base_with_actual_BF16_or_FP32_callers": true,
+  "whole_model_Native_or_optimizer_acceptance": false,
+  "joint_probability_residual_runtime_or_memory_acceptance": false
+}

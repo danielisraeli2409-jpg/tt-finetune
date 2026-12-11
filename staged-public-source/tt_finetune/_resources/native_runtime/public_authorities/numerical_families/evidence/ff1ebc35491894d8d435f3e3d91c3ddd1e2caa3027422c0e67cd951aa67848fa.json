@@ -1,0 +1,962 @@
+{
+  "SDK_location_only_identity_changes": [
+    {
+      "complete_restored_module_AST_equal": true,
+      "current": {
+        "bytes": 14930,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_frozen_score.py",
+        "sha256": "b8b6e3176d528ef009e7a927dca4816a284dae2d2793bc65aab63d4aee2c41a5"
+      },
+      "generated_program_arithmetic_CPP_unchanged": true,
+      "only_reviewed_SDK_path_resolution_import_and_identity_assignment_changed": true,
+      "original560": {
+        "bytes": 14915,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_frozen_score.py",
+        "sha256": "97a11c8d54a5841586e947d92ab3e4d728e864f306edcca874b176369dbcd0da"
+      }
+    },
+    {
+      "complete_restored_module_AST_equal": true,
+      "current": {
+        "bytes": 8576,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "06ad8b96d2cb9e7ebc90b836b5034ee5dad3af3c8ea1345525287031d200b26b"
+      },
+      "generated_program_arithmetic_CPP_unchanged": true,
+      "only_reviewed_SDK_path_resolution_import_and_identity_assignment_changed": true,
+      "original560": {
+        "bytes": 8552,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "01822de337296714b483a68d2c4297ac4ba33af04f19436e3caf9b9449111e66"
+      }
+    },
+    {
+      "complete_restored_module_AST_equal": true,
+      "current": {
+        "bytes": 10916,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "c93374336fd375aef154aa59de469ffb9b50be50679c39ebb0725cd97272320d"
+      },
+      "generated_program_arithmetic_CPP_unchanged": true,
+      "only_reviewed_SDK_path_resolution_import_and_identity_assignment_changed": true,
+      "original560": {
+        "bytes": 10892,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "eca56219b5e9b20e7f72cb1d77596856105dc8305fb82f8a75c7f2995fd426e1"
+      }
+    }
+  ],
+  "Source_transport_is_independent_numerical_reference": false,
+  "actual_activation_DAG_metrics": [
+    {
+      "actual_executed_layer_count": 24,
+      "all_selected_full_forward_autodiff_DAGs_equal": true,
+      "packing_audit_is_actual_execution_provenance_not_independent_oracle": true,
+      "receipt": {
+        "bytes": 2550005,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/train/training_metrics.json",
+        "sha256": "5f7b388e7b29964ee647759f9708241d04591bc928c5d3df6899220827a9bef6"
+      }
+    },
+    {
+      "actual_executed_layer_count": 30,
+      "all_selected_full_forward_autodiff_DAGs_equal": true,
+      "packing_audit_is_actual_execution_provenance_not_independent_oracle": true,
+      "receipt": {
+        "bytes": 3308810,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-final-native-card1-2662/train/training_metrics.json",
+        "sha256": "24c7b08188369164aaf86044da47521e1db44ee76fa231a43cdb8b0080a2051e"
+      }
+    }
+  ],
+  "actual_independently_compared_Source560_math": [
+    {
+      "all22_gates": true,
+      "exact_signed_five_step_math": true,
+      "external_complete_output_row_schedule_explicit": true,
+      "full_current_Native_Resident_lifecycle_NOT_granted": true,
+      "independentOriginal": {
+        "bytes": 9869,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-r8-original5-regenerated-card0-197/QUALIFIED_REFERENCE_REVIEW_001.json",
+        "sha256": "7d0a5bb1cf0a777fb0e25cb1f8326f9a8d22377c267558f87bcd0f448302ed56"
+      },
+      "native": {
+        "bytes": 14022,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/STRICT_5_REVIEW_001.json",
+        "sha256": "524242e274e4246613bb462699039945e12abeb76637d81a1346789db3eee564"
+      }
+    },
+    {
+      "all22_gates": true,
+      "exact_signed_five_step_math": true,
+      "external_complete_output_row_schedule_explicit": true,
+      "full_current_Native_Resident_lifecycle_NOT_granted": true,
+      "independentOriginal": {
+        "bytes": 11041,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-frozen-original5-recovery-card1-2652/QUALIFIED_REFERENCE_REVIEW_001.json",
+        "sha256": "cc012cce48ba83dd7c1d121754fc07bc3e0963e4c4a28f3a2ca21e14299a1ed0"
+      },
+      "native": {
+        "bytes": 14068,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-final-native-card1-2662/STRICT_5_REVIEW_001.json",
+        "sha256": "a541ee006e016f1b018cf72937b99ba65aba31d9c1554df97fe3565c1a50a667"
+      }
+    }
+  ],
+  "actual_internal_FP32_caller_shared_BF16_head_evidence": [
+    {
+      "bytes": 16364,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source322-compiler-head-election-001/bloom560-r32-s2048-native5-002/STRICT_5_REVIEW_001.json",
+      "sha256": "59d2cccd2c9177bda3b3629a95bc8a20ed8c564f9da49acb068766775a4cac4d"
+    },
+    {
+      "bytes": 1022,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source322-compiler-head-election-001/bloom560-r32-s2048-native5-002/ACTUAL_FROZEN_HEAD_OWNER_CALLS_001.json",
+      "sha256": "fdc1016ba3138ea5f55bd665ab08c321b5659273218b5cfcf423caacf7df3f16"
+    },
+    {
+      "bytes": 12953,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/HEAD_GEOMETRY_PROBE_REVIEW_001.json",
+      "sha256": "9fbf556e576e68c48ab948ddb366970d16bdc93c70cc598d7b962b4d8854d60b"
+    }
+  ],
+  "actual_qualified_activation_provenance": {
+    "actual_caller_geometry": "B1_T_I",
+    "backward": [
+      {
+        "args": [
+          [
+            "tensor",
+            1
+          ],
+          [
+            "tensor",
+            2
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 12,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            1
+          ],
+          [
+            "tensor",
+            10
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 13,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            9
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 14,
+        "kwargs": {},
+        "operator": "aten.detach.default",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            12
+          ],
+          [
+            "tensor",
+            14
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 15,
+        "kwargs": {},
+        "operator": "aten.tanh_backward.default",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            15
+          ],
+          [
+            "tensor",
+            3
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 16,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            15
+          ],
+          [
+            "tensor",
+            6
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 17,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            16
+          ],
+          [
+            "tensor",
+            4
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 18,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            16
+          ],
+          [
+            "tensor",
+            0
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 19,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            19
+          ],
+          [
+            "literal",
+            0.044715
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 20,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            18
+          ],
+          [
+            "tensor",
+            20
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 21,
+        "kwargs": {},
+        "operator": "aten.add.Tensor",
+        "scalar_storage_dtype": "torch.bfloat16"
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            17
+          ],
+          [
+            "literal",
+            0.79788456
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 22,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            21
+          ],
+          [
+            "tensor",
+            22
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 23,
+        "kwargs": {},
+        "operator": "aten.add.Tensor",
+        "scalar_storage_dtype": "torch.bfloat16"
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            13
+          ],
+          [
+            "literal",
+            0.5
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 24,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            23
+          ],
+          [
+            "tensor",
+            24
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 25,
+        "kwargs": {},
+        "operator": "aten.add.Tensor",
+        "scalar_storage_dtype": "torch.bfloat16"
+      }
+    ],
+    "backward_contract": "compiled_forward_autodiff_NOT_eager_custom_backward",
+    "backward_output": 25,
+    "checkpoint_storage": "source_only_forward_DAG_rematerialized_in_backward",
+    "contract": "explicit_original_TT_compiled_forward_autodiff_unary_v1",
+    "default_CPU_word_owner_unchanged": true,
+    "forward": [
+      {
+        "args": [
+          [
+            "tensor",
+            0
+          ],
+          [
+            "literal",
+            0.5
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 2,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            0
+          ],
+          [
+            "literal",
+            0.79788456
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 3,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            0
+          ],
+          [
+            "literal",
+            0.044715
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 4,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            4
+          ],
+          [
+            "tensor",
+            0
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 5,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            5
+          ],
+          [
+            "literal",
+            1
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 6,
+        "kwargs": {},
+        "operator": "aten.add.Tensor",
+        "scalar_storage_dtype": "torch.bfloat16"
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            3
+          ],
+          [
+            "tensor",
+            6
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 7,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            7
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 8,
+        "kwargs": {},
+        "operator": "aten.tanh.default",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            8
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 9,
+        "kwargs": {},
+        "operator": "aten.detach.default",
+        "scalar_storage_dtype": null
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            8
+          ],
+          [
+            "literal",
+            1.0
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 10,
+        "kwargs": {},
+        "operator": "aten.add.Tensor",
+        "scalar_storage_dtype": "torch.bfloat16"
+      },
+      {
+        "args": [
+          [
+            "tensor",
+            2
+          ],
+          [
+            "tensor",
+            10
+          ]
+        ],
+        "dtype": "torch.bfloat16",
+        "index": 11,
+        "kwargs": {},
+        "operator": "aten.mul.Tensor",
+        "scalar_storage_dtype": null
+      }
+    ],
+    "forward_autodiff_tape_sha256": "84adcf5eb74aeda5c165ad33400ae06ad08bece598bb086581bcaa79bda0a8cf",
+    "forward_output": 11,
+    "native_accepted": false,
+    "native_operand_widen_owner": null,
+    "native_product_zero_sign_owner": null,
+    "no_CPU_training_byte_oracle": true,
+    "saved_indices": [
+      0
+    ],
+    "scalar_and_intermediate_owner": "literal_original_TT_BF16_not_CPU_opmath",
+    "scope": "explicit experimental Original-TT unary contract; model/lifecycle qualification separate",
+    "sha256": "e1c3a5b54a8ddfd112268447f55d123c8dc2c4b2d397dfead46ec4c9871041de",
+    "source_expression_sha256": "02e089a1fb93841e6bf75fb9b3e25e1402dbf7d9068be188e4fe25761f9170d2"
+  },
+  "all_methods_AST_exact": [
+    "_activation_backward",
+    "_activation_forward",
+    "_add",
+    "_backward_post_norm",
+    "_drop_output",
+    "_expression",
+    "_expression_adjoint",
+    "_forward_post_norm",
+    "_join_fused_qkv",
+    "_norm_backward",
+    "_norm_forward",
+    "_partial_projection_backward",
+    "_partial_projection_forward",
+    "_post_norm_mlp_tree",
+    "_split_fused_qkv",
+    "forward",
+    "from_frozen_baddbmm_model",
+    "observe_frozen_baddbmm_model",
+    "refresh"
+  ],
+  "canonical_program_current_full_CPP_CB_NoC_config_ports_require_separate_actual_instance_match": true,
+  "changed_methods_NOT_blanket_approved": [
+    "__init__",
+    "_backward_dropout",
+    "_forward",
+    "backward",
+    "from_model",
+    "rebind"
+  ],
+  "current_SourceNative_full_signed_physical_padding_CQ_input_RNG_ownership_and_lifecycle_REQUIRED": true,
+  "current_head_election_requires_real_graph_keyed_executable_SHA_and_def_use": true,
+  "current_layer": {
+    "bytes": 135632,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd"
+  },
+  "current_physical_peak": "UNKNOWN",
+  "effective_schedule_disclosure": {
+    "bytes": 2194,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/BLOOM_EFFECTIVE_CANDIDATE_SOURCE_IDENTITY_2613.json",
+    "sha256": "387b397079b6c6f2ecb496f4fa14ef9412c8cab3473b10896d0a6260e48b4029"
+  },
+  "exact_selected_frozen_method_specializations": [
+    {
+      "current_complete_AST_sha256": "4314a4b0f678546fb4e8aa6777370f700669a80642fa49ab7bfe3f136ba42c89",
+      "current_removed_inactive_branches": [
+        "inactive_unscaled_type_import",
+        "isinstance(self.contract, DenseUnscaledRMSBlockContract)"
+      ],
+      "method": "_forward",
+      "old_complete_AST_sha256": "b5388c17f231a55104c185655f4203cf9f925fe632a2260b83a91ba650df5924",
+      "old_removed_inactive_branches": [
+        "self.module_causal_bucket is not None"
+      ],
+      "selected_frozen_domain_complete_AST_equal": true
+    },
+    {
+      "current_complete_AST_sha256": "960909ea9fbf499e403d091fefb3b153f90988e1c53a8ced3ef3b38d796f5e4b",
+      "current_removed_inactive_branches": [
+        "inactive_unscaled_type_import",
+        "self.residual_dropout or self.output_dropout or self.module_causal_bucket is not None or isinstance(self.contract, (DenseScaledBlockContract, DenseUnscaledRMSBlockContract))"
+      ],
+      "method": "backward",
+      "old_complete_AST_sha256": "307f87467d624d3ad8849537ea16221cb1bcd7de0f692f6b5a82ef8081ae8fae",
+      "old_removed_inactive_branches": [
+        "self.residual_dropout or self.output_dropout or self.module_causal_bucket is not None or isinstance(self.contract, DenseScaledBlockContract)"
+      ],
+      "selected_frozen_domain_complete_AST_equal": true
+    },
+    {
+      "current_complete_AST_sha256": "db02777e17c50b661df80dbf11497f06adc2b93b20419c5de5b147f36a8aa9a4",
+      "current_removed_inactive_branches": [
+        "getattr(owner, 'typed_projection_checkpoint', False)",
+        "getattr(owner, 'typed_projection_checkpoint', False)"
+      ],
+      "method": "rebind",
+      "old_complete_AST_sha256": "79abe5cea68040976390dfacf1c47be19ec9c8b7ac97b49ef23e2a58e8ddcef6",
+      "old_removed_inactive_branches": [],
+      "selected_frozen_domain_complete_AST_equal": true
+    }
+  ],
+  "exact_source560_child_files": [
+    {
+      "current": {
+        "bytes": 12745,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_norm.py",
+        "sha256": "216577ca8584a2a6ab89f22b2f18e0803682bcb31d47dff95c850a05b0c9f0c7"
+      },
+      "original560": {
+        "bytes": 12745,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_affine_norm.py",
+        "sha256": "216577ca8584a2a6ab89f22b2f18e0803682bcb31d47dff95c850a05b0c9f0c7"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 2442,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/compiled_rms_norm_composite.py",
+        "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+      },
+      "original560": {
+        "bytes": 2442,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/compiled_rms_norm_composite.py",
+        "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 6095,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_caller.py",
+        "sha256": "8d780bebc2b1b34c3f9143df7c4305667d30d5fd19a168516d4810be6c26a26c"
+      },
+      "original560": {
+        "bytes": 6095,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_affine_caller.py",
+        "sha256": "8d780bebc2b1b34c3f9143df7c4305667d30d5fd19a168516d4810be6c26a26c"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 11664,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frozen_profile.py",
+        "sha256": "d8c18f334d9aa18fb49ae0d799dba697ce72642f3a73c57a62657da6ae48b6c6"
+      },
+      "original560": {
+        "bytes": 11664,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frozen_profile.py",
+        "sha256": "d8c18f334d9aa18fb49ae0d799dba697ce72642f3a73c57a62657da6ae48b6c6"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 10990,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_adjacent_input_affine.py",
+        "sha256": "db2e264467604c0001a2fec484d8391890db3b20aec6a8d669d1653d86af082a"
+      },
+      "original560": {
+        "bytes": 10990,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_adjacent_input_affine.py",
+        "sha256": "db2e264467604c0001a2fec484d8391890db3b20aec6a8d669d1653d86af082a"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 1698,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_unrounded_affine_norm.py",
+        "sha256": "031163050f65b83e0e93032e580dca9f347f16b6cbcd532766f2bb7cce85b042"
+      },
+      "original560": {
+        "bytes": 1698,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_unrounded_affine_norm.py",
+        "sha256": "031163050f65b83e0e93032e580dca9f347f16b6cbcd532766f2bb7cce85b042"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 7429,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frozen_head.py",
+        "sha256": "20839e2e8cdabae9707ee672659a76d3b641845eff99d524d3a0250060c7dffb"
+      },
+      "original560": {
+        "bytes": 7429,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frozen_head.py",
+        "sha256": "20839e2e8cdabae9707ee672659a76d3b641845eff99d524d3a0250060c7dffb"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 9061,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_head_contract.py",
+        "sha256": "64b7fb74867137018034c6a109910ed44259607ae8dcece62f936be49898152f"
+      },
+      "original560": {
+        "bytes": 9061,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_head_contract.py",
+        "sha256": "64b7fb74867137018034c6a109910ed44259607ae8dcece62f936be49898152f"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 6238,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_baddbmm_layer_attention.py",
+        "sha256": "a591e65f49f0ee012c9c3a6e0f040f5b3763df812fefe38a4a36148c6703bc5b"
+      },
+      "original560": {
+        "bytes": 6238,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_baddbmm_layer_attention.py",
+        "sha256": "a591e65f49f0ee012c9c3a6e0f040f5b3763df812fefe38a4a36148c6703bc5b"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 6136,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frontend_baddbmm_attention.py",
+        "sha256": "162e301b95787e4ee9e81183985ce8ad22089beec4fccfb064eda8b7aee9845d"
+      },
+      "original560": {
+        "bytes": 6136,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frontend_baddbmm_attention.py",
+        "sha256": "162e301b95787e4ee9e81183985ce8ad22089beec4fccfb064eda8b7aee9845d"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 12347,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_frozen_score_attention.py",
+        "sha256": "03e965e759d36586fecb99631ca39a5b55c9202a40cb319197ada0bbdebb5eff"
+      },
+      "original560": {
+        "bytes": 12347,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_two_axis_frozen_score_attention.py",
+        "sha256": "03e965e759d36586fecb99631ca39a5b55c9202a40cb319197ada0bbdebb5eff"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 10704,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frozen_bias.py",
+        "sha256": "c6694e791675a2b1f9af6be016ecb18c08dff46c6ce0a3a258e882620b25e9cc"
+      },
+      "original560": {
+        "bytes": 10704,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frozen_bias.py",
+        "sha256": "c6694e791675a2b1f9af6be016ecb18c08dff46c6ce0a3a258e882620b25e9cc"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 4264,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_qkv.py",
+        "sha256": "1f6ff191a4fb71f00f0f47e82274186d9b2b82db19247bcb8c96bcb6d65dc22e"
+      },
+      "original560": {
+        "bytes": 4264,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_qkv.py",
+        "sha256": "1f6ff191a4fb71f00f0f47e82274186d9b2b82db19247bcb8c96bcb6d65dc22e"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 16423,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_activation_expression.py",
+        "sha256": "ec04df2ca7350bcd7b4cae0b02b11d2ae7a1872536f72f44cbeb63c9ca63a97f"
+      },
+      "original560": {
+        "bytes": 16423,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_activation_expression.py",
+        "sha256": "ec04df2ca7350bcd7b4cae0b02b11d2ae7a1872536f72f44cbeb63c9ca63a97f"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 4695,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_activation_expression.py",
+        "sha256": "063ab336edb47a4135c3b3a8831868ab1c977b6c37b7792f5f68de5dbfa8c9a1"
+      },
+      "original560": {
+        "bytes": 4695,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_activation_expression.py",
+        "sha256": "063ab336edb47a4135c3b3a8831868ab1c977b6c37b7792f5f68de5dbfa8c9a1"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 3728,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_forward_autodiff_expression.py",
+        "sha256": "2b09ec0716619c977b3978a2bca0c3ad893b5a3a159834dd11a0421e271826a6"
+      },
+      "original560": {
+        "bytes": 3728,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_forward_autodiff_expression.py",
+        "sha256": "2b09ec0716619c977b3978a2bca0c3ad893b5a3a159834dd11a0421e271826a6"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 7445,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_mlp_activation_observation.py",
+        "sha256": "54e68dfff7fd78ed99f315248952aed465aa1c2f9f4a46e4def01276e3c9091e"
+      },
+      "original560": {
+        "bytes": 7445,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_mlp_activation_observation.py",
+        "sha256": "54e68dfff7fd78ed99f315248952aed465aa1c2f9f4a46e4def01276e3c9091e"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 7713,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_logical_head_words.py",
+        "sha256": "85c3ba46099ca195d3184eb153464da2f0bde10105c60b34edbccc6147e95387"
+      },
+      "original560": {
+        "bytes": 7713,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_logical_head_words.py",
+        "sha256": "85c3ba46099ca195d3184eb153464da2f0bde10105c60b34edbccc6147e95387"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 3609,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_fp32_caller_frozen_head.py",
+        "sha256": "03e420a799b148f91444aaa2174e6d4e501513c61d3ab1dad2e0e0e915cc50dc"
+      },
+      "original560": {
+        "bytes": 3609,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_fp32_caller_frozen_head.py",
+        "sha256": "03e420a799b148f91444aaa2174e6d4e501513c61d3ab1dad2e0e0e915cc50dc"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 6411,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_exact_residual_add.py",
+        "sha256": "d0f0ccc64d3b46c7bd64331a47265d50a523bcd903b6b7dff908dc02fe5f023c"
+      },
+      "original560": {
+        "bytes": 6411,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_exact_residual_add.py",
+        "sha256": "d0f0ccc64d3b46c7bd64331a47265d50a523bcd903b6b7dff908dc02fe5f023c"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 147692,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_program_composition.py",
+        "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+      },
+      "original560": {
+        "bytes": 147692,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_program_composition.py",
+        "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 2162,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_frozen_score_epilogue.cpp",
+        "sha256": "c7bda3ee3fa53fcc286835b01b8bfc13d75a896126c71b07f340d260e28f29bc"
+      },
+      "original560": {
+        "bytes": 2162,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/two_axis_frozen_score_epilogue.cpp",
+        "sha256": "c7bda3ee3fa53fcc286835b01b8bfc13d75a896126c71b07f340d260e28f29bc"
+      },
+      "whole_file_equal": true
+    },
+    {
+      "current": {
+        "bytes": 1406,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_frozen_score_gradient.cpp",
+        "sha256": "4ec6ddf5303e736501303796f3ea0edbf918c8adfc7c6ca44c501cf2f0dd17fa"
+      },
+      "original560": {
+        "bytes": 1406,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/two_axis_frozen_score_gradient.cpp",
+        "sha256": "4ec6ddf5303e736501303796f3ea0edbf918c8adfc7c6ca44c501cf2f0dd17fa"
+      },
+      "whole_file_equal": true
+    }
+  ],
+  "historical_XLA_cache_executables_cleaned_NOT_fabricated": true,
+  "historical_original_FULL_scopes": [
+    {
+      "bytes": 6448,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/BLOOM560M_FULL_LIFECYCLE_REVIEW_001.json",
+      "sha256": "3011bfeac408052f2bac9631491c90236d22710adbb3c016ab5e0ccb3cd6aca8"
+    },
+    {
+      "bytes": 7117,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source289-compiled-logical-frozen-heads-001/BLOOM3B_FULL_LIFECYCLE_REVIEW_001.json",
+      "sha256": "ae383dc222b4da864d96c708558c45991fff4ba11f756d1d91a6548b44b25180"
+    },
+    {
+      "bytes": 6835,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source289-compiled-logical-frozen-heads-001/BLOOM7B1_FULL_LIFECYCLE_REVIEW_001.json",
+      "sha256": "1af8bc84848d353a753acd76ce33b04203fb93baec9b01e676b040851398a521"
+    }
+  ],
+  "no_new_Source_Native_hardware_oracle_or_algorithm": true,
+  "old_layer": {
+    "bytes": 125382,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "8ee597f481238b21b08611814d209f21321522ad78352a0f9da32fb5bf3304ac"
+  },
+  "removed_full_base_FP32_or_BFP_modes_NOT_reintroduced": true,
+  "row_schedule_inner_arithmetic_precision_reduction_order_unchanged": true,
+  "schema": "ORIGINAL_SOURCE560_FROZEN_PROFILE_COMPOSITION_SOURCE_PROOF_V1",
+  "scope": "frozen BF16 base/affine/head and BF16 ordinary LoRA roots, no dropout; internal original FP32 bias/statistics/head caller only",
+  "separate_constructor_B_S_source_context_component_proof": {
+    "bytes": 6935,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/SOURCE_PROOF_SUCCESSOR.json",
+    "sha256": "0fc21b5cc5c6db10b1eb430bce9515f45b356b6d3e7f90aa89b364f9953a4337"
+  },
+  "state": "PENDING_EXPLICIT_REVIEW",
+  "whole_layer_class_unchanged": false
+}

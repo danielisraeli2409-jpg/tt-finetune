@@ -1,0 +1,755 @@
+{
+  "status": "CURRENT_READER_FULL_MASK_CLASS_AND_PHYSICAL_PAGE_REUSE_HOST_PASS",
+  "classification_cases": 1400,
+  "current_modules": [
+    {
+      "binary": 703,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-703.json",
+        "sha256": "6b69b365b5a29cf09a75680747139a6cffd1f7c8b8afac9a8d86190f44162574"
+      },
+      "start": 12
+    },
+    {
+      "binary": 669,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-669.json",
+        "sha256": "35dbd27a48b08b8f98e6d62eb2d14b7da5f938767627da9a94bc01588991ff96"
+      },
+      "start": 0
+    },
+    {
+      "binary": 883,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-883.json",
+        "sha256": "71de70af8dab7d5e91a25ff9f4023e36f41d668d73fe680681d62eb3c4464e7d"
+      },
+      "start": 84
+    },
+    {
+      "binary": 913,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-913.json",
+        "sha256": "00583d916177799ba8793f131d7ea970589a5fbc96d4b63fbd63496ee5b8f288"
+      },
+      "start": 96
+    },
+    {
+      "binary": 853,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-853.json",
+        "sha256": "a1e8340833a5a981b3e2f34ea5006654beda86140ba8221ae2c9cba506e42528"
+      },
+      "start": 72
+    },
+    {
+      "binary": 723,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-723.json",
+        "sha256": "ebc733e6c689a09011f2429bb5dc9407dbb4a702174c403a53f17b2f124a51c0"
+      },
+      "start": 20
+    },
+    {
+      "binary": 733,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-733.json",
+        "sha256": "fe6f277bbb555e0b054ab3b959c435218f02c60932f4800c7fbf66e01d652d3c"
+      },
+      "start": 24
+    },
+    {
+      "binary": 943,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-943.json",
+        "sha256": "c9681d0ecc04a984e57d72d45b97087e027361c1d0ae63d30e9b7c136451aabc"
+      },
+      "start": 108
+    },
+    {
+      "binary": 683,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-683.json",
+        "sha256": "90f3cc49b19e05d449f652a782db19280cf0304d15cd7a0c1a0dd4f5af12a62c"
+      },
+      "start": 4
+    },
+    {
+      "binary": 833,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-833.json",
+        "sha256": "bfdf3c3733ee197dce8de243444d45906e821d67a0731f2f0961c63c1741f2d6"
+      },
+      "start": 64
+    },
+    {
+      "binary": 803,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-803.json",
+        "sha256": "d5d784c323ea8fb16bc7d56f89897d028172111222cfd4f08d25086c03c1113f"
+      },
+      "start": 52
+    },
+    {
+      "binary": 773,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-773.json",
+        "sha256": "1986c1a9d5ab45de3637a5dd670145850748267bb9c31d9f407723060be3f416"
+      },
+      "start": 40
+    },
+    {
+      "binary": 793,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-793.json",
+        "sha256": "fb8a3fa22bc8aff02822192a2639a01e1152d5d64bc3d200c230031e3da605a3"
+      },
+      "start": 48
+    },
+    {
+      "binary": 823,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-823.json",
+        "sha256": "aa24e0e01838efa402c59f458000bca25d468bd9bd04665abdfc7bea618edcfb"
+      },
+      "start": 60
+    },
+    {
+      "binary": 983,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-983.json",
+        "sha256": "3682400479cadc82118cf6f1bd41e46a805bd28d4fba926bf803d94a302ab312"
+      },
+      "start": 124
+    },
+    {
+      "binary": 843,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-843.json",
+        "sha256": "120eea7a66db9e9dbb29d9d88b5c7767469c69851c618274fd485a11ae992609"
+      },
+      "start": 68
+    },
+    {
+      "binary": 923,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-923.json",
+        "sha256": "77178f2a795517b6e0d89d4b690bdda26438e36a3f52b9982bcf465e488db89e"
+      },
+      "start": 100
+    },
+    {
+      "binary": 953,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-953.json",
+        "sha256": "c8c635a44651509e649a959a7a0f42d98b1fa0a062e11c3af74591063ac4a201"
+      },
+      "start": 112
+    },
+    {
+      "binary": 783,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-783.json",
+        "sha256": "b08bf3cdc3922fe864b93d6722596b93b43376cd289280f506fb13f1a989eaf2"
+      },
+      "start": 44
+    },
+    {
+      "binary": 863,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-863.json",
+        "sha256": "4f6ec0469799c051e8e57d43cda4ec7514ffd7b149ece68f2027ea6b832637c6"
+      },
+      "start": 76
+    },
+    {
+      "binary": 763,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-763.json",
+        "sha256": "8db41034fc221f92b2b62dc5d31f1a245a87cff341f1eb89aff4e5146400546f"
+      },
+      "start": 36
+    },
+    {
+      "binary": 933,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-933.json",
+        "sha256": "8f89d1656ea6449a7c6a117355717b2e29f820d68d4112c2f9881190ac51b70e"
+      },
+      "start": 104
+    },
+    {
+      "binary": 973,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-973.json",
+        "sha256": "c4b9a9313d4e2972f1a9dff5731fd46d05491e325def287475973b90caec76a8"
+      },
+      "start": 120
+    },
+    {
+      "binary": 893,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-893.json",
+        "sha256": "89699a48cdb2d7a691766bd4a8ce8711341ddc86ab307f6c0a2bd60ff2e37bef"
+      },
+      "start": 88
+    },
+    {
+      "binary": 813,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-813.json",
+        "sha256": "393bab509caef00b1ebfd107e7da347fef9854422476f208d96b254806eb4a7d"
+      },
+      "start": 56
+    },
+    {
+      "binary": 743,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-743.json",
+        "sha256": "0d230d0b607319308df292733065dfbd6a5dca9cb6c72880d9d42aaac228fecf"
+      },
+      "start": 28
+    },
+    {
+      "binary": 753,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-753.json",
+        "sha256": "422d2bbbadaeab9b86123a5399c66d07e3e0e92bbc75256400ed6aa578b24d09"
+      },
+      "start": 32
+    },
+    {
+      "binary": 873,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-873.json",
+        "sha256": "0cdc3096b4779918ab241138b43f937e2b39085a8afe357b72b6c4a6bc24bcd5"
+      },
+      "start": 80
+    },
+    {
+      "binary": 963,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-963.json",
+        "sha256": "465d9ac95621577076b56a4bd6668828ab49e5c8122c3e114df3fccefe8a4dc1"
+      },
+      "start": 116
+    },
+    {
+      "binary": 903,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-903.json",
+        "sha256": "426ad80d53f44ee6c7f2b4fa4fe5f436d709620e984f35f5b5e64a66677a3252"
+      },
+      "start": 92
+    },
+    {
+      "binary": 713,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-713.json",
+        "sha256": "791ee736a00f3d2a799c7cd21d2594370dc7ea35dc2605b2f435534f7d7f2a56"
+      },
+      "start": 16
+    },
+    {
+      "binary": 693,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case05-output-rows13277/binary-693.json",
+        "sha256": "8403a6d6901f28aa0440c2c2aa87242c5ac67b726aa89472280d38990bee7bc6"
+      },
+      "start": 8
+    }
+  ],
+  "ring_simulations": [
+    {
+      "query_tile": 0,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 6
+    },
+    {
+      "query_tile": 0,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 6
+    },
+    {
+      "query_tile": 0,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 0,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 0,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 0,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 1,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 1,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 1,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 1,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 1,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 7,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 13
+    },
+    {
+      "query_tile": 7,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 7,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 7,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 7,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 64,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 13
+    },
+    {
+      "query_tile": 64,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 64,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 64,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 64,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 6
+    },
+    {
+      "query_tile": 127,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": true,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 12
+    },
+    {
+      "query_tile": 127,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": true,
+      "window": 97,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 1
+    },
+    {
+      "query_tile": 127,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": false,
+      "window": 0,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 1,
+      "original_writes": 384,
+      "candidate_writes": 9
+    },
+    {
+      "query_tile": 127,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 2,
+      "original_writes": 384,
+      "candidate_writes": 384
+    },
+    {
+      "query_tile": 127,
+      "causal": false,
+      "window": 65,
+      "ring_pages": 4,
+      "original_writes": 384,
+      "candidate_writes": 384
+    }
+  ],
+  "before": {
+    "TT_modules": [],
+    "device_fds": [],
+    "TT_maps": []
+  },
+  "after": {
+    "TT_modules": [],
+    "device_fds": [],
+    "TT_maps": []
+  },
+  "hardware_and_numerical_acceptance": false
+}

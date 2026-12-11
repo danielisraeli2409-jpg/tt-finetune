@@ -1,0 +1,33 @@
+{
+  "schema": "SOURCE268_EXERCISED_INPUT_SCALAR_ADD_COMPOSITION_V1",
+  "state": "PENDING_MAIN_EXPLICIT_REVIEW",
+  "actual_source268": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source268-phased-input-literals-001/source-qualified-001/tt_finetune/runtime/dense_input_edges.py",
+    "sha256": "a0352b2677ad0fcf37fb989272aa82aeb6443677770e6447beadcc8d501989ae"
+  },
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_input_edges.py",
+    "sha256": "dd4b435a9ae1a572ec2b945c371574735d08a208d4ae2e8124c99652d3da1dfd"
+  },
+  "full_AST_exact": [
+    "_device_input_multiply",
+    "_device_input_add"
+  ],
+  "independent_exercised_qualified_domains": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/XGLM_29B_SOURCE268_PHASED_INPUT_LITERAL_NUMERICAL_LIFECYCLE_001.json",
+      "sha256": "311af4f2121dd2aa30c0aec5301fb92c8c4dc722d7e5003866720670215a992d"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/DENSE_PHASED_INPUT_LITERAL_D128_FULL_ANCHOR_SOURCE268_001.json",
+      "sha256": "728ba54cb986c96ec219b288b97bbe386bfc70ad13a7e8754aebaaa476ec3636"
+    }
+  ],
+  "semantic_relation": "Actual existing typed BF16 Python-literal or BF16 tensor-scalar multiply/add/view order; no evaluation of tensor math, no model or geometry lookup.",
+  "old_nonrepresentable_nominal_FP32_scalar_and_widened_add_failures_unwaived": true,
+  "legacy_FP32_multiply_domain_only_exact_BF16_representable_coefficient": true,
+  "Source_fullsigned_instance_physical_RNG_source_payload_and_parent_guards_remain": true,
+  "analytic_norm_and_legacy_counter_dropout_NOT_granted": true,
+  "no_new_Source_or_numerical_execution": true,
+  "physical_peak": "UNKNOWN"
+}

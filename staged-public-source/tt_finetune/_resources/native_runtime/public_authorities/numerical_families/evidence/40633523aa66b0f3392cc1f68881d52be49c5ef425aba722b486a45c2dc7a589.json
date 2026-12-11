@@ -1,0 +1,44 @@
+{
+  "schema": "SOURCE14548_B1_PARALLEL_BF16_SCALAR_PARTITIONED_GROUP_COMPOSITION_V1",
+  "unity_source232_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-compiled-parallel-affine-20261111/PARENT_v3/SOURCE_PROOF.json",
+    "sha256": "17feffdeade41d2cec775637264b8f60cf3e396088ecfc188832c995dfa7b975"
+  },
+  "nonunity14546_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/POLICY_v3/SOURCE_PROOF.json",
+    "sha256": "7ef7292f4ba673cfe1754c07ac10a11156827ce9d492fe88ead01a4969d7a0cf"
+  },
+  "actual_independent_OriginalTT_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-B1-scalar-groups-component-14548/COMPARISON.json",
+    "sha256": "7471b129b54dac0e09a0f04005c858c7217969e548a677026a2ecbedbaa1ef79"
+  },
+  "actual_request": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-B1-scalar-groups-component-14548/REQUEST.json",
+    "sha256": "8d3a43eee69accc47581c87c6c0929227decb19150c4ee7aa6b0c912502548dc"
+  },
+  "actual_process": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-B1-scalar-groups-component-14548/supervision.json",
+    "sha256": "466683d3756ddb9809eefd9f4fcf7219176cf1f1431a87329fb86729c3e11cab"
+  },
+  "original_scope": "Actual unmodified PEFT Linear3D/frozen BF16 W+bias/nonzero BF16 AB, two evolvinggenerations, per-role ranks8/73 and73/8, mixed unity, rounded unity, actual four-candidate common-gradient group",
+  "all_signed_upload_forward_input_AB_adjoint_words_exact": true,
+  "no_ATen_fallback": true,
+  "port_role_relation": {
+    "component.down": "observed_decoder.mlp_down"
+  },
+  "original_scalar_identity": "Actual BF16 literal produced by the same originaltorch scalar conversion as existing nativekernel guard; never substitute Python literal equality",
+  "group_relation": "Reuse existing shared_output_gradient_group partition: frozenW operands always use dy, actual BF16unity B operands join dy, others use their original BF16scaled dy; >=3 candidates and262144 logical-column fusion gate; physicalreference roundsup32",
+  "numerical_implementation_seals": {
+    "runtime/dense_projection.py": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+    "runtime/dense_shared_affine_profile.py": "82fa7670d260c3c13948ffb69b1d925029e3543ec0f7680437d2926c8d504432",
+    "kernels/tt_lang_native_frozen_lora_backward.py": "96d458ec109ee710b322654d33a8e52c007d680cb1278975a5fa00eecd5d9971",
+    "kernels/interleaved_matmul_contract.py": "2d88ae1e3f733b5783377c0de459a75d7b211396dd44716b7a4bfc6ab8e2ce30"
+  },
+  "constructor_context": "Exact canonical Parameter-roster identity, initial idle/unbound state, only actual changed Kphases bind existing referencecolumns; all original arithmetic/kernels untouched",
+  "qkv_or_up_only_nonunity": "Actual decoder source branch record still perrole. Its O/down exactBF16unity operands form same4-candidate group as14548 both_rounded_unity; source232 oldcombined/fullsourceorder independently retained; qkv/up have separately qualified projection children. No claim component executed qkv/up.",
+  "original_all_four_python_unity": "New contexthelper returnsNone; same232 combined arithmetic/schedule remains unchanged",
+  "whole_parent_or_AdamW_or_memory_peak_qualification": false,
+  "actual_Source_Native_fullstate_RNG_clocks_capacity_ownership_CQ_and_installed_gates_still_required": true,
+  "old_Source511_B2_failures": "PRESERVED_UNWAIVED",
+  "no_activation": true
+}

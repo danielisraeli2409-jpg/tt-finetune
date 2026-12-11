@@ -1,0 +1,358 @@
+{
+  "CPU_training_oracle": false,
+  "SDK_compute_ELFs": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/518767395272210896/trisc1/trisc1.elf",
+      "sha256": "775a6c75906ad84497c4f5d2d39b912d015ed892973fe1ee0e9bc8ac305d3673"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/9613347347926217001/trisc1/trisc1.elf",
+      "sha256": "b2d62958d6ec1d0a25ad04790f130ba3b30b02d1a3a0a1acfbffd30d4a17270c"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/cq_dispatch_subordinate_compute/756747244554106473/trisc1/trisc1.elf",
+      "sha256": "82fc1da35c061ce22b8af865f64dc6c5b8fd28f90633d57ed20712f87a41637e"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/12428601965502574189/trisc1/trisc1.elf",
+      "sha256": "5e19ea524cb46bcdfba7bd1c88c3aeeab400f64177ce7968626e8b6e878866b6"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/12429472937422126537/trisc1/trisc1.elf",
+      "sha256": "86d80f410130f5a62da0d487144f116c0bdddc414d6b7f0cc3f553bcf8c34b53"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/16392006096847506162/trisc1/trisc1.elf",
+      "sha256": "ecf37efb1eea682ec21555a3b20cdd99aacef6c5bdcb69070089ffe958b89a8d"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/3250021908655512331/trisc1/trisc1.elf",
+      "sha256": "7fd9ff6669e4388394576a570928986b3bffc3bfada241160d51fd7917f3831d"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/4233014919050974843/trisc1/trisc1.elf",
+      "sha256": "e3054ba9c9cf86d1fe0adbd83657245890ddde18ff233876649876ba4eb00b41"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/5136268173602109350/trisc1/trisc1.elf",
+      "sha256": "24afa8caa483f2d7b5fde7e6ddd183237e6c14c5d4da39af5301c7e9a6f5520a"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/9809811420809914081/trisc1/trisc1.elf",
+      "sha256": "ecbe388fccf43aca02e8ea397f16649c34e01e0e1e554c7bafb7f143e2354596"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/12625169746794164099/trisc1/trisc1.elf",
+      "sha256": "7654d15d808fa3e9f6d275d059a4ac185f467dec4b79b221ce11363faf49ed34"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/13959035337363056542/trisc1/trisc1.elf",
+      "sha256": "40dc6d5f2bd623131938f080701f52f337ecf42d4813521ce774380b7d78f827"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/17389244223227345784/trisc1/trisc1.elf",
+      "sha256": "3d902b4be61303c0c4e397231f9fcbd6a1b6cf1a7fa39af23a5f250f7a606727"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/2077180314880021945/trisc1/trisc1.elf",
+      "sha256": "edf08e21d34f5064babd01b8aad059f37491db383af98f3cac9f00fb96954e79"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/3110987419966994487/trisc1/trisc1.elf",
+      "sha256": "17b69d8bc826336eac041b861b193d4729471f6f8c4d87d7a46afcd6bafb883c"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/7443835381779960145/trisc1/trisc1.elf",
+      "sha256": "d394559ee462b2f4994053f0691b4aca7c9fe546670b228e979fe0e3e3f73b2b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/7785859472177695635/trisc1/trisc1.elf",
+      "sha256": "985d65ea2a50d9d3aac0cf57951d1de15b07bd65c1a8937d5c3c0e5bc901be53"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/10509414353620438588/trisc1/trisc1.elf",
+      "sha256": "29fe92d25ae998cf8654fbdce00f858da9c0a66e6bc8345046e3c320afb1eae4"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/13458152573360477912/trisc1/trisc1.elf",
+      "sha256": "f2420550141bfa2830bf0a2b3682062fe602d255780edc31c2cb724b6793eb0c"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/16936068025454168313/trisc1/trisc1.elf",
+      "sha256": "98102eaaf1435433084e5580f34cc279ecfdf0488efb33a12db81ada3c96d447"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/17333611710639897405/trisc1/trisc1.elf",
+      "sha256": "77adf35192cb2ca050d1abbde0f24c9709b9a17d86f385617156a51b03ea3f47"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/9293740578988593767/trisc1/trisc1.elf",
+      "sha256": "24f4d90727cfc442a710eb02d0f1d94e39fc32b94cbc5a432cff13895ae0552c"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/16693747546190664726/trisc1/trisc1.elf",
+      "sha256": "e426921be24032aec9ae02d0f5b1b2775d8480d5c6df238722bf30290b8ae2ee"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/3024312495052556719/trisc1/trisc1.elf",
+      "sha256": "fc95e150e6e837e1d8158783fa56a9a41957a6ee95692aa2da2c993527578fb2"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/3851930769838029031/trisc1/trisc1.elf",
+      "sha256": "4ef0fb7ec6b22fba55454fd0a3530d9e1a8584c5bfb58c2dc095fabf98e49298"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/7028772816937605164/trisc1/trisc1.elf",
+      "sha256": "924d4de9c626dbe908c3710669e65ec6f1449e4ec7c005ff99f3756d7a2d5878"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/8452674829017472064/trisc1/trisc1.elf",
+      "sha256": "7e79890a8eb7ca99709f1ec2ecf44cba64f9aa0df494c7304e45cbe9a64a8d56"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/13204692392704986371/trisc1/trisc1.elf",
+      "sha256": "97b2997f8842e3b6871bbcf9d827551e172126d92c30fb9ec43fa32ccb9c8880"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/17720132722537960585/trisc1/trisc1.elf",
+      "sha256": "da4ddbcc027a55efb012a08f1ae0fdafe8607b9db54b11f523b8d94d4f11be91"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/3394125108457370038/trisc1/trisc1.elf",
+      "sha256": "24cb580dae9f3f8da928d7d29b602605cd4de51b6c335437d80424167b7e5135"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/5809997839736640999/trisc1/trisc1.elf",
+      "sha256": "26f0c2634726272d8753932973956ef8f5a4ce8c13a66f1e375bdce39d62b728"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/6136768509749770599/trisc1/trisc1.elf",
+      "sha256": "4163c54e82b53ffe0d8090f260a86b7cdaf83cf14c42312007879a9240a2df4f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/ternary_sfpu_col_scalar_bcast_ttt/12768239292037139096/trisc1/trisc1.elf",
+      "sha256": "94a991216e52ffa61709d438a87923d35962291da6b71862671be6fecccf961f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/ternary_sfpu_col_scalar_bcast_ttt/13042747114989162049/trisc1/trisc1.elf",
+      "sha256": "19c4d20319db698a66cd82d80e2dac2fd87e6fe0ed67aee96d654cc13f408c2d"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/ternary_sfpu_col_scalar_bcast_ttt/14459061910106151129/trisc1/trisc1.elf",
+      "sha256": "26f0ad8d4db1dc2548063aae9cb891ebe38c9124545ba767d0f8db4d31193340"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/ternary_sfpu_no_bcast_ttt/10210273580530359887/trisc1/trisc1.elf",
+      "sha256": "13bb85f68b42b4aacb84f95f80a01d0169d21ad6ec5c01991d65cf932f054814"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/ternary_sfpu_no_bcast_ttt/8903938135695119392/trisc1/trisc1.elf",
+      "sha256": "40fe308d0c874cc8acc7acea78ad0b783c3368f44ef236e89921b0733d700888"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/11590199292166352933/trisc1/trisc1.elf",
+      "sha256": "0826a942f6dbe66ac14efa357c559c548dab996fabc4d84ae862b2224b14df11"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/14766774795533377563/trisc1/trisc1.elf",
+      "sha256": "45d37176dbf63641af39242ab27996b876f05a76622989a9e9e4c3008325a0c9"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/3249679107611836620/trisc1/trisc1.elf",
+      "sha256": "1080b0781018edd9e99e2de3b436f72fd8c0491788ac829c73d31e8b19842228"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/464828906373538038/trisc1/trisc1.elf",
+      "sha256": "f55eda81d76d7ea6806b62b720d3f8202c7dbc900e57142678ccfe39c36b67e0"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/7750789277181009459/trisc1/trisc1.elf",
+      "sha256": "b77d1f0759897e5d330ddb9194c9ba436eeb840461bb2f2b021d71c3b8e38626"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/9771974310551283330/trisc1/trisc1.elf",
+      "sha256": "f93a39437c9fb04c2068868b790e4c49ecf4d435c9b0dba047a5177b6a75a0dd"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/13394307261611914962/trisc1/trisc1.elf",
+      "sha256": "abdc4ea4beed306d619728bef3b0cee57fc4497e792596ea9237b9c5e01374c4"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/5231448472821844139/trisc1/trisc1.elf",
+      "sha256": "e02b2441be699574dc34ae8fc0cf620649625cc2ef70e48c20c238adac2961a4"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/590003293482216126/trisc1/trisc1.elf",
+      "sha256": "bfa571c1b9d24712c809a52d4669fe0c8869a389ea2b00c4d0e057d63c3ff600"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/16134016306167511757/trisc1/trisc1.elf",
+      "sha256": "51375b457090133b63ff5693335a4bd1dab2e3666a4862837225850b75162914"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/2387900234946267518/trisc1/trisc1.elf",
+      "sha256": "51e25d0bee633d975ae00f0f7fa75a12ee951d927a939c98a0e265f25923b9ac"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-same-input-output-edge-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/8824649855665595276/trisc1/trisc1.elf",
+      "sha256": "068a2590d791f836bdf8932badf788b002564ee8f096cddd3664ae1d33c61dc0"
+    }
+  ],
+  "cases": [
+    {
+      "all_six_replay_outputs_exact_to_observed_native": true,
+      "comparisons": {
+        "local_logits": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "local_loss": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "local_top": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "normal_logits": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "normal_loss": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "normal_top": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "same_hidden_vs_Original_NOT_claimed": {
+        "bit_exact": false,
+        "bit_mismatches": 6432023,
+        "exact": false,
+        "finite": true,
+        "max_abs": 8.6934814453125,
+        "mismatches": 6432023,
+        "value_exact": false
+      },
+      "step": 1
+    },
+    {
+      "all_six_replay_outputs_exact_to_observed_native": true,
+      "comparisons": {
+        "local_logits": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "local_loss": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "local_top": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "normal_logits": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "normal_loss": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "normal_top": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "same_hidden_vs_Original_NOT_claimed": {
+        "bit_exact": false,
+        "bit_mismatches": 6431467,
+        "exact": false,
+        "finite": true,
+        "max_abs": 40.800498962402344,
+        "mismatches": 6431467,
+        "value_exact": false
+      },
+      "step": 2
+    }
+  ],
+  "decoder_forward_locality_required": true,
+  "full_lifecycle_accepted": false,
+  "matched_input_output_edge_exact": true,
+  "model_accepted": false,
+  "original_hidden_NOT_observed": true,
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": "c31266cd5cfb01beb19fe18099e4871b200db56f110bccf288fa544f9d216e9c",
+    "CONTRACT.json": "f0e328811d5c021c3687b57c18d1382904d1ccfcc3d7cd1eed38411538153363",
+    "EXECUTION.json": "a9bc9b78f8c94f4e2dc413446a219469815aa326fce9de6696a97f5b368789c3",
+    "PRIVATE_COMPILE_OBSERVATION.json": "ce28abe03bb104ace7f94d7b8f76615f8bcea6024e7edf9b05f33ef02231499a",
+    "RESULT.json": "787858f53ab3bc87c97ee7b176646339b963da493f57c3726630d3fb535f532d",
+    "TENSORS.pt": "522994568d96241432783ae32db3bc85b5f613b57a5f223430f537f6e1720185",
+    "worker_pjrt_runtime.json": "f71fee38dbac48d5a1ba2fb63dd85e126e2f5d568c0ad8c8ca99c5ea689c394a"
+  },
+  "reviewer_sha256": "3470f80a75e3e9fc2f925a627925fb8fb70d9392e470e7b67e24713244dfa8c8",
+  "signed_zero_waived": false,
+  "source_sha256": "c9b6a2ddb23ba9f1c916913dbae696aeb40e29ac0dfb387df9db71e4aa646726"
+}

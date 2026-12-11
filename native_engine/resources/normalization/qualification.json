@@ -1,0 +1,81 @@
+{
+  "DRAM_scope": "phase samples NOT instantaneous peak",
+  "L1_CB_NoC_full_peak": "UNKNOWN",
+  "actual_negative_zero_input_words": 777,
+  "actual_original_layout_word_map": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-card0-001/ORIGINAL_LAYOUT_WORD_MAP.bin",
+    "sha256": "b44c41edac24c39b0eb2897559e41280318429aaa1a99fa5727b20ae9e39ca68"
+  },
+  "actual_sampled_DRAM_max_bytes": 382910464,
+  "all65536_words_observed_and_compared": true,
+  "changed_word_patterns": 509,
+  "component_manifest": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-artifacts-001/COMPONENT_001.json",
+    "sha256": "e2ad4ff99e67fcea29b960516a870b1f0e07087ba7cf840c1b1aa40ef736aff5"
+  },
+  "descriptor_signature": {
+    "dtype": "BFloat16",
+    "memory": "DRAM/Interleaved",
+    "mesh": [
+      1,
+      1
+    ],
+    "physical_last_two_dimensions_aligned": true,
+    "storage": "Device",
+    "tile": [
+      32,
+      32
+    ]
+  },
+  "fp32_dest_acc_en": false,
+  "independent_destination_after_source_overwrite_and_retained_generations": true,
+  "math_approx_mode": false,
+  "no_original_TT_training_reference_or_precision_gate_changed": true,
+  "normalization_idempotent_on_entire_word_domain": true,
+  "normalizer_word_mismatches": 0,
+  "normalizing_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-card0-001/RESULT.json",
+    "sha256": "9f7eb8176a18b35ab40e0208a5d3266da8f8d5047b9a1e83429b74329e4d6958"
+  },
+  "not_model_STRICT5_FULL_or_clean_performance": true,
+  "numerical_body": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-artifacts-001/UNCHANGED_NUMERICAL_BODY_001.json",
+    "sha256": "534391b1cf925c92c466d8c16370a0fc074de76fc6ddd30b52f8310f8be08189"
+  },
+  "numerical_copy_body_and_precision_unchanged": true,
+  "original_map_geometry_context_consistency_checked_in_worker": true,
+  "port_contracts": [
+    "RAW_BIT_PRESERVE",
+    "QUALIFIED_SDK_BF16_PACK_NORMALIZE"
+  ],
+  "production_promotion": false,
+  "production_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source557-padded-head-completions-001/SOURCE_557_001.json",
+    "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+  },
+  "raw_bit_transport_must_NOT_replace_roundtrip_unconditionally": true,
+  "raw_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/isolation-copy-card0-001/RESULT.json",
+    "sha256": "56965f151f8db477a2e89cc66efb08c1e0dfe09f4995d2b7b211d0a1b68ada60"
+  },
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_modular_isolation_contract_001.py",
+    "sha256": "596977eb38c9af6ec32d003fef9a83a61e60c6eac4d0bbc48fd728db8209a098"
+  },
+  "status": "RAW_TRANSPORT_AND_EXISTING_COPY_PACK_ORIGINAL_LAYOUT_CONTRACT_COMPONENT_PASS",
+  "terminals": [
+    {
+      "ExecMainStatus": "0",
+      "InvocationID": "f0c805fa4a0243a0b39b2e6eba88fd33",
+      "MainPID": "0",
+      "SubState": "exited"
+    },
+    {
+      "ExecMainStatus": "0",
+      "InvocationID": "5e39067cd6854c788a09e9feed029b11",
+      "MainPID": "0",
+      "SubState": "exited"
+    }
+  ],
+  "trace_replay": false
+}

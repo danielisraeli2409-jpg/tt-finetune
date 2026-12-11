@@ -1,0 +1,41 @@
+{
+  "all_originals_unchanged_and_reused": true,
+  "current_clean_speed": "RUNNING",
+  "historical_FULL_not_relabelled_current": true,
+  "new_FULL_acceptance": false,
+  "parallel_actual_memory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/PYTHIA_BASELINE_COMPLETE_DRAM_REVIEW_001.json",
+    "sha256": "dd6f62eada1b0e876b48d7df5c787b4e7407c6ca2a6cb03db808b4af5ecc159f"
+  },
+  "parallel_actual_selection": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/COMPLETED_NORM_SOURCE_SELECTION_001.json",
+    "sha256": "462ae1e0d3a0e58d3959b6be2e39687dd6ed2368a9bf6d4bb63e2f679f560fd3"
+  },
+  "regressions": {
+    "codegen350": {
+      "physical": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/codegen350-r32-b1-s512-strict5-001/OUTPUT_ROW_PHYSICAL_REVIEW_001.json",
+        "sha256": "75d113eb1fe51d745e4ded98fdac72406b126e008c1bf8e0ffb133c68515ef08"
+      },
+      "strict5": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/codegen350-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+        "sha256": "342020baa0d5180b4f198013179b296fc976bbe300f062e6438de07f832d828c"
+      }
+    },
+    "pythia410": {
+      "physical": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/OUTPUT_ROW_PHYSICAL_REVIEW_001.json",
+        "sha256": "c79d0a825fa78412ab53878a3229c4624a0dc4ac45de8cae9006b3edc0db0298"
+      },
+      "strict5": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+        "sha256": "b688f82490668ec1eab0d205ac40a9ad4adf58ed0c017d32c4774ef35215405d"
+      }
+    }
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source547-completed-norm-sources-001/SOURCE_547_001.json",
+    "sha256": "d71602637dfffa8d1595febbd7aa5f5b943cc873885b8c677e40767d44c71899"
+  },
+  "status": "SOURCE547_TWO_MODEL_STRICT5_AND_PARALLEL_COMPLETE_DRAM_PASS"
+}

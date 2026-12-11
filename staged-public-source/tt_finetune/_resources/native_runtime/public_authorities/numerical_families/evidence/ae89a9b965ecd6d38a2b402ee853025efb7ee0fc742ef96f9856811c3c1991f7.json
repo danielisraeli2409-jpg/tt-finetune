@@ -1,0 +1,577 @@
+{
+  "status": "ORIGINAL_TT_B2_NONUNITY_SHARED_LHS_PROJECTION_COMPONENT_PASS",
+  "cases": [
+    {
+      "generation": 1,
+      "input_boundaries": {
+        "x": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "q": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "parameter_boundaries": {
+        "q.base_layer.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "q.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "q.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k.base_layer.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v.base_layer.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "comparisons": {
+        "q": {
+          "output": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "dx": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "da": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "db": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          }
+        },
+        "k": {
+          "output": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "dx": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "da": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "db": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          }
+        },
+        "v": {
+          "output": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "dx": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "da": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "db": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "source_fallback": {},
+      "owner_fallback": {},
+      "nonzero_A_B_gradients": true
+    },
+    {
+      "generation": 2,
+      "input_boundaries": {
+        "x": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "q": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "parameter_boundaries": {
+        "q.base_layer.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "q.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "q.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k.base_layer.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "k.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v.base_layer.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "v.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "comparisons": {
+        "q": {
+          "output": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "dx": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "da": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "db": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          }
+        },
+        "k": {
+          "output": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "dx": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "da": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "db": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          }
+        },
+        "v": {
+          "output": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "dx": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "da": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          },
+          "db": {
+            "exact": true,
+            "bit_exact": true,
+            "value_exact": true,
+            "mismatches": 0,
+            "bit_mismatches": 0,
+            "finite": true,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "source_fallback": {},
+      "owner_fallback": {},
+      "nonzero_A_B_gradients": true
+    }
+  ],
+  "original_reference_executed": true,
+  "scope": "NEW_BOUNDED_TWO_GENERATION_PROJECTION_COMPONENT_NOT_WHOLE_MODEL_OR_ADAMW",
+  "full_Native_or_parent_attention_acceptance": false,
+  "old_isolated_partial_K_phase_mismatch": "PRESERVED_UNQUALIFIED",
+  "geometry": {
+    "B": 2,
+    "S": 128,
+    "R": 8,
+    "alpha": 16,
+    "scale": 2.0,
+    "case": "qkv_all"
+  },
+  "source_input_shape": [
+    2,
+    128,
+    128
+  ],
+  "native_flat_shape": [
+    256,
+    128
+  ],
+  "actual_outer_result_reshape": true,
+  "shared_LHS_widths": [
+    [
+      280,
+      280
+    ],
+    [
+      280,
+      280
+    ],
+    [
+      280,
+      280
+    ]
+  ],
+  "old_flat_widths": [
+    [
+      128,
+      24
+    ],
+    [
+      64,
+      24
+    ],
+    [
+      64,
+      24
+    ]
+  ],
+  "adapter_active": [
+    true,
+    true,
+    true
+  ],
+  "frozen_K_rank_lane_created": null,
+  "physical_peak": "UNKNOWN",
+  "plugin": {
+    "contract": "QUALIFIED_COLD_SOURCE_TT_PLUGIN_REGISTRATION_V1",
+    "library": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so",
+      "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22"
+    },
+    "Python_plugin": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/torch_plugin_tt/__init__.py",
+      "sha256": "b927e9bebedacbd57b42c3143701a4c5b8ba6a4ed6a39e067fd4058973c4cf7d"
+    },
+    "explicit_plugin": "TT",
+    "automatic_plugin_discovery_required": false,
+    "device_client_initialized": false,
+    "source_arithmetic_or_compiler_options_changed": false
+  },
+  "runtime_libraries": {
+    "pjrt_plugin_tt.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so",
+      "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22"
+    },
+    "libTTMLIRRuntime.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+      "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+    },
+    "libTTMLIRCompiler.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so",
+      "sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+    }
+  }
+}

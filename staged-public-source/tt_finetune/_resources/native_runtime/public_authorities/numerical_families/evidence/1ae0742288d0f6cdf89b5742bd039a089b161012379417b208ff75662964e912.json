@@ -1,0 +1,84 @@
+{
+  "actual_joined_images": [
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 1,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/139169294422511189057672665723870352800",
+        "sha256": "404be67ac58e55cd4ae21e1c91fea1b7130377e21ff0ed449bba5cf511f86ef5"
+      },
+      "layout_conversions_in_image": 4,
+      "original_flat_FP32_weighted_lines": [
+        "        %66 = \"ttnn.multiply\"(%arg25, %65) : (tensor<512x768xf32, #ttnn_layout7>, tensor<1x768xf32, #ttnn_layout15>) -> tensor<512x768xf32, #ttnn_layout7> loc(#loc36)"
+      ],
+      "preserved_output_lines": [
+        "        return %61, %arg25, %66 : tensor<512x768xbf16, #ttnn_layout2>, tensor<512x768xf32, #ttnn_layout7>, tensor<512x768xf32, #ttnn_layout7> loc(#loc)"
+      ]
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 1,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/274049813593951055334100385521283025604",
+        "sha256": "740557a50e5b4acab8ea22b7b1ffbb244cafbaf94d9fb8608e3eacd0d72579b1"
+      },
+      "layout_conversions_in_image": 3,
+      "original_flat_FP32_weighted_lines": [
+        "        %60 = \"ttnn.multiply\"(%arg19, %59) : (tensor<512x768xf32, #ttnn_layout11>, tensor<1x768xf32, #ttnn_layout15>) -> tensor<512x768xf32, #ttnn_layout11> loc(#loc42)"
+      ],
+      "preserved_output_lines": [
+        "        return %55, %arg19, %60 : tensor<512x768xbf16, #ttnn_layout3>, tensor<512x768xf32, #ttnn_layout11>, tensor<512x768xf32, #ttnn_layout11> loc(#loc)"
+      ]
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 1,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/76083423417881426315773476178054822766",
+        "sha256": "7d7337569b35e90649214e1605f35bc798df2f253580636a6f702b092eb33d6f"
+      },
+      "layout_conversions_in_image": 4,
+      "original_flat_FP32_weighted_lines": [
+        "        %49 = \"ttnn.multiply\"(%arg3, %48) : (tensor<512x768xf32, #ttnn_layout13>, tensor<1x768xf32, #ttnn_layout26>) -> tensor<512x768xf32, #ttnn_layout13> loc(#loc41)"
+      ],
+      "preserved_output_lines": [
+        "        return %45, %arg3, %49 : tensor<512x768xbf16, #ttnn_layout15>, tensor<512x768xf32, #ttnn_layout13>, tensor<512x768xf32, #ttnn_layout13> loc(#loc)"
+      ]
+    }
+  ],
+  "expected_CPP_sha256": [
+    "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+    "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+    "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+  ],
+  "flat_weighted_output_and_later_3D_reduction_seams_preserved": true,
+  "mathematical_changes": 0,
+  "new_DPS_seeds": 0,
+  "new_native_programs": 0,
+  "no_clean_speed_or_global_memory_claim": true,
+  "original_widen_program_and_cache_roots_retained": true,
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_source552_gradient_layout_001.py",
+    "sha256": "5d158025545265625a4cff76e7633587e5fcaec7c912bc8c04d6f238f04de3aa"
+  },
+  "source_sha256": "4fb84b33290ba04dd5a03ba1d716f355a327fd0f0275f156e84f94ec783dde53",
+  "status": "ACTUAL_ORIGINAL_WIDEN_AND_FLAT_WEIGHTED_ROOT_JOIN_PASS"
+}

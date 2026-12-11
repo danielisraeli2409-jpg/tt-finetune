@@ -1,0 +1,16 @@
+{
+  "geometry": {
+    "B": 1,
+    "R": 8,
+    "S": 128
+  },
+  "maximum_steps": 24,
+  "dense_initializers": 7283,
+  "targets": 2744,
+  "descriptor_multiset_sha256": "229d17920c489ed5f7a616b36032fca6a693940bcbf13b377615f66677e2650c",
+  "predicted_avoided_target_bytes": 3567255552,
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/cohere7b-post50-unchanged-clean24-binding11837/PROGRAM.json",
+    "sha256": "d7a84c12f8ff9968578986b40db1bbffa9ee0910e968f93c01efe281cb39f521"
+  }
+}

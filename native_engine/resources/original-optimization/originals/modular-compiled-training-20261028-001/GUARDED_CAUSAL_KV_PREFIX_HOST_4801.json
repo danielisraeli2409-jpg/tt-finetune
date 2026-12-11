@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "CB_bytes_per_core": 442368,
+      "all_guard_input_pages_covered_exactly_once": true,
+      "every_original_query_epoch_update_retained": true,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 4,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 256,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "BOUNDED_FINITE_GUARDED_CAUSAL_KV_ZERO_PREFIX_V3_CONSUMED_STATISTIC_COLUMNS",
+        "extra_per_core_CB_bytes": 8192,
+        "inverse_consumed_first_column_nonnegative": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": true,
+        "private_DRAM_directory_bytes": 4096,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      },
+      "skipped_epoch_fraction_when_guard_passes": 0.25
+    },
+    {
+      "CB_bytes_per_core": 679936,
+      "all_guard_input_pages_covered_exactly_once": true,
+      "every_original_query_epoch_update_retained": true,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 4,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 384,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "BOUNDED_FINITE_GUARDED_CAUSAL_KV_ZERO_PREFIX_V3_CONSUMED_STATISTIC_COLUMNS",
+        "extra_per_core_CB_bytes": 8192,
+        "inverse_consumed_first_column_nonnegative": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": true,
+        "private_DRAM_directory_bytes": 4096,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      },
+      "skipped_epoch_fraction_when_guard_passes": 0.3333333333333333
+    },
+    {
+      "CB_bytes_per_core": 360448,
+      "all_guard_input_pages_covered_exactly_once": true,
+      "every_original_query_epoch_update_retained": true,
+      "geometry": {
+        "batch_size": 2,
+        "causal": true,
+        "dimension": 64,
+        "heads": 3,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 32,
+        "score_scale": 0.125,
+        "tokens": 96,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "BOUNDED_FINITE_GUARDED_CAUSAL_KV_ZERO_PREFIX_V3_CONSUMED_STATISTIC_COLUMNS",
+        "extra_per_core_CB_bytes": 8192,
+        "inverse_consumed_first_column_nonnegative": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": true,
+        "private_DRAM_directory_bytes": 4096,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      },
+      "skipped_epoch_fraction_when_guard_passes": 0.3333333333333333
+    },
+    {
+      "CB_bytes_per_core": 679936,
+      "all_guard_input_pages_covered_exactly_once": true,
+      "every_original_query_epoch_update_retained": true,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "BOUNDED_FINITE_GUARDED_CAUSAL_KV_ZERO_PREFIX_V3_CONSUMED_STATISTIC_COLUMNS",
+        "extra_per_core_CB_bytes": 8192,
+        "inverse_consumed_first_column_nonnegative": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": true,
+        "private_DRAM_directory_bytes": 4096,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      },
+      "skipped_epoch_fraction_when_guard_passes": 0.484375
+    },
+    {
+      "CB_bytes_per_core": 679936,
+      "all_guard_input_pages_covered_exactly_once": true,
+      "every_original_query_epoch_update_retained": true,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "BOUNDED_FINITE_GUARDED_CAUSAL_KV_ZERO_PREFIX_V3_CONSUMED_STATISTIC_COLUMNS",
+        "extra_per_core_CB_bytes": 8192,
+        "inverse_consumed_first_column_nonnegative": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": true,
+        "private_DRAM_directory_bytes": 4096,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      },
+      "skipped_epoch_fraction_when_guard_passes": 0.484375
+    }
+  ],
+  "hardware_or_complete_step_acceptance": false,
+  "mathematical_preconditions": "ALL4VECTOR_F32_TILES_AND3CONSUMED_STATISTIC_COLUMNS_ABS_LE65536;INVERSE_CONSUMED_COLUMN_NONNEGATIVE;FINITE_POSITIVE_SCALE_LE65536;DOT_DIMENSION_LE2**32;ONLY_FULLY_MASKED_LEADING_QUERY_EPOCHS",
+  "proof_boundary": "ZERO_PROBABILITY_AND_FINITE_ZERO_PRODUCTS;ORIGINAL_PLUS_ZERO_SCALE_PACK_ADD_RETAINED;DEVICE_SIGNED_WORD_COMPARISON_REQUIRED",
+  "sources": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/check_guarded_KV_prefix_4801.py": "7d3165ac9cff601fed424a5e1ebeecffdd05812e4b1e1f2f99f47562cf5434c2",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/guarded_KV_prefix_builder_4800.py": "7d9ed4767de46781be6c2f5ce8eb897326a39b1f5b986c2709456f262cd62cda",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/guarded_causal_KV_prefix_4799.py": "24b0d9766c6960d9b5ecb689fb2c13874baf92ea9a8d4e9ea3e04e91dae66b57"
+  },
+  "status": "HOST_GUARDED_KV_PREFIX_COVERAGE_AND_UNCHANGED_UPDATE_CONTRACT_PASS",
+  "topology": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/noc-topology-card0-3373/RESULT.json",
+    "sha256": "562e74c02eca153164da10d3bd39411cf6b60305da088647ff49de6816b1b79f"
+  }
+}

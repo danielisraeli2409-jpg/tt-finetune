@@ -1,0 +1,43 @@
+{
+  "HOST_only_tests": 18,
+  "actual14510_lineage_schema_check": {
+    "all_binary_ids_in_immutable_roster": true,
+    "all_single_call_HOST_boundaries_completed": true,
+    "not_new_frozen_or_numerical_acceptance": true,
+    "pin": {
+      "bytes": 55312344,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-qualified-default-source5-longbound-14510/capture/LINEAGE.json",
+      "sha256": "8f9a1638e0f738c7ced7982d9e28a004eae40f6ef2be18077d132d9502aa4929"
+    },
+    "successful_submit_events": 2215
+  },
+  "actual_parent_typed_roots_forward_and_VJP_precision_full_SourceNative_CQ_and_physical_gates_unchanged": true,
+  "changes_only": "metadata-only actual literal-head execution evidence guard; no arithmetic, SDK, kernel, compiler or runtime change",
+  "compiled_or_failed_same_shape_decoys_are_not_execution": true,
+  "hardware_or_new_reference": false,
+  "preserved_v1_math_and_authority_proof": {
+    "bytes": 34958,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SOURCE_PROOF.json",
+    "sha256": "ff1ebc35491894d8d435f3e3d91c3ddd1e2caa3027422c0e67cd951aa67848fa"
+  },
+  "preserved_v1_seal": {
+    "bytes": 4241,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SEALED.json",
+    "sha256": "f54de09a50f18e761f6803eb1e9848de05e17288f269c0d9cf131824b9efbd83"
+  },
+  "required_binding": [
+    "SHA-sealed original capture LINEAGE",
+    "original immutable binary id/path/bytes/SHA",
+    "exact program index",
+    "successful real submit return",
+    "actual submit call IDs"
+  ],
+  "schema": "ACTUAL_FROZEN_HEAD_SUCCESSFUL_SUBMITTED_PROGRAM_GUARD_DELTA_V2",
+  "state": "PENDING_MAIN_REVIEW_NOT_ACTIVE",
+  "successful_submit_is_not_device_CQ_completion": true,
+  "tests": {
+    "bytes": 99,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/HOST_TESTS.log",
+    "sha256": "ea7ed0516efe6736a8eaee426685e40a2393fbf3ae84104a743f394204c2ec33"
+  }
+}

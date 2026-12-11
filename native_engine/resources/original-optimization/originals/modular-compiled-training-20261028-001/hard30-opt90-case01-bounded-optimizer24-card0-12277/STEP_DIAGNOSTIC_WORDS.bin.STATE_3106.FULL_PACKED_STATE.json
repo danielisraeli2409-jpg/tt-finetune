@@ -1,0 +1,35 @@
+{
+  "actual_base_per_bank": 2561249664,
+  "all_physical_words_including_internal_rank_padding_compared": true,
+  "bytes": 1436811264,
+  "first_mismatch_word": null,
+  "mismatched_signed16_words": 0,
+  "no_per_step_gradient_or_FULL_lifecycle_acceptance": true,
+  "observation_after_real_terminal_CQ_completion": true,
+  "physical_page_bytes": 2048,
+  "reference": {
+    "actual_layout": "TILE32_BF16_WORDS",
+    "bytes": 1436811264,
+    "offset": 2097200,
+    "reference_layout": "ROW_MAJOR_BF16_WORDS",
+    "reference_scope": "SAVED_CPP24_ONLY;NOT_INDEPENDENT_ORIGINAL_TT_RAW_GRADIENT_OR_FULL_ACCEPTANCE",
+    "shape": [
+      22450176,
+      32
+    ],
+    "state_label": 3106,
+    "steps": 24,
+    "words": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/final-qwen25-medium-native-cpp-clean24-reboot-card0-2908/CPP_COMPACT_WORDS.bin",
+      "sha256": "2658a463c3eeaee420a2b6e605f5bd026f46cbaa8d165ba97a8672dea035bc26"
+    }
+  },
+  "reference_conversion": "WORD_ONLY_32X32_FACE_PERMUTATION;NO_FLOAT_ARITHMETIC",
+  "shape": [
+    22450176,
+    32
+  ],
+  "state_label": 3106,
+  "steps": 24,
+  "training_critical_path_unchanged": true
+}

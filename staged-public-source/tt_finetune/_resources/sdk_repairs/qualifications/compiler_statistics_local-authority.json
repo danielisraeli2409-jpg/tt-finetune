@@ -1,0 +1,61 @@
+{
+  "schema": "QUALIFIED_NATIVE_SDK_REPAIR_AUTHORITY_V1",
+  "kind": "compiler_statistics_local",
+  "acceptance": "ACCEPTED_FOR_DECLARED_SEMANTIC_DOMAIN",
+  "numerical_contract": "REPAIRED_RAW_XLA_NN_LAYERNORM_BF16_PRIVATE_STATISTICS_V1",
+  "registry_presence_is_qualification": false,
+  "old_14150_dX_failure_waived": false,
+  "old_14150_failure": "Historical raw-XLA highlevel compiler mutable-statistic contract is FAILED; never overwritten or reused as matching dX",
+  "independent_source_authority_disclosure": "Unchanged original torch callable/autograd under explicit ownership-only SDK/compiler repair; literal14278 comparison separately preserved for norm",
+  "repair_dso_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+  "SDK_SHA256": {
+    "compiler": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "domains": [
+    {
+      "semantic": "ORIGINAL_HIGHLEVEL_NN_LAYERNORM_PRIVATE_STATISTICS_V1",
+      "source_dtype": "torch.bfloat16",
+      "shapes": [
+        [
+          1,
+          32,
+          64
+        ]
+      ],
+      "affine_dtypes": {
+        "weight": "torch.bfloat16",
+        "bias": "torch.bfloat16"
+      },
+      "semantics": {
+        "epsilon": 1e-05,
+        "normalized_shape": [
+          64
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "numerical_source_native": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-numerical.json",
+      "sha256": "ccbe8594d8c12f7856a1376f2c593ad0c93a28a5456ca49013de86b8ac671c63",
+      "accepted_scope": "numerical_source_native"
+    },
+    "physical_ownership_padding": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-physical.json",
+      "sha256": "77de2b2c4e4587a64336c05be5241a99f8a72b90c4ed24af774f268683b969d1",
+      "accepted_scope": "physical_ownership_padding"
+    },
+    "cold_relocated_host_loader": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-host.json",
+      "sha256": "6c5de6310f8c819c4f28a74bf371350513946e6d04ee44ead45c6dc39bdfd076",
+      "accepted_scope": "cold_relocated_host_loader"
+    },
+    "cold_installed_source_native": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-installed.json",
+      "sha256": "d93bc943a6923944422e622936f960d283ecb2af7f741ea36e45609be488114f",
+      "accepted_scope": "cold_installed_source_native"
+    }
+  },
+  "automatic_activation_requires_all_final_gates": true,
+  "no_FULL_lifecycle_or_clean_performance_claim": true
+}

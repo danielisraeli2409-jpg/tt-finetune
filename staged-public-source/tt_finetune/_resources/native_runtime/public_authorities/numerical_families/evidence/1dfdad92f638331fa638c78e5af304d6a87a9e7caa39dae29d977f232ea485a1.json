@@ -1,0 +1,251 @@
+{
+  "ATen_fallback": {},
+  "actual_device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "literal_TT_codec_is_component_diagnostic_NOT_qualified_Original_model_reference": true,
+  "no_model_accuracy_lifecycle_physical_peak_or_clean_performance_acceptance": true,
+  "pjrt_sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+  "precision_options": {
+    "fp32_dest_acc_en": true,
+    "math_fidelity": "hifi4",
+    "optimization_level": 1
+  },
+  "rows": [
+    {
+      "CB_bytes_per_core": 4096,
+      "geometry": {
+        "batch": 1,
+        "head_dimension": 64,
+        "kv_heads": 16,
+        "ordering": "partitioned_qvk",
+        "partitions": 4,
+        "query_heads": 16,
+        "sequence": 128
+      },
+      "internal_DRAM_workspace": 0,
+      "join": {
+        "exact": true,
+        "mismatched_words": 0,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 393216
+      },
+      "literal_TT_join_diagnostic": {
+        "exact": true,
+        "mismatched_words": 0,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 393216
+      },
+      "literal_TT_split_diagnostic": {
+        "k": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 131072
+        },
+        "q": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 131072
+        },
+        "v": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 131072
+        }
+      },
+      "source_device_unique_words": 65027,
+      "source_geometry_identity": {
+        "join": "c10adb74e9963b1646866bda579171e580c5cd2c0f45380706a9c269ab278cf6",
+        "split": "22856897a11c8aa9cec1d4c311d966221b64a0d53aa2ee74f730f93ce3ce1683"
+      },
+      "source_upload_words_match_CPU": {
+        "exact": false,
+        "mismatched_words": 3054,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 393216
+      },
+      "split": {
+        "k": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 131072
+        },
+        "q": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 131072
+        },
+        "v": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 131072
+        }
+      }
+    },
+    {
+      "CB_bytes_per_core": 4096,
+      "geometry": {
+        "batch": 3,
+        "head_dimension": 64,
+        "kv_heads": 2,
+        "ordering": "kv_grouped_qkv",
+        "partitions": 1,
+        "query_heads": 8,
+        "sequence": 160
+      },
+      "internal_DRAM_workspace": 0,
+      "join": {
+        "exact": true,
+        "mismatched_words": 0,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 368640
+      },
+      "literal_TT_join_diagnostic": {
+        "exact": true,
+        "mismatched_words": 0,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 368640
+      },
+      "literal_TT_split_diagnostic": {
+        "k": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 61440
+        },
+        "q": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 245760
+        },
+        "v": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 61440
+        }
+      },
+      "source_device_unique_words": 65027,
+      "source_geometry_identity": {
+        "join": "13e69f9e4b27bbbe0609922dd6a3e8f8891661daef4aaec373fca98f98d8279f",
+        "split": "36dcb0d0b9693fd5aa8ebab2f11cad99f8da96d3f6a3be9c9fb65104ed3758a8"
+      },
+      "source_upload_words_match_CPU": {
+        "exact": false,
+        "mismatched_words": 2927,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 368640
+      },
+      "split": {
+        "k": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 61440
+        },
+        "q": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 245760
+        },
+        "v": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 61440
+        }
+      }
+    },
+    {
+      "CB_bytes_per_core": 4096,
+      "geometry": {
+        "batch": 1,
+        "head_dimension": 96,
+        "kv_heads": 1,
+        "ordering": "concat_qkv",
+        "partitions": 1,
+        "query_heads": 8,
+        "sequence": 128
+      },
+      "internal_DRAM_workspace": 0,
+      "join": {
+        "exact": true,
+        "mismatched_words": 0,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 122880
+      },
+      "literal_TT_join_diagnostic": {
+        "exact": true,
+        "mismatched_words": 0,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 122880
+      },
+      "literal_TT_split_diagnostic": {
+        "k": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 12288
+        },
+        "q": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 98304
+        },
+        "v": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 12288
+        }
+      },
+      "source_device_unique_words": 65027,
+      "source_geometry_identity": {
+        "join": "ce9065289de684a445a14b97c5a1bc2c40667d294cead7d39750d6b91b2de0dc",
+        "split": "f588a30ba7d7d6b1b2463cc359f392d39a61584ca7981a31f97bed192f1d2e1b"
+      },
+      "source_upload_words_match_CPU": {
+        "exact": false,
+        "mismatched_words": 891,
+        "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+        "words": 122880
+      },
+      "split": {
+        "k": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 12288
+        },
+        "q": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 98304
+        },
+        "v": {
+          "exact": true,
+          "mismatched_words": 0,
+          "signed_zero_and_payload_bits_compared_as_numeric_uint16": true,
+          "words": 12288
+        }
+      }
+    }
+  ],
+  "source_plan": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/fused_qkv_word_plan_003.py",
+    "sha256": "de42b391af07ce356dc38c2e09c66734ce1e8c62c6bb71e7c0e8cd3dcd081134"
+  },
+  "source_sha256": "14b4e1bb8798103c1e6ef0ec8948d48f8239370a8d73802254a3cd261123c3ec",
+  "status": "COMPONENT_FUSED_QKV_WORD_TRANSPORT_PASS"
+}

@@ -1,0 +1,15 @@
+{
+  "plan": {
+    "full_rows": 7483392,
+    "gradient_prefix_pages": 8192,
+    "chunk_rows": 1870848,
+    "granularity": 1
+  },
+  "programs": 16,
+  "source": "REUSED_CURRENT_QUALIFIED_ADAMW_RANGE_OWNER_AND_DEVICELESS_DESCRIPTOR_BUILDER",
+  "no_device_opened": true,
+  "device_fds": [],
+  "no_tensor_or_optimizer_state_allocated": true,
+  "compute_and_CB_unchanged_per_range": true,
+  "full_physical_state_input_and_output_unchanged": true
+}

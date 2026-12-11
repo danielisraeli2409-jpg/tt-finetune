@@ -1,0 +1,25 @@
+{
+  "contract": "BOUNDED_L1_EXACT_PHYSICAL_PERMUTATION_V1",
+  "planner": {
+    "path": "bounded_phi_cycle_plan12828.hpp",
+    "sha256": "3a7aedd14df3344b1c4da828ac951a544b5c3cea73a52e24529b542d313ac1ef"
+  },
+  "transport": {
+    "path": "bounded_phi_cycle_transport12830.hpp",
+    "sha256": "c77d7e429bc9605cc89df24ed310108dce142a271124abc29fa51fd233652c36"
+  },
+  "physical_component": {
+    "path": "original-bounded-state-transfer/RESULT.json",
+    "sha256": "397700a114479abbd2cb4b46d2642081d6d9eeab91538737204284a46d64854a"
+  },
+  "actual_graph_HOST_proof": {
+    "path": "original-bounded-state-transfer/GRAPH.json",
+    "sha256": "9f8801a7b71dd8f5bc14799faf3d651d474fcc103b24d97b641e3805675ff64a"
+  },
+  "source_numerical_operations_RNG_and_parameters_unchanged": true,
+  "actual_graph_recomputed_and_independently_validated_after_capture": true,
+  "physical_execution": {
+    "path": "original-bounded-state-transfer/EXECUTION.json",
+    "sha256": "fc1ac4d1c42ce96d55a0ac4192093bd2e356a46b35263fcb835e21d1d57aba9b"
+  }
+}

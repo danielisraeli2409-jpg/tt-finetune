@@ -1,0 +1,42 @@
+{
+  "actual_capture_not_relabelled": true,
+  "files": [
+    {
+      "after": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_owner_families.py",
+        "sha256": "eec6a20fbc2116284555f44cd9fd85d9049479561d2949318e2a31753cbe5598"
+      },
+      "before": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-dense-gated-children-20261111/source/tt_finetune/runtime/native_owner_families.py",
+        "sha256": "d0a32e8dcdd96bc0b28a369ae1c8d5de9831d7d1d897563d2ebbc2e7615b6e58"
+      },
+      "exact_diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/COHERENT_NUMERICAL_REVIEW_DELTA_v1/DENSE_MLP_METADATA_native_owner_families.diff",
+        "sha256": "67a8ecefd810902be65ab22bf571efaf6fd20cf478ee33871103c88c7cdde195"
+      },
+      "source": "runtime/native_owner_families.py"
+    },
+    {
+      "after": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_capture_owner_families.py",
+        "sha256": "c9a9daf477e64b7c8e748b1c06def114e38d49303fc92890c36c220f2a45b5c8"
+      },
+      "before": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-dense-gated-children-20261111/source/tt_finetune/runtime/native_capture_owner_families.py",
+        "sha256": "aa9e30a89c211d4ef4057f39b6fe60c7117fecd6fe2b896f7f525c23ade306e4"
+      },
+      "exact_diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/COHERENT_NUMERICAL_REVIEW_DELTA_v1/DENSE_MLP_METADATA_native_capture_owner_families.diff",
+        "sha256": "5a5072a587385e64aa349a88e7cf2a61b4ed0e034edebca4b5b5c27519452cd1"
+      },
+      "source": "runtime/native_capture_owner_families.py"
+    }
+  ],
+  "metadata_hook_review_does_NOT_grant_new_numerical_or_physical_scope": true,
+  "no_new_reference_or_device_execution": true,
+  "numerical_executor_kernel_class_and_MRO_source_hashes_NOT_refreshed": true,
+  "original_DenseMLP_SwiGLU_residual_implementation_and_independent_evidence_unchanged": true,
+  "review_scope": "Additive actual typed Denseendpoint and fixed original BF16copy selector/closure checks",
+  "schema": "DENSE_CHILD_METADATA_HOOK_SOURCE_REFRESH_PROPOSAL_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED"
+}

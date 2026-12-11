@@ -1,0 +1,28 @@
+{
+  "Source_transport_is_independent_numerical_reference": false,
+  "actual_generic_program_and_all_literal_tables_compared_to_existing_metadata_builder": true,
+  "exact_current_peak_memory": "UNKNOWN",
+  "historical_numerical_failures_are_NOT_waived": true,
+  "independent_math_scope": "Original accepted Source555 BF16 forward/backward projection expressions and generic epilogue; current typed instance and original shared-LHS contexts checked separately",
+  "metadata_only_renderer": {
+    "isolated_existing_function_clone_replaces_only_clear_compile_probe_and_compiled_record_access": true,
+    "no_numerical_results_buffers_completion_executables_or_SDK_resolve": true,
+    "path": "runtime/native_projection_factory_metadata.py",
+    "sha256": "0a8ef15309c178f0c0c877e8f9aeee1f18b55d7da8869f056f969673ad375f31"
+  },
+  "physical_capacity_lifetimes_and_real_instance_fullstate_are_separate": true,
+  "schema": "ORIGINAL_SOURCE555_TYPED_PROJECTION_FACTORY_SOURCE_PROOF_V1",
+  "source555_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "state": "PROPOSED_PENDING_MAIN_REVIEW",
+  "unchanged_original_factory_and_epilogue_sources": {
+    "kernels/cpp/projection_bf16_epilogue_compute.cpp": "dc0922b93766e73147e82710cba6af79428e3fff3e3dfc0a9360d5653665fa0f",
+    "kernels/cpp/projection_bf16_epilogue_reader.cpp": "237459e2b739ca33f51e734de3d2c39f11c8806edc5a8efdeaf8b21e81708cf8",
+    "kernels/cpp/projection_bf16_epilogue_writer.cpp": "e0bd9e41700017e256cd4445f005dd4feda9e520034af1deb62aa1ecb7013c40",
+    "kernels/tt_lang_native_frozen_lora_backward.py": "96d458ec109ee710b322654d33a8e52c007d680cb1278975a5fa00eecd5d9971",
+    "kernels/tt_lang_native_lora_o_path.py": "21e317df60f4b006e470bd47870728d4d6bdee5e35fbfa08261cdc87d5e51b49",
+    "kernels/tt_lang_projection_epilogue.py": "7931359d409cf29fbde23201eb619bc5770e9b5fe100ee66e9b0facdfdfef876"
+  }
+}

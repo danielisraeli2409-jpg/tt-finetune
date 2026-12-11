@@ -1,0 +1,279 @@
+{
+  "schema": "BF16_NATIVE_SOURCE_OWNER_AUTHORITY_INVENTORY_V1",
+  "state": "PENDING_REVIEW_NOT_AN_ACTIVE_AUTHORITY",
+  "public_scope": "BF16_BASE_AND_FROZEN;INTERNAL_FP32_LORA_GRADIENTS_MOMENTS_NORM_ATTENTION_REMAIN",
+  "excluded_user_modes": [
+    "full_model_FP32",
+    "BFP4",
+    "BFP8"
+  ],
+  "owners": [
+    {
+      "id": "source-zero-safe-adamw-bf16",
+      "status": "INDEPENDENT_ORIGINAL_TT_COMPONENT_ACCEPTED;DOMAIN_REVIEW_REQUIRED",
+      "precision_domain": {
+        "base": "BF16",
+        "optimizer_state": "torch.bfloat16"
+      },
+      "independent_numerical_evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/RESULT.json",
+          "sha256": "a2852cb8b8d98b0dd6307c61c85eff672050a3fb1f43b84a567f35285fa5b368",
+          "bytes": 3434,
+          "observed_status": "DYNAMIC_PACKED_ADAMW_COMPONENT_PASS",
+          "scope_NOT_expanded": true
+        }
+      ],
+      "observed_scope": "5 evolving complete p/m/v updates; actual R73->96 and LR0/nonzero/zero plus multiplier1/4",
+      "actual_original_authority": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-observed-selected-layers-native-13956/source/tt_finetune/optim.py",
+        "sha256": "cff53459d34ba2030e596176c8dc76c4a2b6495e69000690819a144371685f17",
+        "bytes": 34622
+      },
+      "candidate_numerical_expression_at_acceptance": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+        "bytes": 881
+      },
+      "current_numerical_expression": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+        "bytes": 881
+      },
+      "expression_bytes_unchanged": true,
+      "arithmetic_family": "SOURCE_ZERO_LR_SAFE_DYNAMIC_ADAMW;NOT_NEGATIVE_LR_SCALED_EPSILON_VARIANT",
+      "parameterized_domain": "original parameter shape/roster and constructor validation, positive finite LR multipliers, source FP32 scalar ports; source packing/publication/frontend variants remain distinct",
+      "pending": "current optimizer publication/packing/frontend variants require exact source-delta review; component is not blanket whole-model acceptance",
+      "Source_transport_is_independent_numerical_reference": false,
+      "OriginalTT_FULL_acceptance": false
+    },
+    {
+      "id": "source-zero-safe-adamw-fp32-state",
+      "status": "INDEPENDENT_ORIGINAL_TT_COMPONENT_ACCEPTED;DOMAIN_REVIEW_REQUIRED",
+      "precision_domain": {
+        "base": "BF16",
+        "optimizer_state": "torch.float32"
+      },
+      "independent_numerical_evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-packed-adamw5-tt-component-14066/RESULT.json",
+          "sha256": "db6a838d0f2a9f98df10af1379369139835f04abc8e4af560c57b16f592a1bff",
+          "bytes": 3383,
+          "observed_status": "FP32_PACKED_DYNAMIC_ADAMW5_ORIGINAL_TT_COMPONENT_PASS",
+          "scope_NOT_expanded": true
+        }
+      ],
+      "observed_scope": "5 evolving complete p/m/v updates, padding and signed words; internal state in BF16 models",
+      "actual_original_authority": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-observed-selected-layers-native-13956/source/tt_finetune/optim.py",
+        "sha256": "cff53459d34ba2030e596176c8dc76c4a2b6495e69000690819a144371685f17",
+        "bytes": 34622
+      },
+      "candidate_numerical_expression_at_acceptance": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-packed-adamw5-tt-component-14066/source/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+        "bytes": 881
+      },
+      "current_numerical_expression": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+        "bytes": 881
+      },
+      "expression_bytes_unchanged": true,
+      "arithmetic_family": "SOURCE_ZERO_LR_SAFE_DYNAMIC_ADAMW;NOT_NEGATIVE_LR_SCALED_EPSILON_VARIANT",
+      "parameterized_domain": "original parameter shape/roster and constructor validation, positive finite LR multipliers, source FP32 scalar ports; source packing/publication/frontend variants remain distinct",
+      "pending": "current optimizer publication/packing/frontend variants require exact source-delta review; component is not blanket whole-model acceptance",
+      "Source_transport_is_independent_numerical_reference": false,
+      "OriginalTT_FULL_acceptance": false
+    },
+    {
+      "id": "source-logical-clip-adamw-fp32-state",
+      "status": "INDEPENDENT_ORIGINAL_TT_COMPONENT_ACCEPTED;DOMAIN_REVIEW_REQUIRED",
+      "precision_domain": {
+        "base": "BF16",
+        "optimizer_state": "torch.float32"
+      },
+      "independent_numerical_evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-clipping-adamw5-tt-component-14067/RESULT.json",
+          "sha256": "e22401633d4cc6aa05c27c1814c86c5ff51507192288553500ea8c466df161c2",
+          "bytes": 6459,
+          "observed_status": "FP32_SOURCE_CLIPPING_DYNAMIC_ADAMW5_ORIGINAL_TT_COMPONENT_PASS",
+          "scope_NOT_expanded": true
+        }
+      ],
+      "observed_scope": "original logical per-parameter norm->stack norm; maximum0.3/1/None/0.7; complete clipped+state words",
+      "actual_original_authority": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-observed-selected-layers-native-13956/source/tt_finetune/optim.py",
+        "sha256": "cff53459d34ba2030e596176c8dc76c4a2b6495e69000690819a144371685f17",
+        "bytes": 34622
+      },
+      "candidate_numerical_expression_at_acceptance": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-clipping-adamw5-tt-component-14067/source/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+        "bytes": 881
+      },
+      "current_numerical_expression": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+        "bytes": 881
+      },
+      "expression_bytes_unchanged": true,
+      "arithmetic_family": "SOURCE_ZERO_LR_SAFE_DYNAMIC_ADAMW;NOT_NEGATIVE_LR_SCALED_EPSILON_VARIANT",
+      "parameterized_domain": "original parameter shape/roster and constructor validation, positive finite LR multipliers, source FP32 scalar ports; source packing/publication/frontend variants remain distinct",
+      "pending": "current optimizer publication/packing/frontend variants require exact source-delta review; component is not blanket whole-model acceptance",
+      "Source_transport_is_independent_numerical_reference": false,
+      "OriginalTT_FULL_acceptance": false
+    },
+    {
+      "id": "source-bf16-reciprocal-clip-scalar",
+      "status": "INDEPENDENT_ORIGINAL_TT_COMPONENT_ACCEPTED;DISTINCT_OWNER",
+      "independent_numerical_evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-source-rounded-clip-scalar-component-13911/RESULT.json",
+          "sha256": "0c2dfbb5919556d7743a71097286c4377c1b0d81d53418b0d0466d1bb9adc59c",
+          "bytes": 10137,
+          "observed_status": "SOURCE_ROUNDED_CLIP_COEFFICIENT_27CASES_EXACT_COMPONENT_PASS",
+          "scope_NOT_expanded": true
+        }
+      ],
+      "transport_evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-source-rounded-clip-public-native-13913/RESULT.json",
+          "sha256": "d78533dc7abfcbe2cca292052d96189c3b642e226ce28af5362720ddb3cd95bb",
+          "bytes": 3147,
+          "observed_status": "PUBLIC_NATIVE_SOURCE_ROUNDED_NONUNIT_CLIP_SOURCE5_TRANSPORT_AND_NATIVE3_PASS",
+          "scope_NOT_expanded": true
+        }
+      ],
+      "domain": "literal scalar reciprocal/multiply contract; explicitly not BF16(maximum) division; actual maximum1/0.3/2 and bounded norms",
+      "pending": "not a general permission for different logical reductions or mixed dtype publication",
+      "Source_transport_is_independent_numerical_reference": false
+    },
+    {
+      "id": "source-typed-mixed-clip",
+      "status": "PENDING_PHYSICAL_COPY_GATE",
+      "independent_numerical_evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14202/RESULT.json",
+          "sha256": "349b759c33a3242dcf9dbe4bd504d2ec37106ca4212312894a1d8d10f2045510",
+          "bytes": 19600,
+          "observed_status": "FAILED",
+          "scope_NOT_expanded": true
+        }
+      ],
+      "accepted_subscope": "OriginalTT logical gradients/norm/coefficient only; original report FAILED",
+      "unwaived": "BF16 physical padding/raw HOST-device signed-word discrepancy; old report is not FULL PASS",
+      "current_implementations": [
+        {
+          "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/source_typed_gradient_clip.py",
+          "sha256": "cd868457f3eac912ee2bed731f26c8385331a48dc82f7747c428e5ce6783de48",
+          "bytes": 4613
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_mixed_lane_update.py",
+          "sha256": "55e7cda0254bfee310557da801cae168d59ad954980e034c037d4ca8bf606811",
+          "bytes": 10624
+        }
+      ],
+      "Source_transport_is_independent_numerical_reference": false
+    }
+  ],
+  "literal_SDK_operations": {
+    "status": "INHERIT_ONLY_ACTUAL_UNCHANGED_SOURCE_OPERATION_TABLES",
+    "source_continuity_consumer": "verify_source_numerical_payloads",
+    "original_PJRT_sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "original_Compiler_sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+    "original_Runtime_sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "inherited_scope": "literal SDK tables and kernels, not replaced Source mathematical expressions or arbitrary custom TT-Lang generators",
+    "geometry_policy": "actual source operand descriptors, original operation requirements and physical resource guards; no checkpoint/R/B/S table",
+    "canonical_independent_family_evidence": [
+      {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25p5-family-final-cpp-audit-card0-1538/COMPACT_ORIGINAL_TT_STRICT5_REVIEW_001.json",
+        "sha256": "e5903e69498fd508a4ff1ba4ad744c32cb2a3ec6e2e1d308128e8641310afe3b",
+        "bytes": 3540
+      },
+      {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-cpp-audit-card1-1740/COMPACT_ORIGINAL_TT_STRICT5_REVIEW_001.json",
+        "sha256": "5ddfbe25d9c4197ab247417c3be6080401762b5f0b3b8780c5c64a44d8adefa5",
+        "bytes": 3531
+      },
+      {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/cpp-gptneo-normalized-global-audit5-card0-001/COMPACT_ORIGINAL_TT_STRICT5_REVIEW_001.json",
+        "sha256": "a2d6ef54f09cc23a473a67d6f0c63f2b3911e115c5830b90b217576654ef570e",
+        "bytes": 3039
+      }
+    ]
+  },
+  "selected_custom_implementation_inventory": [
+    {
+      "relative": "runtime/streamed_compiled_replay.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/streamed_compiled_replay.py",
+      "sha256": "b8a8ac50b781b822fc0c562719ca85b60a779b23c0f3c406c987133632a238df",
+      "bytes": 44900
+    },
+    {
+      "relative": "runtime/streamed_two_axis_compiled_attention.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/streamed_two_axis_compiled_attention.py",
+      "sha256": "a848d15801ae30e5ed979d6b757888fbcd0727ad9e18fd638289e934382d6fbb",
+      "bytes": 15389
+    },
+    {
+      "relative": "runtime/dense_native_rms_norm.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_native_rms_norm.py",
+      "sha256": "b8e44a19150c747c33f41bff571a400d72014847cba75b6a9180059b5850f668",
+      "bytes": 6890
+    },
+    {
+      "relative": "runtime/dense_trainable_layer_norm.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_trainable_layer_norm.py",
+      "sha256": "03f38244b07f4b01cd2fef2a32217ff6a35e1d0f65ae66c53552a5f89b500b1d",
+      "bytes": 24844
+    },
+    {
+      "relative": "runtime/dense_source_functional.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_source_functional.py",
+      "sha256": "0b3fcf6935f315a6e3d099204a0ba6fb4d0bc88749852a9eea1b24ae27daf2f9",
+      "bytes": 31859
+    },
+    {
+      "relative": "runtime/dense_promoted_chain.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_promoted_chain.py",
+      "sha256": "372a4fd38015c625672561cd827f928a7e6dd03a9d6f13db20dc735b7318aa98",
+      "bytes": 12223
+    },
+    {
+      "relative": "runtime/dense_joint_stochastic.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_joint_stochastic.py",
+      "sha256": "e360598484e8f3e04c4b764c30175a415cb14ffbeba92fd5deb2a84c6cecbccb",
+      "bytes": 17676
+    },
+    {
+      "relative": "kernels/tt_lang_explicit_scale_sdpa.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_explicit_scale_sdpa.py",
+      "sha256": "33af603794ffacc45af5470613c77b033500f006608564c23b10bd50e64ca28d",
+      "bytes": 19124
+    },
+    {
+      "relative": "kernels/tt_lang_physical_state_merge.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_physical_state_merge.py",
+      "sha256": "5261f788047788d412228b020a017842919ec468ca127e64d8acda0186851777",
+      "bytes": 7253
+    },
+    {
+      "relative": "kernels/tt_lang_fp32_physical_state_merge.py",
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_fp32_physical_state_merge.py",
+      "sha256": "19ff7824c8c47c4b5ea4fab7214d69549db6becef44c1359e036cdac238d7011",
+      "bytes": 4848
+    }
+  ],
+  "remaining_review": [
+    "join actual resolved custom-operation generator to its independent historical math authority; accept actual existing geometry validator only after source-domain review",
+    "join actual selected Python attention/norm/projection/loss/optimizer owner to correct independent authority; matching only ABI/source filename does not qualify math",
+    "trainable COW internal-FP32 LayerNorm authority remains separate from unchanged frozen promoted norm; new combined Source/Native proof pending main",
+    "ordinary no-env installed cold/cache acceptance remains post-activation gate; exact full-step peak DRAM/L1/CB remains UNKNOWN"
+  ],
+  "Source_transport_is_independent_numerical_reference": false,
+  "OriginalTT_FULL_acceptance": false,
+  "whole_execution_peak_claimed": false
+}

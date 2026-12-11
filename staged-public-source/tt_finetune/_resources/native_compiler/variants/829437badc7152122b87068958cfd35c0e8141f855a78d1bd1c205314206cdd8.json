@@ -1,0 +1,2627 @@
+{
+  "mlir_and_golden_data_not_expanded": true,
+  "nonfinite_literals_tagged_for_analysis_only": false,
+  "original_runtime_JSON": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/santacoder-ordinary-metadata-392/module-2e366ff19b13a85fe9674dfc27c4442e9516231cb84b14d6d31d641c52d0006f.raw-runtime-json",
+    "sha256": "b11b1e122bc5793b4df42cf55c41ede4a6f82db2517dcd9b921453b5050e76b4"
+  },
+  "programs": [
+    {
+      "inputs": [
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 1
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 2
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Int32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 3
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 4
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              32
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              32
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 5
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 6
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              128,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              128,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 7
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              128,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              128,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 8
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 9
+        }
+      ],
+      "name": "main",
+      "operations": [
+        {
+          "debug_info": "\"ttnn.generic\"(%arg8, %arg7, %arg6, %arg5, %arg4, %arg3, %arg2, %arg1, %arg0) <{operandSegmentSizes = array<i32: 9, 0>, program = #ttnn.program<kernels = [#ttnn.source_read_kernel<source = \"#include <cstdint>\\0A#include \\22api/compile_time_args.h\\22\\0A#include \\22api/core_local_mem.h\\22\\0A#include \\22api/dataflow/circular_buffer.h\\22\\0A#include \\22api/dataflow/noc.h\\22\\0A#include \\22api/tensor/noc_traits.h\\22\\0A#include \\22ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\\22\\0A\\0A// MT19937 continuation of the original Torch CPU lifted stochastic INPUT.\\0A// Algorithm correspondence is pinned to ATen/core/MT19937RNGEngine.h and\\0A// TransformationHelper.h by the host frame identity. No alternative RNG.\\0A// Fixed624-word state, one fixed32x32 coefficient tile; no S-sized array.\\0A//\\0A// MT19937 algorithm copyright (C) 1997-2002, Makoto Matsumoto and\\0A// Takuji Nishimura. All rights reserved. Redistribution and use in source and\\0A// binary forms, with or without modification, are permitted provided that:\\0A// 1. Redistributions of source code retain the above copyright notice, this\\0A//    list of conditions and the following disclaimer.\\0A// 2. Redistributions in binary form reproduce the above copyright notice,\\0A//    this list of conditions and the following disclaimer in the documentation\\0A//    and/or other materials provided with the distribution.\\0A// 3. The names of contributors may not be used to endorse or promote products\\0A//    derived from this software without specific prior written permission.\\0A// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \\22AS IS\\22\\0A// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\\0A// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\\0A// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE\\0A// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\\0A// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\\0A// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\\0A// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\\0A// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\\0A// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\\0A// POSSIBILITY OF SUCH DAMAGE.\\0Astatic inline uint32_t ordinal_twist_word(uint32_t u,uint32_t v) {\\0A    return (((u&0x80000000u)|(v&0x7fffffffu))>>1)^((v&1u)?0x9908b0dfu:0u);\\0A}\\0Astatic inline void ordinal_next_state(volatile tt_l1_ptr uint32_t* state) {\\0A    for(uint32_t j=0;j<227u;++j)state[j]=state[j+397u]^ordinal_twist_word(state[j],state[j+1]);\\0A    for(uint32_t j=227u;j<623u;++j)state[j]=state[j-227u]^ordinal_twist_word(state[j],state[j+1]);\\0A    state[623]=state[396]^ordinal_twist_word(state[623],state[0]);\\0A}\\0Astatic inline uint32_t ordinal_word(volatile tt_l1_ptr uint32_t* page) {\\0A    if(--page[0]==0u){ordinal_next_state(page+2);page[0]=624u;page[1]=0u;}\\0A    uint32_t y=page[2+page[1]++];\\0A    y^=y>>11;y^=(y<<7)&0x9d2c5680u;y^=(y<<15)&0xefc60000u;y^=y>>18;\\0A    return y;\\0A}\\0Astatic inline void ordinal_skip(volatile tt_l1_ptr uint32_t* page,uint32_t count) {\\0A    // Skip untempered words in bulk; twist at exactly the original boundary.\\0A    while(count){\\0A        const uint32_t available=page[0]-1u;\\0A        const uint32_t take=count<available?count:available;\\0A        page[0]-=take;page[1]+=take;count-=take;\\0A        if(count){ordinal_next_state(page+2);page[0]=624u;page[1]=1u;--count;}\\0A    }\\0A}\\0Atemplate<class Accessor>\\0Astatic inline void prepare_ordinal_probability(CircularBuffer& output,CircularBuffer& state,\\0A        Noc& noc,const Accessor& input,uint32_t page_id,uint32_t key_tile,uint32_t tokens,\\0A        uint32_t keep_threshold,uint32_t gain_bits,bool training) {\\0A    // State scratch has ONE reader owner and no compute/writer consumer.\\0A    // Its raw page is not a FIFO output and is never published as one.\\0A    volatile tt_l1_ptr uint32_t* page=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(state.get_write_ptr());\\0A    if(training){\\0A        noc.async_read(input,CoreLocalMem<uint32_t>(state.get_write_ptr()),4096,{.page_id=page_id},{});\\0A        noc.async_read_barrier();ordinal_skip(page,key_tile*32u);\\0A    }\\0A    output.reserve_back(1);\\0A    volatile tt_l1_ptr uint32_t* words=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(output.get_write_ptr());\\0A    for(uint32_t r=0;r<32u;++r){\\0A        for(uint32_t c=0;c<32u;++c){\\0A            const uint32_t face=(r/16u)*512u+(c/16u)*256u+(r%16u)*16u+c%16u;\\0A            words[face]=!training?0x3f800000u:((ordinal_word(page)&0xffffffu)>=keep_threshold?gain_bits:0u);\\0A        }\\0A        if(training && r+1u<32u)ordinal_skip(page,tokens-32u);\\0A    }\\0A    output.push_back(1);\\0A}\\0A\\0A\\0Avoid kernel_main() {\\0A    constexpr uint32_t st=4,dt=4,capacity=4,bh=16;\\0A    constexpr bool causal=true;\\0A    constexpr uint32_t window=0;\\0A    Noc noc(0);\\0A    const auto query=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,32>(),0>(),get_common_arg_val<uint32_t>(0),4096);\\0A    const auto key=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,32>(),1>(),get_common_arg_val<uint32_t>(1),4096);\\0A    const auto value=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<2,32>(),2>(),get_common_arg_val<uint32_t>(2),4096);\\0A    const auto gradient=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<3,32>(),3>(),get_common_arg_val<uint32_t>(3),4096);\\0A    const auto maxima=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<4,32>(),4>(),get_common_arg_val<uint32_t>(4),4096);\\0A    const auto inverses=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<5,32>(),5>(),get_common_arg_val<uint32_t>(5),4096);\\0A#if 1 != 0\\0A    const auto corrections=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<7,32>(),6>(),get_common_arg_val<uint32_t>(6),4096);\\0A#endif\\0A    CircularBuffer q(0),k(1),dy(2),v(14),maximum((st%2)?6:7),inverse(11),correction(25);\\0A    CircularBuffer mask(5),retained_key(22),dropout_mask(6);\\0A    CircularBuffer retained_mask(23);\\0A\\0A    const auto rng_state=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<6,32>(),7>(),get_common_arg_val<uint32_t>(7),4096);\\0A    CircularBuffer ordinal_state(18);\\0A\\0A\\0A\\0A    for (uint32_t group=0;group<bh;++group) {\\0A        for (uint32_t outer=0;outer<st;++outer) {\\0A            for (uint32_t inner=0;inner<st;++inner) {\\0A                const uint32_t qi=(1==2)?inner:outer;\\0A                const uint32_t ki=(1==2)?outer:inner;\\0A                const uint32_t qrow=group*st+qi,krow=(group/16u)*st+ki;\\0A                q.reserve_back(capacity);k.reserve_back(capacity);\\0A                dy.reserve_back(capacity);v.reserve_back(capacity);\\0A                noc.async_write_zeros(q,capacity*4096);noc.async_write_zeros(k,capacity*4096);\\0A                noc.async_write_zeros(dy,capacity*4096);noc.async_write_zeros(v,capacity*4096);\\0A                noc.write_zeros_l1_barrier();\\0A                for (uint32_t d=0;d<dt;++d) {\\0A                    noc.async_read(query,CoreLocalMem<uint32_t>(q.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});\\0A                    noc.async_read(key,CoreLocalMem<uint32_t>(k.get_write_ptr()+d*4096),4096,{.page_id=krow*dt+d},{});\\0A                    noc.async_read(gradient,CoreLocalMem<uint32_t>(dy.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});\\0A                    noc.async_read(value,CoreLocalMem<uint32_t>(v.get_write_ptr()+d*4096),4096,{.page_id=krow*dt+d},{});\\0A                }\\0A                noc.async_read_barrier();q.push_back(capacity);k.push_back(capacity);\\0A                dy.push_back(capacity);v.push_back(capacity);\\0A                maximum.reserve_back(1);inverse.reserve_back(1);\\0A                noc.async_read(maxima,CoreLocalMem<uint32_t>(maximum.get_write_ptr()),4096,{.page_id=qrow},{});\\0A                noc.async_read(inverses,CoreLocalMem<uint32_t>(inverse.get_write_ptr()),4096,{.page_id=qrow},{});\\0A                noc.async_read_barrier();maximum.push_back(1);inverse.push_back(1);\\0A#if 1 != 0\\0A                correction.reserve_back(1);\\0A                noc.async_read(corrections,CoreLocalMem<uint32_t>(correction.get_write_ptr()),4096,{.page_id=qrow},{});\\0A                noc.async_read_barrier();correction.push_back(1);\\0A#endif\\0A#if 1 == 1\\0A                retained_key.reserve_back(capacity);noc.async_write_zeros(retained_key,capacity*4096);\\0A                noc.write_zeros_l1_barrier();\\0A                for (uint32_t d=0;d<dt;++d)\\0A                    noc.async_read(key,CoreLocalMem<uint32_t>(retained_key.get_write_ptr()+d*4096),4096,{.page_id=krow*dt+d},{});\\0A                noc.async_read_barrier();retained_key.push_back(capacity);\\0A#elif 1 == 2\\0A                retained_key.reserve_back(capacity);noc.async_write_zeros(retained_key,capacity*4096);\\0A                noc.write_zeros_l1_barrier();\\0A                for (uint32_t d=0;d<dt;++d)\\0A                    noc.async_read(query,CoreLocalMem<uint32_t>(retained_key.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});\\0A                noc.async_read_barrier();retained_key.push_back(capacity);\\0A#endif\\0A                mask.reserve_back(1);retained_mask.reserve_back(1);\\0A                volatile tt_l1_ptr uint32_t* second=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(retained_mask.get_write_ptr());\\0A                volatile tt_l1_ptr uint32_t* first=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mask.get_write_ptr());\\0A                for (uint32_t i=0;i<1024;++i) {\\0A                    const uint32_t face=i/256;\\0A                    const uint32_t row=qi*32+(face/2)*16+(i%256)/16;\\0A                    const uint32_t col=ki*32+(face%2)*16+i%16;\\0A                    const uint32_t bits=((!causal || col<=row) && (!window || col+window>row))?0x3f800000u:0u;\\0A                    first[i]=bits;second[i]=bits;\\0A                }\\0A                mask.push_back(1);retained_mask.push_back(1);\\0A                prepare_ordinal_probability(dropout_mask,ordinal_state,noc,rng_state,(group)*st+qi,ki,128u,1677722u,1066285284u,true);\\0A\\0A            }\\0A        }\\0A    }\\0A}\\0A\", core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, ct_args = [#ttnn.kernel_arg_cb_buffer_index<0>, #ttnn.kernel_arg_cb_buffer_index<1>, #ttnn.kernel_arg_cb_buffer_index<2>, #ttnn.kernel_arg_cb_buffer_index<3>, #ttnn.kernel_arg_cb_buffer_index<4>, #ttnn.kernel_arg_cb_buffer_index<5>, #ttnn.kernel_arg_cb_buffer_index<6>, #ttnn.kernel_arg_cb_buffer_index<7>, #ttnn.kernel_arg_cb_buffer_index<8>, #ttnn.kernel_arg_cb_buffer_index<9>, #ttnn.kernel_arg_cb_buffer_index<10>, #ttnn.kernel_arg_cb_buffer_index<11>, #ttnn.kernel_arg_cb_buffer_index<12>, #ttnn.kernel_arg_cb_buffer_index<13>, #ttnn.kernel_arg_cb_buffer_index<14>, #ttnn.kernel_arg_cb_buffer_index<15>, #ttnn.kernel_arg_cb_buffer_index<16>, #ttnn.kernel_arg_cb_buffer_index<17>, #ttnn.kernel_arg_cb_buffer_index<18>, #ttnn.kernel_arg_cb_buffer_index<19>, #ttnn.kernel_arg_cb_buffer_index<20>, #ttnn.kernel_arg_cb_buffer_index<21>, #ttnn.kernel_arg_cb_buffer_index<22>, #ttnn.kernel_arg_cb_buffer_index<23>, #ttnn.kernel_arg_cb_buffer_index<24>, #ttnn.kernel_arg_cb_buffer_index<25>, #ttnn.kernel_arg_cb_buffer_index<26>, #ttnn.kernel_arg_cb_buffer_index<27>, #ttnn.kernel_arg_cb_buffer_index<28>, #ttnn.kernel_arg_cb_buffer_index<29>, #ttnn.kernel_arg_cb_buffer_index<30>, #ttnn.kernel_arg_cb_buffer_index<31>, #ttnn.kernel_arg_tensor_accessor_args<0>, #ttnn.kernel_arg_tensor_accessor_args<1>, #ttnn.kernel_arg_tensor_accessor_args<2>, #ttnn.kernel_arg_tensor_accessor_args<3>, #ttnn.kernel_arg_tensor_accessor_args<4>, #ttnn.kernel_arg_tensor_accessor_args<5>, #ttnn.kernel_arg_tensor_accessor_args<6>, #ttnn.kernel_arg_tensor_accessor_args<7>, #ttnn.kernel_arg_tensor_accessor_args<8>], common_rt_args = [#ttnn.kernel_arg_address_of_tensor<0>, #ttnn.kernel_arg_address_of_tensor<1>, #ttnn.kernel_arg_address_of_tensor<2>, #ttnn.kernel_arg_address_of_tensor<3>, #ttnn.kernel_arg_address_of_tensor<4>, #ttnn.kernel_arg_address_of_tensor<5>, #ttnn.kernel_arg_address_of_tensor<7>, #ttnn.kernel_arg_address_of_tensor<6>], rt_args = []>, #ttnn.source_compute_kernel<source = \"#include \\22api/compute/binary_max_min.h\\22\\0A#include \\22api/compute/eltwise_unary/binop_with_scalar.h\\22\\0A#include \\22api/compute/eltwise_binary_sfpu.h\\22\\0A#include \\22api/compute/eltwise_binary_sfpu.h\\22\\0A// Isolated native-loop candidate: QK, 3-pass softmax, BF16-P and PV.\\0A// No S-wide attention FIFO or separately rounded BF16 gradient partials.\\0A#include <cstdint>\\0A#include \\22api/compute/compute_kernel_api.h\\22\\0A#include \\22api/compute/compute_kernel_hw_startup.h\\22\\0A#include \\22api/compute/eltwise_binary.h\\22\\0A#include \\22api/compute/bcast.h\\22\\0A#include \\22api/compute/matmul.h\\22\\0A#include \\22api/compute/pack.h\\22\\0A#include \\22api/compute/tile_move_copy.h\\22\\0A#include \\22api/compute/eltwise_unary/exp.h\\22\\0A#include \\22api/compute/eltwise_unary/recip.h\\22\\0A#include \\22api/compute/eltwise_unary/fill.h\\22\\0A#include \\22api/compute/eltwise_unary/where.h\\22\\0A#include \\22api/compute/eltwise_unary/typecast.h\\22\\0A#include \\22ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\\22\\0A\\0Anamespace {\\0Aconstexpr uint32_t st=4,dt=4,capacity=4;\\0Aconstexpr uint32_t maximum_cb=(st%2)?6:7;\\0Aconstexpr uint32_t sum_cb=(st%2)?8:9;\\0A\\0Avoid score_tile() {\\0A    cb_wait_front(0,capacity);cb_wait_front(1,capacity);\\0A    compute_kernel_hw_startup<SrcOrder::Reverse>(0,1,3);\\0A    for (uint32_t phase=0;phase<dt/2u;++phase) {\\0A        matmul_block_init(0,1,1,1,1,2);\\0A        tile_regs_acquire();\\0A        if (phase) {\\0A            copy_tile_to_dst_init_short_with_dt(1,15);cb_wait_front(15,1);\\0A            copy_block_matmul_partials(15,0,0,1);cb_pop_front(15,1);\\0A            reconfig_data_format_srca(15,1);\\0A        }\\0A        matmul_block_init(0,1,1,1,1,2);\\0A        for (uint32_t j=0;j<2u;++j) {\\0A            const uint32_t d=phase*2u+j;\\0A            matmul_block(0,1,d,d,0,1,1,1,2);\\0A        }\\0A        const uint32_t target=(phase+1==dt/2u)?3:15;\\0A        tile_regs_commit();cb_reserve_back(target,1);tile_regs_wait();\\0A        pack_reconfig_data_format(target);pack_tile(0,target);\\0A        tile_regs_release();cb_push_back(target,1);\\0A    }\\0A    cb_pop_front(1,capacity);\\0A\\0A    // FLATTENED_WHERE_ADD_SCORE_BEGIN\\0A    cb_wait_front(3,1);compute_kernel_hw_startup(3,3);\\0A    copy_tile_to_dst_init_short(3);tile_regs_acquire();copy_tile(3,0,0);\\0A    fill_tile_init();fill_tile_bitcast(1,1093993715u);\\0A    div_binary_tile_init();div_binary_tile(0,1,0);\\0A    tile_regs_commit();tile_regs_wait();cb_pop_front(3,1);cb_reserve_back(3,1);\\0A    pack_reconfig_data_format(3);pack_tile(0,3);\\0A    tile_regs_release();cb_push_back(3,1);\\0A\\0A    cb_wait_front(3,1);cb_wait_front(5,1);\\0A    compute_kernel_hw_startup(3,21);copy_tile_to_dst_init_short(3);\\0A    tile_regs_acquire();copy_tile(3,0,0);\\0A    copy_tile_to_dst_init_short_with_dt(3,5);copy_tile(5,0,1);\\0A    fill_tile_init();fill_tile_bitcast(2,0xff7fffffu);\\0A    where_tile_init();where_tile<DataFormat::Float32>(1,0,2,0);\\0A    tile_regs_commit();cb_reserve_back(21,1);tile_regs_wait();\\0A    pack_reconfig_data_format(21);pack_tile(0,21);\\0A    tile_regs_release();cb_push_back(21,1);cb_pop_front(3,1);\\0A    cb_wait_front(21,1);compute_kernel_hw_startup(21,4);\\0A    copy_tile_to_dst_init_short(21);tile_regs_acquire();copy_tile(21,0,0);\\0A    copy_tile_to_dst_init_short_with_dt(21,5);copy_tile(5,0,1);\\0A    fill_tile_init();fill_tile(2,0.f);fill_tile_bitcast(3,0xff7f0000u);\\0A    where_tile_init();where_tile<DataFormat::Float32>(1,2,3,1);\\0A    add_binary_tile_init();add_binary_tile(0,1,0);\\0A    tile_regs_commit();cb_reserve_back(4,1);tile_regs_wait();\\0A    pack_reconfig_data_format(4);pack_tile(0,4);\\0A    tile_regs_release();cb_push_back(4,1);cb_pop_front(21,1);cb_pop_front(5,1);\\0A}\\0A\\0Atemplate <PoolType kind,uint32_t input,uint32_t scaler,uint32_t output,uint32_t previous,bool first>\\0Avoid reduce_tile() {\\0A    binary_op_init_common(input,scaler,output);\\0A    if constexpr (first) {\\0A        compute_kernel_lib::reduce<kind,ReduceDim::REDUCE_ROW,input,scaler,output,\\0A            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile>(\\0A                compute_kernel_lib::ReduceInputBlockShape::row(1));\\0A    } else {\\0A        compute_kernel_lib::reduce<kind,ReduceDim::REDUCE_ROW,input,scaler,output,\\0A            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile>(\\0A                compute_kernel_lib::ReduceInputBlockShape::row(1),\\0A                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\\0A                compute_kernel_lib::Accumulate::at(previous,1));\\0A    }\\0A}\\0A\\0Avoid exponential_tile() {\\0A    cb_wait_front(4,1);cb_wait_front(maximum_cb,1);\\0A    binary_op_init_common(4,maximum_cb,10);\\0A    exp_tile_init<1>();sub_bcast_cols_init_short(4,maximum_cb);\\0A    tile_regs_acquire();sub_tiles_bcast_cols(4,maximum_cb,0,0,0);exp_tile<1>(0);\\0A    tile_regs_commit();cb_reserve_back(10,1);tile_regs_wait();\\0A    pack_reconfig_data_format(10);pack_tile(0,10);\\0A    tile_regs_release();cb_push_back(10,1);cb_pop_front(4,1);\\0A}\\0A\\0A} // namespace\\0A#include \\22api/compute/transpose.h\\22\\0A\\0Anamespace {\\0Avoid backward_probability() {\\0A    cb_wait_front(10,1);cb_wait_front(11,1);\\0A    binary_op_init_common(10,11,12);mul_bcast_cols_init_short(10,11);\\0A    tile_regs_acquire();mul_tiles_bcast<BroadcastType::COL>(10,11,0,0,0);\\0A    tile_regs_commit();cb_reserve_back(12,1);tile_regs_wait();\\0A    pack_reconfig_data_format(12);pack_tile(0,12);\\0A    tile_regs_release();cb_push_back(12,1);cb_pop_front(10,1);\\0A#if 1 == 2\\0A    // P_FP32 remains live for dS. Its BF16 copy has one distinct consumer.\\0A    cb_wait_front(12,1);compute_kernel_hw_startup(12,13);\\0A    copy_tile_to_dst_init_short(12);tile_regs_acquire();copy_tile(12,0,0);\\0A    tile_regs_commit();cb_reserve_back(13,1);tile_regs_wait();\\0A    pack_reconfig_data_format(13);pack_tile(0,13);\\0A    tile_regs_release();cb_push_back(13,1);\\0A#endif\\0A}\\0A\\0Avoid probability_gradient() {\\0A    cb_wait_front(2,capacity);cb_wait_front(14,capacity);\\0A    compute_kernel_hw_startup<SrcOrder::Reverse>(2,14,24);\\0A    for (uint32_t phase=0;phase<dt/2u;++phase) {\\0A        matmul_block_init(2,14,1,1,1,2);tile_regs_acquire();\\0A        if (phase) {\\0A            copy_tile_to_dst_init_short_with_dt(14,15);cb_wait_front(15,1);\\0A            copy_block_matmul_partials(15,0,0,1);cb_pop_front(15,1);\\0A            reconfig_data_format_srca(15,14);\\0A        }\\0A        matmul_block_init(2,14,1,1,1,2);\\0A        for (uint32_t j=0;j<2u;++j) {\\0A            const uint32_t d=phase*2u+j;\\0A            matmul_block(2,14,d,d,0,1,1,1,2);\\0A        }\\0A        const uint32_t target=(phase+1==dt/2u)?24:15;\\0A        tile_regs_commit();cb_reserve_back(target,1);tile_regs_wait();\\0A        pack_reconfig_data_format(target);pack_tile(0,target);\\0A        tile_regs_release();cb_push_back(target,1);\\0A    }\\0A    // dP is terminal BF16 MMA output then exactly promoted to FP32 by copy.\\0A    // A separate FP32->BF16 SFPU conversion here would change the contract.\\0A    cb_pop_front(14,capacity);\\0A}\\0A\\0Avoid row_product() {\\0A    cb_wait_front(24,1);cb_wait_front(12,1);\\0A    unary_op_init_common(24,26);tile_regs_acquire();\\0A    copy_tile_to_dst_init_short(24);copy_tile(24,0,0);\\0A    copy_tile_to_dst_init_short_with_dt(24,12);copy_tile(12,0,1);\\0A    mul_binary_tile_init();mul_binary_tile(0,1,0);\\0A    tile_regs_commit();cb_reserve_back(26,1);tile_regs_wait();\\0A    pack_reconfig_data_format(26);pack_tile(0,26);\\0A    tile_regs_release();cb_push_back(26,1);cb_pop_front(24,1);cb_pop_front(12,1);\\0A}\\0A\\0Avoid score_gradient() {\\0A    cb_wait_front(24,1);cb_wait_front(12,1);cb_wait_front(25,1);cb_wait_front(23,1);\\0A    unary_op_init_common(24,20);unary_bcast_init<BroadcastType::COL>(25,20);\\0A    tile_regs_acquire();unary_bcast<BroadcastType::COL>(25,0,1);\\0A    copy_tile_to_dst_init_short_with_dt(25,24);copy_tile(24,0,0);\\0A    sub_binary_tile_init();sub_binary_tile(0,1,0);\\0A    copy_tile_to_dst_init_short_with_dt(24,12);copy_tile(12,0,1);\\0A    mul_binary_tile_init();mul_binary_tile(0,1,0);\\0A    // Keep the observed full-FP32 VJP handoff before FP32 alpha.\\0A    tile_regs_commit();cb_reserve_back(20,1);tile_regs_wait();\\0A    pack_reconfig_data_format(20);pack_tile(0,20);\\0A    tile_regs_release();cb_push_back(20,1);\\0A    cb_pop_front(24,1);cb_pop_front(12,1);\\0A    cb_wait_front(20,1);cb_wait_front(23,1);\\0A    compute_kernel_hw_startup(20,20);copy_tile_to_dst_init_short(20);\\0A    tile_regs_acquire();copy_tile(20,0,0);\\0A    copy_tile_to_dst_init_short_with_dt(20,23);copy_tile(23,0,1);\\0A    fill_tile_init();fill_tile(2,0.f);where_tile_init();where_tile<DataFormat::Float32>(1,0,2,0);\\0A    tile_regs_commit();tile_regs_wait();cb_pop_front(20,1);cb_reserve_back(20,1);\\0A    pack_reconfig_data_format(20);pack_tile(0,20);\\0A    tile_regs_release();cb_push_back(20,1);cb_pop_front(23,1);\\0A    cb_wait_front(20,1);compute_kernel_hw_startup(20,20);\\0A    copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\\0A    fill_tile_init();fill_tile_bitcast(1,1093993715u);\\0A    div_binary_tile_init();div_binary_tile(0,1,0);\\0A    tile_regs_commit();tile_regs_wait();cb_pop_front(20,1);cb_reserve_back(20,1);\\0A    pack_reconfig_data_format(20);pack_tile(0,20);\\0A    tile_regs_release();cb_push_back(20,1);\\0A    cb_wait_front(20,1);compute_kernel_hw_startup(20,27);\\0A    copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\\0A    tile_regs_commit();cb_reserve_back(27,1);tile_regs_wait();\\0A    pack_reconfig_data_format(27);pack_tile(0,27);\\0A    tile_regs_release();cb_push_back(27,1);cb_pop_front(20,1);\\0A}\\0A\\0Atemplate <uint32_t source,uint32_t output>\\0Avoid transpose_one(uint32_t source_tile=0) {\\0A    compute_kernel_hw_startup(source,output);transpose_init(source);\\0A    tile_regs_acquire();transpose_tile(source,source_tile,0);\\0A    tile_regs_commit();cb_reserve_back(output,1);tile_regs_wait();\\0A    pack_reconfig_data_format(output);pack_tile(0,output);\\0A    tile_regs_release();cb_push_back(output,1);\\0A}\\0A\\0A// FIFO channel carries. One old tile is retired before publishing its next\\0A// generation. No different channel or separately rounded BF16 partial is added.\\0Atemplate <uint32_t lhs,uint32_t rhs,uint32_t boundary_cb,uint32_t full_cb,\\0A          uint32_t terminal,uint32_t phase_tiles,bool cast_terminal>\\0Avoid gradient_mma(uint32_t left_tile,uint32_t right_tile,uint32_t reduction_index) {\\0A    compute_kernel_hw_startup<SrcOrder::Reverse>(lhs,rhs,terminal);\\0A    matmul_block_init(lhs,rhs,0,1,1,phase_tiles);tile_regs_acquire();\\0A    if (reduction_index) {\\0A        const uint32_t previous=(reduction_index%phase_tiles)?full_cb:boundary_cb;\\0A        cb_wait_front(boundary_cb,1);cb_wait_front(full_cb,1);\\0A        copy_tile_to_dst_init_short_with_dt(rhs,previous);\\0A        copy_block_matmul_partials(previous,0,0,1);\\0A        cb_pop_front(boundary_cb,1);cb_pop_front(full_cb,1);\\0A        reconfig_data_format_srca(previous,rhs);\\0A    }\\0A    matmul_block_init(lhs,rhs,0,1,1,phase_tiles);\\0A    matmul_block(lhs,rhs,left_tile,right_tile,0,0,1,1,phase_tiles);\\0A    const uint32_t terminal_pack=cast_terminal?20:terminal;\\0A    tile_regs_commit();\\0A    if (reduction_index+1==st) cb_reserve_back(terminal_pack,1);\\0A    else {cb_reserve_back(boundary_cb,1);cb_reserve_back(full_cb,1);}\\0A    tile_regs_wait();\\0A    if (reduction_index+1==st) {pack_reconfig_data_format(terminal_pack);pack_tile(0,terminal_pack);}\\0A    else {\\0A        pack_reconfig_data_format(boundary_cb);pack_tile(0,boundary_cb);\\0A        pack_reconfig_data_format(full_cb);pack_tile(0,full_cb);\\0A    }\\0A    tile_regs_release();\\0A    if (reduction_index+1==st) cb_push_back(terminal_pack,1);\\0A    else {cb_push_back(boundary_cb,1);cb_push_back(full_cb,1);}\\0A    if (reduction_index+1==st && cast_terminal) {\\0A        // Original F32 dQ/dK matmul PACK, then a separate FP32-preserving\\0A        // copy and actual SFPU cast. Do not fuse away the F32 handoff.\\0A        // dV instead retains a BF16 matmul's direct terminal pack.\\0A        cb_wait_front(20,1);compute_kernel_hw_startup(20,terminal);\\0A        copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\\0A        typecast_tile_init<(uint32_t)DataFormat::Float32,(uint32_t)DataFormat::Float16_b>();\\0A        typecast_tile<(uint32_t)DataFormat::Float32,(uint32_t)DataFormat::Float16_b>(0);\\0A        tile_regs_commit();cb_reserve_back(terminal,1);tile_regs_wait();\\0A        pack_reconfig_data_format(terminal);pack_tile(0,terminal);\\0A        tile_regs_release();cb_push_back(terminal,1);cb_pop_front(20,1);\\0A    }\\0A}\\0A\\0A\\0Avoid dropout_dp() {\\0A    cb_wait_front(24,1);cb_wait_front(6,1);\\0A    unary_op_init_common(24,24);tile_regs_acquire();\\0A    copy_tile_to_dst_init_short(24);copy_tile(24,0,0);\\0A    copy_tile_to_dst_init_short_with_dt(24,6);copy_tile(6,0,1);\\0A    mul_binary_tile_init();mul_binary_tile(0,1,0);\\0A    tile_regs_commit();tile_regs_wait();\\0A    cb_pop_front(24,1);cb_pop_front(6,1);\\0A    cb_reserve_back(24,1);pack_reconfig_data_format(24);pack_tile(0,24);\\0A    tile_regs_release();cb_push_back(24,1);\\0A    \\0A}\\0A\\0Avoid publish_correction() {\\0A    cb_wait_front(sum_cb,1);compute_kernel_hw_startup(sum_cb,20);\\0A    copy_tile_to_dst_init_short(sum_cb);tile_regs_acquire();copy_tile(sum_cb,0,0);\\0A    tile_regs_commit();cb_reserve_back(20,1);tile_regs_wait();\\0A    pack_reconfig_data_format(20);pack_tile(0,20);\\0A    tile_regs_release();cb_push_back(20,1);cb_pop_front(sum_cb,1);\\0A}\\0A} // namespace\\0A\\0Avoid kernel_main() {\\0A\\0A    for (uint32_t group=0;group<16u;++group) {\\0A        for (uint32_t outer=0;outer<st;++outer) {\\0A            for (uint32_t inner=0;inner<st;++inner) {\\0A                score_tile();exponential_tile();backward_probability();probability_gradient();dropout_dp();\\0A#if 1 == 0\\0A                row_product();\\0A                if (inner==0) reduce_tile<PoolType::SUM,26,18,8,9,true>();\\0A                else if (inner%2) reduce_tile<PoolType::SUM,26,18,9,8,false>();\\0A                else reduce_tile<PoolType::SUM,26,18,8,9,false>();\\0A                if (inner+1==st) publish_correction();\\0A#elif 1 == 1\\0A                score_gradient();cb_wait_front(27,1);cb_wait_front(22,capacity);\\0A                for (uint32_t d=0;d<dt;++d)\\0A                    gradient_mma<27,22,16,17,19,2,false>(0,d,inner);\\0A                cb_pop_front(22,capacity);cb_pop_front(27,1);cb_pop_front(25,1);\\0A#else\\0A                score_gradient();cb_wait_front(22,capacity);cb_wait_front(13,1);transpose_one<13,31>();cb_pop_front(13,1);\\0A                cb_wait_front(31,1);cb_wait_front(27,1);\\0A                for (uint32_t d=0;d<dt;++d) {\\0A                    // Literal Q.T@dS; BF16 cast precedes terminal transpose.\\0A                    transpose_one<22,30>(d);cb_wait_front(30,1);\\0A                    gradient_mma<30,27,16,17,21,1,false>(0,0,inner);\\0A                    cb_pop_front(30,1);\\0A                    if (inner+1==st) {cb_wait_front(21,1);transpose_one<21,19>();cb_pop_front(21,1);}\\0A                    gradient_mma<31,2,28,29,26,1,false>(0,d,inner);\\0A                }\\0A                cb_pop_front(31,1);cb_pop_front(27,1);cb_pop_front(25,1);cb_pop_front(22,capacity);\\0A#endif\\0A                cb_pop_front(maximum_cb,1);cb_pop_front(11,1);cb_pop_front(2,capacity);\\0A                // Q is the reader's pair-epoch gate, retired last.\\0A                cb_pop_front(0,capacity);\\0A            }\\0A        }\\0A    }\\0A\\0A}\\0A\", core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, math_fidelity = hifi4, fp32_dest_acc_en = true, dst_full_sync_en = false, unpack_to_dest_modes = [default, default, default, fp32, default, fp32, fp32, default, fp32, fp32, default, default, fp32, fp32, default, default, default, fp32, default, default, fp32, fp32, default, fp32, fp32, fp32, default, default, default, fp32, default, default], bfp8_pack_precise = false, math_approx_mode = true, ct_args = [#ttnn.kernel_arg_cb_buffer_index<0>, #ttnn.kernel_arg_cb_buffer_index<1>, #ttnn.kernel_arg_cb_buffer_index<2>, #ttnn.kernel_arg_cb_buffer_index<3>, #ttnn.kernel_arg_cb_buffer_index<4>, #ttnn.kernel_arg_cb_buffer_index<5>, #ttnn.kernel_arg_cb_buffer_index<6>, #ttnn.kernel_arg_cb_buffer_index<7>, #ttnn.kernel_arg_cb_buffer_index<8>, #ttnn.kernel_arg_cb_buffer_index<9>, #ttnn.kernel_arg_cb_buffer_index<10>, #ttnn.kernel_arg_cb_buffer_index<11>, #ttnn.kernel_arg_cb_buffer_index<12>, #ttnn.kernel_arg_cb_buffer_index<13>, #ttnn.kernel_arg_cb_buffer_index<14>, #ttnn.kernel_arg_cb_buffer_index<15>, #ttnn.kernel_arg_cb_buffer_index<16>, #ttnn.kernel_arg_cb_buffer_index<17>, #ttnn.kernel_arg_cb_buffer_index<18>, #ttnn.kernel_arg_cb_buffer_index<19>, #ttnn.kernel_arg_cb_buffer_index<20>, #ttnn.kernel_arg_cb_buffer_index<21>, #ttnn.kernel_arg_cb_buffer_index<22>, #ttnn.kernel_arg_cb_buffer_index<23>, #ttnn.kernel_arg_cb_buffer_index<24>, #ttnn.kernel_arg_cb_buffer_index<25>, #ttnn.kernel_arg_cb_buffer_index<26>, #ttnn.kernel_arg_cb_buffer_index<27>, #ttnn.kernel_arg_cb_buffer_index<28>, #ttnn.kernel_arg_cb_buffer_index<29>, #ttnn.kernel_arg_cb_buffer_index<30>, #ttnn.kernel_arg_cb_buffer_index<31>], common_rt_args = [], rt_args = []>, #ttnn.source_write_kernel<source = \"#include <cstdint>\\0A#include \\22api/compile_time_args.h\\22\\0A#include \\22api/core_local_mem.h\\22\\0A#include \\22api/dataflow/circular_buffer.h\\22\\0A#include \\22api/dataflow/noc.h\\22\\0A#include \\22api/tensor/noc_traits.h\\22\\0Avoid kernel_main() {\\0A    Noc noc(1);\\0A#if 1 == 0\\0A    CircularBuffer correction(20);\\0A    const auto target=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<7,32>(),0>(),get_common_arg_val<uint32_t>(0),4096);\\0A    for (uint32_t tile=0;tile<16u*4u;++tile) {\\0A        correction.wait_front(1);\\0A        noc.async_write(CoreLocalMem<uint32_t>(correction.get_read_ptr()),target,4096,{},{.page_id=tile});\\0A        noc.async_write_barrier();correction.pop_front(1);\\0A    }\\0A#else\\0A    CircularBuffer first(19);\\0A    const auto target=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<8,32>(),0>(),get_common_arg_val<uint32_t>(0),4096);\\0A#if 1 == 2\\0A    CircularBuffer second(26);\\0A    const auto dv=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<9,32>(),1>(),get_common_arg_val<uint32_t>(1),4096);\\0A#endif\\0A    for (uint32_t tile=0;tile<16u*4u*4u;++tile) {\\0A        first.wait_front(1);\\0A        noc.async_write(CoreLocalMem<uint32_t>(first.get_read_ptr()),target,4096,{},{.page_id=tile});\\0A        noc.async_write_barrier();first.pop_front(1);\\0A#if 1 == 2\\0A        second.wait_front(1);\\0A        noc.async_write(CoreLocalMem<uint32_t>(second.get_read_ptr()),dv,4096,{},{.page_id=tile});\\0A        noc.async_write_barrier();second.pop_front(1);\\0A#endif\\0A    }\\0A#endif\\0A}\\0A\", core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, ct_args = [#ttnn.kernel_arg_cb_buffer_index<0>, #ttnn.kernel_arg_cb_buffer_index<1>, #ttnn.kernel_arg_cb_buffer_index<2>, #ttnn.kernel_arg_cb_buffer_index<3>, #ttnn.kernel_arg_cb_buffer_index<4>, #ttnn.kernel_arg_cb_buffer_index<5>, #ttnn.kernel_arg_cb_buffer_index<6>, #ttnn.kernel_arg_cb_buffer_index<7>, #ttnn.kernel_arg_cb_buffer_index<8>, #ttnn.kernel_arg_cb_buffer_index<9>, #ttnn.kernel_arg_cb_buffer_index<10>, #ttnn.kernel_arg_cb_buffer_index<11>, #ttnn.kernel_arg_cb_buffer_index<12>, #ttnn.kernel_arg_cb_buffer_index<13>, #ttnn.kernel_arg_cb_buffer_index<14>, #ttnn.kernel_arg_cb_buffer_index<15>, #ttnn.kernel_arg_cb_buffer_index<16>, #ttnn.kernel_arg_cb_buffer_index<17>, #ttnn.kernel_arg_cb_buffer_index<18>, #ttnn.kernel_arg_cb_buffer_index<19>, #ttnn.kernel_arg_cb_buffer_index<20>, #ttnn.kernel_arg_cb_buffer_index<21>, #ttnn.kernel_arg_cb_buffer_index<22>, #ttnn.kernel_arg_cb_buffer_index<23>, #ttnn.kernel_arg_cb_buffer_index<24>, #ttnn.kernel_arg_cb_buffer_index<25>, #ttnn.kernel_arg_cb_buffer_index<26>, #ttnn.kernel_arg_cb_buffer_index<27>, #ttnn.kernel_arg_cb_buffer_index<28>, #ttnn.kernel_arg_cb_buffer_index<29>, #ttnn.kernel_arg_cb_buffer_index<30>, #ttnn.kernel_arg_cb_buffer_index<31>, #ttnn.kernel_arg_tensor_accessor_args<0>, #ttnn.kernel_arg_tensor_accessor_args<1>, #ttnn.kernel_arg_tensor_accessor_args<2>, #ttnn.kernel_arg_tensor_accessor_args<3>, #ttnn.kernel_arg_tensor_accessor_args<4>, #ttnn.kernel_arg_tensor_accessor_args<5>, #ttnn.kernel_arg_tensor_accessor_args<6>, #ttnn.kernel_arg_tensor_accessor_args<7>, #ttnn.kernel_arg_tensor_accessor_args<8>], common_rt_args = [#ttnn.kernel_arg_address_of_tensor<8>], rt_args = []>], cbs = [<total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 0, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 1, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 2, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 3, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 4, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 5, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 6, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 7, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 8, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 9, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 10, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 11, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 12, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 13, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 14, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 15, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 16, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 17, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 18, dtype = si32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 19, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 20, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 21, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 22, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 23, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 24, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 25, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 26, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 27, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 28, dtype = f32, page_size = 4096>]>, <total_size = 16384, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 29, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 30, dtype = f32, page_size = 4096>]>, <total_size = 4096, core_ranges = <[#ttnn.core_range<(0,0), (0,0)>]>, formats = [<buffer_index = 31, dtype = f32, page_size = 4096>]>], semaphores = []>}> : (tensor<2048x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<128x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<4x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<128x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<4x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<2048x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<2048x32xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<2048x32xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<2048x32xsi32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, si32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<2048x32xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>, tensor<2048x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "additional_args": [],
+            "additional_args_type": [],
+            "io_tensors": [
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 9
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    128,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    128,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 8
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    128,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    128,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 7
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 6
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    32
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    32
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 5
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    32
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    32
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 4
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Int32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    32
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    32
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 3
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    32
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    32
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 2
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    2048,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    2048,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 1
+              }
+            ],
+            "program": {
+              "cbs": [
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 0,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 1,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 2,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 3,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 4,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 5,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 6,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 7,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 8,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 9,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 10,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 11,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 12,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 13,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 14,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 15,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 16,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 17,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 18,
+                      "dtype": "Int32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 19,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 20,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 21,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 22,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 23,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 24,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 25,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 26,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 27,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 28,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 29,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 16384
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 30,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 31,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                }
+              ],
+              "kernels": [
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 2
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 3
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 4
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 5
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 7
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 6
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "ReaderKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 5
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 6
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 7
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 8
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 9
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 10
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 11
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 12
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 13
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 14
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 15
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 16
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 17
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 18
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 19
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 20
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 21
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 22
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 23
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 24
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 25
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 26
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 27
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 28
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 29
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 30
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 31
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 2
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 3
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 4
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 5
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 6
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 7
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 8
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\"\n\n// MT19937 continuation of the original Torch CPU lifted stochastic INPUT.\n// Algorithm correspondence is pinned to ATen/core/MT19937RNGEngine.h and\n// TransformationHelper.h by the host frame identity. No alternative RNG.\n// Fixed624-word state, one fixed32x32 coefficient tile; no S-sized array.\n//\n// MT19937 algorithm copyright (C) 1997-2002, Makoto Matsumoto and\n// Takuji Nishimura. All rights reserved. Redistribution and use in source and\n// binary forms, with or without modification, are permitted provided that:\n// 1. Redistributions of source code retain the above copyright notice, this\n//    list of conditions and the following disclaimer.\n// 2. Redistributions in binary form reproduce the above copyright notice,\n//    this list of conditions and the following disclaimer in the documentation\n//    and/or other materials provided with the distribution.\n// 3. The names of contributors may not be used to endorse or promote products\n//    derived from this software without specific prior written permission.\n// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE\n// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n// POSSIBILITY OF SUCH DAMAGE.\nstatic inline uint32_t ordinal_twist_word(uint32_t u,uint32_t v) {\n    return (((u&0x80000000u)|(v&0x7fffffffu))>>1)^((v&1u)?0x9908b0dfu:0u);\n}\nstatic inline void ordinal_next_state(volatile tt_l1_ptr uint32_t* state) {\n    for(uint32_t j=0;j<227u;++j)state[j]=state[j+397u]^ordinal_twist_word(state[j],state[j+1]);\n    for(uint32_t j=227u;j<623u;++j)state[j]=state[j-227u]^ordinal_twist_word(state[j],state[j+1]);\n    state[623]=state[396]^ordinal_twist_word(state[623],state[0]);\n}\nstatic inline uint32_t ordinal_word(volatile tt_l1_ptr uint32_t* page) {\n    if(--page[0]==0u){ordinal_next_state(page+2);page[0]=624u;page[1]=0u;}\n    uint32_t y=page[2+page[1]++];\n    y^=y>>11;y^=(y<<7)&0x9d2c5680u;y^=(y<<15)&0xefc60000u;y^=y>>18;\n    return y;\n}\nstatic inline void ordinal_skip(volatile tt_l1_ptr uint32_t* page,uint32_t count) {\n    // Skip untempered words in bulk; twist at exactly the original boundary.\n    while(count){\n        const uint32_t available=page[0]-1u;\n        const uint32_t take=count<available?count:available;\n        page[0]-=take;page[1]+=take;count-=take;\n        if(count){ordinal_next_state(page+2);page[0]=624u;page[1]=1u;--count;}\n    }\n}\ntemplate<class Accessor>\nstatic inline void prepare_ordinal_probability(CircularBuffer& output,CircularBuffer& state,\n        Noc& noc,const Accessor& input,uint32_t page_id,uint32_t key_tile,uint32_t tokens,\n        uint32_t keep_threshold,uint32_t gain_bits,bool training) {\n    // State scratch has ONE reader owner and no compute/writer consumer.\n    // Its raw page is not a FIFO output and is never published as one.\n    volatile tt_l1_ptr uint32_t* page=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(state.get_write_ptr());\n    if(training){\n        noc.async_read(input,CoreLocalMem<uint32_t>(state.get_write_ptr()),4096,{.page_id=page_id},{});\n        noc.async_read_barrier();ordinal_skip(page,key_tile*32u);\n    }\n    output.reserve_back(1);\n    volatile tt_l1_ptr uint32_t* words=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(output.get_write_ptr());\n    for(uint32_t r=0;r<32u;++r){\n        for(uint32_t c=0;c<32u;++c){\n            const uint32_t face=(r/16u)*512u+(c/16u)*256u+(r%16u)*16u+c%16u;\n            words[face]=!training?0x3f800000u:((ordinal_word(page)&0xffffffu)>=keep_threshold?gain_bits:0u);\n        }\n        if(training && r+1u<32u)ordinal_skip(page,tokens-32u);\n    }\n    output.push_back(1);\n}\n\n\nvoid kernel_main() {\n    constexpr uint32_t st=4,dt=4,capacity=4,bh=16;\n    constexpr bool causal=true;\n    constexpr uint32_t window=0;\n    Noc noc(0);\n    const auto query=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,32>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n    const auto key=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,32>(),1>(),get_common_arg_val<uint32_t>(1),4096);\n    const auto value=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<2,32>(),2>(),get_common_arg_val<uint32_t>(2),4096);\n    const auto gradient=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<3,32>(),3>(),get_common_arg_val<uint32_t>(3),4096);\n    const auto maxima=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<4,32>(),4>(),get_common_arg_val<uint32_t>(4),4096);\n    const auto inverses=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<5,32>(),5>(),get_common_arg_val<uint32_t>(5),4096);\n#if 1 != 0\n    const auto corrections=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<7,32>(),6>(),get_common_arg_val<uint32_t>(6),4096);\n#endif\n    CircularBuffer q(0),k(1),dy(2),v(14),maximum((st%2)?6:7),inverse(11),correction(25);\n    CircularBuffer mask(5),retained_key(22),dropout_mask(6);\n    CircularBuffer retained_mask(23);\n\n    const auto rng_state=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<6,32>(),7>(),get_common_arg_val<uint32_t>(7),4096);\n    CircularBuffer ordinal_state(18);\n\n\n\n    for (uint32_t group=0;group<bh;++group) {\n        for (uint32_t outer=0;outer<st;++outer) {\n            for (uint32_t inner=0;inner<st;++inner) {\n                const uint32_t qi=(1==2)?inner:outer;\n                const uint32_t ki=(1==2)?outer:inner;\n                const uint32_t qrow=group*st+qi,krow=(group/16u)*st+ki;\n                q.reserve_back(capacity);k.reserve_back(capacity);\n                dy.reserve_back(capacity);v.reserve_back(capacity);\n                noc.async_write_zeros(q,capacity*4096);noc.async_write_zeros(k,capacity*4096);\n                noc.async_write_zeros(dy,capacity*4096);noc.async_write_zeros(v,capacity*4096);\n                noc.write_zeros_l1_barrier();\n                for (uint32_t d=0;d<dt;++d) {\n                    noc.async_read(query,CoreLocalMem<uint32_t>(q.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});\n                    noc.async_read(key,CoreLocalMem<uint32_t>(k.get_write_ptr()+d*4096),4096,{.page_id=krow*dt+d},{});\n                    noc.async_read(gradient,CoreLocalMem<uint32_t>(dy.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});\n                    noc.async_read(value,CoreLocalMem<uint32_t>(v.get_write_ptr()+d*4096),4096,{.page_id=krow*dt+d},{});\n                }\n                noc.async_read_barrier();q.push_back(capacity);k.push_back(capacity);\n                dy.push_back(capacity);v.push_back(capacity);\n                maximum.reserve_back(1);inverse.reserve_back(1);\n                noc.async_read(maxima,CoreLocalMem<uint32_t>(maximum.get_write_ptr()),4096,{.page_id=qrow},{});\n                noc.async_read(inverses,CoreLocalMem<uint32_t>(inverse.get_write_ptr()),4096,{.page_id=qrow},{});\n                noc.async_read_barrier();maximum.push_back(1);inverse.push_back(1);\n#if 1 != 0\n                correction.reserve_back(1);\n                noc.async_read(corrections,CoreLocalMem<uint32_t>(correction.get_write_ptr()),4096,{.page_id=qrow},{});\n                noc.async_read_barrier();correction.push_back(1);\n#endif\n#if 1 == 1\n                retained_key.reserve_back(capacity);noc.async_write_zeros(retained_key,capacity*4096);\n                noc.write_zeros_l1_barrier();\n                for (uint32_t d=0;d<dt;++d)\n                    noc.async_read(key,CoreLocalMem<uint32_t>(retained_key.get_write_ptr()+d*4096),4096,{.page_id=krow*dt+d},{});\n                noc.async_read_barrier();retained_key.push_back(capacity);\n#elif 1 == 2\n                retained_key.reserve_back(capacity);noc.async_write_zeros(retained_key,capacity*4096);\n                noc.write_zeros_l1_barrier();\n                for (uint32_t d=0;d<dt;++d)\n                    noc.async_read(query,CoreLocalMem<uint32_t>(retained_key.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});\n                noc.async_read_barrier();retained_key.push_back(capacity);\n#endif\n                mask.reserve_back(1);retained_mask.reserve_back(1);\n                volatile tt_l1_ptr uint32_t* second=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(retained_mask.get_write_ptr());\n                volatile tt_l1_ptr uint32_t* first=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mask.get_write_ptr());\n                for (uint32_t i=0;i<1024;++i) {\n                    const uint32_t face=i/256;\n                    const uint32_t row=qi*32+(face/2)*16+(i%256)/16;\n                    const uint32_t col=ki*32+(face%2)*16+i%16;\n                    const uint32_t bits=((!causal || col<=row) && (!window || col+window>row))?0x3f800000u:0u;\n                    first[i]=bits;second[i]=bits;\n                }\n                mask.push_back(1);retained_mask.push_back(1);\n                prepare_ordinal_probability(dropout_mask,ordinal_state,noc,rng_state,(group)*st+qi,ki,128u,1677722u,1066285284u,true);\n\n            }\n        }\n    }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": []
+                  },
+                  "config": {
+                    "bfp8_pack_precise": false,
+                    "dst_full_sync_en": false,
+                    "fp32_dest_acc_en": true,
+                    "math_approx_mode": true,
+                    "math_fidelity": "HiFi4",
+                    "unpack_to_dest_modes": [
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Fp32",
+                      "Default",
+                      "Fp32",
+                      "Fp32",
+                      "Default",
+                      "Fp32",
+                      "Fp32",
+                      "Default",
+                      "Default",
+                      "Fp32",
+                      "Fp32",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Fp32",
+                      "Default",
+                      "Default",
+                      "Fp32",
+                      "Fp32",
+                      "Default",
+                      "Fp32",
+                      "Fp32",
+                      "Fp32",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Fp32",
+                      "Default",
+                      "Default"
+                    ]
+                  },
+                  "config_type": "ComputeKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 5
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 6
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 7
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 8
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 9
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 10
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 11
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 12
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 13
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 14
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 15
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 16
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 17
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 18
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 19
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 20
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 21
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 22
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 23
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 24
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 25
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 26
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 27
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 28
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 29
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 30
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 31
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#include \"api/compute/binary_max_min.h\"\n#include \"api/compute/eltwise_unary/binop_with_scalar.h\"\n#include \"api/compute/eltwise_binary_sfpu.h\"\n#include \"api/compute/eltwise_binary_sfpu.h\"\n// Isolated native-loop candidate: QK, 3-pass softmax, BF16-P and PV.\n// No S-wide attention FIFO or separately rounded BF16 gradient partials.\n#include <cstdint>\n#include \"api/compute/compute_kernel_api.h\"\n#include \"api/compute/compute_kernel_hw_startup.h\"\n#include \"api/compute/eltwise_binary.h\"\n#include \"api/compute/bcast.h\"\n#include \"api/compute/matmul.h\"\n#include \"api/compute/pack.h\"\n#include \"api/compute/tile_move_copy.h\"\n#include \"api/compute/eltwise_unary/exp.h\"\n#include \"api/compute/eltwise_unary/recip.h\"\n#include \"api/compute/eltwise_unary/fill.h\"\n#include \"api/compute/eltwise_unary/where.h\"\n#include \"api/compute/eltwise_unary/typecast.h\"\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\"\n\nnamespace {\nconstexpr uint32_t st=4,dt=4,capacity=4;\nconstexpr uint32_t maximum_cb=(st%2)?6:7;\nconstexpr uint32_t sum_cb=(st%2)?8:9;\n\nvoid score_tile() {\n    cb_wait_front(0,capacity);cb_wait_front(1,capacity);\n    compute_kernel_hw_startup<SrcOrder::Reverse>(0,1,3);\n    for (uint32_t phase=0;phase<dt/2u;++phase) {\n        matmul_block_init(0,1,1,1,1,2);\n        tile_regs_acquire();\n        if (phase) {\n            copy_tile_to_dst_init_short_with_dt(1,15);cb_wait_front(15,1);\n            copy_block_matmul_partials(15,0,0,1);cb_pop_front(15,1);\n            reconfig_data_format_srca(15,1);\n        }\n        matmul_block_init(0,1,1,1,1,2);\n        for (uint32_t j=0;j<2u;++j) {\n            const uint32_t d=phase*2u+j;\n            matmul_block(0,1,d,d,0,1,1,1,2);\n        }\n        const uint32_t target=(phase+1==dt/2u)?3:15;\n        tile_regs_commit();cb_reserve_back(target,1);tile_regs_wait();\n        pack_reconfig_data_format(target);pack_tile(0,target);\n        tile_regs_release();cb_push_back(target,1);\n    }\n    cb_pop_front(1,capacity);\n\n    // FLATTENED_WHERE_ADD_SCORE_BEGIN\n    cb_wait_front(3,1);compute_kernel_hw_startup(3,3);\n    copy_tile_to_dst_init_short(3);tile_regs_acquire();copy_tile(3,0,0);\n    fill_tile_init();fill_tile_bitcast(1,1093993715u);\n    div_binary_tile_init();div_binary_tile(0,1,0);\n    tile_regs_commit();tile_regs_wait();cb_pop_front(3,1);cb_reserve_back(3,1);\n    pack_reconfig_data_format(3);pack_tile(0,3);\n    tile_regs_release();cb_push_back(3,1);\n\n    cb_wait_front(3,1);cb_wait_front(5,1);\n    compute_kernel_hw_startup(3,21);copy_tile_to_dst_init_short(3);\n    tile_regs_acquire();copy_tile(3,0,0);\n    copy_tile_to_dst_init_short_with_dt(3,5);copy_tile(5,0,1);\n    fill_tile_init();fill_tile_bitcast(2,0xff7fffffu);\n    where_tile_init();where_tile<DataFormat::Float32>(1,0,2,0);\n    tile_regs_commit();cb_reserve_back(21,1);tile_regs_wait();\n    pack_reconfig_data_format(21);pack_tile(0,21);\n    tile_regs_release();cb_push_back(21,1);cb_pop_front(3,1);\n    cb_wait_front(21,1);compute_kernel_hw_startup(21,4);\n    copy_tile_to_dst_init_short(21);tile_regs_acquire();copy_tile(21,0,0);\n    copy_tile_to_dst_init_short_with_dt(21,5);copy_tile(5,0,1);\n    fill_tile_init();fill_tile(2,0.f);fill_tile_bitcast(3,0xff7f0000u);\n    where_tile_init();where_tile<DataFormat::Float32>(1,2,3,1);\n    add_binary_tile_init();add_binary_tile(0,1,0);\n    tile_regs_commit();cb_reserve_back(4,1);tile_regs_wait();\n    pack_reconfig_data_format(4);pack_tile(0,4);\n    tile_regs_release();cb_push_back(4,1);cb_pop_front(21,1);cb_pop_front(5,1);\n}\n\ntemplate <PoolType kind,uint32_t input,uint32_t scaler,uint32_t output,uint32_t previous,bool first>\nvoid reduce_tile() {\n    binary_op_init_common(input,scaler,output);\n    if constexpr (first) {\n        compute_kernel_lib::reduce<kind,ReduceDim::REDUCE_ROW,input,scaler,output,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile>(\n                compute_kernel_lib::ReduceInputBlockShape::row(1));\n    } else {\n        compute_kernel_lib::reduce<kind,ReduceDim::REDUCE_ROW,input,scaler,output,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile>(\n                compute_kernel_lib::ReduceInputBlockShape::row(1),\n                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\n                compute_kernel_lib::Accumulate::at(previous,1));\n    }\n}\n\nvoid exponential_tile() {\n    cb_wait_front(4,1);cb_wait_front(maximum_cb,1);\n    binary_op_init_common(4,maximum_cb,10);\n    exp_tile_init<1>();sub_bcast_cols_init_short(4,maximum_cb);\n    tile_regs_acquire();sub_tiles_bcast_cols(4,maximum_cb,0,0,0);exp_tile<1>(0);\n    tile_regs_commit();cb_reserve_back(10,1);tile_regs_wait();\n    pack_reconfig_data_format(10);pack_tile(0,10);\n    tile_regs_release();cb_push_back(10,1);cb_pop_front(4,1);\n}\n\n} // namespace\n#include \"api/compute/transpose.h\"\n\nnamespace {\nvoid backward_probability() {\n    cb_wait_front(10,1);cb_wait_front(11,1);\n    binary_op_init_common(10,11,12);mul_bcast_cols_init_short(10,11);\n    tile_regs_acquire();mul_tiles_bcast<BroadcastType::COL>(10,11,0,0,0);\n    tile_regs_commit();cb_reserve_back(12,1);tile_regs_wait();\n    pack_reconfig_data_format(12);pack_tile(0,12);\n    tile_regs_release();cb_push_back(12,1);cb_pop_front(10,1);\n#if 1 == 2\n    // P_FP32 remains live for dS. Its BF16 copy has one distinct consumer.\n    cb_wait_front(12,1);compute_kernel_hw_startup(12,13);\n    copy_tile_to_dst_init_short(12);tile_regs_acquire();copy_tile(12,0,0);\n    tile_regs_commit();cb_reserve_back(13,1);tile_regs_wait();\n    pack_reconfig_data_format(13);pack_tile(0,13);\n    tile_regs_release();cb_push_back(13,1);\n#endif\n}\n\nvoid probability_gradient() {\n    cb_wait_front(2,capacity);cb_wait_front(14,capacity);\n    compute_kernel_hw_startup<SrcOrder::Reverse>(2,14,24);\n    for (uint32_t phase=0;phase<dt/2u;++phase) {\n        matmul_block_init(2,14,1,1,1,2);tile_regs_acquire();\n        if (phase) {\n            copy_tile_to_dst_init_short_with_dt(14,15);cb_wait_front(15,1);\n            copy_block_matmul_partials(15,0,0,1);cb_pop_front(15,1);\n            reconfig_data_format_srca(15,14);\n        }\n        matmul_block_init(2,14,1,1,1,2);\n        for (uint32_t j=0;j<2u;++j) {\n            const uint32_t d=phase*2u+j;\n            matmul_block(2,14,d,d,0,1,1,1,2);\n        }\n        const uint32_t target=(phase+1==dt/2u)?24:15;\n        tile_regs_commit();cb_reserve_back(target,1);tile_regs_wait();\n        pack_reconfig_data_format(target);pack_tile(0,target);\n        tile_regs_release();cb_push_back(target,1);\n    }\n    // dP is terminal BF16 MMA output then exactly promoted to FP32 by copy.\n    // A separate FP32->BF16 SFPU conversion here would change the contract.\n    cb_pop_front(14,capacity);\n}\n\nvoid row_product() {\n    cb_wait_front(24,1);cb_wait_front(12,1);\n    unary_op_init_common(24,26);tile_regs_acquire();\n    copy_tile_to_dst_init_short(24);copy_tile(24,0,0);\n    copy_tile_to_dst_init_short_with_dt(24,12);copy_tile(12,0,1);\n    mul_binary_tile_init();mul_binary_tile(0,1,0);\n    tile_regs_commit();cb_reserve_back(26,1);tile_regs_wait();\n    pack_reconfig_data_format(26);pack_tile(0,26);\n    tile_regs_release();cb_push_back(26,1);cb_pop_front(24,1);cb_pop_front(12,1);\n}\n\nvoid score_gradient() {\n    cb_wait_front(24,1);cb_wait_front(12,1);cb_wait_front(25,1);cb_wait_front(23,1);\n    unary_op_init_common(24,20);unary_bcast_init<BroadcastType::COL>(25,20);\n    tile_regs_acquire();unary_bcast<BroadcastType::COL>(25,0,1);\n    copy_tile_to_dst_init_short_with_dt(25,24);copy_tile(24,0,0);\n    sub_binary_tile_init();sub_binary_tile(0,1,0);\n    copy_tile_to_dst_init_short_with_dt(24,12);copy_tile(12,0,1);\n    mul_binary_tile_init();mul_binary_tile(0,1,0);\n    // Keep the observed full-FP32 VJP handoff before FP32 alpha.\n    tile_regs_commit();cb_reserve_back(20,1);tile_regs_wait();\n    pack_reconfig_data_format(20);pack_tile(0,20);\n    tile_regs_release();cb_push_back(20,1);\n    cb_pop_front(24,1);cb_pop_front(12,1);\n    cb_wait_front(20,1);cb_wait_front(23,1);\n    compute_kernel_hw_startup(20,20);copy_tile_to_dst_init_short(20);\n    tile_regs_acquire();copy_tile(20,0,0);\n    copy_tile_to_dst_init_short_with_dt(20,23);copy_tile(23,0,1);\n    fill_tile_init();fill_tile(2,0.f);where_tile_init();where_tile<DataFormat::Float32>(1,0,2,0);\n    tile_regs_commit();tile_regs_wait();cb_pop_front(20,1);cb_reserve_back(20,1);\n    pack_reconfig_data_format(20);pack_tile(0,20);\n    tile_regs_release();cb_push_back(20,1);cb_pop_front(23,1);\n    cb_wait_front(20,1);compute_kernel_hw_startup(20,20);\n    copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\n    fill_tile_init();fill_tile_bitcast(1,1093993715u);\n    div_binary_tile_init();div_binary_tile(0,1,0);\n    tile_regs_commit();tile_regs_wait();cb_pop_front(20,1);cb_reserve_back(20,1);\n    pack_reconfig_data_format(20);pack_tile(0,20);\n    tile_regs_release();cb_push_back(20,1);\n    cb_wait_front(20,1);compute_kernel_hw_startup(20,27);\n    copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\n    tile_regs_commit();cb_reserve_back(27,1);tile_regs_wait();\n    pack_reconfig_data_format(27);pack_tile(0,27);\n    tile_regs_release();cb_push_back(27,1);cb_pop_front(20,1);\n}\n\ntemplate <uint32_t source,uint32_t output>\nvoid transpose_one(uint32_t source_tile=0) {\n    compute_kernel_hw_startup(source,output);transpose_init(source);\n    tile_regs_acquire();transpose_tile(source,source_tile,0);\n    tile_regs_commit();cb_reserve_back(output,1);tile_regs_wait();\n    pack_reconfig_data_format(output);pack_tile(0,output);\n    tile_regs_release();cb_push_back(output,1);\n}\n\n// FIFO channel carries. One old tile is retired before publishing its next\n// generation. No different channel or separately rounded BF16 partial is added.\ntemplate <uint32_t lhs,uint32_t rhs,uint32_t boundary_cb,uint32_t full_cb,\n          uint32_t terminal,uint32_t phase_tiles,bool cast_terminal>\nvoid gradient_mma(uint32_t left_tile,uint32_t right_tile,uint32_t reduction_index) {\n    compute_kernel_hw_startup<SrcOrder::Reverse>(lhs,rhs,terminal);\n    matmul_block_init(lhs,rhs,0,1,1,phase_tiles);tile_regs_acquire();\n    if (reduction_index) {\n        const uint32_t previous=(reduction_index%phase_tiles)?full_cb:boundary_cb;\n        cb_wait_front(boundary_cb,1);cb_wait_front(full_cb,1);\n        copy_tile_to_dst_init_short_with_dt(rhs,previous);\n        copy_block_matmul_partials(previous,0,0,1);\n        cb_pop_front(boundary_cb,1);cb_pop_front(full_cb,1);\n        reconfig_data_format_srca(previous,rhs);\n    }\n    matmul_block_init(lhs,rhs,0,1,1,phase_tiles);\n    matmul_block(lhs,rhs,left_tile,right_tile,0,0,1,1,phase_tiles);\n    const uint32_t terminal_pack=cast_terminal?20:terminal;\n    tile_regs_commit();\n    if (reduction_index+1==st) cb_reserve_back(terminal_pack,1);\n    else {cb_reserve_back(boundary_cb,1);cb_reserve_back(full_cb,1);}\n    tile_regs_wait();\n    if (reduction_index+1==st) {pack_reconfig_data_format(terminal_pack);pack_tile(0,terminal_pack);}\n    else {\n        pack_reconfig_data_format(boundary_cb);pack_tile(0,boundary_cb);\n        pack_reconfig_data_format(full_cb);pack_tile(0,full_cb);\n    }\n    tile_regs_release();\n    if (reduction_index+1==st) cb_push_back(terminal_pack,1);\n    else {cb_push_back(boundary_cb,1);cb_push_back(full_cb,1);}\n    if (reduction_index+1==st && cast_terminal) {\n        // Original F32 dQ/dK matmul PACK, then a separate FP32-preserving\n        // copy and actual SFPU cast. Do not fuse away the F32 handoff.\n        // dV instead retains a BF16 matmul's direct terminal pack.\n        cb_wait_front(20,1);compute_kernel_hw_startup(20,terminal);\n        copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\n        typecast_tile_init<(uint32_t)DataFormat::Float32,(uint32_t)DataFormat::Float16_b>();\n        typecast_tile<(uint32_t)DataFormat::Float32,(uint32_t)DataFormat::Float16_b>(0);\n        tile_regs_commit();cb_reserve_back(terminal,1);tile_regs_wait();\n        pack_reconfig_data_format(terminal);pack_tile(0,terminal);\n        tile_regs_release();cb_push_back(terminal,1);cb_pop_front(20,1);\n    }\n}\n\n\nvoid dropout_dp() {\n    cb_wait_front(24,1);cb_wait_front(6,1);\n    unary_op_init_common(24,24);tile_regs_acquire();\n    copy_tile_to_dst_init_short(24);copy_tile(24,0,0);\n    copy_tile_to_dst_init_short_with_dt(24,6);copy_tile(6,0,1);\n    mul_binary_tile_init();mul_binary_tile(0,1,0);\n    tile_regs_commit();tile_regs_wait();\n    cb_pop_front(24,1);cb_pop_front(6,1);\n    cb_reserve_back(24,1);pack_reconfig_data_format(24);pack_tile(0,24);\n    tile_regs_release();cb_push_back(24,1);\n    \n}\n\nvoid publish_correction() {\n    cb_wait_front(sum_cb,1);compute_kernel_hw_startup(sum_cb,20);\n    copy_tile_to_dst_init_short(sum_cb);tile_regs_acquire();copy_tile(sum_cb,0,0);\n    tile_regs_commit();cb_reserve_back(20,1);tile_regs_wait();\n    pack_reconfig_data_format(20);pack_tile(0,20);\n    tile_regs_release();cb_push_back(20,1);cb_pop_front(sum_cb,1);\n}\n} // namespace\n\nvoid kernel_main() {\n\n    for (uint32_t group=0;group<16u;++group) {\n        for (uint32_t outer=0;outer<st;++outer) {\n            for (uint32_t inner=0;inner<st;++inner) {\n                score_tile();exponential_tile();backward_probability();probability_gradient();dropout_dp();\n#if 1 == 0\n                row_product();\n                if (inner==0) reduce_tile<PoolType::SUM,26,18,8,9,true>();\n                else if (inner%2) reduce_tile<PoolType::SUM,26,18,9,8,false>();\n                else reduce_tile<PoolType::SUM,26,18,8,9,false>();\n                if (inner+1==st) publish_correction();\n#elif 1 == 1\n                score_gradient();cb_wait_front(27,1);cb_wait_front(22,capacity);\n                for (uint32_t d=0;d<dt;++d)\n                    gradient_mma<27,22,16,17,19,2,false>(0,d,inner);\n                cb_pop_front(22,capacity);cb_pop_front(27,1);cb_pop_front(25,1);\n#else\n                score_gradient();cb_wait_front(22,capacity);cb_wait_front(13,1);transpose_one<13,31>();cb_pop_front(13,1);\n                cb_wait_front(31,1);cb_wait_front(27,1);\n                for (uint32_t d=0;d<dt;++d) {\n                    // Literal Q.T@dS; BF16 cast precedes terminal transpose.\n                    transpose_one<22,30>(d);cb_wait_front(30,1);\n                    gradient_mma<30,27,16,17,21,1,false>(0,0,inner);\n                    cb_pop_front(30,1);\n                    if (inner+1==st) {cb_wait_front(21,1);transpose_one<21,19>();cb_pop_front(21,1);}\n                    gradient_mma<31,2,28,29,26,1,false>(0,d,inner);\n                }\n                cb_pop_front(31,1);cb_pop_front(27,1);cb_pop_front(25,1);cb_pop_front(22,capacity);\n#endif\n                cb_pop_front(maximum_cb,1);cb_pop_front(11,1);cb_pop_front(2,capacity);\n                // Q is the reader's pair-epoch gate, retired last.\n                cb_pop_front(0,capacity);\n            }\n        }\n    }\n\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 8
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "WriterKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 5
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 6
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 7
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 8
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 9
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 10
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 11
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 12
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 13
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 14
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 15
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 16
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 17
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 18
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 19
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 20
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 21
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 22
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 23
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 24
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 25
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 26
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 27
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 28
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 29
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 30
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 31
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 2
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 3
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 4
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 5
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 6
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 7
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 8
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nvoid kernel_main() {\n    Noc noc(1);\n#if 1 == 0\n    CircularBuffer correction(20);\n    const auto target=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<7,32>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n    for (uint32_t tile=0;tile<16u*4u;++tile) {\n        correction.wait_front(1);\n        noc.async_write(CoreLocalMem<uint32_t>(correction.get_read_ptr()),target,4096,{},{.page_id=tile});\n        noc.async_write_barrier();correction.pop_front(1);\n    }\n#else\n    CircularBuffer first(19);\n    const auto target=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<8,32>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n#if 1 == 2\n    CircularBuffer second(26);\n    const auto dv=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<9,32>(),1>(),get_common_arg_val<uint32_t>(1),4096);\n#endif\n    for (uint32_t tile=0;tile<16u*4u*4u;++tile) {\n        first.wait_front(1);\n        noc.async_write(CoreLocalMem<uint32_t>(first.get_read_ptr()),target,4096,{},{.page_id=tile});\n        noc.async_write_barrier();first.pop_front(1);\n#if 1 == 2\n        second.wait_front(1);\n        noc.async_write(CoreLocalMem<uint32_t>(second.get_read_ptr()),dv,4096,{},{.page_id=tile});\n        noc.async_write_barrier();second.pop_front(1);\n#endif\n    }\n#endif\n}\n",
+                  "source_type": "SOURCE_CODE"
+                }
+              ],
+              "semaphores": []
+            },
+            "program_type": "ProgramDescriptor"
+          },
+          "type_type": "GenericOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg8) <{force = false}> : (tensor<2048x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  2048,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  2048,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 9
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg7) <{force = false}> : (tensor<128x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<4x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  128,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  128,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 8
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg6) <{force = false}> : (tensor<128x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<4x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  128,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  128,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 7
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg5) <{force = false}> : (tensor<2048x128xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  2048,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  2048,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 6
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg4) <{force = false}> : (tensor<2048x32xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  2048,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  2048,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 5
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg3) <{force = false}> : (tensor<2048x32xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  2048,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  2048,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 4
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg2) <{force = false}> : (tensor<2048x32xsi32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, si32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Int32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  2048,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  2048,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 3
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg1) <{force = false}> : (tensor<2048x32xf32, #ttnn.ttnn_layout<(d0, d1) -> (d0, d1), <1x1>, memref<64x1x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"custom-call.13\")",
+          "loc_info": "loc(\"custom-call.13\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  2048,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  2048,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 2
+            }
+          },
+          "type_type": "DeallocateOp"
+        }
+      ],
+      "outputs": [
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              2048,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              2048,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 1
+        }
+      ],
+      "private": false
+    }
+  ],
+  "schema_hash": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d"
+}

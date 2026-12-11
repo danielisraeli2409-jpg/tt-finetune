@@ -1,0 +1,37 @@
+{
+  "review": {
+    "path": "modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/BROAD_ROW_REVIEW.json",
+    "sha256": "2569612b25e53b950d07db61d34058f5fb4343ddaf932688f7f12585b49d9d95"
+  },
+  "factory_relative_to_sdk": "tt-metal/ttnn/cpp/ttnn/operations/matmul/device/factory/matmul_multicore_reuse_mcast_2d_program_factory.cpp",
+  "schedule_tool": {
+    "path": "modular-compiled-training-20261028-001/projection-schedule-tool-3755/BUILD.json",
+    "sha256": "371b10813f2a76a4e9ed4de9bf18f36dca8bec102e36e5bd906edfff9160a1f4"
+  },
+  "earlier_reviews": [
+    {
+      "review": {
+        "path": "modular-compiled-training-20261028-001/qwen25-projection-block-candidate-3759/PROJECTION_SCHEDULE_REVIEW.json",
+        "sha256": "0df0a18e570bfbe2ac2a06798952155f8e04559fb6f7bb1bb104ce324c309db1"
+      },
+      "planner": "bounded",
+      "operand_contracts_sha256": [
+        "78dc6d9ff24cdc4cbf909f0aeb63ab1090011330b2490a79a7a307169397e85e"
+      ]
+    },
+    {
+      "review": {
+        "path": "modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/PROJECTION_SCHEDULE_REVIEW.json",
+        "sha256": "035a13b821020632e9b999733c95de4fc5c60ad17ddb7cedab13fb88c31fc51f"
+      },
+      "planner": "full",
+      "operand_contracts_sha256": [
+        "c20e30972d0b131548de346231d44fa2f324710820392edaba8a564c79bc5857"
+      ]
+    }
+  ],
+  "operand_contracts_sha256": [
+    "6b3756a96ca80cf1447b818bf399dcadcab8e8dae90b44265ae7013c244682dc",
+    "bb45f977446aaa66b6c6379d2d9fa59475b9c0d8bd0aab715d732c392105db5b"
+  ]
+}

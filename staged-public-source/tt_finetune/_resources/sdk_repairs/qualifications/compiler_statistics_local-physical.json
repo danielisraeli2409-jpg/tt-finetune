@@ -1,0 +1,15 @@
+{
+  "schema": "RAW_ACCEPTED_REPAIR_EVIDENCE_IDENTITIES_V1",
+  "accepted_scope": "physical_ownership_padding",
+  "original_artifacts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/TTMLIR_BATCHNORM_COW_v1/COW_14331_POSTLOWERING_v1/RESULT.json",
+      "sha256": "67c9ffb63059545548cb4d120364b187092467aef4c43ba5f5f2a6e30c718dc8"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-norm-local-native5-14355/RESULT.json",
+      "sha256": "b5b49bceb1f47580b2142cbcd0c7f84c06f7e6aee68fef3aa02b5f615591747b"
+    }
+  ],
+  "original_bytes_unchanged": true
+}

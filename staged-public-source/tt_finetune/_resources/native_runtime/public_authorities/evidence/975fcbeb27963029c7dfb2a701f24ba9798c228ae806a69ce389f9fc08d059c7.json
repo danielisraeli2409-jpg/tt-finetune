@@ -1,0 +1,224 @@
+{
+  "schema": "ORDINARY_CAPABILITY_CURRENT_SOURCE_CONTINUITY_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW",
+  "current_family_registry": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_resources/native_runtime/public_authorities/numerical_families/NUMERICAL_OWNER_FAMILIES.json",
+    "sha256": "75ff96f6cf0b3ca2ec92d5b071ba36270ec3bd6523c402e03859361eab762c9d"
+  },
+  "base_catalogue": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/CURRENT_EVIDENCE_CATALOG_v7.json",
+    "sha256": "6284917c01c276250b8ea764e98fa1e47d387e88414f18b37ab7855574cf3165"
+  },
+  "base_outer_review": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/closure-clip011/MAIN_OUTER_REVIEW_COMPLETED.json",
+    "sha256": "f2224456fa95de19d70ac59c3c23d48d453425b8aeb6cd1e103b891b268d2189"
+  },
+  "byte_continuity": [
+    {
+      "source": "runtime/native_smoke.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_smoke.py",
+        "sha256": "e00a9b2e33a3e5963dc1746f2fa11e6026ee47df4a7dea7c9fd03b9ba41526d5"
+      },
+      "actual_executed_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-ia3-module-persistent-native5-14246/SOURCE.json",
+        "sha256": "b67019f79651cc9ce37e56609a1eb84325f7df433bcdf7ad51dcdfd7964f98a4"
+      },
+      "exact": true
+    },
+    {
+      "source": "runtime/native_checkpoint_policy.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_checkpoint_policy.py",
+        "sha256": "606fd642af65d01598887bb910749feffd95f7158e9001e426a271b95d16da67"
+      },
+      "actual_executed_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-ia3-module-persistent-native5-14246/SOURCE.json",
+        "sha256": "b67019f79651cc9ce37e56609a1eb84325f7df433bcdf7ad51dcdfd7964f98a4"
+      },
+      "exact": true
+    },
+    {
+      "source": "runtime/native_resume.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_resume.py",
+        "sha256": "d571aff4ba35da81efe045b9763404f6bb3641c606c8530fbd3408c07ea55363"
+      },
+      "actual_executed_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-ia3-module-persistent-native5-14246/SOURCE.json",
+        "sha256": "b67019f79651cc9ce37e56609a1eb84325f7df433bcdf7ad51dcdfd7964f98a4"
+      },
+      "exact": true
+    },
+    {
+      "source": "runtime/native_evaluation.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_evaluation.py",
+        "sha256": "63d5e631d92860c91fe152715871c37dc2950d983c8410026ab6900ed910d3a9"
+      },
+      "actual_14552_source_identity": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/SOURCE.json",
+        "sha256": "f5db70eda1d24ac3bb1365e5bf92f1c77d52ee68532586cda2bb446ebe48490e"
+      },
+      "same_file_presence_IS_NOT_proof_that_14552_executed_every_feature": true,
+      "exact": true
+    },
+    {
+      "source": "runtime/native_epoch_boundaries.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_epoch_boundaries.py",
+        "sha256": "6452a5f44e231adb819ed01f107cecd28007d6d8366e569fa744f05b2d92552d"
+      },
+      "actual_14552_source_identity": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/SOURCE.json",
+        "sha256": "f5db70eda1d24ac3bb1365e5bf92f1c77d52ee68532586cda2bb446ebe48490e"
+      },
+      "same_file_presence_IS_NOT_proof_that_14552_executed_every_feature": true,
+      "exact": true
+    },
+    {
+      "source": "runtime/native_typed_checkpoint.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_typed_checkpoint.py",
+        "sha256": "e5bd4fe334cefb98a37271ffbacad85fae55b5cebb6829145862d143bbbb9602"
+      },
+      "actual_14552_source_identity": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/SOURCE.json",
+        "sha256": "f5db70eda1d24ac3bb1365e5bf92f1c77d52ee68532586cda2bb446ebe48490e"
+      },
+      "same_file_presence_IS_NOT_proof_that_14552_executed_every_feature": true,
+      "exact": true
+    },
+    {
+      "source": "runtime/native_persistent.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_persistent.py",
+        "sha256": "73421b70dcdbb28a77e255cc464c3204d52e79521965cf802c2fa812d526ed49"
+      },
+      "actual_14552_source_identity": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/SOURCE.json",
+        "sha256": "f5db70eda1d24ac3bb1365e5bf92f1c77d52ee68532586cda2bb446ebe48490e"
+      },
+      "same_file_presence_IS_NOT_proof_that_14552_executed_every_feature": true,
+      "exact": true
+    },
+    {
+      "source": "runtime/native_token_rows.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_token_rows.py",
+        "sha256": "21a7858ceace265e9ea4fb84b9b14160de87a929ab1f220578a2252f0834dfa1"
+      },
+      "actual_14552_source_identity": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/SOURCE.json",
+        "sha256": "f5db70eda1d24ac3bb1365e5bf92f1c77d52ee68532586cda2bb446ebe48490e"
+      },
+      "same_file_presence_IS_NOT_proof_that_14552_executed_every_feature": true,
+      "exact": true
+    },
+    {
+      "source": "runtime/native_resume.py",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_resume.py",
+        "sha256": "d571aff4ba35da81efe045b9763404f6bb3641c606c8530fbd3408c07ea55363"
+      },
+      "actual_fresh_resume14216_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-plural-fresh-resume5-14216/SOURCE.json",
+        "sha256": "8a5eb790a34903141bdefa63662889f567e8ad6c37f711ec35b9308ccc18f958"
+      },
+      "exact": true
+    }
+  ],
+  "method_continuity": [
+    {
+      "source": "runtime/native_evaluation.py",
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-evaluation-runtime-input-clocks-14063/source/tt_finetune/runtime/native_evaluation.py",
+        "sha256": "de541aeea5b97f2c7042f6d3623dc1a0128dfcfe22dfd280f8b23e169b42b3b1"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_evaluation.py",
+        "sha256": "63d5e631d92860c91fe152715871c37dc2950d983c8410026ab6900ed910d3a9"
+      },
+      "full_AST_exact": {
+        "write_prepared_evaluation_tape": "78e0d65836b279c3f765e6d236d772ad19f545f599999f6e27fc0711742245e5",
+        "verify_evaluation_tape": "b5c40edac04a24c55b2324bb9bf7530d325ceffb3e489cec0e72c032acfffb49",
+        "_verify_event_tape": "d8279e5e869f8bb9260bdda72c80a295526122e8211117d78c6adae4ad693090",
+        "completed_evaluation": "8d1653c3dde43a74d7f5b6d11de4a21fc1fb0f648de631bab58aaa9c9238a0d4",
+        "completed_evaluation_events": "0d68277716a1e4bb5e6a94bc82b92198fca8d83f5605c1bc269924f835aaa1c0",
+        "captured_terminal_evaluation": "646a0b59b318b6219adcde6f39f11040ddd0a1e51b94aa363459184ef7e78e09"
+      },
+      "changed_methods": [
+        "captured_evaluation_events"
+      ]
+    },
+    {
+      "source": "runtime/native_persistent.py",
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-owner-repairs-source-14244/source/tt_finetune/runtime/native_persistent.py",
+        "sha256": "5ec088daeb5d262891ae5ac625ee685793e6723f87b42c7ae9142e9432b1fbc5"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_persistent.py",
+        "sha256": "73421b70dcdbb28a77e255cc464c3204d52e79521965cf802c2fa812d526ed49"
+      },
+      "full_AST_exact": {
+        "_hash": "a9f4387bc9115da467a34f5a719a5eed6aedd0f7bd1ea4b831514fc74e627129",
+        "process_token": "7e8b030509d3c3cf4e505cdd619f64833d57764d5ca877e3508b338525268b68",
+        "_atomic": "d9e11a8a952b620dc6225f3981e3b22b656bc1dbacb85aa1b721674dd7a5d84c",
+        "_root": "8516577b102c4c754688c59c74a3bdfcd6e4c721d8896f76210ebd3aa4a582bb",
+        "_lock": "6828cdbe9e73a113c8742b7d3a90da3afb31adec20a97f48693ddb96722c87b3",
+        "_record": "df16f8aaf8c407340e0a333b382c740cdafa0f121c11334af57f80efa9db87be",
+        "_info": "52a1d81fdaa24673199b8f318dcdaa84c708e468a2c8c747b5eb6f202257d8c0",
+        "_retire": "1fc90c9f665a4549524495e7ee9bb0eef7c145703fa492db141730a89281171b",
+        "retire_idle_native_services": "821de9185bde96976a5a4d05f3e0e0e478855409a2f72d36093ffbfe00c557f6",
+        "_start": "e2c6ff3c7987099277e136890b9f0619b7caeb48560082dd9ef2e1fe3fbdfdf2",
+        "_session": "c769bccc38795bf4b49e1fe2aed11a9b0a7e81280d7d3bc3d5efc4733b6f335b",
+        "run_persistent_native": "0be37ea6f94ea5752858d074b607d9def9735204acf119e0dc9a93fc576a75db"
+      },
+      "changed_methods": [
+        "session_identity"
+      ]
+    },
+    {
+      "source": "runtime/native_typed_checkpoint.py",
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-owner-repairs-source-14244/source/tt_finetune/runtime/native_typed_checkpoint.py",
+        "sha256": "f562800180994f6375f04e2a40d43d20b79ff3bb3ed0e0d2944b2a9822452cea"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_typed_checkpoint.py",
+        "sha256": "e5bd4fe334cefb98a37271ffbacad85fae55b5cebb6829145862d143bbbb9602"
+      },
+      "full_AST_exact": {
+        "_layout": "ce1353bf4f1d4cab7b8fe207b57e4ecb2df72a5e43370e662f6f413681d3540e",
+        "_signed_equal": "05ba01b2faac337331f5196c3427f69e70752db112617c0b9a441d37460cdc50",
+        "_word_hash": "2b44e01916dc3343bb7d80d2d943af7e8f0c1ff5e6164d11f8f1b4e7208c6843",
+        "_cpu_states": "86e98ced6efac9fd9001ca4a634fbb785f6c449289e3d3599e57521ce51e20ad",
+        "decode_completed_typed_state": "4cea4c7797cdb09d13a16649723c3d51abc1c0adab968d8bf13abf6e6b6f306f",
+        "restore_typed_checkpoint": "c1b6373bc6cf8a6cda0302d7337da48a159eb15d71a8e7c55ea1a7e74476cf7a",
+        "validate_typed_checkpoint": "c2943b4f7cd06bb1f8a65e3cd434ce3d804d89a6ca3f8a10bc124e441e04a5a8"
+      },
+      "changed_methods": [
+        "save_typed_checkpoint"
+      ]
+    }
+  ],
+  "explicit_deltas": [
+    {
+      "source": "runtime/native_evaluation.py",
+      "delta": "Only epoch expected-boundary metadata changes to explicit epoch_end plan; step scheduling/heldout tape/completed evaluation readers are unchanged. Actual14472 validates epoch events2/4/end5 and checkpoints2/4; all3heldout scalar words exact."
+    },
+    {
+      "source": "runtime/native_persistent.py",
+      "delta": "session_identity adds only exact qualified SDK repair runtime compatibility identity; complete start/run/retire/lease/session methods FULL_AST exact14244/14246."
+    },
+    {
+      "source": "runtime/native_typed_checkpoint.py",
+      "delta": "Only model-only export seal is added under save_optimizer_state=False. Stateful save True path preserves original payload/atomic save and all state/clock validation. This does not qualify model-only resume."
+    }
+  ],
+  "SourceNative_is_NOT_independent_numerical_reference": true,
+  "whole_execution_peak": "UNKNOWN",
+  "stateful_save_true_full_AST_exact_after_excluding_only_unexecuted_model_only_seal": true,
+  "epoch_14472_current_full_file_identity": true
+}

@@ -1,0 +1,171 @@
+{
+  "SDK_address_mailbox_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/cb_api.h",
+    "sha256": "c4bd9c83c9ba12af9b40a4a8ec42662cb1fc221d7d3c0a240b1d6ac3f493325a"
+  },
+  "cases": [
+    {
+      "KV": 2,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 4,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 128,
+        "window": null
+      },
+      "original_key_tiles_per_head": 16,
+      "proof": {
+        "complete_original_path_for_nonfinite_maximum": true,
+        "contract": "FINITE_MAXIMUM_EVEN_NEUTRAL_CAUSAL_SUFFIX_V1",
+        "correction_dP_and_all_gradients_unchanged": true,
+        "device_component_and_full_step_acceptance": false,
+        "every_original_arithmetic_byte_retained": true,
+        "extra_L1_or_DRAM_workspace_bytes": 0,
+        "original_final_accumulator_banks_preserved": true,
+        "reader_writer_CB_ports_precision_and_completed_write_ACK_unchanged": true,
+        "runtime_decision": "ACTUAL_READY_CB_ADDRESS_BROADCAST_TO_ALL_TRISC_THREADS_BY_SDK_GET_TILE_ADDRESS",
+        "selected": true
+      },
+      "skipped_fraction": 0.25,
+      "skipped_masked_key_tiles_per_head": 4,
+      "source_precision_CB_reader_writer_unchanged": true
+    },
+    {
+      "KV": 1,
+      "geometry": {
+        "batch_size": 2,
+        "causal": true,
+        "dimension": 96,
+        "heads": 3,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 160,
+        "score_scale": 0.10206207261596575,
+        "tokens": 160,
+        "window": 65
+      },
+      "original_key_tiles_per_head": 25,
+      "proof": {
+        "complete_original_path_for_nonfinite_maximum": true,
+        "contract": "FINITE_MAXIMUM_EVEN_NEUTRAL_CAUSAL_SUFFIX_V1",
+        "correction_dP_and_all_gradients_unchanged": true,
+        "device_component_and_full_step_acceptance": false,
+        "every_original_arithmetic_byte_retained": true,
+        "extra_L1_or_DRAM_workspace_bytes": 0,
+        "original_final_accumulator_banks_preserved": true,
+        "reader_writer_CB_ports_precision_and_completed_write_ACK_unchanged": true,
+        "runtime_decision": "ACTUAL_READY_CB_ADDRESS_BROADCAST_TO_ALL_TRISC_THREADS_BY_SDK_GET_TILE_ADDRESS",
+        "selected": true
+      },
+      "skipped_fraction": 0.32,
+      "skipped_masked_key_tiles_per_head": 8,
+      "source_precision_CB_reader_writer_unchanged": true
+    },
+    {
+      "KV": 1,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 2,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 256,
+        "window": null
+      },
+      "original_key_tiles_per_head": 32,
+      "proof": {
+        "complete_original_path_for_nonfinite_maximum": true,
+        "contract": "FINITE_MAXIMUM_EVEN_NEUTRAL_CAUSAL_SUFFIX_V1",
+        "correction_dP_and_all_gradients_unchanged": true,
+        "device_component_and_full_step_acceptance": false,
+        "every_original_arithmetic_byte_retained": true,
+        "extra_L1_or_DRAM_workspace_bytes": 0,
+        "original_final_accumulator_banks_preserved": true,
+        "reader_writer_CB_ports_precision_and_completed_write_ACK_unchanged": true,
+        "runtime_decision": "ACTUAL_READY_CB_ADDRESS_BROADCAST_TO_ALL_TRISC_THREADS_BY_SDK_GET_TILE_ADDRESS",
+        "selected": true
+      },
+      "skipped_fraction": 0.625,
+      "skipped_masked_key_tiles_per_head": 20,
+      "source_precision_CB_reader_writer_unchanged": true
+    },
+    {
+      "KV": 2,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "original_key_tiles_per_head": 16384,
+      "proof": {
+        "complete_original_path_for_nonfinite_maximum": true,
+        "contract": "FINITE_MAXIMUM_EVEN_NEUTRAL_CAUSAL_SUFFIX_V1",
+        "correction_dP_and_all_gradients_unchanged": true,
+        "device_component_and_full_step_acceptance": false,
+        "every_original_arithmetic_byte_retained": true,
+        "extra_L1_or_DRAM_workspace_bytes": 0,
+        "original_final_accumulator_banks_preserved": true,
+        "reader_writer_CB_ports_precision_and_completed_write_ACK_unchanged": true,
+        "runtime_decision": "ACTUAL_READY_CB_ADDRESS_BROADCAST_TO_ALL_TRISC_THREADS_BY_SDK_GET_TILE_ADDRESS",
+        "selected": true
+      },
+      "skipped_fraction": 0.4921875,
+      "skipped_masked_key_tiles_per_head": 8064,
+      "source_precision_CB_reader_writer_unchanged": true
+    },
+    {
+      "KV": 8,
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "original_key_tiles_per_head": 16384,
+      "proof": {
+        "complete_original_path_for_nonfinite_maximum": true,
+        "contract": "FINITE_MAXIMUM_EVEN_NEUTRAL_CAUSAL_SUFFIX_V1",
+        "correction_dP_and_all_gradients_unchanged": true,
+        "device_component_and_full_step_acceptance": false,
+        "every_original_arithmetic_byte_retained": true,
+        "extra_L1_or_DRAM_workspace_bytes": 0,
+        "original_final_accumulator_banks_preserved": true,
+        "reader_writer_CB_ports_precision_and_completed_write_ACK_unchanged": true,
+        "runtime_decision": "ACTUAL_READY_CB_ADDRESS_BROADCAST_TO_ALL_TRISC_THREADS_BY_SDK_GET_TILE_ADDRESS",
+        "selected": true
+      },
+      "skipped_fraction": 0.4921875,
+      "skipped_masked_key_tiles_per_head": 8064,
+      "source_precision_CB_reader_writer_unchanged": true
+    }
+  ],
+  "no_device_or_numerical_acceptance": true,
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/causal_statistics_suffix_4756.py": "ef888cc5128bd695e6b2347ed78359d32f918fbc778fe0efb456377ddfb586be",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/check_causal_statistics_suffix_4757.py": "453f9eae2d4cd8ef984cff528653b15e11a0d42a82f6f5bcac089c39bb4e1d4e"
+  },
+  "status": "HOST_CAUSAL_SUFFIX_PARITY_MASK_AND_LITERAL_SOURCE_PASS"
+}

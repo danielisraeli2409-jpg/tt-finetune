@@ -1,0 +1,41 @@
+{
+  "status": "HOST_LOCAL_COMPILER_GROUP_SOURCE_IMPORTS_AND_REAL_CSE_PASS",
+  "candidate": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/interposer-effects-v2/libbn_statistics_cow_effects.so",
+  "candidate_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+  "control": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/late-loader-v1/libcow_host_control.so",
+  "control_sha256": "095c275063d5aa1d9ef6ce4c6175c55f7d48c2514130ebc9d71a1c67fec070ce",
+  "loader": "Torch/_XLAC -> candidate_LOCAL/Compiler dependency group -> actual CSE -> fullTTLSourceImports -> actual CSE",
+  "loaded_paths": [
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/interposer-effects-v2/libbn_statistics_cow_effects.so",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/late-loader-v1/libcow_host_control.so",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/_XLAC.cpython-312-x86_64-linux-gnu.so",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/_XLAC_cuda_functions.cpython-312-x86_64-linux-gnu.so",
+    "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so"
+  ],
+  "source_imports": [
+    "ttl",
+    "ttl.ir",
+    "ttl.passmanager",
+    "ttl.passes",
+    "tt_torch.tt_lang",
+    "tt_finetune.runtime.dense_typed_state",
+    "tt_finetune.runtime.source_typed_gradient_clip",
+    "tt_finetune.runtime.scheduled_packed_adamw",
+    "tt_finetune.runtime.segmented_resident_engine",
+    "tt_finetune.runtime.dense_projection",
+    "tt_finetune.kernels.tt_lang_adamw",
+    "tt_finetune.kernels.tt_lang_owner_aligned_copy",
+    "tt_finetune.kernels.tt_lang_program_composition",
+    "tt_finetune.kernels.tt_lang_physical_state_merge",
+    "tt_finetune.kernels.tt_lang_fp32_physical_state_merge"
+  ],
+  "effect_queries_before": 0,
+  "effect_queries_first_actual_CSE": 16,
+  "effect_queries_second_actual_CSE": 32,
+  "candidate_and_compiler_NOT_globally_visible": true,
+  "ttl_context_verified_after_local_compiler": true,
+  "no_MLIR_context_or_pointer_crossing": true,
+  "XLA_runtime_initialized": false,
+  "device_opened": false,
+  "numerical_or_physical_acceptance": false
+}

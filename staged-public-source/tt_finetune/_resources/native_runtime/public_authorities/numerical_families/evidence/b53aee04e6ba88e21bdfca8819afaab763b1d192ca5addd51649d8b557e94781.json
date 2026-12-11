@@ -1,0 +1,85 @@
+{
+  "GQA_all_four_existing_complete_program_tables_roles_and_ports_unchanged": true,
+  "Source_transport_is_independent_numerical_reference": false,
+  "actual_raw_GQA_artifact_v4_omitted_internal_tensors_canonical_empty_default_only": true,
+  "actual_saved_capture": {
+    "bytes": 2767,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/cache/native/compilations/88c16d16b5374bb19dff76e50a6ea2d3/capture/CAPTURE.json",
+    "sha256": "5faa9ca63a45e32316150af9c6d387d0019d05def1b6637a817370692188a7a7"
+  },
+  "actual_signed_SourceNative_physical_padding_CQ_ownership_RNG_and_installed_gates_still_required": true,
+  "added_used_GenericOp_required": true,
+  "candidate_affine_validator": {
+    "bytes": 7697,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-unscaled-rms-widen-closure-20261111/source/tt_finetune/runtime/native_affine_widen_family.py",
+    "sha256": "c9300393f1b7628fa9ac10c36458a7071947ab9f0f7bd64ca96ec94d8b90d5a7"
+  },
+  "evidence_refs_are_reviewed_inner014_resources": true,
+  "exact_complete_RMS_primal_literal_VJP_graph_and_B_S_H_epsilon_gamma_saved_indices_required": true,
+  "existing_independent_unscaled_authority": [
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/08d45c5de9b5e356f50738eff4c4066653eaaf7d94f09a744481938ffe44f724.json",
+      "sha256": "08d45c5de9b5e356f50738eff4c4066653eaaf7d94f09a744481938ffe44f724",
+      "source_registry_rule": "unscaled-source-leaf:DenseBatchedUnscaledRMSNorm"
+    },
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/b45a66e819698763efaf72da01d31ecb086d3bb559c0b24dfe3578a14b891386.json",
+      "sha256": "b45a66e819698763efaf72da01d31ecb086d3bb559c0b24dfe3578a14b891386",
+      "source_registry_rule": "unscaled-source-leaf:DenseBatchedUnscaledRMSNorm"
+    },
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/d8cae583b9f9b183eeb1cfd965bba45888828d9de0719f9e3291463f2f52add7.json",
+      "sha256": "d8cae583b9f9b183eeb1cfd965bba45888828d9de0719f9e3291463f2f52add7",
+      "source_registry_rule": "unscaled-source-leaf:DenseBatchedUnscaledRMSNorm"
+    },
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/df65d0b9de8a28838ecd164dad5efd1a91ae924cd80756ea0107d88c0f6f900f.json",
+      "sha256": "df65d0b9de8a28838ecd164dad5efd1a91ae924cd80756ea0107d88c0f6f900f",
+      "source_registry_rule": "unscaled-source-leaf:DenseBatchedUnscaledRMSNorm"
+    }
+  ],
+  "existing_same_word_primitive_authority": [
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3.json",
+      "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3",
+      "source_registry_rule": "SOURCE552_BF16_WORD_TO_FP32_WIDEN"
+    },
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/eecb97493310459b41a0a53a88c13d99e342c1853f8428f360e808a35ead4e98.json",
+      "sha256": "eecb97493310459b41a0a53a88c13d99e342c1853f8428f360e808a35ead4e98",
+      "source_registry_rule": "SOURCE552_BF16_WORD_TO_FP32_WIDEN"
+    },
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/1ae0742288d0f6cdf89b5742bd039a089b161012379417b208ff75662964e912.json",
+      "sha256": "1ae0742288d0f6cdf89b5742bd039a089b161012379417b208ff75662964e912",
+      "source_registry_rule": "SOURCE552_BF16_WORD_TO_FP32_WIDEN"
+    },
+    {
+      "path": "_resources/native_runtime/public_authorities/numerical_families/evidence/98c37b118f9c8c1186f32902d1ad1236da75d89a9448654a1918eb9acf04ce1a.json",
+      "sha256": "98c37b118f9c8c1186f32902d1ad1236da75d89a9448654a1918eb9acf04ce1a",
+      "source_registry_rule": "SOURCE552_BF16_WORD_TO_FP32_WIDEN"
+    }
+  ],
+  "existing_unscaled_GQA_raw_FP32Probability_factory_recognized_without_changing_numerical_contract": true,
+  "matching_widen_dimensions": "rows=B*S,columns=hidden",
+  "new_RMS_caller": "native_unscaled_rms_family.unscaled_leaf_relation(actual selected DenseBatchedUnscaledRMSNorm)",
+  "no_device_model_reference_or_shared_edit": true,
+  "numerical_or_kernel_code_changed": false,
+  "old_affine_validator": {
+    "bytes": 6502,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-unscaled-rms-widen-closure-20261111/before/tt_finetune/runtime/native_affine_widen_family.py",
+    "sha256": "4a3dd1ab16d8bb53663c2b526ef9daac9eba45cea4828d2e4af5a0e4543b28fd"
+  },
+  "only_absent_affine_contexts_are_skipped_invalid_actual_relevant_contexts_fail_closed": true,
+  "original_SDK_source_constructor_closure_metadata_and_full_CPP_CB_core_config_tables_block_literal_text_preserved": true,
+  "original_affine_family_authority_and_exact_caller_relation_preserved": true,
+  "physical_peak": "UNKNOWN",
+  "reviewed_registry": {
+    "bytes": 755880,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-reviewed-current-014/tt_finetune/_resources/native_runtime/public_authorities/numerical_families/NUMERICAL_OWNER_FAMILIES.json",
+    "sha256": "b4aa13fa9a8fbd571e798d2cf04678c2888b040c98578e0715b0836aba4fa911"
+  },
+  "schema": "ACTUAL_UNSCALED_RMS_WORD_WIDEN_SHARED_TABLE_JOIN_V1",
+  "shared_attention_factory_dispatch_requires_its_actual_Streamed_parallel_or_source_GQA_owner": true,
+  "state": "PROPOSED_NOT_ACTIVE"
+}

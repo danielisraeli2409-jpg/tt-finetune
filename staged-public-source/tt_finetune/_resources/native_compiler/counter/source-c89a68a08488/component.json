@@ -1,0 +1,36 @@
+{
+  "status": "UNCHANGED_NATIVE_DYNAMIC_COUNTER_COMPONENT_SIGNED_WORD_PASS",
+  "module": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-reuse-13997/definition.json",
+    "sha256": "ad99f3df120d8abb202d256da132163c4c8d81eff96fce51f928c778f37c4b17"
+  },
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-scalar-runtime-seal-13998/component/RESULT.json",
+    "sha256": "4c2ec0d1303db26c5fe782a904f6a93dc8c801a2ed87cd54549538241fab33d3"
+  },
+  "saved_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-scalar-runtime-seal-13998/component/SCALAR_WORDS.bin",
+    "sha256": "7e30dc9647dcf4537677116e392d79567ecbc6750c13f0f5782bf4f2bf765cef"
+  },
+  "compared_Float32_signed_words": 47104,
+  "zero_sign_bits_preserved": true,
+  "negative_wrong_counter_detected": true,
+  "actual_native_programs_unchanged": true,
+  "source_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/REFERENCE.json",
+    "sha256": "5cacbe189b942173be83222658be7b8bcc0fd85365044150a6bedc3444ecef04"
+  },
+  "source_capture": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ordinal-public-native-13987/cache/native/compilations/6a95a5986b7d4f0196bb6593cd0bc1e2/capture/CAPTURE.json",
+    "sha256": "ff413c062513b7109a179ff0cbfa55cf0ad85df5e9ad8ebd692dfe1bc73a9804"
+  },
+  "loaded_runtime_libraries": {
+    "libTTMLIRRuntime.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+      "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+    }
+  },
+  "first_step_special_fused_path_NOT_replaced": true,
+  "reference_scope": "UNCHANGED_SOURCE_SCALAR_ONLY_SPECIALIZED_LR8e-5_BETAS_AND_EPS",
+  "NOT_whole_training_STRICT5_FULL_arbitrary_steps_or_performance": true
+}

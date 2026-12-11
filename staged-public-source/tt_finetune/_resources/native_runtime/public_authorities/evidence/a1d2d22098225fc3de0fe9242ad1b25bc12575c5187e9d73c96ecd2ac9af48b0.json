@@ -1,0 +1,37 @@
+{
+  "runtime": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-inplace-audit-runtime-build-14565/cache/native/runtimes/3813434501dcbff84044a94ca55c76d7028890b9dbcb22b475d47f6545164e82/unified_native.so",
+    "sha256": "67597d48edb346618c1461e57d56a6fb090a0687ed673bfed07e82e62430e45f",
+    "bytes": 3347752
+  },
+  "receipt": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-inplace-audit-runtime-build-14565/cache/native/runtimes/3813434501dcbff84044a94ca55c76d7028890b9dbcb22b475d47f6545164e82/build.json",
+    "sha256": "d9d92536f7b8d0c4c7ecd1b4e22ca6c144605c7b847a0feeb635aa837e07263f"
+  },
+  "source": {
+    "manifest_sha256": "f8f8a76691ffab5b79c3cb6f175d6c781f04860323120364e715e04c546b7ffd",
+    "dependencies": 473,
+    "origin_helper_sha256": "bb5e6ec32da754a88e7cd4c1be96871c864f1975e7534abde888292a6c3e21ca",
+    "current_package_hardware_acceptance": false
+  },
+  "spec": {
+    "source_manifest_sha256": "f8f8a76691ffab5b79c3cb6f175d6c781f04860323120364e715e04c546b7ffd",
+    "compiler": {
+      "path": "/usr/bin/g++",
+      "sha256": "ca48a2d27d0796399adc3387225eec4be62974e26fa299710edfde0c1af5aa63"
+    },
+    "reviewed_build_recipe_sha256": "cd0c888249df269107bd7d03a1e640cae71d8f2c89d7e774a3b54d057dcee8f2"
+  },
+  "compiler": {
+    "path": "/usr/bin/g++",
+    "sha256": "ca48a2d27d0796399adc3387225eec4be62974e26fa299710edfde0c1af5aa63"
+  },
+  "recipe_verification": {
+    "contract": "TT_NATIVE_LOCAL_HOST_BUILD_RECIPE_RECEIPT_V1",
+    "normalized_recipe_sha256": "cd0c888249df269107bd7d03a1e640cae71d8f2c89d7e774a3b54d057dcee8f2",
+    "actual_command_sha256": "3df63a603b52b775bbb108c2ef461286ed5f3ba71293ac5503540af5d8fedae4",
+    "historical_build_paths_are_provenance_only": true,
+    "new_numerical_or_physical_acceptance": false
+  },
+  "hardware_or_new_numerical_acceptance": false
+}

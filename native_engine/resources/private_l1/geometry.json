@@ -1,0 +1,31 @@
+{
+  "schema": "ORIGINAL_BLACKHOLE_PRIVATE_L1_GEOMETRY_V1",
+  "geometry": {
+    "unreserved_CB_base": 111360,
+    "physical_L1_end": 1572864,
+    "normal_L1_top_address": 1507328
+  },
+  "sdk_accounting_sources": [
+    {
+      "path": "tt-metal/tt_metal/impl/program/program.cpp",
+      "sha256": "dfbfcd229177cc3301a03136544c6722663fb432c9221f8e4467453020a7b7a2"
+    },
+    {
+      "path": "tt-metal/tt_metal/impl/allocator/allocator.cpp",
+      "sha256": "b7ea96788e20e7b3fa7f5d9dd32cf0ebb10cb1535a06e21537c3bf6bcea97224"
+    },
+    {
+      "path": "tt-metal/tt_metal/impl/allocator/l1_banking_allocator.cpp",
+      "sha256": "7f13afd01181bf539892fcdcdab7b3ae2cf380bcd04bbb83532e8ef7ca50df2a"
+    },
+    {
+      "path": "tt-metal/tt_metal/llrt/hal/tt-1xx/blackhole/bh_hal_tensix.cpp",
+      "sha256": "8b1acef27351c25473ab364f99f60cd320b389f0b6a16ba4a28e7c04779ba90a"
+    }
+  ],
+  "authority": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/GLOBAL_OWNED_L1_ADDRESS_PLAN_5192.json",
+    "sha256": "02f526142eac5ca85fbd597357030a9d01e158898ee39922859a9462706cf0db"
+  },
+  "measured_device_geometry_not_capacity_estimate": true
+}

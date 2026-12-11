@@ -1,0 +1,55 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/RESULT.json",
+    "sha256": "f92e4818f035ef6d530684192965f3ca16f34269c27167bbe7b66a1ccac5da15"
+  },
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/PROGRAM.json",
+    "sha256": "54acae6c7756c43e1c3b3f6f8bd8959942a261659d256928c92635eafcc0056c"
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-compact-bias-cache12875/PROGRAM.json",
+    "sha256": "67a7df870eb22b56e8fc18c655963b093257c3136d7ec350ae4fe65589326472"
+  },
+  "changes": [
+    {
+      "original": {
+        "image": {
+          "binary_id": 49,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/module-49.ttnn",
+          "sha256": "383f7551ac173a73cfe60acffbe500c08f0f7269e9d153fb30ef96e3ea99eb19"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/module-49.json",
+          "sha256": "8db24e84f85e7af9aa261f1793cd43a0311f47ebcb8a7a07c6a596697cb533f6"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 49,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-compact-bias-cache12875/module-49.ttnn",
+          "sha256": "e11ee182b100a2cf7d906f5425e69aec15d9cfe111f4cb2cd3e7de57f4bd4ac4"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-compact-bias-cache12875/module-49.json",
+          "sha256": "025e538ecb86594097932571ab8b5804bfc5648b633153f6c70d3dbedb48dda3"
+        }
+      },
+      "source_compute_writer_and_all_precision_verbatim": true,
+      "only_ineffective_key_retention_removed_and_original_key_reader_restored": true,
+      "cache_bytes_before": 1060864,
+      "cache_bytes_after": 274432,
+      "L1_CB_bytes_saved_per_core": 786432
+    }
+  ],
+  "tool_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/score-port-tool12861/BUILD.json",
+    "sha256": "0dc5b7b7bb5290c9e6c199c19b12e502093094abd09691f430db37f9591b2aad"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_compact_bias_cache12875.py",
+    "sha256": "cd50bf2775bef2c48e5d187c3686b89de314892b53e6e2177d1fc827e1a4d133"
+  },
+  "inverse_original_program_exact": true,
+  "status": "EXPERIMENTAL;MODEL_AND_PHYSICAL_ACCEPTANCE_PENDING"
+}

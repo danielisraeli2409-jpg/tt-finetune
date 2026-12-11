@@ -1,0 +1,108 @@
+{
+  "schema": "SOURCE228_229_557_SHARED_TYPED_CHILD_SOURCE_COMPOSITION_V1",
+  "Source557": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source557-padded-head-completions-001/SOURCE_557_001.json",
+    "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+  },
+  "actual_STRICT5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source557-001/codegen2b-r8-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "c79125ff8e6fe7e54011dbfd363f21909be151cf712d5f3c443a2f6b4bc165c9"
+  },
+  "qualified_original": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/codegen2b-original228-regeneration-001/original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "a7f6d5d3c14523ceed37e11b5f4bde21be8f122734f69f664dc4328b21e4bf46"
+  },
+  "actual_fused_word_STRICT5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/fused-qkv-words-003/codegen350-r32-b1-s512-experimental5-002/STRICT_5_REVIEW_001.json",
+    "sha256": "12c667e01676272d9ce6eab394be80fce6bf4cb7469433e5b13b4bbe0c010a23"
+  },
+  "fused_word_qualified_original": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/codegen-350m-r32-s512-source229-original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "886bc932c15c34d3c24c1ed7989c2a4af996f718ac00e165510197204768cc9d",
+    "source_sha256": "02bd5abdc33e1caf8b562c9d053bbdb92de33170035a714e98ec7bbb4f3e3362"
+  },
+  "actual_fused_word_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/fused-qkv-words-003/component-003/RESULT.json",
+    "sha256": "1dfdad92f638331fa638c78e5af304d6a87a9e7caa39dae29d977f232ea485a1"
+  },
+  "QKV_grid_expression_equivalence": {
+    "actual_grid": [
+      11,
+      10
+    ],
+    "old_literal_workers": 110,
+    "exact_unmodified_CPP_and_all_other_method_AST_preserved": true
+  },
+  "fused_word_component_input_upload_difference_preserved_not_a_CPU_upload_PASS": true,
+  "prior_endpoint_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-shared-affine-parent-20261112/SOURCE_PROOF.json",
+    "sha256": "cd55b243a2177d8c83c8dea0bd13b1a72cf06536c02a4816e697ca8da118baa2"
+  },
+  "current_math_and_CPP_byte_exact_Source557": {
+    "kernels/cpp/dense_column_permutation_fp32_reader.cpp": "2645e72b947fe2510361b56e4f84be16863eb3bbfe524677754c02da3e06b2a5",
+    "kernels/cpp/dense_column_permutation_fp32_writer.cpp": "a8711e2bf106aee6b5a6e9c774418955aa152e243f28d708464e8f9350ed15de",
+    "kernels/cpp/dense_column_permutation_reader.cpp": "24c381ff4fb59dffed231314b3eafc064b7869a4c6b9fcb7581ce1c5770a415d",
+    "kernels/cpp/dense_column_permutation_writer.cpp": "c03603a0895b5c6f30a08f33b894d5c13537ca654b2d2780a20cff2e240fc876",
+    "kernels/cpp/dense_column_transport_reader.cpp": "b9c2ca4767a22e8d92404af03534d5bbfbc5612d4abe670356bd864ce077f5c0",
+    "kernels/cpp/two_axis_native_backward_compute.cpp": "ccd9e18d64b4391b6f1c32ae387808f8702d29aa445f4ad6b251e4f6ab5234a3",
+    "kernels/cpp/two_axis_native_backward_reader.cpp": "1be51a3e0f7610c60193a2b98448eae60b9304dc25e19e5c76de06496e786d82",
+    "kernels/cpp/two_axis_native_backward_writer.cpp": "4ec035688519b59dcfda63c05e731240d33a2849a9d9231890b7c8a78e9f2625",
+    "kernels/cpp/two_axis_native_forward_compute.cpp": "ec5fd1ded02b7b56fbb30fa2da440eeced3250df7bb9455c04df60c3b0ed247c",
+    "kernels/cpp/two_axis_native_forward_reader.cpp": "6b6e2a62f8eb89552e34c23f7d877ee67c14cbf60bf344ceca4947d61ae56109",
+    "kernels/cpp/two_axis_native_forward_writer.cpp": "d343b39d5a2788f61b3d4244d87d6d8e267adb091d8473bddb55216ce3816836",
+    "kernels/tt_lang_dense_column_permutation.py": "d662a6dc5753adbe04c84d0a36f8357886128976a49ccb194fc935b631a1efaf",
+    "kernels/tt_lang_dense_column_transport.py": "07d873779ad8e1fb66ab1c3760772c686b6173b68747e2b73b97ebd12e8cad13",
+    "kernels/tt_lang_exact_residual_add.py": "d0f0ccc64d3b46c7bd64331a47265d50a523bcd903b6b7dff908dc02fe5f023c",
+    "kernels/tt_lang_fused_qkv_words.py": "f7467dd5452b70c882545cdf0123cf0a36e9916920eb8fddf483221fe0c5101a",
+    "kernels/tt_lang_two_axis_canonical_backward.py": "2af146e5e3fc7f8b846c503014c3670c2179f1e79ef281d3e24d1bd7d1902bee",
+    "kernels/tt_lang_two_axis_canonical_score.py": "fbb05106502945c82bf3646d174408434420c66524e0157efe8bbd12ddd93c1c",
+    "kernels/tt_lang_two_axis_output_schedule.py": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c",
+    "runtime/dense_activation.py": "d7d31256dbd3cd1e88f52ec03a6b9b18d66bd5f8bb98883ffd1cb3775b6c7f34",
+    "runtime/dense_fused_qkv_words.py": "c30b5e928844f27a36c3407ebfdb57af5e0c7a5a60f927046ad96fab717e197b",
+    "runtime/dense_head_geometry.py": "c41066a852e9f589723144688ced1cd547a2b38fd178750333ebacbebd5cdcc1",
+    "runtime/dense_interleaved_eager_attention.py": "7bd8b0a5948bfa4a4ded0dcd506a38e314c3b0c96c978a6e23a80e9b492e6786",
+    "runtime/dense_interleaved_rope.py": "4d0992c763172fdcc9169ab38902f8a660f9602722ec15871319ab31c418b1b7",
+    "runtime/dense_padded_interleaved_eager_attention.py": "0e941928a85bc2fd6cb22acbcc0bf29f1c2edf0247344461082bd2ea9dc3c3e0",
+    "runtime/dense_shared_affine_replay.py": "d9b0edee8beb4f923fda1177da66953cd0bb730731afeee2620097612d2020eb"
+  },
+  "actual_plan_methods_AST_exact": {
+    "runtime/dense_shared_affine_profile.py:shared_input_projection_group": "0479209c6f258f668cfd29430e33844712841150e281402c6fe9988860f959f3",
+    "runtime/dense_shared_affine_profile.py:shared_output_gradient_group": "e68eddd87fae5c0f6994033bfa3beefdef29bd5907abdc27327818157eb4518e",
+    "kernels/tt_lang_two_axis_native_forward.py:program": "c2e6f7308f246b95dfba3687df2148c4b14ebdf2705ab70bcf7ecddaed21a9f2",
+    "kernels/tt_lang_two_axis_native_forward.py:cbs": "3ebfbcd202c87e3b3fdf136916b8f6ec0c175a933eaf82a5ccc809043439a3e4",
+    "kernels/tt_lang_two_axis_native_forward.py:__post_init__": "a3f2987319d4fb279f9ed88fc7346794752fb7f42eff0f0544ceeceafe95cd09",
+    "kernels/tt_lang_two_axis_native_backward.py:program": "d5c760d3a7239c0f5f001a388b9ef3d2dc406042b9e9b196e3ee8d2f0496a885",
+    "kernels/tt_lang_two_axis_native_backward.py:cbs": "07e35cef9c3d2bb6ba1342a7f80186491b704ea99b73ac4afd40eed564759433",
+    "kernels/tt_lang_two_axis_native_backward.py:__post_init__": "322225d01d86f88a25c5c28f31e2e8baea18e7750798013a9269f888526cb0cf",
+    "kernels/tt_lang_fused_qkv_words.py:__post_init__": "9cfc5a64fe39a502427b361a6fe8b01ae1fa361edd10f1b1ebb85f40dfbc91d8",
+    "kernels/tt_lang_fused_qkv_words.py:role_tile": "12a52819581a0a50e238566748cc6a247e74de279f5fe461d1af4992c3723667",
+    "kernels/tt_lang_fused_qkv_words.py:head_page": "7019656b2b1e6bada60f8bff63aeeb47f2157d318e331993e22671b1b543df4c",
+    "kernels/tt_lang_fused_qkv_words.py:_mapping": "4580d64a628006f52deccd8f6fb835a8829ac28073ebb6e75e79707c7b330d76",
+    "kernels/tt_lang_fused_qkv_words.py:program": "419798fca273cd53c79170060d3d80736ba8709d0bbdcf23b8b770838512ec66"
+  },
+  "canonical_completed_noncompact_five_saved_specialization_AST_exact": {
+    "_evaluate": "d21b4827564065fcddb0f3b97f478ca7e9dce9f88c09c5b3acb33ecf4e074cd6",
+    "forward": "6e201aa5ddd72b03eabb5c79a5909d7fdf108fab98a9f35d9d700ae2aca18064",
+    "backward": "a00216175a628955cc99a0175cf55f4c0e40273a0e5f34763eb68371b24a3d27",
+    "rematerialize_output": "94589bf73b75aa518c08f08d363d9333798ea4426fe15f5d65b5000e59bfb054",
+    "discard_completed_checkpoint": "50c493e2f213364db2e636d715a2f39e9532121a2d4bbd9b5aa4e1cd7e878ee8",
+    "_retire": "1c18ba46ccbe0c1ba3e164c08d3a439d9309e18d81b87088ed6b773e2c10810c",
+    "_buffer": "2474b9c38bafcbd642d025c97ff29d677132f2d0c6345560b7636f63adac1bdd",
+    "destination_specs": "0004be4d7cbc855e5a1e786e617455ea5d2fd47ae0bf482c6501d442d89e18f0",
+    "_build_terminal_backward": "576c94221fdb1c160b529998916dbb5c8f27790607939c44ad962ddda36fcdb0",
+    "_record": "86a535516a14ffc0aab1f366f9000c8ab6a12f5cfdf136cf7061f5484ac72080"
+  },
+  "specialization_required_actual_predicates": {
+    "compact_context_absent": true,
+    "same_owner_five_saved": true
+  },
+  "SDK_path_resolver_only_changes": [
+    "kernels/tt_lang_two_axis_native_forward.py",
+    "kernels/tt_lang_two_axis_native_backward.py"
+  ],
+  "source_location_identity_may_change_BUT_complete_current_original_factory_and_table_match_mandatory": true,
+  "no_new_math_kernel_SDK_device_or_reference_execution": true,
+  "Source_transport_is_independent_numerical_reference": false,
+  "F32_elected_head_nonunity_G2_multibucket_stochastic_extra_trainables_NOT_granted": true,
+  "proposals_remain_inactive": true
+}

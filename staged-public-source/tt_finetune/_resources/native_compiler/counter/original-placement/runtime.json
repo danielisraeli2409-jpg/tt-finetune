@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "compiler": true,
+    "no_preload": true,
+    "plugin": true,
+    "runtime": true
+  },
+  "libraries": {
+    "/home/danielisraeli/model_zoo/tt-finetune-release/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_core-2-958816ae.1.so.7.0.1": "fbd3c04d491ed6fdffa12fb5b67c73c41bf822a13cdc4b2a0640775c4de2abe0",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_pthreads-2-f52f299e.1.so.7.0.1": "bbd1c48e871af7161ddb81c2c1b778edc6e0e3332114b47e9066cec303908ed0",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libhwloc-61de41b6.so.15.4.1": "71905d9a8f77938a625c770cc804932371c4367718132ffeec75adc1e1ecef67",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libmpi-6d20d447.so.40.40.7": "6c3086e739d788805ab77a73dc8f66114ac92fe164b47438ee58562b6b25cb79",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libopen-pal-d97d729e.so.80.0.5": "eec998c4c1f669b586097a0744572311d9a0da5c165caf490a1a150083be8ccc",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libpmix-76f642c5.so.2.13.5": "0a10e171b408a10f2723b5cace13cdeeae00d28345737e1202385156d76bd726",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libatomic.so.1": "fd000171d141e02f138a4f1ea9e289bfeb7d9cfc0c380806d3dc593a3c6fa77f",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libprotobuf.so.32.0.12": "7b55969fb776114e4a117ca251ff7861158939275a7c51578a11bf8d6405284e",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtracy.so.0.13.3": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt-umd.so.0": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_stl.so": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9"
+  },
+  "qualified": true
+}

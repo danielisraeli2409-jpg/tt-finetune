@@ -1,0 +1,44 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/generic_attention_output_schedule10519.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/attention_output_schedule"
+  ],
+  "exit_code": 0,
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/rng-program-overlay-6193/BUILD.json",
+    "sha256": "c7d4d87b36a74e84d2c0ea9ab2cf79c5c47a5d2b50513a0f563913442798783e"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/generic_attention_output_schedule10519.cpp",
+    "sha256": "0ddd243031ee27b29fd375d06870c67fda0742f5ee0914047fc7bd8fd1c30776"
+  },
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "scope": "HOST_LITERAL_GENERIC_PROGRAM_RELOCATION;NO_DEVICE_ACCEPTANCE",
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/attention_output_schedule",
+    "sha256": "b4572bc52ea573fc729ed34a5ff53df09d234fb67184de0007bacad659390d0b"
+  }
+}

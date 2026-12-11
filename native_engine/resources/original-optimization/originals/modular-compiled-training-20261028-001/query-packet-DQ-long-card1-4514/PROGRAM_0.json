@@ -1,0 +1,524 @@
+{
+  "geometry": {
+    "batch_size": 1,
+    "causal": true,
+    "dimension": 128,
+    "heads": 16,
+    "mask_fill": -Infinity,
+    "query_start": 0,
+    "query_tokens": 4096,
+    "reference_query_tokens": 128,
+    "score_scale": 0.08838834764831845,
+    "tokens": 4096,
+    "window": null
+  },
+  "packet_rows": 4,
+  "program": {
+    "cb_configs": [
+      {
+        "block_count": 16,
+        "buffer_index": 0,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 65536
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 1,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 16,
+        "buffer_index": 2,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 65536
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 3,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 4,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 5,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 6,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 7,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 8,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 9,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 10,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 11,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 12,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 13,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 14,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 15,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 16,
+        "buffer_index": 16,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 65536
+      },
+      {
+        "block_count": 16,
+        "buffer_index": 17,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 65536
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 18,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 16,
+        "buffer_index": 19,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 65536
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 20,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 21,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 22,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 23,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 24,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 25,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 26,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 27,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 28,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 4,
+        "buffer_index": 29,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 30,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 31,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 32,
+        "data_format": "Float32",
+        "num_tiles": 10,
+        "page_size": 4096,
+        "total_size": 40960
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 33,
+        "data_format": "Float32",
+        "num_tiles": 10,
+        "page_size": 4096,
+        "total_size": 40960
+      },
+      {
+        "block_count": 1,
+        "buffer_index": 34,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 4096
+      }
+    ],
+    "core_range": {
+      "end": [
+        10,
+        9
+      ],
+      "start": [
+        0,
+        0
+      ]
+    },
+    "format_version": 2,
+    "kernels": [
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "cpp_source": "#include \"api/dataflow/dataflow_api.h\"\n#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\"\n\nnamespace distributed_kv_cache {\nconstexpr uint32_t kWorkers=110, kTileBytes=4096, kShift=1;\nconstexpr uint8_t kX[kWorkers]={1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13,1,2,3,4,5,6,7,10,11,12,13};\nconstexpr uint8_t kY[kWorkers]={2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11};\nvoid broadcast_generation(uint32_t sem, uint32_t generation) {\n    volatile tt_l1_ptr uint32_t* local=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(get_semaphore(sem));\n    noc_semaphore_set(local,generation);\n    for(uint32_t t=1;t<kWorkers;++t)\n        noc_async_write(get_semaphore(sem),get_noc_addr(kX[t],kY[t],get_semaphore(sem)),sizeof(uint32_t));\n    noc_async_write_barrier();\n}\nvoid arrive_wait(uint32_t count_sem,uint32_t go_sem) {\n    const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    noc_semaphore_inc(get_noc_addr(kX[0],kY[0],get_semaphore(count_sem)),1);\n    noc_async_atomic_barrier();\n    if(worker==0) {\n        noc_semaphore_wait_min(reinterpret_cast<volatile tt_l1_ptr uint32_t*>(get_semaphore(count_sem)),kWorkers);\n        broadcast_generation(go_sem,1);\n    }\n    noc_semaphore_wait_min(reinterpret_cast<volatile tt_l1_ptr uint32_t*>(get_semaphore(go_sem)),1);\n}\n\nconstexpr uint32_t kK=32,kV=33,kDirectory=34,kPages=10;\nconstexpr uint32_t kH=16,kKV=2,kST=128,kDT=4,kTotal=1024;\nvoid initialize() {\n    const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    CircularBuffer key_cache(kK),value_cache(kV),directory(kDirectory);\n    key_cache.reserve_back(kPages);value_cache.reserve_back(kPages);directory.reserve_back(1);\n    const auto key=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,35>(),1>(),get_common_arg_val<uint32_t>(1),4096);\n    const auto value=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<2,35>(),2>(),get_common_arg_val<uint32_t>(2),4096);\n    const auto address_directory=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<8,35>(),7>(),get_common_arg_val<uint32_t>(7),4096);\n    Noc noc(0);\n    for(uint32_t page=worker;page<kTotal;page+=kWorkers) {\n        const uint32_t compact_group=page/(kST*kDT),within=page%(kST*kDT);\n        const uint32_t expanded_group=(compact_group/kKV)*kH+(compact_group%kKV)*(kH/kKV);\n        const uint32_t source_page=expanded_group*kST*kDT+within;\n        const uint32_t local_slot=page/kWorkers;\n        noc.async_read(key,CoreLocalMem<uint32_t>(key_cache.get_write_ptr()+local_slot*4096u),4096,{.page_id=source_page},{});\n        noc.async_read(value,CoreLocalMem<uint32_t>(value_cache.get_write_ptr()+local_slot*4096u),4096,{.page_id=source_page},{});\n    }\n    noc.async_read_barrier();\n    volatile tt_l1_ptr uint32_t* entry=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(directory.get_write_ptr());\n    entry[0]=key_cache.get_write_ptr();entry[1]=value_cache.get_write_ptr();entry[2]=worker;entry[3]=3386001u;\n    noc.async_write(CoreLocalMem<uint32_t>(directory.get_write_ptr()),address_directory,16,{}, {.page_id=0,.offset_bytes=worker*16u});\n    noc.async_write_barrier();arrive_wait(0,1);\n    noc.async_read(address_directory,CoreLocalMem<uint32_t>(directory.get_write_ptr()),4096,{.page_id=0},{});\n    noc.async_read_barrier();\n}\nvoid read(uint32_t role,uint32_t expanded_page,CoreLocalMem<uint32_t> target) {\n    const uint32_t group=expanded_page/(kST*kDT),within=expanded_page%(kST*kDT);\n    const uint32_t compact_group=(group/kH)*kKV+(group%kH)/(kH/kKV);\n    const uint32_t page=compact_group*kST*kDT+within,owner=page%kWorkers,slot=page/kWorkers;\n    CircularBuffer directory(kDirectory);\n    volatile tt_l1_ptr uint32_t* addresses=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(directory.get_write_ptr());\n    const uint32_t address=addresses[owner*4u+role]+slot*4096u;\n    noc_async_read(get_noc_addr(kX[owner],kY[owner],address),target.get_address(),4096);\n}\nvoid retire() {arrive_wait(2,3);}\n} // namespace distributed_kv_cache\n\n\nvoid kernel_main() {\n    distributed_kv_cache::initialize();\n    const uint32_t attention_output_tile_worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    constexpr uint32_t st=128,dt=4,capacity=4,bh=16;\n    constexpr bool causal=true;\n    constexpr uint32_t window=0;\n    Noc noc(0);\n    const auto query=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,35>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n    const auto key=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,35>(),1>(),get_common_arg_val<uint32_t>(1),4096);\n    const auto value=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<2,35>(),2>(),get_common_arg_val<uint32_t>(2),4096);\n    const auto gradient=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<3,35>(),3>(),get_common_arg_val<uint32_t>(3),4096);\n    const auto maxima=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<4,35>(),4>(),get_common_arg_val<uint32_t>(4),4096);\n    const auto inverses=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<5,35>(),5>(),get_common_arg_val<uint32_t>(5),4096);\n          \n    const auto corrections=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<6,35>(),6>(),get_common_arg_val<uint32_t>(6),4096);\n      \n    CircularBuffer q(0),k(1),dy(2),v(14),maximum((st%2)?6:7),inverse(11),correction(25);\n    CircularBuffer mask(5),retained_mask(23),retained_key(22);\n    dataflow_kernel_lib::calculate_and_prepare_reduce_scaler<18,ckernel::PoolType::SUM,ckernel::ReduceDim::REDUCE_ROW>();\n\n    uint32_t mask_kind[4]={3u,3u,3u,3u},packet_mask_addresses[4]={0u},second_address_cache[4]={0u};\n    uint32_t previous_qbase=0xffffffffu,previous_qaddr=0u,previous_dyaddr=0u;\n    uint32_t previous_stats_qbase=0xffffffffu,previous_mxaddr=0u,previous_ivaddr=0u,previous_caddr=0u;\n    for(uint32_t attention_output_job=attention_output_tile_worker;attention_output_job<512u;attention_output_job+=110u){\n        const uint32_t group=attention_output_job/32u,outer=attention_output_job%32u;\n        const uint32_t qbase=outer*4u;\n        for(uint32_t inner=0;inner<128u;++inner){\n            const uint32_t ki=inner,krow=group*st+ki;\n            q.reserve_back(4u*capacity);dy.reserve_back(4u*capacity);\n            k.reserve_back(capacity);v.reserve_back(capacity);\n            const uint32_t qaddr=q.get_write_ptr(),dyaddr=dy.get_write_ptr();\n            const bool reuse_query=previous_qbase==group*st+qbase&&previous_qaddr==qaddr&&previous_dyaddr==dyaddr;\n            for(uint32_t lane=0;lane<4u;++lane){\n                const uint32_t qi=qbase+lane,qrow=group*st+qi;\n                for(uint32_t d=0;d<dt;++d){\n                    const uint32_t offset=(lane*dt+d)*4096u;\n                    if(!reuse_query){\n                        if(qi<st){\n                            noc.async_read(query,CoreLocalMem<uint32_t>(qaddr+offset),4096,{.page_id=qrow*dt+d},{});\n                            noc.async_read(gradient,CoreLocalMem<uint32_t>(dyaddr+offset),4096,{.page_id=qrow*dt+d},{});\n                        }else{\n                            volatile tt_l1_ptr uint32_t* a=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(qaddr+offset);\n                            volatile tt_l1_ptr uint32_t* b=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(dyaddr+offset);\n                            for(uint32_t j=0;j<1024;++j){a[j]=0u;b[j]=0u;}\n                        }\n                    }\n                }\n            }\n            for(uint32_t d=0;d<dt;++d){\n                distributed_kv_cache::read(0u,krow*dt+d,CoreLocalMem<uint32_t>(k.get_write_ptr()+d*4096));\n                distributed_kv_cache::read(1u,krow*dt+d,CoreLocalMem<uint32_t>(v.get_write_ptr()+d*4096));\n            }\n            noc.async_read_barrier();q.push_back(4u*capacity);dy.push_back(4u*capacity);k.push_back(capacity);v.push_back(capacity);\n            previous_qbase=group*st+qbase;previous_qaddr=qaddr;previous_dyaddr=dyaddr;\n            maximum.reserve_back(4u);inverse.reserve_back(4u);correction.reserve_back(4u);\n            const uint32_t mxaddr=maximum.get_write_ptr(),ivaddr=inverse.get_write_ptr(),caddr=correction.get_write_ptr();\n            const bool reuse_statistics=previous_stats_qbase==group*st+qbase&&previous_mxaddr==mxaddr&&previous_ivaddr==ivaddr&&previous_caddr==caddr;\n            for(uint32_t lane=0;lane<4u;++lane){\n                const uint32_t qi=qbase+lane,qrow=group*st+qi,offset=lane*4096u;\n                if(!reuse_statistics){\n                    if(qi<st){\n                        noc.async_read(maxima,CoreLocalMem<uint32_t>(mxaddr+offset),4096,{.page_id=qrow},{});\n                        noc.async_read(inverses,CoreLocalMem<uint32_t>(ivaddr+offset),4096,{.page_id=qrow},{});\n                        noc.async_read(corrections,CoreLocalMem<uint32_t>(caddr+offset),4096,{.page_id=qrow},{});\n                    }else{\n                        volatile tt_l1_ptr uint32_t* a=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mxaddr+offset);\n                        volatile tt_l1_ptr uint32_t* b=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(ivaddr+offset);\n                        volatile tt_l1_ptr uint32_t* c=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(caddr+offset);\n                        for(uint32_t j=0;j<1024;++j){a[j]=0u;b[j]=0u;c[j]=0u;}\n                    }\n                }\n            }\n            noc.async_read_barrier();maximum.push_back(4u);inverse.push_back(4u);correction.push_back(4u);\n            previous_stats_qbase=group*st+qbase;previous_mxaddr=mxaddr;previous_ivaddr=ivaddr;previous_caddr=caddr;\n            retained_key.reserve_back(capacity);\n            for(uint32_t d=0;d<dt;++d)distributed_kv_cache::read(0u,krow*dt+d,CoreLocalMem<uint32_t>(retained_key.get_write_ptr()+d*4096));\n            noc.async_read_barrier();retained_key.push_back(capacity);\n            for(uint32_t lane=0;lane<4u;++lane){\n                const uint32_t qi=qbase+lane;\n                uint32_t previous_mask_kind=mask_kind[lane],previous_mask_address=packet_mask_addresses[lane],previous_second_address=second_address_cache[lane];\n                mask.reserve_back(1);\n          \n                retained_mask.reserve_back(1);\n      \n                const uint32_t mask_address=mask.get_write_ptr();\n                uint32_t second_address=0u;\n          \n                second_address=retained_mask.get_write_ptr();\n      \n                const uint32_t q0=0u+qi*32u,k0=ki*32u;\n                const bool full=(q0<4096u)&&(!causal || k0+31u<=q0) && (!window || k0+window>q0+31u);\n                const bool blocked=(q0>=4096u)||(causal && k0>q0+31u) || (window && k0+31u+window<=q0);\n                const uint32_t kind=full?0u:(blocked?1u:2u);\n                if (kind==2u || previous_mask_kind!=kind\n                        || previous_mask_address!=mask_address || previous_second_address!=second_address) {\n                    if (kind==0u) {\n                        volatile tt_l1_ptr uint32_t* first=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mask_address);\n          \n                        volatile tt_l1_ptr uint32_t* second=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(second_address);\n      \n                        for (uint32_t i=0;i<1024;++i) {\n                            first[i]=0x3f800000u;\n          \n                            second[i]=0x3f800000u;\n      \n                        }\n                    } else if (kind==1u) {\n                        noc.async_write_zeros(mask,4096);\n          \n                        noc.async_write_zeros(retained_mask,4096);\n      \n                        noc.write_zeros_l1_barrier();\n                    } else {\n                volatile tt_l1_ptr uint32_t* first=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mask.get_write_ptr());\n          \n                volatile tt_l1_ptr uint32_t* second=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(retained_mask.get_write_ptr());\n      \n                for (uint32_t i=0;i<1024;++i) {\n                    const uint32_t face=i/256;\n                    const uint32_t row=(qi+0u)*32+(face/2)*16+(i%256)/16;\n                    const uint32_t col=ki*32+(face%2)*16+i%16;\n                    const uint32_t bits=((!causal || col<=row) && (!window || col+window>row))?0x3f800000u:0u;\n                    first[i]=bits;\n          \n                    second[i]=bits;\n      \n                }\n                    }\n                }\n                previous_mask_kind=kind;previous_mask_address=mask_address;previous_second_address=second_address;\n                mask.push_back(1);\n          \n                retained_mask.push_back(1);\n                mask_kind[lane]=previous_mask_kind;packet_mask_addresses[lane]=previous_mask_address;second_address_cache[lane]=previous_second_address;\n            }\n        }\n    }\n    distributed_kv_cache::retire();\n}\n",
+        "kernel_config": {
+          "type": "ReaderKernelConfig"
+        },
+        "tensor_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "thread_type": "noc"
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "cpp_source": "#include \"api/compute/common.h\"\n#include \"api/compute/eltwise_unary/binop_with_scalar.h\"\n// Reuse exact sealed forward helpers, without its entry point or source edits.\n// Isolated native-loop candidate: QK, 3-pass softmax, BF16-P and PV.\n// No S-wide attention FIFO or separately rounded BF16 gradient partials.\n#include <cstdint>\n#include \"api/compute/compute_kernel_api.h\"\n#include \"api/compute/compute_kernel_hw_startup.h\"\n#include \"api/compute/eltwise_binary.h\"\n#include \"api/compute/bcast.h\"\n#include \"api/compute/matmul.h\"\n#include \"api/compute/pack.h\"\n#include \"api/compute/tile_move_copy.h\"\n#include \"api/compute/eltwise_unary/exp.h\"\n#include \"api/compute/eltwise_unary/recip.h\"\n#include \"api/compute/eltwise_unary/fill.h\"\n#include \"api/compute/eltwise_unary/where.h\"\n#include \"api/compute/eltwise_unary/typecast.h\"\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\"\n\nnamespace {\nconstexpr uint32_t st=128,dt=4,capacity=4;\nconstexpr uint32_t maximum_cb=(st%2)?6:7;\nconstexpr uint32_t sum_cb=(st%2)?8:9;\n\nvoid score_tile() {\n    // SFPU bit selection preserves the already packed FP32 score words,\n    // including signed zero, without adding a float arithmetic mask.\n    cb_wait_front(3,1);cb_wait_front(5,1);\n    compute_kernel_hw_startup(3,4);copy_tile_to_dst_init_short(3);\n    tile_regs_acquire();copy_tile(3,0,0);\n    // Original packed FP32 QK, then scalar multiply, then Boolean mask.\n    binop_with_scalar_tile_init();{ volatile int32_t scalar=1035273459u;mul_unary_tile(0,scalar); }\n    copy_tile_to_dst_init_short_with_dt(3,5);copy_tile(5,0,1);\n    fill_tile_init();fill_tile_bitcast(2,4286578688u);\n    where_tile_init();where_tile<DataFormat::Float32>(1,0,2,0);\n    tile_regs_commit();cb_reserve_back(4,1);tile_regs_wait();\n    pack_reconfig_data_format(4);pack_tile(0,4);\n    tile_regs_release();cb_push_back(4,1);cb_pop_front(3,1);cb_pop_front(5,1);\n}\n\ntemplate <PoolType kind,uint32_t input,uint32_t scaler,uint32_t output,uint32_t previous,bool first>\nvoid reduce_tile() {\n    binary_op_init_common(input,scaler,output);\n    if constexpr (first) {\n        compute_kernel_lib::reduce<kind,ReduceDim::REDUCE_ROW,input,scaler,output,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile>(\n                compute_kernel_lib::ReduceInputBlockShape::row(1));\n    } else {\n        compute_kernel_lib::reduce<kind,ReduceDim::REDUCE_ROW,input,scaler,output,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile>(\n                compute_kernel_lib::ReduceInputBlockShape::row(1),\n                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\n                compute_kernel_lib::Accumulate::at(previous,1));\n    }\n}\n\nvoid exponential_tile() {\n    cb_wait_front(4,1);cb_wait_front(maximum_cb,1);\n    binary_op_init_common(4,maximum_cb,10);\n    exp_tile_init<1>();sub_bcast_cols_init_short(4,maximum_cb);\n    tile_regs_acquire();sub_tiles_bcast_cols(4,maximum_cb,0,0,0);exp_tile<1>(0);\n    tile_regs_commit();cb_reserve_back(10,1);tile_regs_wait();\n    pack_reconfig_data_format(10);pack_tile(0,10);\n    tile_regs_release();cb_push_back(10,1);cb_pop_front(4,1);\n}\n\nvoid reciprocal_tile() {\n    cb_wait_front(sum_cb,1);cb_wait_front(18,1);\n    binary_op_init_common(sum_cb,18,11);\n    reconfig_data_format(sum_cb,18);\n    reduce_init<PoolType::SUM,ReduceDim::REDUCE_ROW>(sum_cb,18,11);\n    copy_tile_to_dst_init_short(sum_cb);\n    tile_regs_acquire();copy_tile(sum_cb,0,0);\n    recip_tile_init();recip_tile(0);\n    tile_regs_commit();cb_reserve_back(11,1);tile_regs_wait();\n    pack_reconfig_data_format(11);pack_tile(0,11);\n    tile_regs_release();cb_push_back(11,1);cb_pop_front(sum_cb,1);reduce_uninit(sum_cb);\n}\n\nvoid probability_tile() {\n    cb_wait_front(10,1);cb_wait_front(11,1);\n    binary_op_init_common(10,11,12);mul_bcast_cols_init_short(10,11);\n    tile_regs_acquire();mul_tiles_bcast<BroadcastType::COL>(10,11,0,0,0);\n    tile_regs_commit();cb_reserve_back(12,1);tile_regs_wait();\n    pack_reconfig_data_format(12);pack_tile(0,12);\n    tile_regs_release();cb_push_back(12,1);cb_pop_front(10,1);\n    // Explicit FP32 pack then BF16 cast; do not fuse this contract boundary.\n    cb_wait_front(12,1);compute_kernel_hw_startup(12,13);\n    copy_tile_to_dst_init_short(12);tile_regs_acquire();copy_tile(12,0,0);\n    // TTNN Float32->BF16 is an explicit SFPU RNE conversion, NOT merely\n    // packing an FP32 DST tile into a BF16 FIFO. Reuse that exact boundary.\n    tile_regs_commit();cb_reserve_back(13,1);tile_regs_wait();\n    pack_reconfig_data_format(13);pack_tile(0,13);\n    tile_regs_release();cb_push_back(13,1);cb_pop_front(12,1);\n}\n\nvoid value_tile(uint32_t key_tile) {\n    cb_wait_front(13,1);cb_wait_front(14,capacity);\n    for (uint32_t d=0;d<dt;++d) {\n        compute_kernel_hw_startup<SrcOrder::Reverse>(13,14,19);\n        matmul_block_init(13,14,0,1,1,1);\n        tile_regs_acquire();\n        if (key_tile) {\n            // Two byte-identical bounded copies provide the two required\n            // unpack modes. Each is a channel FIFO, not an attention bank.\n            // Read/pop one old channel before publishing its new generation.\n            const uint32_t previous=(key_tile%1u)?17:16;\n            cb_wait_front(16,1);cb_wait_front(17,1);\n            copy_tile_to_dst_init_short_with_dt(14,previous);\n            copy_block_matmul_partials(previous,0,0,1);\n            cb_pop_front(16,1);cb_pop_front(17,1);\n            reconfig_data_format_srca(previous,14);\n        }\n        matmul_block_init(13,14,0,1,1,1);\n        matmul_block(13,14,0,d,0,0,1,1,1);\n        tile_regs_commit();\n        if (key_tile+1==st) cb_reserve_back(19,1);\n        else {cb_reserve_back(16,1);cb_reserve_back(17,1);}\n        tile_regs_wait();\n        if (key_tile+1==st) {\n            pack_reconfig_data_format(19);pack_tile(0,19);\n        } else {\n            pack_reconfig_data_format(16);pack_tile(0,16);\n            pack_reconfig_data_format(17);pack_tile(0,17);\n        }\n        tile_regs_release();\n        if (key_tile+1==st) cb_push_back(19,1);\n        else {cb_push_back(16,1);cb_push_back(17,1);}\n    }\n    cb_pop_front(13,1);cb_pop_front(14,capacity);\n}\n} // namespace\n\n#include \"api/compute/eltwise_binary_sfpu.h\"\n#include \"api/compute/transpose.h\"\n\nnamespace {\nvoid backward_probability() {\n    cb_wait_front(10,1);cb_wait_front(11,1);\n    binary_op_init_common(10,11,12);mul_bcast_cols_init_short(10,11);\n    tile_regs_acquire();mul_tiles_bcast<BroadcastType::COL>(10,11,0,0,0);\n    tile_regs_commit();cb_reserve_back(12,1);tile_regs_wait();\n    pack_reconfig_data_format(12);pack_tile(0,12);\n    tile_regs_release();cb_push_back(12,1);cb_pop_front(10,1);\n          \n                                                                           \n                                                         \n                                                                          \n                                                              \n                                                  \n                                           \n      \n}\n\nvoid probability_gradient() { /* original QK/dP packet MMA already complete */ }\n\nvoid row_product() {\n    cb_wait_front(24,1);cb_wait_front(12,1);\n    unary_op_init_common(24,26);tile_regs_acquire();\n    copy_tile_to_dst_init_short(24);copy_tile(24,0,0);\n    copy_tile_to_dst_init_short_with_dt(24,12);copy_tile(12,0,1);\n    mul_binary_tile_init();mul_binary_tile(0,1,0);\n    tile_regs_commit();cb_reserve_back(26,1);tile_regs_wait();\n    pack_reconfig_data_format(26);pack_tile(0,26);\n    tile_regs_release();cb_push_back(26,1);cb_pop_front(24,1);cb_pop_front(12,1);\n}\n\nvoid score_gradient() {\n    cb_wait_front(24,1);cb_wait_front(12,1);cb_wait_front(25,1);cb_wait_front(23,1);\n    unary_op_init_common(24,27);unary_bcast_init<BroadcastType::COL>(25,27);\n    tile_regs_acquire();unary_bcast<BroadcastType::COL>(25,0,1);\n    copy_tile_to_dst_init_short_with_dt(25,24);copy_tile(24,0,0);\n    sub_binary_tile_init();sub_binary_tile(0,1,0);\n    copy_tile_to_dst_init_short_with_dt(24,12);copy_tile(12,0,1);\n    mul_binary_tile_init();mul_binary_tile(0,1,0);\n    tile_regs_commit();cb_reserve_back(27,1);tile_regs_wait();\n    pack_reconfig_data_format(27);pack_tile(0,27);\n    tile_regs_release();cb_push_back(27,1);\n    cb_pop_front(24,1);cb_pop_front(12,1);cb_pop_front(23,1);\n}\n\ntemplate <uint32_t source,uint32_t output>\nvoid transpose_one(uint32_t source_tile=0) {\n    compute_kernel_hw_startup(source,output);transpose_init(source);\n    tile_regs_acquire();transpose_tile(source,source_tile,0);\n    tile_regs_commit();cb_reserve_back(output,1);tile_regs_wait();\n    pack_reconfig_data_format(output);pack_tile(0,output);\n    tile_regs_release();cb_push_back(output,1);\n}\n\n// FIFO channel carries. One old tile is retired before publishing its next\n// generation. No different channel or separately rounded BF16 partial is added.\ntemplate <uint32_t lhs,uint32_t rhs,uint32_t boundary_cb,uint32_t full_cb,\n          uint32_t terminal,uint32_t phase_tiles,bool cast_terminal>\nvoid gradient_mma(uint32_t left_tile,uint32_t right_tile,uint32_t reduction_index) {\n    compute_kernel_hw_startup<SrcOrder::Reverse>(lhs,rhs,terminal);\n    matmul_block_init(lhs,rhs,0,1,1,phase_tiles);tile_regs_acquire();\n    if (reduction_index) {\n        const uint32_t previous=(reduction_index%phase_tiles)?full_cb:boundary_cb;\n        cb_wait_front(boundary_cb,1);cb_wait_front(full_cb,1);\n        copy_tile_to_dst_init_short_with_dt(rhs,previous);\n        copy_block_matmul_partials(previous,0,0,1);\n        cb_pop_front(boundary_cb,1);cb_pop_front(full_cb,1);\n        reconfig_data_format_srca(previous,rhs);\n    }\n    matmul_block_init(lhs,rhs,0,1,1,phase_tiles);\n    matmul_block(lhs,rhs,left_tile,right_tile,0,0,1,1,phase_tiles);\n    const uint32_t terminal_pack=cast_terminal?20:terminal;\n    tile_regs_commit();\n    if (reduction_index+1==128u) cb_reserve_back(terminal_pack,1);\n    else {cb_reserve_back(boundary_cb,1);cb_reserve_back(full_cb,1);}\n    tile_regs_wait();\n    if (reduction_index+1==128u) {pack_reconfig_data_format(terminal_pack);pack_tile(0,terminal_pack);}\n    else {\n        pack_reconfig_data_format(boundary_cb);pack_tile(0,boundary_cb);\n        pack_reconfig_data_format(full_cb);pack_tile(0,full_cb);\n    }\n    tile_regs_release();\n    if (reduction_index+1==128u) cb_push_back(terminal_pack,1);\n    else {cb_push_back(boundary_cb,1);cb_push_back(full_cb,1);}\n    if (reduction_index+1==128u && cast_terminal) {\n        // Original F32 dQ/dK matmul PACK, then a separate FP32-preserving\n        // copy and actual SFPU cast. Do not fuse away the F32 handoff.\n        // dV instead retains a BF16 matmul's direct terminal pack.\n        cb_wait_front(20,1);compute_kernel_hw_startup(20,terminal);\n        copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\n                tile_regs_commit();cb_reserve_back(terminal,1);tile_regs_wait();\n        pack_reconfig_data_format(terminal);pack_tile(0,terminal);\n        tile_regs_release();cb_push_back(terminal,1);cb_pop_front(20,1);\n    }\n}\n\nvoid publish_correction() {\n    cb_wait_front(sum_cb,1);compute_kernel_hw_startup(sum_cb,20);\n    copy_tile_to_dst_init_short(sum_cb);tile_regs_acquire();copy_tile(sum_cb,0,0);\n    tile_regs_commit();cb_reserve_back(20,1);tile_regs_wait();\n    pack_reconfig_data_format(20);pack_tile(0,20);\n    tile_regs_release();cb_push_back(20,1);cb_pop_front(sum_cb,1);\n}\n} // namespace\n\n\nnamespace {\ntemplate<uint32_t lhs,uint32_t rhs,uint32_t terminal,uint32_t phase_tiles>\nvoid packet_score_mma(){\n    cb_wait_front(lhs,4u*capacity);cb_wait_front(rhs,capacity);\n    compute_kernel_hw_startup<SrcOrder::Reverse>(lhs,rhs,terminal);\n    for(uint32_t phase=0;phase<dt/phase_tiles;++phase){\n        matmul_block_init(lhs,rhs,1,1,4u,dt);tile_regs_acquire();\n        if(phase){\n            copy_tile_to_dst_init_short_with_dt(rhs,15);cb_wait_front(15,4u);\n            copy_block_matmul_partials(15,0,0,4u);cb_pop_front(15,4u);reconfig_data_format_srca(15,rhs);\n        }\n        matmul_block_init(lhs,rhs,1,1,4u,dt);\n        for(uint32_t j=0;j<phase_tiles;++j){\n            const uint32_t d=phase*phase_tiles+j;\n            matmul_block(lhs,rhs,d,d,0,1,1,4u,dt);\n        }\n        const uint32_t target=(phase+1==dt/phase_tiles)?terminal:15;\n        tile_regs_commit();cb_reserve_back(target,4u);tile_regs_wait();\n        pack_reconfig_data_format(target);for(uint32_t row=0;row<4u;++row)pack_tile(row,target);\n        tile_regs_release();cb_push_back(target,4u);\n    }\n    cb_pop_front(rhs,capacity);\n}\n} //namespace\nvoid kernel_main() {\n    const uint32_t attention_output_tile_worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    cb_wait_front(18,1);\n    for(uint32_t attention_output_job=attention_output_tile_worker;attention_output_job<512u;attention_output_job+=110u){\n        for(uint32_t inner=0;inner<128u;++inner){\n            packet_score_mma<0,1,3,2u>();packet_score_mma<2,14,24,2u>();\n            for(uint32_t lane=0;lane<4u;++lane){\n                score_tile();exponential_tile();backward_probability();probability_gradient();\n                score_gradient();cb_wait_front(22,capacity);\n                for(uint32_t d=0;d<dt;++d)gradient_mma<27,22,16,17,19,1u,false>(0,d,inner);\n                cb_pop_front(27,1);cb_pop_front(25,1);cb_pop_front(maximum_cb,1);cb_pop_front(11,1);\n            }\n            cb_pop_front(22,capacity);cb_pop_front(2,4u*capacity);cb_pop_front(0,4u*capacity);\n        }\n    }\n    cb_pop_front(18,1);\n}\n",
+        "kernel_config": {
+          "dst_full_sync_en": false,
+          "fp32_dest_acc_en": true,
+          "math_approx_mode": true,
+          "math_fidelity": "HiFi4",
+          "packer_l1_acc": false,
+          "type": "ComputeKernelConfig",
+          "unpack_to_dest_modes": [
+            "Default",
+            "Default",
+            "Default",
+            "Fp32",
+            "Default",
+            "Fp32",
+            "Default",
+            "Default",
+            "Fp32",
+            "Fp32",
+            "Default",
+            "Default",
+            "Fp32",
+            "Fp32",
+            "Default",
+            "Default",
+            "Default",
+            "Fp32",
+            "Default",
+            "Default",
+            "Fp32",
+            "Fp32",
+            "Default",
+            "Fp32",
+            "Fp32",
+            "Fp32",
+            "Default",
+            "Default",
+            "Default",
+            "Fp32",
+            "Default",
+            "Default"
+          ]
+        },
+        "tensor_indices": [],
+        "thread_type": "compute"
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "cpp_source": "#include \"api/dataflow/dataflow_api.h\"\n#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nvoid kernel_main() {\n    const uint32_t attention_output_tile_worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    Noc noc(1);\n          \n                                  \n                                                                                                                                                                        \n                                                                                                                            \n                                                 \n                                 \n                                                                                                          \n                                                          \n    \n     \n     \n    CircularBuffer first(19);\n    const auto target=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<7,35>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n          \n                              \n                                                                                                                                                                    \n      \n\n    for(uint32_t attention_output_job=attention_output_tile_worker;attention_output_job<512u;attention_output_job+=110u){\n        const uint32_t group=attention_output_job/32u,base=(attention_output_job%32u)*4u;\n        for(uint32_t lane=0;lane<4u;++lane)for(uint32_t d=0;d<4u;++d){\n            first.wait_front(1);\n            if(base+lane<128u){\n                const uint32_t tile=(group*128u+base+lane)*4u+d;\n                noc.async_write(CoreLocalMem<uint32_t>(first.get_read_ptr()),target,4096,{},{.page_id=tile});noc.async_write_barrier();\n            }\n            first.pop_front(1);\n        }\n    }\n}\n",
+        "kernel_config": {
+          "type": "WriterKernelConfig"
+        },
+        "tensor_indices": [
+          7
+        ],
+        "thread_type": "noc"
+      }
+    ],
+    "num_pipe_sync_semaphores": 4,
+    "num_tensors": 9,
+    "semaphores": [
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "core_type": "worker",
+        "id": 0,
+        "initial_value": 0
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "core_type": "worker",
+        "id": 1,
+        "initial_value": 0
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "core_type": "worker",
+        "id": 2,
+        "initial_value": 0
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "core_type": "worker",
+        "id": 3,
+        "initial_value": 0
+      }
+    ]
+  },
+  "proof": {
+    "KVheads": 2,
+    "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+    "added_CB_ids": [
+      32,
+      33,
+      34
+    ],
+    "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+    "compact_payload_bytes": 8388608,
+    "directory_CB_bytes_per_core": 4096,
+    "geometry": {
+      "batch_size": 1,
+      "causal": true,
+      "dimension": 128,
+      "heads": 16,
+      "mask_fill": -Infinity,
+      "query_start": 0,
+      "query_tokens": 4096,
+      "reference_query_tokens": 128,
+      "score_scale": 0.08838834764831845,
+      "tokens": 4096,
+      "window": null
+    },
+    "grid": [
+      11,
+      10
+    ],
+    "head_repeats": 8,
+    "new_CB_bytes_per_core": 684032,
+    "only_already_expanded_F32_representative_heads_loaded": true,
+    "opaque_directory_bytes": 4096,
+    "original_CB_bytes_per_core": 598016,
+    "padded_private_cache_bytes_per_core": 81920,
+    "per_invocation_refill_and_all_consumers_retired": true,
+    "reader_literal_reverse_projection_pass": true,
+    "role": "dq",
+    "transport_replacements": 3,
+    "typed_repeat_proof_required_for_compression": true,
+    "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+    "whole_step_HOST_autonomy": false,
+    "workers": 110
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "ACTUAL_SOURCE_COMPILER_STATISTICS_COW_HOST_V2",
+  "actual_converter": true,
+  "actual_effect_interface": true,
+  "unmarked_original_effects_preserved": true,
+  "post_CSE_private_statistics_preserved": true,
+  "normal_verifiers_enabled": true,
+  "pass_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+  "compiler_sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+  "numerical_accepted": false,
+  "physical_accepted": false,
+  "evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/MAIN_EFFECTS_V2.log",
+      "sha256": "535f4d53b5531b7721ece866200572a04ce4d7bea48ec332578c689328e057f7"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/MAIN_EFFECTS_RESULT_V2.json",
+      "sha256": "7082ec0d218284d565a2abacc86b79754862e35fed96e2b0b2529a3febb5eab1"
+    }
+  ]
+}

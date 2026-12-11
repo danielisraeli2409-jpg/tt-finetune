@@ -1,0 +1,11 @@
+{
+  "schema": "RAW_ACCEPTED_REPAIR_EVIDENCE_IDENTITIES_V1",
+  "accepted_scope": "cold_relocated_host_loader",
+  "original_artifacts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-packaged-repair-host-loader-trainables-20261111-v1/HOST_RESULT.json",
+      "sha256": "5781f319f1abe8eda6623d7a4991513faef5337cc93322c748fbd88e065948eb"
+    }
+  ],
+  "original_bytes_unchanged": true
+}

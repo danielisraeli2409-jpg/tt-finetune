@@ -1,0 +1,23 @@
+{
+  "automatic_activation": false,
+  "candidate_dso_sha256": "37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31",
+  "evidence_pins": {
+    "_resources/sdk_repairs/REGISTRY.json": "54306a4712535ff6ddf849b822611b734c7482051648a143a573a5c378368925",
+    "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/REPAIR_BUILD.rebuilt.json": "850072597b6dad82316c20d015bdfda0c1d912b6866dc1c5767580598214172d",
+    "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/component-evidence.json": "3f209463d4ca44f7adaed35482f4903abbdd2258d35d17bc2551ac4581057769",
+    "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-authority.json": "b628997696a939e3613b554bbe05572bc358bede3b458f2af5313bd8a89a6b47"
+  },
+  "fixture_shape": [
+    8,
+    128
+  ],
+  "historical_authority": {
+    "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-authority.json",
+    "sha256": "b628997696a939e3613b554bbe05572bc358bede3b458f2af5313bd8a89a6b47"
+  },
+  "original_dso_sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670",
+  "schema": "TTF_EXPLICIT_EMBEDDING_REBUILD_QUALIFICATION_V1",
+  "semantic": "ORIGINAL_COMPACT_INPUT_DELTA_EMBEDDING_VJP_V1",
+  "source_dtype": "torch.bfloat16",
+  "status": "PENDING_INTEGRATED_TRAINING"
+}

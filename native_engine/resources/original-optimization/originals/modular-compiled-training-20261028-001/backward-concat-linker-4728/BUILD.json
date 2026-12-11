@@ -1,0 +1,59 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/backward_concat_ports_linker_4728.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-concat-linker-4728/backward_shared_ports_linker"
+  ],
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-concat-linker-4728/backward_shared_ports_linker",
+    "sha256": "2725c9e2f4682b22b6f7987e8eb261dc193c12d34a32ab6986f2ff1e4298c8ee"
+  },
+  "log": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-concat-linker-4728/BUILD.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "parent_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/decoder_retained_ports_linker_4072.cpp",
+    "sha256": "f9ab7ac5fd0e86dadaa1f961b26a5ec36afc832333394feaa34c583b4199aa63"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_backward_concat_linker_4728.py",
+    "sha256": "ee11c45ce076caf58539546f391f5743843db4a6144ced504ae2e95a501a154d"
+  },
+  "raw_clone": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_copy_003.h",
+    "sha256": "5fd099ba148a96673415dc7c348ab54bcc7399b7f107802c2392ec722df90737"
+  },
+  "schema": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+    "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/backward_concat_ports_linker_4728.cpp",
+    "sha256": "2024b045201ccb60f36c773151b021a2ce6c502d5729b824af2b82629cb0c92c"
+  },
+  "status": "LITERAL_ADJACENT_BACKWARD_EXTRA_PORT_LINKER_BUILD_PASS"
+}

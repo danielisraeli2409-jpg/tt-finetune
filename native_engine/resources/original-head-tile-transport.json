@@ -1,0 +1,24 @@
+{
+  "schema_hash": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d",
+  "geometry": {
+    "B": 1,
+    "H": 2,
+    "S": 4096,
+    "D": 128,
+    "kind": "BFloat16",
+    "direction": "split"
+  },
+  "source_signature": "55298db00a1ef0dfa0a20a5b6f65d58a18a3a59c88d5e25e4bd12ef8ddba295d",
+  "selector": {
+    "path": "check_head_tile_transport_4675.py",
+    "sha256": "8ce54d1cde56277247fa9b798fedeef03603671b1930e38cc5064b0ac9d84fdf"
+  },
+  "export": {
+    "path": "modular-compiled-training-20261028-001/head-tile-transport-export-4692/RESULT.json",
+    "sha256": "96001b8f86312f22bffb02365d81c3c447e25bf2ecb40b11b68bb22f48c237e6"
+  },
+  "linker_build": {
+    "path": "modular-compiled-training-20261028-001/head-tile-linker-4685/BUILD.json",
+    "sha256": "0ed39e2ae87ad2f7a592ff64d3f2aa3255fd43ac7d11e2657fbdf3b2f0abbf81"
+  }
+}

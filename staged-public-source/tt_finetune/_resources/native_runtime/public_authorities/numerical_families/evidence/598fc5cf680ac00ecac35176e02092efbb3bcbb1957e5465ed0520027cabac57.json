@@ -1,0 +1,19 @@
+{
+  "scope": "STAGED_CLOSURE_ONLY",
+  "implementation_patch_sha256": "090c4be0329496adce9f9d926def6a87ed067b4270e8ab935e129a6b4364bee3",
+  "normal_import_tests_patch_sha256": "b8af7826d5d00f60954a8c53eb5589b967ac2bd300c019dc76b0706f4be04211",
+  "HOST_result": {
+    "count": 48,
+    "seconds": 0.11,
+    "log_sha256": "891113785fdeb6bb603f947dbac6621ffa748503afe918c2e7b2a3294452136f"
+  },
+  "source_baselines": {
+    "tests/test_scheduled_optimizer_composition.py": "53e45a13d1e119d3470c55a6fe0965aa132b6649495091a73e68e558a7828c7b",
+    "tt_finetune/runtime/native_scheduled_optimizer_family.py": "970e69e44fd4b96a83fb0551d7234799fe20daa523f44376dd06dfca170dd4ed",
+    "tt_finetune/runtime/native_capture_owner_families.py": "e4e2165637c549789c840a3aaffc2b9c4c53e74add785a2c205f0c2eb56cd6ce"
+  },
+  "no_shared_edits": true,
+  "no_HARDWARE": true,
+  "no_source_reference_rerun": true,
+  "no_registry_or_default_promotion": true
+}

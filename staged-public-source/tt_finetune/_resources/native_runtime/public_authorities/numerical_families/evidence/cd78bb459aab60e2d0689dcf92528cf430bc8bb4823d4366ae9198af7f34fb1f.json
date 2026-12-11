@@ -1,0 +1,42 @@
+{
+  "added_top_level_definitions": [],
+  "additional_parallel_or_frozen_semantic_domains_require_their_SEPARATE_source_authorities": true,
+  "all_other_existing_top_level_definition_ASTs_identical": true,
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source181-affine-gelu-child-20261111/source/tt_finetune/runtime/native_compiled_affine_child_family.py",
+    "sha256": "9490cb68200d21ec60a3172d536f15ac2c51bf9e213ea31a8ccdbbd06a5f6c1c"
+  },
+  "changed_top_level_definitions": [
+    [
+      "FunctionDef",
+      "compiled_affine_selector_matches"
+    ],
+    [
+      "FunctionDef",
+      "verify_compiled_affine_norm_composition"
+    ],
+    [
+      "FunctionDef",
+      "compiled_affine_norm_relation"
+    ],
+    [
+      "FunctionDef",
+      "decoder_compiled_affine_context"
+    ]
+  ],
+  "classification": "A_COLD_METADATA_OBSERVATION_OR_FIXED_ADMISSION_CHECKS",
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/current-source/runtime/native_compiled_affine_child_family.py",
+    "sha256": "578f7e89e84f8bbe43a0f08af671a4c0e3b7cb8949ba7ed69583e6c7e6af632c"
+  },
+  "exact_diff": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/metadata-diffs/native_compiled_affine_child_family-9490cb68200d.diff",
+    "sha256": "18693ef91bbba5b640201a60cb505b5cec5f711a3c64001c15ab8c4ac4a81874"
+  },
+  "no_new_math_reference_or_device_execution": true,
+  "numerical_execution_kernel_owner_class_and_historical_MRO_sources_NOT_refreshed": true,
+  "removed_top_level_definitions": [],
+  "schema": "EXPLICIT_COLD_METADATA_ADMISSION_SOURCE_SUCCESSOR_PROPOSAL_V1",
+  "source": "runtime/native_compiled_affine_child_family.py",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED"
+}

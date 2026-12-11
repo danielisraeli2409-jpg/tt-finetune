@@ -1,0 +1,40 @@
+{
+  "actual_captured_CB_fixture": {
+    "actual_CPP_sha256": [
+      "3297254e7cfb5b4e4767595a89f2886d7134b4a4c82712274009957493882586",
+      "6abca7fabf02736a30f48d1725175da8fb6aeb3d01cb52bafc30036825d82eec",
+      "8a68849375935d48d1230a330ee01c37b5e634147c10576f5160a7541bdf7c9a"
+    ],
+    "actual_compiled_image": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen25-7b-r8-b1-s128-strict5-001/xla-cache/160347058477795529192592840558737485803",
+      "sha256": "386a1de1d011153a77a53677ef04bb95c3d34bb6d5439d902353e4ba72d14f48"
+    },
+    "actual_profile_CPP_identity": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen25-7b-r8-b1-s128-host-profile-001/DEVICE_PROGRAM_FRONTIER_002.json",
+      "sha256": "16071d71adc8625046327fb9fc2331dd792c5f43cf27ee639583cf4844c28d70"
+    },
+    "source": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+      "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+    }
+  },
+  "all_other_production_AST_nodes_identical": true,
+  "existing_compact_CB_estimate_underreported_bytes_per_core": 20480,
+  "files": {
+    "tests/fixtures/compact_rmsnorm_backward_cb_layout.json": "8f4f1ca3524edca014f6b1754585e8cebd0859713860442fb8ffbfb073f4e88f",
+    "tests/test_rmsnorm_backward_cb_accounting.py": "e37cba8763b9be221613d18ce51df46c63509625a2553fbfff071ced2aa6f1b5",
+    "tt_finetune/kernels/tt_lang_rmsnorm_backward.py": "07b39e95424fb9b58af771684a80ce10ebd9cabc03dcbdb4c91f15290e2e2571"
+  },
+  "no_retained_row_or_seed_initializer_optimization_promoted": true,
+  "only_original_metadata_expression_changed": true,
+  "previous_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_source556_cb_metadata_001.py",
+    "sha256": "a53c963e92ad5b7ed270a664309da1be0869f2a65494818b7bd3d1d3247c4e7f"
+  },
+  "status": "COMPACT_RMSNORM_CB_METADATA_ONLY_OVERLAY_READY",
+  "unchanged_CPP_TTL_scaffold_identity_math_and_allocation": true
+}

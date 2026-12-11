@@ -1,0 +1,34 @@
+[
+  {
+    "geometry": {
+      "B": 1,
+      "R": 8,
+      "S": 128
+    },
+    "blocks": [
+      "cycle_0",
+      "first"
+    ],
+    "sites": 145,
+    "recipe_sha256": "84fc24feb25da299f5421cd530cc396fc9d66fd107a834251a6b826551d5defe",
+    "original_program_sha256": "c691687bc8d14cfe4f23a03fa3b9123c7b173cdfc3cc454c8a4168d6fa744a9f",
+    "kernel": "f6c20d825db61af97fb6f3b3ad94206346c449c26f0feeb8cb28e76e56f8df6e",
+    "state_page_kernel": "69f70ee601cb0244fa73c2fbad5e112ee1d1c2e5687fce228dee20bd187b1e94"
+  },
+  {
+    "geometry": {
+      "B": 1,
+      "R": 16,
+      "S": 544
+    },
+    "blocks": [
+      "cycle_0",
+      "first"
+    ],
+    "sites": 64,
+    "recipe_sha256": "cd4a504a669110612385a73f4fcc3ffdfa3ce2208c6eb92fa097c04799ccb85c",
+    "original_program_sha256": "90858464e209d553e4b0280f5f8c6354b72e1d1216324c1c81cbd9e84e4fcae5",
+    "kernel": "f6c20d825db61af97fb6f3b3ad94206346c449c26f0feeb8cb28e76e56f8df6e",
+    "state_page_kernel": "69f70ee601cb0244fa73c2fbad5e112ee1d1c2e5687fce228dee20bd187b1e94"
+  }
+]

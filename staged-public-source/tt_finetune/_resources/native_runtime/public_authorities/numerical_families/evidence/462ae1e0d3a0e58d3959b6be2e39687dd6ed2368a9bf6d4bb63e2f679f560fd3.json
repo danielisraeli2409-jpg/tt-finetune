@@ -1,0 +1,2261 @@
+{
+  "actual_owned_helper": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_completed_norm_sources.py",
+    "sha256": "ca7273e87124f845d3cab61ca33eab7a23a1cd9d28690f66cdc83aa69806410b"
+  },
+  "actual_runtime_provenance": [
+    {
+      "actual_block_semantic": "parallel_pre_norm_affine_ordinary_fused_QKV_MHA",
+      "both_norm_expressions_checkpoints_and_completion_seams_retained": true,
+      "branch_backward_calls": [
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 23,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 22,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 21,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 20,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 19,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 18,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 17,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 16,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 15,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 14,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 13,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 12,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 11,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 10,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 9,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 8,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 7,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 6,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 5,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 4,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 3,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 2,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 1,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 0,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 23,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 22,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 21,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 20,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 19,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 18,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 17,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 16,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 15,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 14,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 13,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 12,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 11,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 10,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 9,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 8,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 7,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 6,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 5,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 4,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 3,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 2,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 1,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 0,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 23,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 22,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 21,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 20,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 19,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 18,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 17,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 16,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 15,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 14,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 13,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 12,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 11,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 10,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 9,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 8,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 7,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 6,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 5,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 4,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 3,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 2,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 1,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 0,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 23,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 22,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 21,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 20,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 19,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 18,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 17,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 16,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 15,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 14,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 13,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 12,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 11,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 10,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 9,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 8,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 7,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 6,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 5,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 4,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 3,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 2,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 1,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 0,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 23,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 22,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 21,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 20,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 19,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 18,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 17,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 16,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 15,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 14,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 13,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 12,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 11,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 10,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 9,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 8,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 7,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 6,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 5,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 4,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 3,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 2,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 1,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        },
+        {
+          "A_gradient_order": "(saved.source.T @ joint_rank).T.contiguous()",
+          "actual_shared_upstream": true,
+          "column_order": [
+            "o.weight",
+            "mlp_down.weight",
+            "mlp_down.lora_b",
+            "o.lora_b"
+          ],
+          "layer": 0,
+          "projection_input_arrival": "rank_dX + base_dX",
+          "widths": [
+            1024,
+            4096,
+            32,
+            32
+          ]
+        }
+      ],
+      "canonical_reference_elected": false,
+      "default_public_selected": true,
+      "forward_norm_sources": "forward_local_identical_input_completed_words",
+      "full_lifecycle_accepted": false,
+      "mutable_norm_destinations_never_aliased": true,
+      "norm_execution_contract": "recorded_architecture_safe_affine",
+      "numerical_accepted": false,
+      "one_optimizer_authority": true,
+      "original_O_down_combined_projection_adjoint": true,
+      "owner_class": "tt_finetune.runtime.dense_compiled_parallel_replay.DenseCompiledParallelReplay",
+      "parallel_final_norm_carries_FP32_handoff": false,
+      "remaining_unconsumed_float_handoff": false,
+      "rematerialized_attention": "FP32 P @ FP32 V -> BF16",
+      "replay_calls": 0,
+      "reported_Flash_logits_own_loss": true,
+      "represented_geometry": {
+        "batch": 1,
+        "head_dimension": 64,
+        "head_dimensions": [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "rank": 32,
+        "scale": 1.0,
+        "sequence": 512
+      },
+      "source_first_A_gradient": true,
+      "whole_family_accepted": false
+    }
+  ],
+  "fresh_development_allocator_check": {
+    "fresh_allocator_rechecked_before_model": true,
+    "prior_preflight": {
+      "applies_to": "development_harness_only",
+      "configured_budget_bytes": 33285996544,
+      "effective_budget_bytes": 33285996544,
+      "estimated_peak_bytes": 3001657344,
+      "explicit_budget": false,
+      "geometry_and_precision_unchanged": true,
+      "numerical_or_physical_fit_acceptance": false,
+      "observed_allocator_capacity_bytes": 34217131008,
+      "observed_available_bytes": 34217131008,
+      "proven_hardware_OOM": false,
+      "selected_device_identity": [
+        "0000:04:00.0",
+        "1",
+        "blackhole-221D52B478299798"
+      ],
+      "status": "DEVELOPMENT_MEMORY_PREFLIGHT_PASS",
+      "unsupported_semantics": false
+    },
+    "production_library_budget_veto": false,
+    "removed_source_buffers_NOT_credited_to_unchanged_estimator": true,
+    "selected_baseline": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source546-001/pythia410-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "0b28d82806288d6dac871505255aa016c0c4a3408f14f4cae78b2abf2b3fa45d"
+    },
+    "unchanged_conservative_estimated_bytes": 3001657344
+  },
+  "no_attention_or_optimizer_math_change": true,
+  "not_FULL_or_other_geometry_acceptance": true,
+  "source_sha256": "31e003e946bc043e6abec1224db76ae1368e49c55624b64af3e3d45582a3ac8c",
+  "status": "ACTUAL_PRODUCTION_PARALLEL_REPLAY_READONLY_SOURCE_SELECTION_AND_STRICT5_PASS",
+  "strict": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "b688f82490668ec1eab0d205ac40a9ad4adf58ed0c017d32c4774ef35215405d"
+  }
+}

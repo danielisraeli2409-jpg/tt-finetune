@@ -1,0 +1,52 @@
+{
+  "schema": "SOURCE_POINTWISE_GROUPED_SCHEDULED_COMPOSITION_PROOF_V1",
+  "state": "PENDING_MAIN_REVIEW",
+  "pointwise_expression": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_adamw_math.py",
+    "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0"
+  },
+  "independent_base": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/SCHEDULED_OPTIMIZER_JOIN_v5/PROPOSED_RULES.json",
+    "sha256": "01736170a1cbbad0804e5296adb2207bb5c93a3231f55f8240865acfb285d61b"
+  },
+  "original_pointwise_expression_bytes_unchanged": true,
+  "logical_grouping_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_optimizer_groups.py",
+    "sha256": "81e2bdf72b1c201abeb835575ba513132525acc60f440eae81e90ccc9d6a18cd"
+  },
+  "grouping_policy_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_execution_policy.py",
+    "sha256": "d0e0e188a42e363e58c5bfab9754a32595c05efc279904ec15ee136b1f84cf0b"
+  },
+  "parameterization": "existing constructor validated layout/strategy/byte budget; actual segment bijection and same-multiplier boundaries",
+  "grouped_source_scope": {
+    "schema": "SOURCE_POINTWISE_SCHEDULED_GROUP_AST_V1",
+    "functions": {
+      "grouping": "a49008756d1a29799fd1318e538a4f86466d3e6d4db1743ab26f3938ca43f326",
+      "policy_groups": "7f9180cdcd5396df93da7ed2eecebc03b30f4f369a74aeb33b5fcccad7a1c43d",
+      "policy_granularity": "ff941d20a9c6d00bd4429f0f34a685e4a74b2c133935f631a7e9dca9d6ecc8e6",
+      "source_step": "5596f1535a70f61c973816988419c6aabc11ed670d2d4a01f7f1ddc0977e0898",
+      "pointwise_adamw": "4ea47ec4c271be37b0dc00af250d1a2d75e1ff928823d32562b14839a338e01a"
+    },
+    "no_gradient_or_parameter_reduction_regrouped": true,
+    "actual_Source_Native_full_physical_instance_gates_still_required": true
+  },
+  "typed_page_view_scope": {
+    "schema": "SOURCE_TYPED_TILE32_VIEW_AST_V1",
+    "functions": {
+      "original_state": "43dac425e46992e84a28a2dc1dec9e107664603d2b8a89e9fd782f3ee2075842",
+      "original_gradients": "6ad960e4d75e0c3a483c70d006f091b3bde1735890b7af1a230112b79228baaf",
+      "typed_state": "a65435899dbd0a3e932c03edd03099a9a5b21b7567eb161346201e8b01063307",
+      "typed_gradients": "a65435899dbd0a3e932c03edd03099a9a5b21b7567eb161346201e8b01063307",
+      "typed_pack": "4c5b3f1bc85dbdb76798fb97b6d65edb160858e2a912cc3f936f988dc1f61bb9"
+    },
+    "source_dtype_and_original_vector_rank_preserved": true,
+    "no_floating_point_arithmetic_or_admission_by_class_name": true
+  },
+  "actual_group_metadata_is_observed_not_inferred": true,
+  "pointwise_arithmetic_or_gradient_reduction_order_changed": false,
+  "actual_Source_Native_full_physical_padding_and_CQ_ownership_gates_still_required": true,
+  "independent_OriginalTT_full_or_lifecycle_acceptance": false,
+  "historical_signed_zero_copy_failure_unwaived": true,
+  "FXtrue_NOT_admitted_by_this_relation": true
+}

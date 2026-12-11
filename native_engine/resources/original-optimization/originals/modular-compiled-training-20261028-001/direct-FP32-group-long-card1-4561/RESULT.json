@@ -1,0 +1,116 @@
+{
+  "ATen_fallback": {},
+  "cases": [
+    {
+      "CB_bytes_per_core": 57344,
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "component_compile_execute_download_seconds_NOT_clean_performance": {
+        "baseline": 1.2415611789911054,
+        "candidate": 0.820409962994745
+      },
+      "existing_FPU_H_reduce": true,
+      "generation": 0,
+      "geometry": {
+        "batch": 1,
+        "dimension": 128,
+        "heads": 16,
+        "kv_heads": 2,
+        "tokens": 4096
+      },
+      "output_sha256": "201ba034db24091de96d17e1e4e003990f06ba4a6ed7d1a5499bafca39d105d9",
+      "same_device_input": true
+    },
+    {
+      "CB_bytes_per_core": 57344,
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "component_compile_execute_download_seconds_NOT_clean_performance": {
+        "baseline": 0.006898150997585617,
+        "candidate": 0.004628399008652195
+      },
+      "existing_FPU_H_reduce": true,
+      "generation": 1,
+      "geometry": {
+        "batch": 1,
+        "dimension": 128,
+        "heads": 16,
+        "kv_heads": 2,
+        "tokens": 4096
+      },
+      "output_sha256": "4b20c726b6c16dbc206e1a35a99949fdc09d98b0823624fd6443efba3acd90bf",
+      "same_device_input": true
+    },
+    {
+      "CB_bytes_per_core": 40960,
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "component_compile_execute_download_seconds_NOT_clean_performance": {
+        "baseline": 1.1908455410011811,
+        "candidate": 0.7226416930061532
+      },
+      "existing_FPU_H_reduce": true,
+      "generation": 0,
+      "geometry": {
+        "batch": 1,
+        "dimension": 128,
+        "heads": 32,
+        "kv_heads": 8,
+        "tokens": 4096
+      },
+      "output_sha256": "aeb752d5db07f63ec83920837ad45580fa78f068d3e2598de0ebac5c1c3d8f5f",
+      "same_device_input": true
+    },
+    {
+      "CB_bytes_per_core": 40960,
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "component_compile_execute_download_seconds_NOT_clean_performance": {
+        "baseline": 0.02741058700485155,
+        "candidate": 0.016348926001228392
+      },
+      "existing_FPU_H_reduce": true,
+      "generation": 1,
+      "geometry": {
+        "batch": 1,
+        "dimension": 128,
+        "heads": 32,
+        "kv_heads": 8,
+        "tokens": 4096
+      },
+      "output_sha256": "da965e60636803c4adb073c0c19aa489cc65f0857221b0fdf6ee5205a576a1f6",
+      "same_device_input": true
+    }
+  ],
+  "component_only": true,
+  "full_model_accuracy_and_clean_performance": false,
+  "status": "DIRECT_FP32_GROUP_H_REDUCE_COMPONENT_SIGNED_WORD_PASS"
+}

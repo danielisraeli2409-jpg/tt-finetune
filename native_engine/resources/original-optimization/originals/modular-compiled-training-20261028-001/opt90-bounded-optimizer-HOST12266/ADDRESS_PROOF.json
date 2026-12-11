@@ -1,0 +1,150 @@
+[
+  {
+    "begin": 0,
+    "rows": 1870848,
+    "phase": "moments",
+    "original_descriptor_hash": "a1c451e8eef0db14167fb775bfbfc26279b5fec7c38185070937df306965d20d",
+    "modified_integer_address_sites": {
+      "read:0": 3,
+      "read:1": 1
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 0,
+    "rows": 1870848,
+    "phase": "denominator",
+    "original_descriptor_hash": "e2737fb89f44576fff9c390979dcc033b34bc766be3982a1e128aef921e25569",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 0,
+    "rows": 1870848,
+    "phase": "epsilon",
+    "original_descriptor_hash": "1adcde14ecbd20384e6afcb41009fdc10c441e859c14214ac475536021e93eb8",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 0,
+    "rows": 1870848,
+    "phase": "parameter",
+    "original_descriptor_hash": "880f48f715ca09028924c426156154ead4e546c8f5a36e6403f6fbc5cb0fe8dc",
+    "modified_integer_address_sites": {
+      "write:3": 3
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 1870848,
+    "rows": 1870848,
+    "phase": "moments",
+    "original_descriptor_hash": "a1c451e8eef0db14167fb775bfbfc26279b5fec7c38185070937df306965d20d",
+    "modified_integer_address_sites": {
+      "read:0": 3,
+      "read:1": 1
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 1870848,
+    "rows": 1870848,
+    "phase": "denominator",
+    "original_descriptor_hash": "e2737fb89f44576fff9c390979dcc033b34bc766be3982a1e128aef921e25569",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 1870848,
+    "rows": 1870848,
+    "phase": "epsilon",
+    "original_descriptor_hash": "1adcde14ecbd20384e6afcb41009fdc10c441e859c14214ac475536021e93eb8",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 1870848,
+    "rows": 1870848,
+    "phase": "parameter",
+    "original_descriptor_hash": "880f48f715ca09028924c426156154ead4e546c8f5a36e6403f6fbc5cb0fe8dc",
+    "modified_integer_address_sites": {
+      "write:3": 3
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 3741696,
+    "rows": 1870848,
+    "phase": "moments",
+    "original_descriptor_hash": "a1c451e8eef0db14167fb775bfbfc26279b5fec7c38185070937df306965d20d",
+    "modified_integer_address_sites": {
+      "read:0": 3,
+      "read:1": 1
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 3741696,
+    "rows": 1870848,
+    "phase": "denominator",
+    "original_descriptor_hash": "e2737fb89f44576fff9c390979dcc033b34bc766be3982a1e128aef921e25569",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 3741696,
+    "rows": 1870848,
+    "phase": "epsilon",
+    "original_descriptor_hash": "1adcde14ecbd20384e6afcb41009fdc10c441e859c14214ac475536021e93eb8",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 3741696,
+    "rows": 1870848,
+    "phase": "parameter",
+    "original_descriptor_hash": "880f48f715ca09028924c426156154ead4e546c8f5a36e6403f6fbc5cb0fe8dc",
+    "modified_integer_address_sites": {
+      "write:3": 3
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 5612544,
+    "rows": 1870848,
+    "phase": "moments",
+    "original_descriptor_hash": "a1c451e8eef0db14167fb775bfbfc26279b5fec7c38185070937df306965d20d",
+    "modified_integer_address_sites": {
+      "read:0": 3,
+      "read:1": 1
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 5612544,
+    "rows": 1870848,
+    "phase": "denominator",
+    "original_descriptor_hash": "e2737fb89f44576fff9c390979dcc033b34bc766be3982a1e128aef921e25569",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 5612544,
+    "rows": 1870848,
+    "phase": "epsilon",
+    "original_descriptor_hash": "1adcde14ecbd20384e6afcb41009fdc10c441e859c14214ac475536021e93eb8",
+    "modified_integer_address_sites": {},
+    "compute_CPP_and_CB_metadata_unchanged": true
+  },
+  {
+    "begin": 5612544,
+    "rows": 1870848,
+    "phase": "parameter",
+    "original_descriptor_hash": "880f48f715ca09028924c426156154ead4e546c8f5a36e6403f6fbc5cb0fe8dc",
+    "modified_integer_address_sites": {
+      "write:3": 3
+    },
+    "compute_CPP_and_CB_metadata_unchanged": true
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "Source_and_Native_updates_repeated": 0,
+  "actual_original_installed_prefix": "/tmp/tt-finetune-modular-install-20261111-008",
+  "adapter": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed14526-post-only-recovery-14528/peft_adapter",
+  "exact_whole_device_peak": "UNKNOWN",
+  "export_only_consumer_delta": {
+    "exact_exporter_diff": {
+      "bytes": 2009,
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-installed14526-post-recovery-20261111/EXPORT_ONLY_DELTA.diff",
+      "sha256": "d1695597458e0e7e319c344bd7bb80189b4c1e73d40c70f67ebdeb35562a8779"
+    },
+    "source_review": {
+      "bytes": 6763,
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-installed14526-post-recovery-20261111/SOURCE_REVIEW.json",
+      "sha256": "5e65268cd8f4caf438936f0283c53a10e872b9883bb6662dae94adc3b80bbe2e"
+    }
+  },
+  "failed14526_public_result_preserved": true,
+  "independent_Original_TT_FULL_or_STRICT5_or_clean_performance": false,
+  "ordinary_installed_public_training_returned_successfully": false,
+  "preserved_originals_unchanged": true,
+  "production_admission_promoted": false,
+  "status": "POST_ONLY_INSTALLED14526_SAVED_NATIVE5_TRANSPORT_AND_PEFT_RECOVERY_PASS",
+  "transport": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed14526-post-only-recovery-14528/SOURCE_TRANSPORT.json",
+    "sha256": "a161f3ff3fbffceda7973f0e9c8bf993db0aeff8c709447b5230499669317968"
+  }
+}

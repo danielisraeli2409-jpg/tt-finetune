@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-07T04:51:48.539466+00:00",
+  "status": "TWIST_READ_REUSE_ORDINAL_COMPONENT_PASS;NOT_TRAINING_ACCEPTANCE",
+  "kernel": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/resident_ordinal_reuse_twist_loads10459.cpp",
+    "sha256": "fa0a84549c41495be1d35fab85fa9e87e8a655e60971b7c8a55e82428daf74cb"
+  },
+  "execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ordinal-twist-read-component-card1-10461/EXECUTION.json",
+    "sha256": "af528532e2aec9ac35f218b2b1df1a2660239fbadfb1af74be4c11248c754527"
+  },
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ordinal-twist-read-component-card1-10461/RESULT.json",
+    "sha256": "82e3b055137fef7e84b6070e9bdb748dce7c5c089ede460fa12c19f4f3e22a4a"
+  },
+  "specification": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/SOURCE_LINEAR_ORDINAL_TWIST_READ_CASES10460.json",
+    "sha256": "4f419bdfb5d072ea7afb7df5c275c13ff402862e594ba8193260695727f764bf"
+  },
+  "host_proof": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ORDINAL_TWIST_READ_REUSE_HOST_PROOF10460.json",
+    "sha256": "feb79446b5a3f7f288cef1cef1c88b66bab8c0ecc119568d3f648f8e5b8403a0"
+  },
+  "all_saved_source_signed_FP32_words_exact": true,
+  "compared_FP32_words": 41943040,
+  "bytes": 167772160,
+  "source_sites": 64,
+  "epochs": 2,
+  "no_new_buffers_or_math": true
+}

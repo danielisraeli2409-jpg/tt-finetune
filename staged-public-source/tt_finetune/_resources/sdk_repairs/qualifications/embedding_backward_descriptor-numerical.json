@@ -1,0 +1,15 @@
+{
+  "schema": "RAW_ACCEPTED_REPAIR_EVIDENCE_IDENTITIES_V1",
+  "accepted_scope": "numerical_source_native",
+  "original_artifacts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-row-context-physical-coverage-14347/PHYSICAL_OUTPUT_COVERAGE_RESULT.json",
+      "sha256": "8346ba4745a059bae46ff593967377d75106abf4847dfbdc091fc3546f923fd0"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-corrected-token-row-saved-native5-14359/NATIVE5_SAVED_SOURCE_RESULT.json",
+      "sha256": "b47716aed03c1669fae1ff2097777901911d73836bfd2da027ef1c8b3c1e767d"
+    }
+  ],
+  "original_bytes_unchanged": true
+}

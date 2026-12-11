@@ -1,0 +1,25 @@
+{
+  "contract": "EXACT_ORIGINAL_POINTWISE_LITERAL_INITIALIZER_EFFECTS_V1",
+  "original_linker_build": {
+    "path": "modular-compiled-training-20261028-001/pointwise-owner-token-regions-5328/BUILD.json",
+    "sha256": "97596cc7a1030988caadab64459eca3f7fe0b80ac638ca1ef3ee423ff02f9743"
+  },
+  "original_linker_source": {
+    "path": "pointwise_owner_token_linker_5327.cpp",
+    "sha256": "406164a991701bf6d0cad055d358ad76145e0cdfadbb3a11f3b4bb1df10b8287"
+  },
+  "original_initializer_effect_source": {
+    "path": "producer_literal_regions_linker_5503.cpp",
+    "sha256": "7d29de05e2c63d218757de3141134ef74b1557541851c0aa250243b924bfdf01"
+  },
+  "derived_linker_source_sha256": "e0f6bc55d903cf5ec582661d8607a3b4f88474ea6f86129988c0259f64245e52",
+  "original_planner_sources": {
+    "last_use_output_reuse_5258": "7f63b42d407f7de2acb6cdfda7eb307a661ac39e1f3abcc4be0a56379c16ff08",
+    "last_use_region_plan_5273": "3d105953fe9ee94af092a87fa46f4659f9ae98085c1c987191abb0e212c98bd7",
+    "modular_phase_resource_geometry_001": "ff8562a12e9611f4bac5c5a5b25e483afc1b6abe9339018023d890922e1bcb38",
+    "pointwise_DPS_lifetimes_5312": "c67b86f8228143733904a7c100c03965bce6d4c2d9eea97b9b26c3a7aa978886",
+    "pointwise_DPS_plan_5299": "01d5d708bab6ef1ae9635442407464a9d02a0748b774272bce5745d3ffe2af8a",
+    "pointwise_owner_plan_5326": "b379e32158362efbf672cc003a711f83302ea6fe0361970f6fcebd5958043eb6",
+    "pure_region_memory_schedule_5225": "7bca539a386477ee7186117ff9c67a2d77e36d2a2bad45a6d59bec8c7e9975ee"
+  }
+}

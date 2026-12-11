@@ -1,0 +1,53 @@
+{
+  "format": "tt-finetune-native-coverage-matrix-v1",
+  "source_authority": "/home/dniel_israli/model_zoo/generated/level6_6/model_matrix_v1.json",
+  "source_authority_sha256": "3635d9d024da581ace2fa359786b2b4d713a5665f6ee7ae10934a10651ac7e1a",
+  "historical_acceptance": "/home/dniel_israli/model_zoo/generated/level6_7_dense_closure_acceptance_v1.json",
+  "historical_acceptance_sha256": "ab63bca71bb0c00b2091c4c4b06e163529e88d1cbf12b2799f1d63ca1da6f0c8",
+  "selection_frozen": true,
+  "geometry": {
+    "rank": 8,
+    "batch_size": 1,
+    "sequence_length": 32,
+    "dtype": "bfloat16",
+    "target_modules": "all-linear"
+  },
+  "capacity_exclusion_ids": [
+    "qwen25-large",
+    "qwen3-large",
+    "bloom-large",
+    "xglm-large"
+  ],
+  "models": [
+    {"id":"qwen25-small","family":"Qwen2.5","band":"small","repo":"Qwen/Qwen2.5-0.5B","revision":"060db6499f32faf8b98477b0a26969ef7d8b9987","expected_model_type":"qwen2"},
+    {"id":"qwen25-medium","family":"Qwen2.5","band":"medium","repo":"Qwen/Qwen2.5-3B","revision":"3aab1f1954e9cc14eb9509a215f9e5ca08227a9b","expected_model_type":"qwen2"},
+    {"id":"qwen25-large","family":"Qwen2.5","band":"large","repo":"Qwen/Qwen2.5-7B","revision":"d149729398750b98c0af14eb82c78cfe92750796","expected_model_type":"qwen2"},
+    {"id":"qwen3-small","family":"Qwen3","band":"small","repo":"Qwen/Qwen3-0.6B","revision":"c1899de289a04d12100db370d81485cdf75e47ca","expected_model_type":"qwen3"},
+    {"id":"qwen3-medium","family":"Qwen3","band":"medium","repo":"Qwen/Qwen3-4B","revision":"1cfa9a7208912126459214e8b04321603b3df60c","expected_model_type":"qwen3"},
+    {"id":"qwen3-large","family":"Qwen3","band":"large","repo":"Qwen/Qwen3-8B","revision":"b968826d9c46dd6066d109eabc6255188de91218","expected_model_type":"qwen3"},
+    {"id":"pythia-small","family":"Pythia-GPTNeoX","band":"small","repo":"EleutherAI/pythia-410m","revision":"9879c9b5f8bea9051dcb0e68dff21493d67e9d4f","expected_model_type":"gpt_neox"},
+    {"id":"pythia-medium","family":"Pythia-GPTNeoX","band":"medium","repo":"EleutherAI/pythia-2.8b","revision":"2a259cdd96a4beb1cdf467512e3904197345f6a9","expected_model_type":"gpt_neox"},
+    {"id":"pythia-large","family":"Pythia-GPTNeoX","band":"large","repo":"EleutherAI/pythia-6.9b","revision":"c0e3eee36dc47af0c49f361c74cfe459c09f7f23","expected_model_type":"gpt_neox"},
+    {"id":"gptneo-small","family":"GPT-Neo","band":"small","repo":"EleutherAI/gpt-neo-125m","revision":"21def0189f5705e2521767faed922f1f15e7d7db","expected_model_type":"gpt_neo"},
+    {"id":"gptneo-medium","family":"GPT-Neo","band":"medium","repo":"EleutherAI/gpt-neo-1.3B","revision":"dbe59a7f4a88d01d1ba9798d78dbe3fe038792c8","expected_model_type":"gpt_neo"},
+    {"id":"gptneo-large","family":"GPT-Neo","band":"large","repo":"EleutherAI/gpt-neo-2.7B","revision":"e24fa291132763e59f4a5422741b424fb5d59056","expected_model_type":"gpt_neo"},
+    {"id":"opt-small","family":"OPT","band":"small","repo":"facebook/opt-350m","revision":"08ab08cc4b72ff5593870b5d527cf4230323703c","expected_model_type":"opt"},
+    {"id":"opt-medium","family":"OPT","band":"medium","repo":"facebook/opt-2.7b","revision":"905a4b602cda5c501f1b3a2650a4152680238254","expected_model_type":"opt"},
+    {"id":"opt-large","family":"OPT","band":"large","repo":"facebook/opt-6.7b","revision":"a45aa65bbeb77c1558bc99bedc6779195462dab0","expected_model_type":"opt"},
+    {"id":"bloom-small","family":"BLOOM","band":"small","repo":"bigscience/bloom-560m","revision":"ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971","expected_model_type":"bloom"},
+    {"id":"bloom-medium","family":"BLOOM","band":"medium","repo":"bigscience/bloom-3b","revision":"52bc5b43010b4844513826b8be3f78c7344c37d7","expected_model_type":"bloom"},
+    {"id":"bloom-large","family":"BLOOM","band":"large","repo":"bigscience/bloom-7b1","revision":"6232703e399354503377bf59dfbb8397fd569e4a","expected_model_type":"bloom"},
+    {"id":"xglm-small","family":"XGLM","band":"small","repo":"facebook/xglm-564M","revision":"f3059f01b98ccc877c673149e0178c0e957660f9","expected_model_type":"xglm"},
+    {"id":"xglm-medium","family":"XGLM","band":"medium","repo":"facebook/xglm-2.9B","revision":"33c659ae27de09c0a54123d3902dac48cbb8592a","expected_model_type":"xglm"},
+    {"id":"xglm-large","family":"XGLM","band":"large","repo":"facebook/xglm-7.5B","revision":"732d59308a844004bd9a4def972cc7c3896a38e0","expected_model_type":"xglm"},
+    {"id":"codegen-small","family":"CodeGen","band":"small","repo":"Salesforce/codegen-350M-mono","revision":"d9107f71cca463240db1143f4a75a927a27fcb27","expected_model_type":"codegen"},
+    {"id":"codegen-medium","family":"CodeGen","band":"medium","repo":"Salesforce/codegen-2B-mono","revision":"0b1d0b33f26b1416f66f0ecf07cf6a29438c95ea","expected_model_type":"codegen"},
+    {"id":"codegen-large","family":"CodeGen","band":"large","repo":"Salesforce/codegen-6B-mono","revision":"62dfb58dbc7b5f04a3bc9b3ce0786fc82f1871b8","expected_model_type":"codegen"},
+    {"id":"stablelm-small","family":"StableLM","band":"small","repo":"stabilityai/stablelm-2-1_6b","revision":"f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef","expected_model_type":"stablelm"},
+    {"id":"stablelm-medium","family":"StableLM","band":"medium","repo":"stabilityai/stablelm-3b-4e1t","revision":"fa4a6a92fca83c3b4223a3c9bf792887090ebfba","expected_model_type":"stablelm"},
+    {"id":"stablelm-large","family":"StableLM","band":"large","repo":"stabilityai/stablelm-base-alpha-7b-v2","revision":"6d176503c1496b3c96a2bceb76a7d37695582618","expected_model_type":"stablelm_alpha","qualification_trust_remote_code":true},
+    {"id":"gpt2-small","family":"GPT-2","band":"small","repo":"openai-community/gpt2","revision":"607a30d783dfa663caf39e06633721c8d4cfcd7e","expected_model_type":"gpt2"},
+    {"id":"gpt2-medium","family":"GPT-2","band":"medium","repo":"openai-community/gpt2-medium","revision":"6dcaa7a952f72f9298047fd5137cd6e4f05f41da","expected_model_type":"gpt2"},
+    {"id":"gpt2-large","family":"GPT-2","band":"large","repo":"openai-community/gpt2-xl","revision":"15ea56dee5df4983c59b2538573817e1667135e2","expected_model_type":"gpt2"}
+  ]
+}

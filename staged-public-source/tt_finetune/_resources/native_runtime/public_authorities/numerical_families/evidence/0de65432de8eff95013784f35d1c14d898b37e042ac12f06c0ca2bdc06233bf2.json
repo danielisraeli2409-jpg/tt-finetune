@@ -1,0 +1,28 @@
+{
+  "Git_HEAD_index_unchanged": true,
+  "all_other_layer_and_causal_edge_AST_literal": true,
+  "all_prechecks_3D_adjoint_arithmetic_and_boundaries_literal": true,
+  "default_weighted_branch_AST_literal": true,
+  "no_attention_RNG_optimizer_or_reference_change": true,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_source552_scope_host_001.py",
+    "sha256": "2e8b7bd7cd562ce94b0ff09930f53597d570bcf007d98fe56715d02deeba431f"
+  },
+  "sequential_final_norm_only": true,
+  "sequential_layer_constructor_only": true,
+  "source_sha256": "4fb84b33290ba04dd5a03ba1d716f355a327fd0f0275f156e84f94ec783dde53",
+  "status": "SOURCE552_SEQUENTIAL_AFFINE_GRADIENT_SCHEDULING_ONLY_AST_PASS",
+  "unchanged_norm_methods": [
+    "_boundary",
+    "_check",
+    "_retire_widened",
+    "_widen",
+    "backward",
+    "backward_edges",
+    "boundary_tensors",
+    "forward",
+    "rebind",
+    "rebind_leaves",
+    "tensors"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "tt-native-source-creator-linker-v1",
+  "schema_hash": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d",
+  "sources": {
+    "source_creator_ports.cpp": {
+      "sha256": "852fa199e2036bb81068b07cb99014a97b2e6d96392f8ba6b0c9c1d354c10697"
+    },
+    "qualified_schema_ordered_002.h": {
+      "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+    }
+  },
+  "original_literal_linker_sha256": "d21d86dcccbf1911b404ea262359f4206165477c9ee10b26c1aa9087241ca678",
+  "adaptations": [
+    "Original6747Arange TensorRef/device handling reused in8564literal relocation",
+    "Export exact original serialized FP32 Arange bits plus finite integral values matching original SDK conversion to int64; no pretty-JSON reconstruction",
+    "Generic creation recipe schema and source_attributes field; CLI remains input output recipe"
+  ],
+  "unchanged_relocation_pointer_checks": true,
+  "no_device_or_model_execution": true,
+  "numerical_or_physical_acceptance": false
+}

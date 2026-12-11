@@ -1,0 +1,23 @@
+{
+  "schema": "MAIN_CURRENT_COHERENT_PROPOSAL_SOURCE_SUCCESSORS_V1",
+  "status": "PROPOSED_SOURCE_SEALS_EXPLICIT_REVIEW_REQUIRED_NOT_ACTIVATION",
+  "source_fingerprint": "612fecbc21f97f9ba8c2f50c0bfff79dc590b7ea2967e9d2250c56e0048a304a",
+  "changes": [],
+  "actual_core_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/FINAL_CORE_SOURCE_CONTINUITY_v2/SOURCE_PROOF.json",
+    "sha256": "639f1dddf7b5e348717d95762035860b0a77d737c04bedb8cdac3bdc75b68947"
+  },
+  "reviewed_scope_findings": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/MAIN_SCOPED_FAMILY_REVIEW_FINDINGS.json",
+    "sha256": "935ac4c2513e0bdb9c570e805edebe23301d57f28938c4d3cd9863d8813afe6c"
+  },
+  "successor_inputs": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-unscaled-rms-widen-closure-20261111/PROPOSED_RULES.json",
+      "sha256": "0364643972bc78def2f8a6aa57f0a8468e71dcbaf4325256c0d7b10981188fbd"
+    }
+  ],
+  "numerical_gate_or_original_reference_changed": false,
+  "current_descriptor_is_NOT_original_capture_descriptor": true,
+  "final_independent_numerical_physical_installed_and_lifecycle_gates_still_required": true
+}

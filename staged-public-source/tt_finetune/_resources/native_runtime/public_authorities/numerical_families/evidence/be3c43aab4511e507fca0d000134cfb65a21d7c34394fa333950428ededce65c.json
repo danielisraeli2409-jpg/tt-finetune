@@ -1,0 +1,128 @@
+{
+  "schema": "FROZEN_BF16_DENSE_CAUSAL_ENDPOINT_SOURCE_COMPOSITION_PROOF_V1",
+  "state": "PENDING_EXPLICIT_REVIEW_NOT_ACTIVATED",
+  "exact_method_checks": [
+    {
+      "method": "_StableLayerNormFunction.forward",
+      "whole_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/integration/stable_layer_norm.py",
+        "sha256": "be02a6898c8a1fc2c48a606ced14b9a2b6432732996f3cb0ce48560fd5d549e4"
+      },
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/integration/stable_layer_norm.py",
+        "sha256": "060ad9cf72b19f40a14654e74be0f6e1b1afb18c8e914797121390ef3d29dc0d"
+      }
+    },
+    {
+      "method": "_StableLayerNormFunction.backward",
+      "whole_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/integration/stable_layer_norm.py",
+        "sha256": "be02a6898c8a1fc2c48a606ced14b9a2b6432732996f3cb0ce48560fd5d549e4"
+      },
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/integration/stable_layer_norm.py",
+        "sha256": "060ad9cf72b19f40a14654e74be0f6e1b1afb18c8e914797121390ef3d29dc0d"
+      }
+    },
+    {
+      "method": "CausalLMDeviceEdges.final_norm",
+      "whole_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/causal_lm.py",
+        "sha256": "a4e57e7326a35869a34fcb1b9776f095edeb4155cc650c255deeef96f0767bfa"
+      },
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/causal_lm.py",
+        "sha256": "b7ac1b005373113c5953d711e86e0c146a28efeb49e9494ee9af7dc4684185ea"
+      }
+    },
+    {
+      "method": "DenseCausalDeviceEdges.loss_and_top_gradient",
+      "whole_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_causal_edges.py",
+        "sha256": "431ff51c1ab291ddf484e189646b33fb0e70718fa77a9d23f35733f6e65233b8"
+      },
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/dense_causal_edges.py",
+        "sha256": "c0e6d4e6c8e6210fd22aa40bf2fb3389dfe6c087f2f1d9d935e9284fbac6f1b5"
+      }
+    },
+    {
+      "method": "_NativeFinalNormFunction.forward",
+      "whole_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_native_norm_causal_edges.py",
+        "sha256": "be4d278f78c72f7efa5427e686bc44ff6708931c7f0bcc0d2bcf9aa4f5e45231"
+      },
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_native_norm_causal_edges.py",
+        "sha256": "ef1debbbbdd1a646459d748786a816af60b78ed4c4f9f45640f96b7f4f3ba494"
+      }
+    },
+    {
+      "method": "_NativeFinalNormFunction.backward",
+      "whole_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_native_norm_causal_edges.py",
+        "sha256": "be4d278f78c72f7efa5427e686bc44ff6708931c7f0bcc0d2bcf9aa4f5e45231"
+      },
+      "accepted_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_native_norm_causal_edges.py",
+        "sha256": "ef1debbbbdd1a646459d748786a816af60b78ed4c4f9f45640f96b7f4f3ba494"
+      }
+    }
+  ],
+  "source555_full_causal_loss_identity_specialization_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/default-streamed-source-continuity-v1/SOURCE_PROOF.json",
+    "sha256": "715a1640ee4991003e1152e486845d208d3731222b7808cb9479eecf8a147935"
+  },
+  "independent_and_existing_scope_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/QUALIFICATION_001.json",
+      "sha256": "619f19d0fbf7c3df3a4c12ac7377423926a4175a1406e31ae5792c1552388c2f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "4e900d3b4f2cf0437d7056aea3ed4bd6702ac0cb363c7ad7c5d316b7e48d927b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/GPT-NEO-125M_SOURCE181_NUMERICAL_LIFECYCLE_001.json",
+      "sha256": "0cc659b2f6ed724d16c64edaf8b5a635243a7ad1b4334fc1a1ba1bad5d1725d1"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/compiled-actual-embedding-input-001/REVIEW_001.json",
+      "sha256": "b974c3df58ffc3f5c832f6d040b30ed6ee2f737e18ef3b8c47272a528ced8b43"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-embedding-original-tt-frozen-component-14107/COMPARISON.json",
+      "sha256": "35a5bfa4a37d7fd8dbccba837b17ae6c5b37d92e9e6cecf16154365645f35711"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-primal-native-14302/RESULT.json",
+      "sha256": "08d45c5de9b5e356f50738eff4c4066653eaaf7d94f09a744481938ffe44f724"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-b1-fused-rms-saved-reference-14515/COMPARISON.json",
+      "sha256": "b45a66e819698763efaf72da01d31ecb086d3bb559c0b24dfe3578a14b891386"
+    }
+  ],
+  "unwaived_failures": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-saved-b1-rms-discriminator-14512/COMPARISON.json",
+      "sha256": "1cd928cd16e8092cb07a593f6fb9d859c978ff6aae6c5e3d0593412fd729c231"
+    }
+  ],
+  "actual_native_final_norm_requires_separately_reviewed_unscaled_leaf": true,
+  "original_LayerNorm_Stable_contract_is_distinct_from_raw_native_layer_norm": true,
+  "existing_loss_divisor_helper_is_source_typed_literal_SDK_arithmetic_not_a_new_custom_kernel": true,
+  "literal_token_position_BF16_add_scope_is_only_zero_word_original_subset_of_failed_whole_embedding_review": true,
+  "old_FP32_widened_add_failure_and_Original_scalar_failure_remain_unwaived": true,
+  "no_new_Source_reference_or_numerical_or_hardware_execution": true,
+  "finite_prepared_input_transport_not_unrestricted_device_streaming": true,
+  "scalar_norm_dropout_input_trees_and_other_native_replay_profiles_stay_pending_exact_typed_composition": true,
+  "wrapper_identity_not_physical_alias_CQ_or_full_lifecycle_evidence": true,
+  "physical_peak": "UNKNOWN"
+}

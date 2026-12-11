@@ -1,0 +1,88 @@
+{
+  "scope": "BF16_SOURCE_EMBEDDING_COMPONENT_ONLY",
+  "original_dso_sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670",
+  "rebuilt_dso_sha256": "37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31",
+  "original": [
+    {
+      "shape": [
+        33,
+        2048
+      ],
+      "descriptor_calls": 1,
+      "bytes": 135168,
+      "sha256": "5698bda8138dc4114d656e078a8b6e01a39082140dfe31c02ee96393eb7bde14",
+      "physical_bytes": 262144,
+      "physical_sha256": "43ebc6c89c2a7869f4e1df1ef79e14bb06fc6e933e961f363be404dd52ad3462",
+      "padding_rows": 31,
+      "layout": "tile_faces_16"
+    },
+    {
+      "shape": [
+        65,
+        8192
+      ],
+      "descriptor_calls": 1,
+      "bytes": 1064960,
+      "sha256": "a733562140cd497f25f459f518f92cf882e9ddc2ef3f98e4c1c4aae74bf83e22",
+      "physical_bytes": 1572864,
+      "physical_sha256": "0bb3f5da576e6220267149030c4dbfc240db0005d252693f9e31c9aaf6461af7",
+      "padding_rows": 31,
+      "layout": "tile_faces_16"
+    },
+    {
+      "shape": [
+        257,
+        2048
+      ],
+      "descriptor_calls": 1,
+      "bytes": 1052672,
+      "sha256": "60166529440875b20b45937baaf3d94ae99308c2542a507177a56b9a57a1d042",
+      "physical_bytes": 1179648,
+      "physical_sha256": "68e9f9ff9bc9a4903df8f781b2a6ebfce4f3424ba08efc9dc2e726811c145b6e",
+      "padding_rows": 31,
+      "layout": "tile_faces_16"
+    }
+  ],
+  "rebuilt": [
+    {
+      "shape": [
+        33,
+        2048
+      ],
+      "descriptor_calls": 1,
+      "bytes": 135168,
+      "sha256": "5698bda8138dc4114d656e078a8b6e01a39082140dfe31c02ee96393eb7bde14",
+      "physical_bytes": 262144,
+      "physical_sha256": "43ebc6c89c2a7869f4e1df1ef79e14bb06fc6e933e961f363be404dd52ad3462",
+      "padding_rows": 31,
+      "layout": "tile_faces_16"
+    },
+    {
+      "shape": [
+        65,
+        8192
+      ],
+      "descriptor_calls": 1,
+      "bytes": 1064960,
+      "sha256": "a733562140cd497f25f459f518f92cf882e9ddc2ef3f98e4c1c4aae74bf83e22",
+      "physical_bytes": 1572864,
+      "physical_sha256": "0bb3f5da576e6220267149030c4dbfc240db0005d252693f9e31c9aaf6461af7",
+      "padding_rows": 31,
+      "layout": "tile_faces_16"
+    },
+    {
+      "shape": [
+        257,
+        2048
+      ],
+      "descriptor_calls": 1,
+      "bytes": 1052672,
+      "sha256": "60166529440875b20b45937baaf3d94ae99308c2542a507177a56b9a57a1d042",
+      "physical_bytes": 1179648,
+      "physical_sha256": "68e9f9ff9bc9a4903df8f781b2a6ebfce4f3424ba08efc9dc2e726811c145b6e",
+      "padding_rows": 31,
+      "layout": "tile_faces_16"
+    }
+  ],
+  "source_native_full_training_qualified": false
+}

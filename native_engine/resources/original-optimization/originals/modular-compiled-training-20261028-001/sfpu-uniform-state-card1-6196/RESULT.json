@@ -1,0 +1,147 @@
+{
+  "CB_bytes_per_core": 32768,
+  "DRAM_and_L1_foreign_holders_preserved": true,
+  "all_raw_words_exact": true,
+  "cases": [
+    {
+      "columns": 32,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 0,
+      "low7": false,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 1024
+    },
+    {
+      "columns": 32,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 1,
+      "low7": false,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 1024
+    },
+    {
+      "columns": 32,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 0,
+      "low7": true,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 1024
+    },
+    {
+      "columns": 32,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 1,
+      "low7": true,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 1024
+    },
+    {
+      "columns": 96,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 0,
+      "low7": false,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 3072
+    },
+    {
+      "columns": 96,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 1,
+      "low7": false,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 3072
+    },
+    {
+      "columns": 96,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 0,
+      "low7": true,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 3072
+    },
+    {
+      "columns": 96,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 1,
+      "low7": true,
+      "rows": 32,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 3072
+    },
+    {
+      "columns": 2048,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 0,
+      "low7": false,
+      "rows": 128,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 262144
+    },
+    {
+      "columns": 2048,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 1,
+      "low7": false,
+      "rows": 128,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 262144
+    },
+    {
+      "columns": 2048,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 0,
+      "low7": true,
+      "rows": 128,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 262144
+    },
+    {
+      "columns": 2048,
+      "different_uniform_words": 0,
+      "entire_state_padding_exact": true,
+      "first": [],
+      "generation": 1,
+      "low7": true,
+      "rows": 128,
+      "unexpected_negative_zero_words": 0,
+      "uniform_words": 262144
+    }
+  ],
+  "compared_uint32_words": 1077248,
+  "device_closed": true,
+  "physical_device_fds": [
+    "/dev/tenstorrent/1",
+    "/dev/tenstorrent/1"
+  ],
+  "scope": "FULL110_CORE_COMPONENT;NOT_MODEL_OR_PERFORMANCE_ACCEPTANCE",
+  "status": "SFPU_UNIFORM_AND_ENTIRE_NEXT_STATE_COMPONENT_PASS"
+}

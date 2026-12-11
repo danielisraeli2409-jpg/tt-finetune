@@ -1,0 +1,22 @@
+{
+  "additional_math_or_lifecycle_authorities_must_be_reviewed_per_actual_selected_domain": true,
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-compiled-affine-parent-20261111/source/tt_finetune/runtime/native_compiled_affine_parent_family.py",
+    "sha256": "b737307869dc710e8fc166ca39860959db64ececff1e004b95db1f0e256b462a"
+  },
+  "classification_A": "Cold metadata/fixed relation checker only; no training/kernel/owner arithmetic source edited",
+  "classification_C_scope": "Multiple actual selected sequence buckets checked one by one; Source552 math remains original; inter-bucket evolving state/RNG/lifecycle acceptance remains separate",
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/current-source/runtime/native_compiled_affine_parent_family.py",
+    "sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97"
+  },
+  "exact_diff": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/metadata-diffs/native_compiled_affine_parent_family-b737307869dc.diff",
+    "sha256": "cbfe550bf6213f1c9627f58d713c6bf840bc306ec8e7dee4bfa423f1f7e82c36"
+  },
+  "new_semantic_profile_acceptance_NOT_inferred_from_metadata_only_change": true,
+  "no_Source_or_device_or_reference_execution": true,
+  "schema": "CURRENT_TYPED_CHECKER_SCOPE_SUCCESSOR_REVIEW_V1",
+  "source": "runtime/native_compiled_affine_parent_family.py",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED"
+}

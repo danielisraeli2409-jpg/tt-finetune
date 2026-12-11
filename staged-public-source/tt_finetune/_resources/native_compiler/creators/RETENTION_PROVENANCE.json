@@ -1,0 +1,14 @@
+{
+  "schema": "tt-native-original-retention-tools-v1",
+  "sources": {
+    "decoder_retained_ports.cpp": {
+      "sha256": "f9ab7ac5fd0e86dadaa1f961b26a5ec36afc832333394feaa34c583b4199aa63"
+    },
+    "literal_numeric_attributes.cpp": {
+      "sha256": "6d1dac10f8e4412b14088fe27c8652b1f52219d5243a3e3df28a77d3e81e671f"
+    },
+    "qualified_schema_ordered_002.h": {
+      "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+    }
+  }
+}

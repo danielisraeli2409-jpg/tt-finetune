@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-07T18:23:22.809064+00:00",
+  "status": "SCOPED_CURRENT_CPP24_WHOLE_TERMINAL_AND_ISOLATED4PLUS20_PASS;NOT_PRODUCTION_ACCEPTANCE",
+  "model": "bigcode/santacoder",
+  "revision": "bb3be599767d93ce716293e9193c027e855a9524",
+  "geometry": {
+    "R": 8,
+    "alpha": 8,
+    "B": 1,
+    "actual_S": 128,
+    "dtype": "BF16",
+    "adapter": "ordinary_LoRA"
+  },
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/santacoder-post50-private-clean24-card0-11383/RESULT.json",
+    "sha256": "dac71ce3a0197b6acaa3f9718f64c24b35cead07570cac561fe5d0d8e32f19e9"
+  },
+  "execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/santacoder-post50-private-clean24-card0-11383/EXECUTION.json",
+    "sha256": "d1d2d2a4b266c177342effb09dc19672a07f91809b966583dda93627574475d9"
+  },
+  "scope": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/santacoder-post50-private-clean24-card0-11383/SELECTED_NATIVE24_SCOPE.json",
+    "sha256": "fda3eb92efd955636bac861eb149d7f8a87fa87e6901acd89af0632803769ab9"
+  },
+  "reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/SANTACODER_CPP24_TERMINAL_AUTHORITY11340.json",
+    "sha256": "5c2bdbdd9bd8b1fe605951e006f31b12d5961bb5ab575c79f495b0cd6c1fdae7"
+  },
+  "unchanged_clean": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/santacoder-post50-unchanged-clean24-card0-11363/RESULT.json",
+    "sha256": "e2c710820acef097b1077f87642388bee0cc0a85f0778ed462726be0ac5ea2f1"
+  },
+  "before_retention": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/SANTACODER_SELECTED_MATCHED_CLEAN24_REVIEW11366.json",
+    "sha256": "f01d80c00d0b38e80e2ec75f39c8a9961daf71a12db3fab49193bdf46b62a8a3"
+  },
+  "baseline_mean_ms": 1547.1000504,
+  "selected_mean_ms": 1117.48253135,
+  "speedup": 1.384451216907159,
+  "reduction_percent": 27.769213693640772,
+  "all24_FP32_source_loss_bytes_exact": 96,
+  "entire_physical_terminal_adapter_AdamW_padding_bytes_exact": 142737408,
+  "routed_live_peak_bytes_NOT_total": 15160016896,
+  "routed_live_peak_increase_bytes": 821035008,
+  "source_RNG_and_owner_guards_preserved": true,
+  "target_ms": 334.98638336,
+  "target_achieved": false,
+  "total_transient_device_peak": "NOT_INDEPENDENTLY_QUALIFIED",
+  "independent_gradients_ATen_fullpeak_public_lifecycle": "PENDING;HISTORICAL_AUTHORITIES_UNCHANGED",
+  "NoC_coalescing": "UNSELECTED_SMALL_DIAGNOSTIC_DELTA",
+  "full90_still_active": true,
+  "window_end": "2026-11-07T18:57:43.438343+00:00"
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "MAIN_ACTUAL_QUALIFIED_PACKED_CLIP_TABLE_CONTINUITY_V1",
+  "at": "2026-11-12T00:18:58.059487+00:00",
+  "status": "EXACT_EXISTING_FOUR_PHASE_TABLES_REUSED_NO_NUMERICAL_RERUN",
+  "historical_independent_review": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-cpp-audit-card1-1740/COMPACT_ORIGINAL_TT_STRICT5_REVIEW_001.json",
+    "sha256": "5ddfbe25d9c4197ab247417c3be6080401762b5f0b3b8780c5c64a44d8adefa5"
+  },
+  "historical_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-normalized-1739/qwen3p6-family-final-protocol-1737/PROGRAM_001.json",
+    "sha256": "2fec0c24dd1455c6ecd936787c220afc99f60a850792f64c27fccd0bcdd800fe"
+  },
+  "historical_Source560": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/SOURCE_560_001.json",
+    "sha256": "1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab"
+  },
+  "current_Source_census": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed010-cold-cache-14573/cache/native/compilations/1c81dd41367c43848a80659be25b845e/capture/USED_OWNER_ARTIFACTS/CENSUS.json",
+    "sha256": "f198d03fd3f920cade53fb5b392ed7dc33a37898067cd0ced89784cc923988e9"
+  },
+  "current_artifact": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed010-cold-cache-14573/cache/native/compilations/1c81dd41367c43848a80659be25b845e/capture/USED_OWNER_ARTIFACTS/24b2eaf7190045566b82830ca2957ce50584ed9f78cf0db65c20c195dc320b4d.json",
+    "sha256": "e4f26c506d2c3b1a65f682d00bfdefdac8d3ee44fc1c37501d86940d0c678005"
+  },
+  "actual_component_full_descriptors": [
+    {
+      "current_index": 846,
+      "current_image": {
+        "binary_id": 169,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed010-cold-cache-14573/cache/native/compilations/1c81dd41367c43848a80659be25b845e/capture/binaries/binary-169-84.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "current_program_index": 0,
+      "current_operation_index": 5,
+      "original_image": {
+        "binary_id": 199,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-native-capture-card1-1724/binaries/binary-199-99.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "original_metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-metadata-1729/module-692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd.json",
+        "sha256": "fc6a1b5c920f305c5990ded0187b7e02884b53eae280263a3d79ffb4b8b0e24c"
+      },
+      "original_program_index": 0,
+      "original_operation_index": 5,
+      "entire_typed_port_and_program_descriptor_exact": true,
+      "descriptor_sha256": "5293f4b4278d83acfed0b237b443061db951e10904e8f5e0a3cf4f91c04b7d59"
+    },
+    {
+      "current_index": 847,
+      "current_image": {
+        "binary_id": 169,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed010-cold-cache-14573/cache/native/compilations/1c81dd41367c43848a80659be25b845e/capture/binaries/binary-169-84.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "current_program_index": 0,
+      "current_operation_index": 6,
+      "original_image": {
+        "binary_id": 199,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-native-capture-card1-1724/binaries/binary-199-99.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "original_metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-metadata-1729/module-692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd.json",
+        "sha256": "fc6a1b5c920f305c5990ded0187b7e02884b53eae280263a3d79ffb4b8b0e24c"
+      },
+      "original_program_index": 0,
+      "original_operation_index": 6,
+      "entire_typed_port_and_program_descriptor_exact": true,
+      "descriptor_sha256": "4e651905d88335f291188483aa79f8e0adeb72d977b9c907eb3b2d838a5891e5"
+    },
+    {
+      "current_index": 848,
+      "current_image": {
+        "binary_id": 169,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed010-cold-cache-14573/cache/native/compilations/1c81dd41367c43848a80659be25b845e/capture/binaries/binary-169-84.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "current_program_index": 0,
+      "current_operation_index": 7,
+      "original_image": {
+        "binary_id": 199,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-native-capture-card1-1724/binaries/binary-199-99.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "original_metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-metadata-1729/module-692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd.json",
+        "sha256": "fc6a1b5c920f305c5990ded0187b7e02884b53eae280263a3d79ffb4b8b0e24c"
+      },
+      "original_program_index": 0,
+      "original_operation_index": 7,
+      "entire_typed_port_and_program_descriptor_exact": true,
+      "descriptor_sha256": "a3fb15d2494785a5e0c9f618edfae7763633d4bf6ccd0287ce9fb0855fa059ba"
+    },
+    {
+      "current_index": 849,
+      "current_image": {
+        "binary_id": 169,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed010-cold-cache-14573/cache/native/compilations/1c81dd41367c43848a80659be25b845e/capture/binaries/binary-169-84.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "current_program_index": 0,
+      "current_operation_index": 8,
+      "original_image": {
+        "binary_id": 199,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-native-capture-card1-1724/binaries/binary-199-99.ttnn",
+        "sha256": "692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd"
+      },
+      "original_metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-metadata-1729/module-692bed5d97a452dc89e058351becc31f7edc58ddcc2dff71716055eb337c53dd.json",
+        "sha256": "fc6a1b5c920f305c5990ded0187b7e02884b53eae280263a3d79ffb4b8b0e24c"
+      },
+      "original_program_index": 0,
+      "original_operation_index": 8,
+      "entire_typed_port_and_program_descriptor_exact": true,
+      "descriptor_sha256": "210a8ebc353fc2a77789b7010c7fcfdc66f531c7ad40e10e2d3fdb095f5ce310"
+    }
+  ],
+  "source_changes_explicit_not_claimed_byte_identical": [
+    {
+      "path": "tt_finetune/kernels/tt_lang_packed_gradient_clip_owner.py",
+      "before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_packed_gradient_clip_owner.py",
+        "sha256": "0f662f29d82878aefb3bd6d5a85db28fbb23d996a5ca1f8319b9b4fa9be686fb"
+      },
+      "after": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_packed_gradient_clip_owner.py",
+        "sha256": "5ff659101337def7091e96cfdae4a049cb54644b32ad0c528b5bbceb2804f555"
+      },
+      "diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/CLIP_SAVED_TABLE_CONTINUITY_001/tt_lang_packed_gradient_clip_owner.py.diff",
+        "sha256": "b0fc844ef0050b8735ec223e0b6a905f261eafb2d925d4de61c8920c5b79e919"
+      }
+    },
+    {
+      "path": "tt_finetune/kernels/tt_lang_gradient_l2_norm.py",
+      "before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_gradient_l2_norm.py",
+        "sha256": "4f1dfb0dec9e7dd620fd50f7d2fc3d0138a573a3e8c26203fb1c7445cb4b0bb4"
+      },
+      "after": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_gradient_l2_norm.py",
+        "sha256": "7ba7e07f34734a2834d22d6c74737b8bf737332163428104a3a6b282fcfc6aaa"
+      },
+      "diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/CLIP_SAVED_TABLE_CONTINUITY_001/tt_lang_gradient_l2_norm.py.diff",
+        "sha256": "2d5cb33e0c0e402d9c4ccb0bed342d1b28bacea00fe9ae0765478c3f84e43032"
+      }
+    },
+    {
+      "path": "tt_finetune/kernels/tt_lang_clip_coefficient.py",
+      "before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_clip_coefficient.py",
+        "sha256": "94f53383da558ffe6d02a6b636c101abf8188db6ed2c29d9e0325489b1f18e2c"
+      },
+      "after": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_clip_coefficient.py",
+        "sha256": "8bce649903d0b318b0f40bf6ec30abec176b4d5e5f33491ef60f9e8b50e5205c"
+      },
+      "diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/CLIP_SAVED_TABLE_CONTINUITY_001/tt_lang_clip_coefficient.py.diff",
+        "sha256": "4b61f9431c378dacc7976bb50538864ef571697d546c41bab08c82fbdadbd8ce"
+      }
+    }
+  ],
+  "selected_domain": {
+    "gradient_layout": null,
+    "active_global_norm_order": null,
+    "source_reciprocal_product": false,
+    "grouped_norms": true,
+    "diagnostic_stage": "full",
+    "multiply_sqrt_contract": true,
+    "scalar_power_contract": false,
+    "bf16_rounding_contract": true,
+    "spilled_roles": [],
+    "vector_norm_operations": [],
+    "norm_pages": 392
+  },
+  "source_review_findings": [
+    "Added active-only scalar gather is unselected; original full permutation stays selected.",
+    "Added source-reciprocal coefficient is unselected; original coefficient program and selected CPP remain.",
+    "Added dense vector reductions are unselected for fixed fourteen-slot layout.",
+    "All four CURRENT physical program descriptors, including every CPP source, reduction/core/CB/typed port and runtime-argument layout, equal the actually qualified historical descriptors.",
+    "Geometry generalization still requires its reviewed generic original factory/parent/layout relation; this receipt does not bless untested branches."
+  ],
+  "Source_or_Original_reference_updates_repeated": 0,
+  "hardware_opened": false,
+  "ordinary_Native_or_version_acceptance": false,
+  "new_or_relaxed_numerical_threshold": false
+}

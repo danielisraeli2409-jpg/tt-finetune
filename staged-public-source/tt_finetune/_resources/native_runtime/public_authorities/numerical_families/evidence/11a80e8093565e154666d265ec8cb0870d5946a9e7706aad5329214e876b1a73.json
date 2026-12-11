@@ -1,0 +1,23 @@
+{
+  "scope": "STAGED_CLOSURE_ONLY_MIXED_CLIP_V2",
+  "patch_sha256": "e06c3aa8e49de2598f158f91a62e2b99bd90dd7fc37f1281e0c84462576d2b5b",
+  "HOST_tests": {
+    "count": 30,
+    "wall_seconds": 0.62,
+    "log_sha256": "dd298c5c34c4b9351e759508f65bab7b78c569a68bcddb559f686fbe6daa85d3",
+    "device_or_SDK_execution": false
+  },
+  "actual_duplicate_observations": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-used-owner-census-source5-14490/capture/SOURCE_USED_CUSTOM_CALLS.json",
+    "sha256": "7002dd981c89e99acfb034b6145297fd16e7d70e579ccbba46239a6b53348a6e",
+    "typed_observations": 14,
+    "operation_IDs": 13
+  },
+  "source_baseline_sha256": "acd6bf52b9e3136e563cf3653fab20203ad83467ad11b5ed06b8c18cf61cdf67",
+  "disabled_source_proof_sha256": "430ff755643ddc2a0db21904fcf770a2ed04ebda602320eca04b11384edc0c28",
+  "shared_edits": false,
+  "hardware": false,
+  "registry_promotion": false,
+  "V1_preserved": true,
+  "historical_14202_physical_failure_unwaived": true
+}

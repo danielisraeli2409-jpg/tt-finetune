@@ -1,0 +1,26 @@
+{
+  "schema": "EXPERIMENTAL_SOURCE_COMPILER_PRIVATE_STATISTICS_V4",
+  "scope": "HOST_CONVERSION_AND_CSE_ONLY",
+  "source_frontend": "raw_torch_xla_highlevel",
+  "loader_mode": "TORCH_XLA_THEN_LOCAL_COMPILER_GROUP_THEN_TTL_THEN_PJRT_V1",
+  "numerical_accepted": false,
+  "physical_accepted": false,
+  "compiler": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so",
+    "sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+    "ttmlir_commit": "9f06802f5494f41ccdce4d3f725462f7ce13cdc1"
+  },
+  "pass": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/interposer-effects-v2/libbn_statistics_cow_effects.so",
+    "sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+    "capability_version": 2
+  },
+  "host_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/TTMLIR_BATCHNORM_COW_v1/SOURCE_BINDING_v2/ACTUAL_HOST_PROOF.json",
+    "sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a"
+  },
+  "loader_proof": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ttmlir-batchnorm-candidate-14292/local-loader-v2/HOST_LOCAL_COMPILER_GROUP.json",
+    "sha256": "eaa1475e77ba12639bdca73debbed85e4b93e9129c9f6b520d74f41a8992c381"
+  }
+}

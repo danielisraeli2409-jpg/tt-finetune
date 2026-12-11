@@ -1,0 +1,15 @@
+{
+  "schema": "RAW_ACCEPTED_REPAIR_EVIDENCE_IDENTITIES_V1",
+  "accepted_scope": "cold_installed_source_native",
+  "original_artifacts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-cold-repair-component-14401/COLD_INSTALLED_COMPONENT.json",
+      "sha256": "3e93942d49084d680593a59579a386c029d1c1ca43ebef9690cf59fc0f96bf00"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/COLD_INSTALLED_NATIVE5.json",
+      "sha256": "a260f7fcb343415013d0e10a0b8d82da7fc797a5bb10cefa1c78c32238172599"
+    }
+  ],
+  "original_bytes_unchanged": true
+}

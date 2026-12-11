@@ -1,0 +1,146 @@
+{
+  "B1_unity_bias_and_centered_regressions": {
+    "bytes": 783,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/HOST_RECEIPT.json",
+    "sha256": "1a147a35ae4c686272f43c667314dc994a891f28574317e1ee9dc4dfa3d2a556"
+  },
+  "actual_independent_component_review": {
+    "bytes": 66771,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/POST_ONLY_COMPONENT_REVIEW.json",
+    "sha256": "b31e6252ab010d2c782ff36868f99a001cb6fd9852219952e551cdc067f33df7"
+  },
+  "admission_metadata_successors": [
+    {
+      "all_other_functions_and_classes_full_AST_equal": true,
+      "before": {
+        "bytes": 50211,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source181-affine-gelu-child-20261111/native_owner_families.py.first-base.py",
+        "sha256": "eec6a20fbc2116284555f44cd9fd85d9049479561d2949318e2a31753cbe5598"
+      },
+      "changed_cold_admission_or_observation_functions": [
+        "source_python_owner_descriptors",
+        "verify_python_owner_families"
+      ],
+      "current": {
+        "bytes": 52152,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_owner_families.py",
+        "sha256": "a641884054a69eeb020d414b9699cd23c876403e6aed2f6b413aa5f1983b010f"
+      },
+      "full_diff": {
+        "bytes": 6222,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/native_owner_families.py.admission-metadata.diff",
+        "sha256": "3f89cdd57717eb4f9141170bf0eef40b839fdb94c6e8b450098216cc0a565512"
+      },
+      "numerical_executor_kernel_or_arithmetic_source_change": false,
+      "path": "runtime/native_owner_families.py"
+    },
+    {
+      "all_other_functions_and_classes_full_AST_equal": true,
+      "before": {
+        "bytes": 23085,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source181-affine-gelu-child-20261111/native_capture_owner_families.py.first-base.py",
+        "sha256": "c9a9daf477e64b7c8e748b1c06def114e38d49303fc92890c36c220f2a45b5c8"
+      },
+      "changed_cold_admission_or_observation_functions": [
+        "verify_capture_owner_families"
+      ],
+      "current": {
+        "bytes": 26000,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_capture_owner_families.py",
+        "sha256": "3ae149c1d75bd4800d11d67ad67500043e3587c7f177fa0644ac53a943572f01"
+      },
+      "full_diff": {
+        "bytes": 5949,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/native_capture_owner_families.py.admission-metadata.diff",
+        "sha256": "af1770f71a81f3f93efdbb94670ebb0cfccbacc349c05dc736bc9c893d3b1a5f"
+      },
+      "numerical_executor_kernel_or_arithmetic_source_change": false,
+      "path": "runtime/native_capture_owner_families.py"
+    }
+  ],
+  "exact_current_constructor": {
+    "bytes": 135618,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+  },
+  "explicit_parent_outer_flag_precedes_batch_fallback": {
+    "centered_False_not_replaced_by_B_gt_1": true,
+    "literal": "getattr(parent,'outer_result_reshape',batch>1)",
+    "source": {
+      "bytes": 11329,
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_dense_projection_family.py",
+      "sha256": "ff24cdb95870c84dcaf1ae32a12dc2e00cf8ef009fbbea5d46835c6ad90d6373"
+    }
+  },
+  "meaningful_constructor_delta_NOT_blanket_metadata_only": {
+    "bytes": 4507,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/SOURCE_GEOMETRY_PROOF.json",
+    "sha256": "73c72bcabc89f93b0982e2a870347fa4f03809f92cf2db33ed8dddf47e2be4a3"
+  },
+  "native_parent_fullstate_padding_ownership_CQ_RNG_lifecycle_and_installed_gates_remain_mandatory": true,
+  "no_historical_class_source_or_MRO_rewritten": true,
+  "preserved_numerical_and_lifecycle_AST_methods": [
+    "from_model",
+    "observe_frozen_baddbmm_model",
+    "from_frozen_baddbmm_model",
+    "refresh",
+    "_add",
+    "_expression",
+    "_expression_adjoint",
+    "_drop_output",
+    "_activation_forward",
+    "_activation_backward",
+    "_partial_projection_forward",
+    "_partial_projection_backward",
+    "_norm_forward",
+    "_norm_backward",
+    "_split_fused_qkv",
+    "_join_fused_qkv",
+    "forward",
+    "_forward",
+    "backward",
+    "_post_norm_mlp_tree",
+    "_forward_post_norm",
+    "_backward_post_norm",
+    "_backward_dropout",
+    "rebind"
+  ],
+  "previous_proposals": [
+    {
+      "bytes": 10078,
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/COHERENT_NUMERICAL_REVIEW_DELTA_v1/proposals/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+      "sha256": "a0413874fb04ee68769ff1dd1970127936903038541521ef60357786f98e070d"
+    },
+    {
+      "bytes": 13726,
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/COHERENT_NUMERICAL_REVIEW_DELTA_v1/proposals/DENSE_MLP_METADATA_REFRESHED_PROPOSAL.json",
+      "sha256": "572116b8766735b06ea200a08963cd0f2ea7eaae6280485cf37ff4d2e7d6b066"
+    }
+  ],
+  "real_B2_nonunity_new_numerical_scope": "Only independently re-compared selected projection outputs/dX/dA/dB; no old B1 result relabelled as B2",
+  "schema": "QUALIFIED_BATCHED_SHARED_LHS_DENSE_CHILD_SOURCE_SUCCESSOR_V1",
+  "source555_original_kernel_fulltable_gates_unchanged": true,
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVE",
+  "unchanged_helper_MLP_projection_branch_centered_sources": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/interleaved_matmul_contract.py",
+      "sha256": "2d88ae1e3f733b5783377c0de459a75d7b211396dd44716b7a4bfc6ab8e2ce30"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_gated_mlp.py",
+      "sha256": "e924f7c0231ea59c648c3a58b69e89f286cbe8daf754be83bc207479f5da0b94"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_projection.py",
+      "sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_branch_norm_layer.py",
+      "sha256": "8bb35374d6645c80bbb901d6acfad479077fcde33d4deb7c10706f978f798172"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_centered_compiled_replay.py",
+      "sha256": "351e96fee492fbb7d86bf5d728bc22f5bc8c3c660873fa1c824760d8119e2f2f"
+    }
+  ]
+}

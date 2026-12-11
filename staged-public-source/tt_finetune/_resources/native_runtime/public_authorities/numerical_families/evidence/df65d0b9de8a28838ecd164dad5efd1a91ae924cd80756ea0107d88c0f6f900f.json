@@ -1,0 +1,220 @@
+{
+  "status": "B1_SOURCE_MATH_GQA_SAVED_ORIGINAL_COMPONENT_PASS",
+  "input_boundaries": {
+    "query": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "key": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "value": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "gradient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "cosine": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "sine": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    }
+  },
+  "comparisons": {
+    "output": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "query_gradient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "key_gradient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "value_gradient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    }
+  },
+  "fallback": {},
+  "owner": {
+    "contract": "original_unscaled_RMS_true_batch_single_FP32_adjoint_join_v1",
+    "owner_class": "tt_finetune.runtime.dense_unscaled_rms_batch.DenseBatchedUnscaledRMSAttention",
+    "source_execution_contract": "ORIGINAL_TT_PROMOTED_MATH_GQA_SOURCE_POSITION_REPEAT_V1",
+    "actual_geometry": {
+      "batch_size": 1,
+      "heads": 2,
+      "tokens": 128,
+      "dimension": 64,
+      "causal": true,
+      "window": null,
+      "mask_fill": -Infinity
+    },
+    "core": {
+      "contract": "EXPERIMENTAL_SOURCE_FLOAT32_TWO_AXIS_POST_SCORE_SCALE_V1",
+      "source_dtype": "torch.float32",
+      "query_heads": 2,
+      "kv_heads": 1,
+      "batch_size": 1,
+      "actual_sequence_length": 128,
+      "actual_head_dimension": 64,
+      "score_scale": 1.0,
+      "scalar_order": "ORIGINAL_CALLER_SCALED_OPERANDS_THEN_QK_FP32_PACK_THEN_ADDITIVE_MASK",
+      "operands_already_scaled": true,
+      "causal": true,
+      "sliding_window": null,
+      "blocked_mask_fp32": "-inf",
+      "blocked_mask_fp32_bits": "0xff800000",
+      "permitted_mask_fp32_bits": 0,
+      "attention_score_probability_tile": [
+        32,
+        32
+      ],
+      "device_attention_matrix_bytes": 0,
+      "compact_saved_state_bytes": 262144,
+      "destination_logical_bytes": 360448,
+      "per_core_cb_bytes": {
+        "forward": 106496,
+        "row_correction": 167936,
+        "dq": 167936,
+        "dkdv": 167936
+      },
+      "core_grid": [
+        8,
+        1
+      ],
+      "original_TT_SDK_FLOAT32_SDPA": "BLOCKED_UNSUPPORTED_DTYPE",
+      "independent_numerical_qualified": false,
+      "physical_peak_measured": false,
+      "planner_counts_are_not_measured_allocator_peak": true,
+      "no_BF16_substitution": true,
+      "no_CPU_attention_fallback": true,
+      "forward_calls": 1,
+      "backward_calls": 1,
+      "source_preparation_autograd_only": true,
+      "steady_Native_HOST_autograd_allowed": false
+    },
+    "independent_source": "ACTUAL_ORIGINAL_TT_GQA_FRONTEND_FP32_DECOMPOSITION_14304",
+    "unused_SDK_FLOAT32_primitive_is_NOT_the_reference": true,
+    "primal": "Source-fused full-width split RoPE; FP32 scaled-QK/softmax/PV thenBF16",
+    "group_adjoint": "FP32 member reduction BEFORE compact BF16 dK/dV",
+    "position_adjoint": "actual zero-expanded SliceBackward sum then direct cosine arrival",
+    "compact_checkpoint": "five sequence-linear FP32 core tensors; no attention matrices",
+    "forward_calls": 1,
+    "backward_calls": 1,
+    "discarded_checkpoint_calls": 0,
+    "numerical_qualified": false,
+    "whole_model_accepted": false,
+    "physical_peak": "UNKNOWN",
+    "source_position": "actual_full_width_split_half_BF16_before_promoted_math_SDPA",
+    "source_norm": "FP32_direct_plus_variance_before_single_BF16_cast",
+    "old_D128_raw_geometry_guard_UNCHANGED": true,
+    "artificial_scalar_phases": false
+  },
+  "actual_device": "/dev/tenstorrent/1",
+  "runtime_libraries": {
+    "pjrt_plugin_tt.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so",
+      "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22"
+    },
+    "libTTMLIRRuntime.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+      "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+    },
+    "libTTMLIRCompiler.so": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so",
+      "sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+    }
+  },
+  "plugin": {
+    "contract": "QUALIFIED_COLD_SOURCE_TT_PLUGIN_REGISTRATION_V1",
+    "library": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so",
+      "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22"
+    },
+    "Python_plugin": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/torch_plugin_tt/__init__.py",
+      "sha256": "b927e9bebedacbd57b42c3143701a4c5b8ba6a4ed6a39e067fd4058973c4cf7d"
+    },
+    "explicit_plugin": "TT",
+    "automatic_plugin_discovery_required": false,
+    "device_client_initialized": false,
+    "source_arithmetic_or_compiler_options_changed": false
+  },
+  "retained_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-attention-component-14304/SIGNED_attention_B2.pt",
+    "sha256": "81b3e6d925d08ffa8fd991b985a9edfb9f49dd9d400c6b13c6aa906747ce763e"
+  },
+  "original_reference_rerun": false,
+  "reference_slice": {
+    "batch_start": 0,
+    "batch_stop": 1
+  },
+  "reference_batch_independence": "ORIGINAL_CAUSAL_ATTENTION_REDUCES_SEQUENCE_AND_HEAD_DIMENSION_NEVER_BATCH",
+  "sdpa_call_fact_origin": "OFFLINE_SOURCE_VERIFIED_NOT_HISTORICAL_CALLBACK_ATTESTATION",
+  "sdpa_call_fact_derivation": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/SAVED_B1_SOURCE_GQA_v22/CALL_FACT_DERIVATION.json",
+    "sha256": "ca7b46a71086c7665294447eacc430be8b3a23d9e35b77a775332055ea3ffb2b"
+  },
+  "runtime14484_numerical_executor_invoked": false,
+  "whole_model_or_Native_training_acceptance": false,
+  "physical_peak": "UNKNOWN"
+}

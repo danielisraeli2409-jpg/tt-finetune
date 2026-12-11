@@ -1,0 +1,440 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-post50-composed-fp32-10849/RUN.json",
+    "sha256": "3b65140f297139cabadaa95de87e9e3da9c444b523674e2cf8cb74cd01093681"
+  },
+  "parent_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-post50-composed-fp32-10849/PROGRAM.json",
+    "sha256": "7856464676b8e735088048362700ac095e57b4311676cc84f9a439afb637c559"
+  },
+  "candidate_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-post50-tiled-concat10860/PROGRAM.json",
+    "sha256": "1eac13c8057b76542905d48d0fd04119d876729f329c99d58f142f57e7e0ddc6"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_tiled_last_concat10859.py",
+    "sha256": "c912b4f34515c90230d210f843f9d22ac9fb835dc551e37324e890a7347230e5"
+  },
+  "tool": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-operation-replacement10856/BUILD.json",
+    "sha256": "7840fe97d2b786efceeae761671e430232c5bd162d868f370340632f12aede1a"
+  },
+  "before": {
+    "image": {
+      "binary_id": 241,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-final-clean-normalized-1351/variant-295aa1f8849064d0d24e2a61dfda3fa85c77fb81d38dd6bb79467167e4db93f1/normalized-inputs.ttnn",
+      "sha256": "87d4e72ec7ea615c56d6d495f82bd3ba5f893364b2361ae73366d79c3c1c1955"
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-final-clean-normalized-1351/variant-295aa1f8849064d0d24e2a61dfda3fa85c77fb81d38dd6bb79467167e4db93f1/PUBLIC_EXPECTED_METADATA_001.json",
+      "sha256": "1424bcc1aa4a434442dcf74cb6e16a3f8ebde0bda226b2919588e440d9ed9fbd"
+    }
+  },
+  "after": {
+    "image": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-post50-tiled-concat10860/module/candidate.ttnn",
+      "sha256": "3c0d17e30bd8b91ef25eb94a06d8298237d94759e74140f9a7ca597b2f58ba96",
+      "binary_id": 241
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-post50-tiled-concat10860/module/metadata.json",
+      "sha256": "a2c267c034a1f1615365deca2d71b56a01b5365306838497e8da2621e82919d8"
+    }
+  },
+  "operation": 11,
+  "geometry": {
+    "shape": [
+      1024,
+      5136
+    ],
+    "widths": [
+      1024,
+      4096,
+      8,
+      8
+    ],
+    "row_tiles": 32,
+    "output_columns": 5136,
+    "output_tile_columns": 161,
+    "output_tiles": 5152,
+    "input_tile_columns": [
+      32,
+      128,
+      1,
+      1
+    ],
+    "physical_padding_contract": "Only undefined last-axis padding zeroed;all logical BF16 words copied unchanged"
+  },
+  "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nstatic inline uint32_t face(uint32_t r,uint32_t c){return ((r/16u)*2u+c/16u)*256u+(r%16u)*16u+c%16u;}\nvoid kernel_main(){\n const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n Noc noc(0);CircularBuffer scratch(0);scratch.reserve_back(1);const uint32_t input_base=scratch.get_write_ptr(),output_base=input_base+2048u;\n volatile tt_l1_ptr uint16_t* input=reinterpret_cast<volatile tt_l1_ptr uint16_t*>(input_base);\n volatile tt_l1_ptr uint16_t* output=reinterpret_cast<volatile tt_l1_ptr uint16_t*>(output_base);\n const auto tensor0=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0));\n const auto tensor1=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(1));\n const auto tensor2=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<2,1>(),0>(),get_common_arg_val<uint32_t>(2));\n const auto tensor3=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<3,1>(),0>(),get_common_arg_val<uint32_t>(3));\n const auto tensor4=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<4,1>(),0>(),get_common_arg_val<uint32_t>(4));\n for(uint32_t tile=worker;tile<5152u;tile+=110u){\n  const uint32_t row=tile/161u,column=(tile%161u)*32u;bool copied=false;\n  if(column>=0u && column+32u<=1024u && (column-0u)%32u==0u){\n   noc.async_read(tensor0,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*32u+(column-0u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(column>=1024u && column+32u<=5120u && (column-1024u)%32u==0u){\n   noc.async_read(tensor1,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*128u+(column-1024u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(column>=5120u && column+32u<=5128u && (column-5120u)%32u==0u){\n   noc.async_read(tensor2,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*1u+(column-5120u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(column>=5128u && column+32u<=5136u && (column-5128u)%32u==0u){\n   noc.async_read(tensor3,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*1u+(column-5128u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(!copied){\n   for(uint32_t k=0;k<1024u;++k)output[k]=0u;\n   if(column<1024u && column+32u>0u){\n    uint32_t left=column>0u?column:0u;const uint32_t right=column+32u<1024u?column+32u:1024u;\n    while(left<right){\n     const uint32_t local=left-0u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor0,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*32u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n   if(column<5120u && column+32u>1024u){\n    uint32_t left=column>1024u?column:1024u;const uint32_t right=column+32u<5120u?column+32u:5120u;\n    while(left<right){\n     const uint32_t local=left-1024u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor1,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*128u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n   if(column<5128u && column+32u>5120u){\n    uint32_t left=column>5120u?column:5120u;const uint32_t right=column+32u<5128u?column+32u:5128u;\n    while(left<right){\n     const uint32_t local=left-5120u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor2,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*1u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n   if(column<5136u && column+32u>5128u){\n    uint32_t left=column>5128u?column:5128u;const uint32_t right=column+32u<5136u?column+32u:5136u;\n    while(left<right){\n     const uint32_t local=left-5128u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor3,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*1u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n  }\n  noc.async_write(CoreLocalMem<uint32_t>(output_base),tensor4,2048u,{},{.page_id=tile});noc.async_write_barrier();\n }\n}\n",
+  "replacement": [
+    {
+      "type_type": "EmptyOp",
+      "type": {
+        "device": {
+          "global_id": 13
+        },
+        "dtype": "BFloat16",
+        "layout": "Tile",
+        "memcfg": {
+          "buffer_type": "DRAM",
+          "tensor_memory_layout": "Interleaved"
+        },
+        "out": {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1024,
+              5136
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1024,
+              5136
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 10
+        },
+        "shape": [
+          1024,
+          5136
+        ]
+      },
+      "debug_info": "",
+      "loc_info": ""
+    },
+    {
+      "type_type": "GenericOp",
+      "type": {
+        "io_tensors": [
+          {
+            "desc": {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "BFloat16",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1024,
+                1024
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1024,
+                1024
+              ],
+              "shard_status": "Unsharded"
+            },
+            "global_id": 6
+          },
+          {
+            "desc": {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "BFloat16",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1024,
+                4096
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1024,
+                4096
+              ],
+              "shard_status": "Unsharded"
+            },
+            "global_id": 7
+          },
+          {
+            "desc": {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "BFloat16",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1024,
+                8
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1024,
+                8
+              ],
+              "shard_status": "Unsharded"
+            },
+            "global_id": 8
+          },
+          {
+            "desc": {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "BFloat16",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1024,
+                8
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1024,
+                8
+              ],
+              "shard_status": "Unsharded"
+            },
+            "global_id": 9
+          },
+          {
+            "desc": {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "BFloat16",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1024,
+                5136
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1024,
+                5136
+              ],
+              "shard_status": "Unsharded"
+            },
+            "global_id": 10
+          }
+        ],
+        "additional_args_type": [],
+        "additional_args": [],
+        "program_type": "ProgramDescriptor",
+        "program": {
+          "kernels": [
+            {
+              "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nstatic inline uint32_t face(uint32_t r,uint32_t c){return ((r/16u)*2u+c/16u)*256u+(r%16u)*16u+c%16u;}\nvoid kernel_main(){\n const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n Noc noc(0);CircularBuffer scratch(0);scratch.reserve_back(1);const uint32_t input_base=scratch.get_write_ptr(),output_base=input_base+2048u;\n volatile tt_l1_ptr uint16_t* input=reinterpret_cast<volatile tt_l1_ptr uint16_t*>(input_base);\n volatile tt_l1_ptr uint16_t* output=reinterpret_cast<volatile tt_l1_ptr uint16_t*>(output_base);\n const auto tensor0=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0));\n const auto tensor1=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(1));\n const auto tensor2=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<2,1>(),0>(),get_common_arg_val<uint32_t>(2));\n const auto tensor3=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<3,1>(),0>(),get_common_arg_val<uint32_t>(3));\n const auto tensor4=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<4,1>(),0>(),get_common_arg_val<uint32_t>(4));\n for(uint32_t tile=worker;tile<5152u;tile+=110u){\n  const uint32_t row=tile/161u,column=(tile%161u)*32u;bool copied=false;\n  if(column>=0u && column+32u<=1024u && (column-0u)%32u==0u){\n   noc.async_read(tensor0,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*32u+(column-0u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(column>=1024u && column+32u<=5120u && (column-1024u)%32u==0u){\n   noc.async_read(tensor1,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*128u+(column-1024u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(column>=5120u && column+32u<=5128u && (column-5120u)%32u==0u){\n   noc.async_read(tensor2,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*1u+(column-5120u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(column>=5128u && column+32u<=5136u && (column-5128u)%32u==0u){\n   noc.async_read(tensor3,CoreLocalMem<uint32_t>(output_base),2048u,{.page_id=row*1u+(column-5128u)/32u},{});noc.async_read_barrier();copied=true;\n  }\n  if(!copied){\n   for(uint32_t k=0;k<1024u;++k)output[k]=0u;\n   if(column<1024u && column+32u>0u){\n    uint32_t left=column>0u?column:0u;const uint32_t right=column+32u<1024u?column+32u:1024u;\n    while(left<right){\n     const uint32_t local=left-0u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor0,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*32u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n   if(column<5120u && column+32u>1024u){\n    uint32_t left=column>1024u?column:1024u;const uint32_t right=column+32u<5120u?column+32u:5120u;\n    while(left<right){\n     const uint32_t local=left-1024u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor1,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*128u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n   if(column<5128u && column+32u>5120u){\n    uint32_t left=column>5120u?column:5120u;const uint32_t right=column+32u<5128u?column+32u:5128u;\n    while(left<right){\n     const uint32_t local=left-5120u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor2,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*1u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n   if(column<5136u && column+32u>5128u){\n    uint32_t left=column>5128u?column:5128u;const uint32_t right=column+32u<5136u?column+32u:5136u;\n    while(left<right){\n     const uint32_t local=left-5128u,source_tile=local/32u;uint32_t extent=32u-local%32u;if(extent>right-left)extent=right-left;\n     noc.async_read(tensor3,CoreLocalMem<uint32_t>(input_base),2048u,{.page_id=row*1u+source_tile},{});noc.async_read_barrier();\n     for(uint32_t r=0;r<32u;++r)for(uint32_t c=0;c<extent;++c)output[face(r,left-column+c)]=input[face(r,local%32u+c)];\n     left+=extent;\n    }\n   }\n  }\n  noc.async_write(CoreLocalMem<uint32_t>(output_base),tensor4,2048u,{},{.page_id=tile});noc.async_write_barrier();\n }\n}\n",
+              "source_type": "SOURCE_CODE",
+              "config_type": "ReaderKernelConfig",
+              "config": {},
+              "core_ranges": {
+                "core_ranges": [
+                  {
+                    "start_coord": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "end_coord": {
+                      "x": 10,
+                      "y": 9
+                    }
+                  }
+                ]
+              },
+              "ct_args": {
+                "args": [
+                  {
+                    "arg_type": "KernelArgCBBufferIndex",
+                    "arg": {
+                      "buffer_index": 0
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgTensorAccessorArgs",
+                    "arg": {
+                      "operand_index": 0
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgTensorAccessorArgs",
+                    "arg": {
+                      "operand_index": 1
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgTensorAccessorArgs",
+                    "arg": {
+                      "operand_index": 2
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgTensorAccessorArgs",
+                    "arg": {
+                      "operand_index": 3
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgTensorAccessorArgs",
+                    "arg": {
+                      "operand_index": 4
+                    }
+                  }
+                ]
+              },
+              "rt_args": [],
+              "common_rt_args": {
+                "args": [
+                  {
+                    "arg_type": "KernelArgBufferAddressOfTensor",
+                    "arg": {
+                      "operand_index": 0
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgBufferAddressOfTensor",
+                    "arg": {
+                      "operand_index": 1
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgBufferAddressOfTensor",
+                    "arg": {
+                      "operand_index": 2
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgBufferAddressOfTensor",
+                    "arg": {
+                      "operand_index": 3
+                    }
+                  },
+                  {
+                    "arg_type": "KernelArgBufferAddressOfTensor",
+                    "arg": {
+                      "operand_index": 4
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "semaphores": [],
+          "cbs": [
+            {
+              "total_size": 4096,
+              "core_range": {
+                "core_ranges": [
+                  {
+                    "start_coord": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "end_coord": {
+                      "x": 10,
+                      "y": 9
+                    }
+                  }
+                ]
+              },
+              "formats": [
+                {
+                  "buffer_index": 0,
+                  "dtype": "UInt32",
+                  "page_size": 4096
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "debug_info": "",
+      "loc_info": ""
+    }
+  ],
+  "receipt": {
+    "all_kept_operations_and_private_programs_literal": true,
+    "both_payloads_preserved": true,
+    "old_payload_offset": 448,
+    "prefix_operations": 2,
+    "prefix_payload_offset": 34880,
+    "replaced_operation": 11
+  },
+  "replacement_binary": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia410-post50-tiled-concat10860/module/replacement.ttnn",
+    "sha256": "34e79e09de4251be0777e79009da1f564372965a7ebc2eb2a338e44a1ce30f8f"
+  },
+  "status": "HOST_LITERAL_RAW_TRANSPORT_PREPARED;DEVICE_AND_FINAL_STATE_PENDING"
+}

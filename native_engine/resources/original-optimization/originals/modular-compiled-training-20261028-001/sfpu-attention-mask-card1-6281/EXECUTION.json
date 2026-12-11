@@ -1,0 +1,15 @@
+{
+  "actual_source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "no_accuracy_or_lifecycle_acceptance": true,
+  "observed": {
+    "elapsed_seconds": 28.016,
+    "exit_code": 0,
+    "host_telemetry": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/sfpu-attention-mask-card1-6281/host_telemetry.jsonl",
+    "host_telemetry_sha256": "1c73ef45eaf7d449f91338c49d421089c1ca966193081e91c0ee83f361f55acd",
+    "log": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/sfpu-attention-mask-card1-6281/stage.log",
+    "log_sha256": "d81e08ac5cf0be6b522b2bb82cebe6747eb4f5ba26019964bb69f6e5966dc1e2",
+    "safety_event": null,
+    "stopped_pids": []
+  },
+  "source_runtime_inputs_unchanged": true
+}

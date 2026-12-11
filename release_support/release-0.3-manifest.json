@@ -1,0 +1,79 @@
+{
+  "version": "0.3",
+  "previous_sdk_bundle": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+  "wheels": [
+    {
+      "name": "tt_finetune-0.3-py3-none-any.whl",
+      "sha256": "b3a84441ed10d5c7ce9a6233ebaf0c819c9ce78d52951a558783966c68b7353c",
+      "bytes": 6561,
+      "predecessor_sha256": "dd31d928525b459efaa436236b32abda37eb63511eaecffea67102a96a20c094"
+    },
+    {
+      "name": "tt_finetune_core-0.3-py3-none-any.whl",
+      "sha256": "3ae8da7c43b195df9dc13ccd028828b38c172a3b03e687685460b052dd6386e1",
+      "bytes": 1656959,
+      "predecessor_sha256": "015256577f8680c6658f1e80dd35b9c26dce30d7fc862db40a2ab01af906f005"
+    },
+    {
+      "name": "tt_finetune_data-0.3-py3-none-any.whl",
+      "sha256": "f0ba11a0946b9b886b22b1708db801cb33ee46ece9b85091af380f596978f6a2",
+      "bytes": 93765,
+      "predecessor_sha256": "aa36cf7a2d8997e3fe049f45021bd519946498f3a67a6f04e53ba03185d0cd56"
+    },
+    {
+      "name": "tt_finetune_engine-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "c977c4e3a25617762d902631b9895b98ee6939336dcb65be9faf6a9063be25c8",
+      "bytes": 30938125,
+      "predecessor_sha256": "cb84d55252490fa76c1fb966a79a9712ac18bbc66aff34eb4d595126c22a05a5"
+    },
+    {
+      "name": "tt_finetune_kernels-0.3-py3-none-any.whl",
+      "sha256": "24489f8387335e4fe11c4a952f952041b1eadbb20e5463db295fad0d9fd2f4a8",
+      "bytes": 1498647,
+      "predecessor_sha256": "4b4548fcbf0b3b5c36d8caccd4fedd0b370ccf6b9f0ff037bc57b5ffbead2050"
+    },
+    {
+      "name": "tt_finetune_runtime-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "0d89246a06dcfbad79725bce16beadadb396fd4a58bdf0617b456dc51294efb6",
+      "bytes": 984315,
+      "predecessor_sha256": "a54ca72ba0ecc8cb932786e75ed39907dc99f00c819644bd3f5b62f4a651aae8"
+    },
+    {
+      "name": "tt_finetune_runtime_payload_001-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "58597cbc952a7870dca69cf54a5c1ab8dfd61e1a89e540f4e2c86bffa904d6cd",
+      "bytes": 83773804,
+      "predecessor_sha256": "7647b29acd6f780a91bc5de06265addfe9f87399529422a5db7855f9a8f765a9"
+    },
+    {
+      "name": "tt_finetune_runtime_payload_002-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "58098ddcc8158329d7875b1a14eb5fa5da26dd170d7460dd2c611c918f3933d2",
+      "bytes": 83773804,
+      "predecessor_sha256": "7f6911408692b3ac15d4b689be41b0968f0a12285ea8b9bda777be3368d5d920"
+    },
+    {
+      "name": "tt_finetune_runtime_payload_003-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "ebacfdb8c5bfcf42df9e649b3370bfe095f49e201a9986fd8c9ef2c976c67c26",
+      "bytes": 83773804,
+      "predecessor_sha256": "faccac877eb80fa2cd59d615a11d63a0942f6a3aa28aaf25e9b818f9d8a594cb"
+    },
+    {
+      "name": "tt_finetune_runtime_payload_004-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "bda3c8858fb27630a0b201d0db2e14c52f923c8142f18c64054435ea19692bf5",
+      "bytes": 83773804,
+      "predecessor_sha256": "bf100d08f18a7b51a6f95a8490e11f4d50889cb1621c71a87e04b2b38da90e63"
+    },
+    {
+      "name": "tt_finetune_runtime_payload_005-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "ed87c28a34b21451a44a5e914a0c3eba1fefa23191d81ff7b64465d7059290c4",
+      "bytes": 83773804,
+      "predecessor_sha256": "f9a9e3f5b00d563f340524239be66268a128c79705dcf43d2b19d143cced4a04"
+    },
+    {
+      "name": "tt_finetune_runtime_payload_006-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "64169239478d3d9a6f998f6cf16bdc5ea2bce0a1befa44d2940501dbc7e07d52",
+      "bytes": 83773799,
+      "predecessor_sha256": "0379c5fbde2d6ed3e7650c1584c697a67cbbf9f1fd06e0371c68304d40bdfbe1"
+    }
+  ],
+  "redistribution_clearance": false
+}

@@ -1,0 +1,61 @@
+{
+  "source_fallback": {},
+  "loaded_libraries": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "frontend": {
+    "tt_legacy_compile": true,
+    "tt_use_aot_autograd": false,
+    "tt_enable_torch_fx_fusion_pass": false,
+    "enable_const_eval": true
+  },
+  "actual_source_stack_proofs": [
+    {
+      "unique_complete_stack": true,
+      "source_norm_parameter_order": [
+        "bf16_matrix",
+        "fp32_vector",
+        "bf16_vector",
+        "fp32_matrix"
+      ],
+      "complete_stacks": [
+        [
+          "bf16_matrix",
+          "fp32_vector",
+          "bf16_vector",
+          "fp32_matrix"
+        ]
+      ],
+      "actual_gradient_placeholders": {
+        "bf16_matrix": "args_0",
+        "fp32_vector": "args_1",
+        "bf16_vector": "args_2",
+        "fp32_matrix": "args_3"
+      },
+      "stack_proofs": [
+        {
+          "node": "cat",
+          "operator": "aten.cat.default",
+          "normalized_stack_form": "CAT_DIM0_OF_SINGLETON_SCALAR_NORMS",
+          "ordered_norm_input_nodes": [
+            "unsqueeze",
+            "unsqueeze_1",
+            "unsqueeze_2",
+            "unsqueeze_3"
+          ],
+          "ordered_source_gradients": [
+            "bf16_matrix",
+            "fp32_vector",
+            "bf16_vector",
+            "fp32_matrix"
+          ],
+          "each_has_actual_scalar_vector_norm_ancestry": true
+        }
+      ],
+      "authority": "ACTUAL_UNMODIFIED_PUBLIC_CLIP_TT_FRONTEND_RETURNED_GRAPH"
+    }
+  ],
+  "original_reference_completed": true
+}

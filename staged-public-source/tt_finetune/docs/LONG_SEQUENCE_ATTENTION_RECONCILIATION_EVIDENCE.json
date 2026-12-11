@@ -1,0 +1,118 @@
+{
+  "schema": "tt-finetune-long-sequence-attention-reconciliation-v1",
+  "date": "2026-08-30",
+  "hardware": "Tenstorrent Blackhole P150a",
+  "geometry": {
+    "batch": 1,
+    "query_heads": 16,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "dtype": "BF16",
+    "causal": true
+  },
+  "architecture": {
+    "forward": "TTNN causal FlashAttention-2",
+    "backward": "TT-Train streamed causal SDPA backward",
+    "inverse_rope": "fixed-depth TT-Metal stream",
+    "peak_cb_bytes_per_core": 167936,
+    "sequence_dependent_cb": false,
+    "full_sxs_dram": false,
+    "external_dense_mask_consumed": false
+  },
+  "qualification": [
+    {
+      "sequence": 256,
+      "sequence_tiles": 8,
+      "repeated_runs": 2,
+      "finite": true,
+      "deterministic": true,
+      "status": "accepted"
+    },
+    {
+      "sequence": 288,
+      "sequence_tiles": 9,
+      "tail": "ordinary odd tiled epoch",
+      "repeated_runs": 2,
+      "finite": true,
+      "deterministic": true,
+      "status": "accepted"
+    },
+    {
+      "sequence": 320,
+      "sequence_tiles": 10,
+      "repeated_runs": 2,
+      "finite": true,
+      "deterministic": true,
+      "status": "accepted"
+    },
+    {
+      "sequence": 512,
+      "sequence_tiles": 16,
+      "repeated_runs": 2,
+      "finite": true,
+      "deterministic": true,
+      "status": "accepted"
+    },
+    {
+      "sequence": 1024,
+      "sequence_tiles": 32,
+      "repeated_runs": 2,
+      "finite": true,
+      "deterministic": true,
+      "status": "accepted"
+    },
+    {
+      "sequence": 4096,
+      "sequence_tiles": 128,
+      "repeated_runs": 2,
+      "finite": true,
+      "deterministic": true,
+      "status": "accepted"
+    }
+  ],
+  "focused_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_long_sequence_attention_architecture.py tests/test_attention_geometry_contract.py",
+    "passed": 11,
+    "failed": 0
+  },
+  "composed_projection_integration": {
+    "projection_owner": "geometry-parametric full frozen Linear plus LoRA",
+    "attention_owner": "frozen bounded streamed causal SDPA",
+    "adapter": "rsLoRA R32 alpha32",
+    "qualification": [
+      {
+        "sequence": 320,
+        "evolving_steps": 2,
+        "finite": true,
+        "first_step_output_max_abs_vs_decomposed_eager": 0.00390625,
+        "status": "executed_bounded_nonexact_pending_acceptance"
+      },
+      {
+        "sequence": 512,
+        "evolving_steps": 2,
+        "finite": true,
+        "first_step_output_max_abs_vs_decomposed_eager": 0.00390625,
+        "status": "executed_bounded_nonexact_pending_acceptance"
+      },
+      {
+        "sequence": 1024,
+        "evolving_steps": 2,
+        "finite": true,
+        "first_step_output_max_abs_vs_decomposed_eager": 0.00390625,
+        "status": "executed_bounded_nonexact_pending_acceptance"
+      }
+    ],
+    "artifacts": [
+      "generated/native_coverage_qwen3_composed_scalable_s320.json",
+      "generated/native_coverage_qwen3_composed_scalable_s512.json",
+      "generated/native_coverage_qwen3_composed_scalable_s1024.json"
+    ],
+    "claim_boundary": "architecture and finite silicon execution only; full numerical and public-model acceptance remain open"
+  },
+  "notes": [
+    "The frozen Level-5 source files remain unchanged; the new composed owner delegates sequence-scaled SDPA to them.",
+    "The inverse-RoPE destination grows linearly with S because it is a final gradient tensor; its per-core working CB depth is fixed at two tiles.",
+    "The package bootstrap now exposes bundled TT-Train kernel sources and shared headers through package-relative TT_METAL_KERNEL_PATH and CPATH.",
+    "This artifact proves bounded-memory execution and deterministic repeated silicon runs. Full evolving public-model numerical acceptance remains part of Native Coverage Closure."
+  ]
+}

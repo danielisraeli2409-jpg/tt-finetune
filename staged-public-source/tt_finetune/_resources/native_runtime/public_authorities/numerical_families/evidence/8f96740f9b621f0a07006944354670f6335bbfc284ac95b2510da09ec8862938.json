@@ -1,0 +1,84 @@
+{
+  "schema": "REVIEWED_METADATA_COMPACT_ROWS_BOOT_SUCCESSOR_V1",
+  "state": "MAIN_SOURCE_CONTINUITY_REVIEW_COMPLETED_NOT_INSTANCE_ACCEPTANCE",
+  "execution_source_fingerprint": "9fb87af856ad4588906d742d588d5f64ace56d833aef397964313ab1f51bcfc3",
+  "source_changes": [
+    {
+      "source": "package:tt_finetune/runtime/dense_executor.py",
+      "before": "9e1eb0d50a8112bdf2c63c43b8de24714dc551657d4d2a52a6abbe6ae1650d19",
+      "after": "8530dffa231e28742409c3fc972df1e816c39c2698e407ac3cc73289af84ea4a"
+    },
+    {
+      "source": "package:tt_finetune/runtime/dense_trainable_modules.py",
+      "before": "e93a74a09e07d2c3dc86d0c8060c987657caf58ea7e332a69efcf70d6f2596d8",
+      "after": "0473469e4402e03d37c6b365105a4424d36e4457755eb3e7130ed4dc85bd66c4"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_capture_owner_families.py",
+      "before": "1219f26036f2f58509ebcfe5c3f98491f211bdd251a0608815e8ab9dd6db4b7c",
+      "after": "171aa24470be9f43f4e7dba20df6d991247040529bdb730e43e74718d72bd569"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_compact_token_row_family.py",
+      "before": null,
+      "after": "d8fa7b1273a64f3b6ce4cb0fb27a8d11ebde717d778effe365b0f6b310987b77"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_launch.py",
+      "before": "e681854792ccfde0d843187b397422190b4d9ab85340ef157bc722f62c61b443",
+      "after": "93b95af0159157decea5a04392b603a23cea44532d8f1eb8dad346de51314975"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_lease_namespace.py",
+      "before": "4c826367c355c16e3284ec2118e043d6febbb455462d396e3cc0b360270f943e",
+      "after": "eea112a9a4a57479c620d0d5c6dbedac0cd880d07e903086d13c8954cf7e8019"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_owner_families.py",
+      "before": "924693284948a978bd16bf4466b8897b11871fc73787bd4dd68f7a7c248282f1",
+      "after": "0a28716dbd885408f8177549d4afcf6a5f40d8683d35a66df3b97d1448121826"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_parallel_affine_parent_family.py",
+      "before": "7d8ced250f9203039d9ed45b1ac8c4ad9116e33eabed93de130e3e52955a7173",
+      "after": "9c3d605954065af19ec35debed4a7a1ac6f3ab64a201a3911fbb24d78816bd88"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_runtime_install.py",
+      "before": "0d2dc7d821e268505595d83624bc430c8852408bc49ecd7bfbffe572abb53c53",
+      "after": "ba8e4cc4f5ee050350ca46fc017611ccacefa6f58c20b1bf1880afe540aa8f45"
+    }
+  ],
+  "prior_main_review": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/closure-shared012/MAIN_FAMILY_REVIEW_COMPLETED.json",
+    "sha256": "62350b2fa4c6b902b92da4b890908124b364ef40c79f2869df0431b20c89697a"
+  },
+  "compact_source_graph_math_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/compact-token-row-family-20261112/SOURCE_PROOF.json",
+    "sha256": "43635638a16e999aa23b660d0ab92b9b909316e41ed86587ebe03de785126a8a"
+  },
+  "compact_direct_module_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/compact-token-row-family-20261112/DIRECT_MODULE_v2/SOURCE_DELTA.json",
+    "sha256": "583a9f550fbe0642651525596b9ccb3236f2b8aa9e56604e4198abb490ae3eba"
+  },
+  "compact_HOST": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/compact-row-integration-001/MAIN_HOST_RESULT_v3.json",
+    "sha256": "33ab2ad07f201608dd1d39d9c682aba3514d859c688f5f1bcb22476079632600"
+  },
+  "persistent_guard_HOST": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/post-boot-guards-001/HOST_RESULT.json",
+    "sha256": "69f2eb81f92bcd19736cd5413e1b8c1768d177e61a0784ac8f1bf593a309b988"
+  },
+  "integer_layer_key_HOST": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/parallel-layer-index-metadata-001/HOST_RESULT.json",
+    "sha256": "a963b5495d8aeb1958690a1fa4a94eafc241405a9d0ba87b41a5e850b7615876"
+  },
+  "all_other_source_and_all_numerical_kernel_bytes_unchanged": true,
+  "parallel_parent_numerical_validator_full_AST_unchanged": true,
+  "generic_metadata_grammar_full_AST_unchanged": true,
+  "compact_replay_arithmetic_unchanged_cold_literal_guard_added": true,
+  "dense_module_endpoint_keeps_its_actual_module_owned_norm_head": true,
+  "global_registration_and_active_installed_prefix_unchanged": true,
+  "original_evidence_and_failed_attempts_preserved": true,
+  "new_OriginalTT_FULL_or_hardware_instance_or_clean_performance_acceptance": false
+}

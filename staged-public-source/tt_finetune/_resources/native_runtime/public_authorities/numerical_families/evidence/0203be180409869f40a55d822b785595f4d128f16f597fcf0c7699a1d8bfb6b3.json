@@ -1,0 +1,102 @@
+{
+  "HOST_tests": 9045,
+  "Original_TT_speed_refresh": "PENDING",
+  "actual_DRAM_peak_bytes": 1284493312,
+  "actual_attention_CPP_CB": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/OUTPUT_ROW_PHYSICAL_REVIEW_001.json",
+    "sha256": "5d6bbec21b9867efcfac5cdb81d8b20f30b7907c9e806d4f14aabc8a3eb4f524"
+  },
+  "actual_epilogue_CPP_CB": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/EPILOGUE_PHYSICAL_REVIEW_001.json",
+    "sha256": "e30caf229ec7517dfc929f23b0e380c4555f6cfbec7a51d3751d560ebc6fa69f"
+  },
+  "actual_forward_widen_CPP_and_joined_graph": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/FORWARD_WIDEN_MODEL_LAYOUT_REVIEW_001.json",
+    "sha256": "eecb97493310459b41a0a53a88c13d99e342c1853f8428f360e808a35ead4e98"
+  },
+  "actual_gradient_widen_CPP_and_flat_weighted_join": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/JOINED_GRADIENT_MODEL_LAYOUT_REVIEW_001.json",
+    "sha256": "1ae0742288d0f6cdf89b5742bd039a089b161012379417b208ff75662964e912"
+  },
+  "all24_losses_and145_saved_tensors_byte_exact_vs551": true,
+  "clean_timing": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-clean-001/CLEAN_TIMING_WINDOW_001.json",
+    "sha256": "8fd31821adfcccf8399345a08e91aa1d476e3d61c1bdc673c843bfc4e84bbaac"
+  },
+  "complete_DRAM": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/CURRENT_SOURCE_COMPLETE_DRAM_REVIEW_001.json",
+    "sha256": "4d716c373525f8dd909809be6b594f45d7020273b3e3a827ffaa33dfd6f64259"
+  },
+  "cross_source551_to552_resume": "NOT_TESTED;existing fingerprint rejection unchanged",
+  "current_model_optimization_complete": false,
+  "fixed_HOST_paired_favorable_blocks": 4,
+  "fixed_HOST_paired_median_reduction_percent": 0.7688655468023664,
+  "focused_HOST_tests": 208,
+  "further_unchanged_timing_trials": "NOT_PLANNED_DIMINISHING_RETURNS",
+  "geometry": {
+    "B": 1,
+    "R": 32,
+    "S": 512
+  },
+  "global_goal_complete": false,
+  "large_unpaired_latency_discrepancy_cause": "UNKNOWN;earlier worker CPU placement not captured",
+  "mathematical_scope": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/ARITHMETIC_SCOPE_REVIEW_001.json",
+    "sha256": "0de65432de8eff95013784f35d1c14d898b37e042ac12f06c0ca2bdc06233bf2"
+  },
+  "measured_steps": 20,
+  "model": {
+    "repo": "EleutherAI/gpt-neo-125m",
+    "revision": "21def0189f5705e2521767faed922f1f15e7d7db"
+  },
+  "native24": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/GPTNEO125_NATIVE24_BASE551_REGRESSION_001.json",
+    "sha256": "ae11471fdcb206cf91ca391f36400498f794273f51bd95ee9e54806e1ff92278"
+  },
+  "net_production_speedup_from_unpaired_windows": "NOT_ESTABLISHED",
+  "new_native_median_ms": 588.3669029863086,
+  "no_global_memory_saving_claim": true,
+  "no_new_Original_STRICT20_FULL_resume_reload_other_geometry_or_model_acceptance": true,
+  "old_native_median_ms": 503.10411948885303,
+  "paired_causal_screen": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/production-gradient-policy-paired-001/PAIRED_PRODUCTION_GRADIENT_FIXED_HOST_TIMING_REVIEW_001.json",
+    "sha256": "4f7af065a2dee522c2103c99adb1d3ac8198c4fd5044ab0b97b3c5cba101f81c"
+  },
+  "paired_mean_reduction_percent": 0.6289304108012095,
+  "performance_decision": "SAFE_SCHEDULING_CONSOLIDATION_SMALL_CONTROLLED_GAIN_NOT_MAJOR_SPEEDUP",
+  "physical_packed_optimizer_tensor": {
+    "bytes": 31850496,
+    "dtype": "torch.bfloat16",
+    "path": "checkpoint/optimizer_state_dict/optimizer_state",
+    "shape": [
+      497664,
+      32
+    ]
+  },
+  "previous_source551_clean": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source551-001/gptneo125-r32-b1-s512-clean-001/CLEAN_TIMING_WINDOW_001.json",
+    "sha256": "efcdc75641d723377f8cff5567726412278e5f533b0012dcaef2dd63887093f2"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/qualify_source552_gptneo_003.py",
+    "sha256": "fd473e7df368b249b549afdc7f3bf32b2775a857f73d651682f04ecec92c2fba"
+  },
+  "production_trace": false,
+  "raw_clipped_gradients_steps6to24": "NOT_CAPTURED",
+  "runtime_trace_and_all_numerical_kernels_UNCHANGED": true,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/SOURCE_552_001.json",
+    "sha256": "36d4e673fd90afd049fb20bab731a2cf914ded500002fe9cc2199570fb3b02a4"
+  },
+  "source_sha256": "4fb84b33290ba04dd5a03ba1d716f355a327fd0f0275f156e84f94ec783dde53",
+  "status": "SOURCE552_GRADIENT_WIDEN_SCHEDULING_EXACT_PHYSICAL_TIMING_QUALIFIED",
+  "steady_XLA_and_Metal_compilations": 0,
+  "strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "98c37b118f9c8c1186f32902d1ad1236da75d89a9448654a1918eb9acf04ce1a"
+  },
+  "strict_tensor_records": 3600,
+  "unpaired_latency_change_percent": 16.947343540752826,
+  "unpaired_temporal_noise_NOT_controlled": true,
+  "warmup_steps": 4
+}

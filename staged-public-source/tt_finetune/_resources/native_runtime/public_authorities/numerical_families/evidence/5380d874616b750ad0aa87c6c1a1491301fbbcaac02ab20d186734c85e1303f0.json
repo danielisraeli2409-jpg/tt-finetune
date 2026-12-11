@@ -1,0 +1,47 @@
+{
+  "Source_native_transport_NOT_independent": true,
+  "current_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_projection_expression.py",
+    "sha256": "9d92488a46750ad831aecc426dbce7620961169f6366c107f13a8b2fc257ed79"
+  },
+  "frozen_untargeted_linear": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-full-linear-vjp-original-tt-14117/RESULT.json",
+    "sha256": "3b49484d267a49c03eb83e07a156333310754a83a3858ba95a72ab8e1d8bc355"
+  },
+  "graphs": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/EXPRESSION_output.json",
+      "sha256": "5309c954912c469cf1c735356a336b8a1f6b7089e1120d9596c689095e952741"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/EXPRESSION_feedforward.json",
+      "sha256": "47f5e73bc28f5b30f308466d10ed8d177a191284e7d1309fc3cc704f81660d7c"
+    }
+  ],
+  "original_component_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/source/tt_finetune/runtime/dense_projection_expression.py",
+    "sha256": "564396bd6039b2a3946f7c124d678b085fda3643f9883411ab8b7257e59003a8"
+  },
+  "parameterization": {
+    "axes": "preserve actual[B,S,I] caller and[0,1] FP32 scale-gradient reduction",
+    "dimensions": "positive B,S,I,O; actual complete operator/edge/cast graph checked",
+    "optional_frozen_bias": "literal same-source nn.Linear bias=False mm branch, exact view/transpose order, no zero bias substitute",
+    "scale": "actual FP32 (O,1) output or(1,I) input scale; no fabricated rank"
+  },
+  "physical_peak": "UNKNOWN",
+  "reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/RESULT.json",
+    "sha256": "3b0170c1c55f05040671806169d0f4933f63ed27d9f982aec5304ad96724491a"
+  },
+  "schema": "ORIGINAL_IA3_TYPED_PROJECTION_SOURCE_COMPOSITION_V1",
+  "source_relations": {
+    "backward_whole_AST_exact_after_new_no_runtime_input_guard": true,
+    "forward_actual_numerical_execute_and_boundary_calls_whole_AST_exact": true,
+    "grammar_requires_source_adjoint_contract_empty": true,
+    "new_empty_runtime_port_and_generation_metadata_guards_are_not_numerical_programs": true,
+    "observe_ia3_projection_whole_AST_exact": true,
+    "original_replay_execute_whole_AST_exact_when_source_boundary_nodes_empty": true
+  },
+  "status": "PROPOSED_PENDING_MAIN_REVIEW",
+  "unscaled_RMS_parent_NOT_granted": true
+}

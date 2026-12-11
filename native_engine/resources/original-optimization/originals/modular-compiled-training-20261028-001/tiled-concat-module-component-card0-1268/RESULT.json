@@ -1,0 +1,35 @@
+{
+  "BF16_words_compared": 312993792,
+  "DRAM_phase_samples_bytes": [
+    0,
+    140001280,
+    146587648,
+    153174016,
+    376832
+  ],
+  "all_output_comparisons_include_signed_zero": true,
+  "clean_performance": false,
+  "device_closed": true,
+  "generations": 3,
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tiled-concat-component-build-1265/component.so",
+    "sha256": "c48097458af41ffca030bfb05b745e5ab8d5fb8e2278ccff6cf6d8ace419dc53"
+  },
+  "input_roots_unchanged": true,
+  "physical_device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "physical_peak": "UNKNOWN_PHASE_SAMPLES_ONLY",
+  "production_changed": false,
+  "retained_outputs_after_changed_inputs_and_wrapper_release_exact": true,
+  "source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "status": "TILED_CONCAT_MODULE_SIGNED_WORD_AND_PRIVATE_GENERATION_PASS",
+  "trace_replay": false,
+  "variant": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tiled-concat-wide-module-1264/tiled-concat.ttnn",
+    "sha256": "d3fc8eb8e8a22985a3886bf7ab1fe1f9dc5a8d52c999931954df570c7de7195e"
+  },
+  "whole_training_acceptance": false,
+  "whole_training_exactness": "NOT_TESTED"
+}

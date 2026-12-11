@@ -1,0 +1,68 @@
+[
+  {
+    "record": {
+      "pid": 846617,
+      "process_token": "1939555",
+      "socket": "/tmp/ttf-native-1000-a1b6e0e872d141c8b8738a0a.sock",
+      "info": "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/native-services/card-1/sessions/852a7a63d54a40499ce166b499151430/info.json",
+      "fingerprint": "8597441169372d060215058b955e302b8a5abdd4e0717410eac19b5cd48136e3",
+      "lane": {
+        "index": 1,
+        "device": "/dev/tenstorrent/1",
+        "bdf": "0000:04:00.0",
+        "stable_id": "blackhole-221D52B478299798",
+        "metal_root": "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/card-1/metal-root",
+        "minimum_link_width": 8,
+        "metal_cache": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-built-runtime-public-card0-13783/metal-cache-1",
+        "files": {
+          "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/card-1/metal-root/runtime/sfpi/compiler/bin/riscv-tt-elf-g++": "19ad92c775f0ef863cb2dcff0ed42eaf9a009e6bab4de8ef26c2f26790cfbe47"
+        }
+      },
+      "lease_descriptors": [
+        7,
+        9
+      ],
+      "lease_paths": [
+        "/home/danielisraeli/model_zoo/all-dense-native-20261004.9dV7FboG/silicon-controller.lock",
+        "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/card-1.lock"
+      ],
+      "session": "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/native-services/card-1/sessions/852a7a63d54a40499ce166b499151430"
+    },
+    "info": {
+      "schema_version": 2,
+      "pid": 846617,
+      "socket_path": "/tmp/ttf-native-1000-a1b6e0e872d141c8b8738a0a.sock",
+      "fingerprint": "8597441169372d060215058b955e302b8a5abdd4e0717410eac19b5cd48136e3",
+      "started_at_unix": 1794360021.3356016,
+      "jobs_started": 2,
+      "jobs_completed": 2,
+      "cache_keys": [],
+      "active_job": null,
+      "training_state_retained": false,
+      "runtime_usable": true,
+      "retired_allocation_failure": null,
+      "executor": "native_worker.run",
+      "process_lifetime_lease_descriptors": [
+        7,
+        9
+      ],
+      "process_lifetime_lease_paths": [
+        "/home/danielisraeli/model_zoo/all-dense-native-20261004.9dV7FboG/silicon-controller.lock",
+        "/home/danielisraeli/model_zoo/reference-system-20261011/dual-card-runtime-20261025-001/card-1.lock"
+      ],
+      "host_budget_gib": 4,
+      "prepared_executable_reuse_proven": false,
+      "retired_native_error": null
+    },
+    "actual_driver_descriptors": [
+      {
+        "fd": 164,
+        "target": "/dev/tenstorrent/1"
+      },
+      {
+        "fd": 165,
+        "target": "/dev/tenstorrent/1"
+      }
+    ]
+  }
+]

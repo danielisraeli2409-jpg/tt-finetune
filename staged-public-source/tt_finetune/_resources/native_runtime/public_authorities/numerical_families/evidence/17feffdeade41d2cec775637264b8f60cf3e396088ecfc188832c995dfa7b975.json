@@ -1,0 +1,126 @@
+{
+  "schema": "SOURCE232_PARALLEL_COMBINED_ADJOINT_PARENT_SOURCE_PROOF_V1",
+  "source232": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/SOURCE_232_001.json",
+    "sha256": "61e1b21ae29b4e734cc9aa5b1663ba30bc5c30ea4fd3bb2ef2cafe39fefc7f44"
+  },
+  "original_replay_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/source-qualified-001/tt_finetune/runtime/dense_compiled_parallel_replay.py",
+    "sha256": "2395244c9b20476666e992595c0b2cc3e54f43bc64d174dfed18a1146aaebf3d"
+  },
+  "current_replay_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_parallel_replay.py",
+    "sha256": "ff30e4dd3a393eae206e7e61f79e31a224016ad8a31e2271d415598c94c8baa8"
+  },
+  "FULL_AST_exact_methods": [
+    "ParallelProjectionAdjoint.backward",
+    "parallel_projection_adjoints",
+    "DenseCompiledParallelReplay.recompute_hidden"
+  ],
+  "unity_backward_entire_original_AST_exact_after_only_excluding_two_unselected_branches": [
+    "any((getattr(p, 'typed_projection_checkpoint', False) for p in layer.projections.values()))",
+    "any((p.projection.lora_scale != 1.0 for p in layer.projections.values()))"
+  ],
+  "guards_in_consumer": {
+    "all_actual_scales_unity": true,
+    "typed_projection_checkpoints": false,
+    "all_original_four_projection_AB_roots": true
+  },
+  "operation_order": {
+    "column_order": [
+      "o.weight",
+      "mlp_down.weight",
+      "mlp_down.lora_b",
+      "o.lora_b"
+    ],
+    "width_order": [
+      "O.inputs",
+      "down.inputs",
+      "down.rank",
+      "O.rank"
+    ],
+    "A_gradient": "(saved.source.T @ joint_rank).T.contiguous()",
+    "input_adjoint": "rank_dX + base_dX",
+    "one_IDENTICAL_actual_upstream": true
+  },
+  "executed_path_witness": "Actual post-update replay.branch_arrivals appended only after both transient handoffs consumed; metadata-only, not physical alias proof",
+  "child_authorities_separate": [
+    "Source547 completed input-forward borrow +Source552 norm math",
+    "Source232 ordinary erf GELU",
+    "Source310/311/337/338/483 typed parallel attention",
+    "Source555 full projection tables +current typed bindings",
+    "Source232 paired final endpoint",
+    "actual original typed optimizer/clip/publication and per-instance fullstate"
+  ],
+  "exact_helpers": [
+    {
+      "source": "runtime/dense_qkv.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/source-qualified-001/tt_finetune/runtime/dense_qkv.py",
+        "sha256": "1f6ff191a4fb71f00f0f47e82274186d9b2b82db19247bcb8c96bcb6d65dc22e"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_qkv.py",
+        "sha256": "1f6ff191a4fb71f00f0f47e82274186d9b2b82db19247bcb8c96bcb6d65dc22e"
+      },
+      "wholebytes_exact": true
+    },
+    {
+      "source": "runtime/dense_block_observation.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/source-qualified-001/tt_finetune/runtime/dense_block_observation.py",
+        "sha256": "3fff487ed6d2a5007f81e3278fb4f6b0bd5857f88d352b49d24693d55a1094f9"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_block_observation.py",
+        "sha256": "3fff487ed6d2a5007f81e3278fb4f6b0bd5857f88d352b49d24693d55a1094f9"
+      },
+      "wholebytes_exact": true
+    },
+    {
+      "source": "runtime/dense_activation.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/source-qualified-001/tt_finetune/runtime/dense_activation.py",
+        "sha256": "d7d31256dbd3cd1e88f52ec03a6b9b18d66bd5f8bb98883ffd1cb3775b6c7f34"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_activation.py",
+        "sha256": "d7d31256dbd3cd1e88f52ec03a6b9b18d66bd5f8bb98883ffd1cb3775b6c7f34"
+      },
+      "wholebytes_exact": true
+    }
+  ],
+  "no_new_oracle_or_hardware": true,
+  "CodeGen_shared_affine_NOT_borrowed": true,
+  "explicitly_pending": [
+    "nonunitySource511per-rolebranch requires distinct source-group relation; historical physical failure not waived",
+    "typed DoRA/full-module projection branch",
+    "partial trainable roster missing old combined O/down logical ranks",
+    "aligned/promoted/dynamic position child classes",
+    "multi-chain and other Dense profiles"
+  ],
+  "independent_full_original_authority": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/PYTHIA410M_SOURCE232_D64_NUMERICAL_LIFECYCLE_001.json",
+    "sha256": "89472632ac01208e535ed82d22ca4d3d1536a93b905492602438027a9a7521e9"
+  },
+  "accepted_reference_scope": {
+    "original_source_model_norm_optimizer_and_precision_unmodified": true,
+    "compiler_static_subtile_split_FX_repair_explicit": true,
+    "unmodified_default_OriginalTT_NOT_claimed": true,
+    "older_specialized_D64_contracts_not_replaced": true
+  },
+  "source232_reference_reports": {
+    "original20": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-full-original-evolving20-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+      "sha256": "b4814580586504e5d5584444b7a09c7490b2cc2a16a432a01f3356dd678b7ca5"
+    },
+    "original5": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-subtile-repaired-original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+      "sha256": "7ea891b5380023a0679bd96740d8fe72a92598c1ae0f3107fc01f36c747a42c9"
+    },
+    "physical": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-full-native-resume10to20-001/FULL_PHYSICAL_ADAMW_REVIEW_001.json",
+      "sha256": "e9dbccb830b78bcecd3b09cd2d8b9622793454d44ac50e313a7fc66221908d04"
+    }
+  }
+}

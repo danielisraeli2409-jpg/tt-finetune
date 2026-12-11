@@ -1,0 +1,59 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/link_FP32_group_component_4565.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-linker-4565/link_FP32_group_component"
+  ],
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-linker-4565/link_FP32_group_component",
+    "sha256": "a2d8d2080e3c0a2622bbd10ee156747c9f835c14abac80360961a2d568aa3314"
+  },
+  "log": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/FP32-group-linker-4565/BUILD.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "parent_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/link_FP32_group_component_4564.cpp",
+    "sha256": "8f11eaf02cd242935252646e9d4095b7011439eefd0d4e575361096c988a9445"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_FP32_group_linker_4565.py",
+    "sha256": "490ea74b9ed7baeaaa2499b9c18292ebb9476625d16466ad9a8261fd917dcec8"
+  },
+  "raw_clone": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_copy_003.h",
+    "sha256": "5fd099ba148a96673415dc7c348ab54bcc7399b7f107802c2392ec722df90737"
+  },
+  "schema": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+    "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/link_FP32_group_component_4565.cpp",
+    "sha256": "1d102d642fd085189d25e0c88b4ade5c31282cfbee275f9a2becaa37fd8f5da5"
+  },
+  "status": "TYPED_FP32_GROUP_REDUCE_LINKER_OPTIONAL_DEVICE_REFERENCE_BUILD_PASS"
+}

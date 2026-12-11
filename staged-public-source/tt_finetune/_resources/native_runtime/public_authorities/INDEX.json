@@ -1,0 +1,8 @@
+{
+  "authority": {
+    "path": "_resources/native_runtime/public_authorities/AUTHORITY.json",
+    "sha256": "dfe757dd90ebf3625b2c44de62ce6162d76ed21246c97c5e2a1d45b195d52927"
+  },
+  "schema": "TT_NATIVE_REVIEWED_PUBLIC_AUTHORITY_INDEX_V1",
+  "state": "REVIEWED_SCOPED_NATIVE"
+}

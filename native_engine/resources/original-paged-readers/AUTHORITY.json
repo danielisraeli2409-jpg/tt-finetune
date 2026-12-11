@@ -1,0 +1,101 @@
+{
+  "backward_mask": {
+    "component": {
+      "path": "BACKWARD_COMPONENT_RESULT.json",
+      "sha256": "fb76dba918c2d52672440ccbad2e3c344270afbdaa82dc470a699dfd5133e0ba"
+    },
+    "execution": {
+      "path": "BACKWARD_EXECUTION.json",
+      "sha256": "8a9cdd16c9cbc202aa35197a9a926f1005774186ae327a6031952bb5f196f614"
+    },
+    "host": {
+      "path": "BACKWARD_MASK_CACHE_HOST13727.json",
+      "sha256": "1184e00e28fca412c456c875b623fc3bdca573993ca6c4a48baedeb7a9bba395"
+    }
+  },
+  "publication": {
+    "inverse_original_program_exact": true,
+    "legacy_proof_sha256": "4bde17b3aa28fffcb7f47fc5b6b1527e5307ff7be31a87da2323e21db420cc65",
+    "no_new_allocation_or_FP_math_or_reduction_change": true,
+    "word_component": {
+      "path": "PUBLICATION_COMPONENT_RESULT.json",
+      "sha256": "d2fc8ac22b14a2b5b27593f912c19732ae8526f233dfba770fd0dab1388aefdb"
+    },
+    "word_component_execution": {
+      "path": "PUBLICATION_EXECUTION.json",
+      "sha256": "cb6307134e20f4a4a046e26e17a5ea45e0c9b02c62355184b23cb03f6455eff9"
+    }
+  },
+  "reader_tool": {
+    "exit_code": 0,
+    "helper": {
+      "path": "rewrite_literal_reader",
+      "sha256": "855705216661edc6175d7ab580f699326078f107a6093eadcd558d39e9e6f2c5"
+    },
+    "only_exact_source_string_replaced_no_descriptor_mutation": true,
+    "original_tool_build_sha256": "98374a37554ab7ecd6ccc8857d0976c966cc4fd6e5bd5e1229a0635e7aa2ec34",
+    "qualified_parent_raw_clone": {
+      "path": "modular_flatbuffer_raw_string_override_736.h",
+      "sha256": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3"
+    },
+    "qualified_schema": {
+      "package_path": "_resources/native_compiler/creators/qualified_schema_ordered_002.h",
+      "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+    },
+    "raw_clone": {
+      "path": "modular_flatbuffer_raw_vector_override12853.h",
+      "sha256": "3041f82d3371aab1a0967067d5a435c1df7d56fc1fd8bf75172d0fee73ac1b49"
+    },
+    "schema": {
+      "package_path": "_resources/native_compiler/output_rows/qualified_schema.bfbs",
+      "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+    },
+    "source": {
+      "path": "rewrite_literal_reader12935.cpp",
+      "sha256": "9dd8c4a179c9ed84b138bfdd46aab7f98ca47d3a8c5bf487bf2a8be20cc142b1"
+    }
+  },
+  "schema": "ORIGINAL_PAGED_LITERAL_READER_RESOURCES_V1",
+  "sources": {
+    "attention_backward_mask_cache13726": {
+      "path": "attention_backward_mask_cache13726.py",
+      "sha256": "b84d69cab01bcccb089280c4783f48026876acfed35de2894cb831916fe6428c"
+    },
+    "attention_mask_page_cache13692": {
+      "path": "attention_mask_page_cache13692.py",
+      "sha256": "00f09b91c22ae9300551aa97fae4455dbfccd0a19d49b458911b5deb1d213832"
+    },
+    "batched_nll_alias_pages13446": {
+      "path": "batched_nll_alias_pages13446.py",
+      "sha256": "69fb23ec15dbb0a68cc23e754682cf0c939a42578c07a77af3ea459fc25c4436"
+    },
+    "batched_nll_alias_selector13450": {
+      "path": "batched_nll_alias_selector13450.py",
+      "sha256": "b5af4be738c28b8d8120dd92ecebf48554989431b8f3e3d66d8195a2659a10f5"
+    },
+    "batched_nll_compact_pages13526": {
+      "path": "batched_nll_compact_pages13526.py",
+      "sha256": "f13593cdd89520a23b2b0c6c5de7f9271e1735e57a5ace8ac8b47389cc0c2a94"
+    },
+    "batched_nll_compact_selector13532": {
+      "path": "batched_nll_compact_selector13532.py",
+      "sha256": "ce9760c9813d3957ad6c89cb2cc00e3ed7b49868f57b4d4301d060fc4f6110af"
+    },
+    "prepare_generic_packed_window_701": {
+      "path": "prepare_generic_packed_window_701.py",
+      "sha256": "273a4913f4d2420d07ad661f6d9c26d42fa846ce8a1f6a9520064d513b92ae1a"
+    },
+    "prepare_packed_window_candidate_663": {
+      "path": "prepare_packed_window_candidate_663.py",
+      "sha256": "af5e4b7fcdec8e7214a621bb959c9db73a0233a16e9052b34d08da90aad430ec"
+    },
+    "prepare_recorded_source_lifetimes13117": {
+      "path": "prepare_recorded_source_lifetimes13117.py",
+      "sha256": "ad3eccb1ad547096c742d355c336e30ee5bfc9cc1325eca9830b0fec31f1d565"
+    },
+    "recorded_source_observer_roots13120": {
+      "path": "recorded_source_observer_roots13120.py",
+      "sha256": "7151a9a96d57347ae49b481cb10a68518528ee5c810dfd7e8c8d47360adb6ba7"
+    }
+  }
+}

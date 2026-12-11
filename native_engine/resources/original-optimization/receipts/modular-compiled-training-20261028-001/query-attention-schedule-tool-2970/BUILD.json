@@ -1,0 +1,51 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_query_attention_rows_2968.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-attention-schedule-tool-2970/rewrite_query_attention_rows"
+  ],
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-attention-schedule-tool-2970/rewrite_query_attention_rows",
+    "sha256": "bcee070b6107bf484e89b83f13c0cd81ba32a4f99f14897bd6c867ff088eb64e"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_query_attention_schedule_tool_2970.py",
+    "sha256": "5d88efbc0d62cb07666521ae0b9ab6d6ba8ae7be7ecc95b2c3c31e640121b0cc"
+  },
+  "raw_clone": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_string_override_736.h",
+    "sha256": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3"
+  },
+  "schema": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+    "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_query_attention_rows_2968.cpp",
+    "sha256": "9e82af7823b6ba0ab8b4adeffd2d93058b3dbf2876390f77251565c84057b05f"
+  },
+  "status": "HOST_BUILD_PASS;HARDWARE_UNQUALIFIED"
+}

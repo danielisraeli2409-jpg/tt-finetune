@@ -1,0 +1,122 @@
+{
+  "status": "PUBLIC_INITIAL_PERIODIC_END_NATIVE7_EVALUATION_COMPONENT_PASS",
+  "losses": [
+    5.56422233581543,
+    5.565944671630859,
+    5.561761856079102,
+    5.5758490562438965,
+    5.581446647644043,
+    5.576894760131836,
+    5.562623023986816
+  ],
+  "execution": {
+    "actual_executor": "native_device_owned",
+    "fallback": null,
+    "binding": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-initial-periodic-evaluation-native7-14064/cache/native/de08e330e1ac729740d11eeeb7325fc845162f0a636123d1bbd482363ec91b4f/binding.json",
+    "runtime": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-evaluation-runtime-input-clocks-14063/cache/native/runtimes/8e6adf58e9222b11a28245fbd04bf371ac503cf273d4fd97dfaaf4f768ecbf0d/unified_native.so",
+      "sha256": "0d8d1beb1bd4b512787717f95edbaa63e56ca5d69c181367388943703a82b5c6",
+      "bytes": 2863128
+    },
+    "program": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-initial-periodic-evaluation-native7-14064/public-output/PROGRAM.json",
+      "sha256": "51787bfb33dc6023c55d752b5653e9392b2732db4d712a322fbec17955e3574b",
+      "template": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-initial-periodic-evaluation-native7-14064/cache/native/compilations/aa8cb4adee5f40eb8d3535c398ecb181/lowered/PROGRAM.json",
+        "sha256": "222367cdf7145dd6bb2099bfe924bc93c6f25c7f40b175c1452d98be3a96e71b"
+      },
+      "steps": 7,
+      "qualification_only_observations": {},
+      "numerical_instruction_or_initializer_or_state_binding_changes": false
+    },
+    "numerical_acceptance": "INTEGRATION_CANDIDATE",
+    "complete_step_one_launch": true,
+    "HOST_submissions": 0,
+    "all_evolving_updates_complete": true,
+    "selected_adapter": null
+  },
+  "source_transport_validation": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-initial-periodic-evaluation-native7-14064/cache/native/compilations/aa8cb4adee5f40eb8d3535c398ecb181/SOURCE_TRANSPORT.json",
+    "sha256": "d66186a54aa72e0973a7e21ddd041b64619f6deb2e5d20dcf1dbf8666454f889"
+  },
+  "all_physical_state_bytes_exact": 491520,
+  "independent_OriginalTT_FULL_or_clean_benchmark": false,
+  "evaluation": [
+    {
+      "loss": 5.556286811828613,
+      "eval_loss": 5.556286811828613,
+      "supervised_tokens": 127,
+      "batches": 1,
+      "batch_losses": [
+        5.556286811828613
+      ],
+      "step": 0,
+      "reason": "start",
+      "completed_microbatches": 0,
+      "event_id": 0,
+      "additional_optimizer_updates": 0,
+      "additional_training_RNG_updates": 0,
+      "source": "ACTUAL_NATIVE_HELDOUT_FORWARD;AFTER_REAL_CQ_COMPLETION",
+      "prepared_data_plan": "4ec9426ae3cdd548cd0b788fe4b1051d04cb046afca7e879c66cb089b164d5ea",
+      "discarded_compiler_probe": false
+    },
+    {
+      "loss": 5.554195404052734,
+      "eval_loss": 5.554195404052734,
+      "supervised_tokens": 127,
+      "batches": 1,
+      "batch_losses": [
+        5.554195404052734
+      ],
+      "step": 3,
+      "reason": "steps",
+      "completed_microbatches": 3,
+      "event_id": 1,
+      "additional_optimizer_updates": 0,
+      "additional_training_RNG_updates": 0,
+      "source": "ACTUAL_NATIVE_HELDOUT_FORWARD;AFTER_REAL_CQ_COMPLETION",
+      "prepared_data_plan": "4ec9426ae3cdd548cd0b788fe4b1051d04cb046afca7e879c66cb089b164d5ea",
+      "discarded_compiler_probe": false
+    },
+    {
+      "loss": 5.551919460296631,
+      "eval_loss": 5.551919460296631,
+      "supervised_tokens": 127,
+      "batches": 1,
+      "batch_losses": [
+        5.551919460296631
+      ],
+      "step": 6,
+      "reason": "steps",
+      "completed_microbatches": 6,
+      "event_id": 2,
+      "additional_optimizer_updates": 0,
+      "additional_training_RNG_updates": 0,
+      "source": "ACTUAL_NATIVE_HELDOUT_FORWARD;AFTER_REAL_CQ_COMPLETION",
+      "prepared_data_plan": "4ec9426ae3cdd548cd0b788fe4b1051d04cb046afca7e879c66cb089b164d5ea",
+      "discarded_compiler_probe": false
+    },
+    {
+      "loss": 5.551365852355957,
+      "eval_loss": 5.551365852355957,
+      "supervised_tokens": 127,
+      "batches": 1,
+      "batch_losses": [
+        5.551365852355957
+      ],
+      "step": 7,
+      "reason": "end",
+      "completed_microbatches": 7,
+      "event_id": 3,
+      "additional_optimizer_updates": 0,
+      "additional_training_RNG_updates": 0,
+      "source": "ACTUAL_NATIVE_HELDOUT_FORWARD;AFTER_REAL_CQ_COMPLETION",
+      "prepared_data_plan": "4ec9426ae3cdd548cd0b788fe4b1051d04cb046afca7e879c66cb089b164d5ea",
+      "discarded_compiler_probe": false
+    }
+  ],
+  "all_training_losses_and_full_physical_state_exact": true,
+  "all_evaluation_scalar_signed_bytes_exact": 16,
+  "actual_public_policy_selected": true,
+  "unrestricted_streaming_or_FULL_acceptance": false
+}

@@ -1,0 +1,125 @@
+{
+  "authority_activated": false,
+  "checks": {
+    "FX_disabled_original_arithmetic_argument_order": {
+      "AST_exact_after_explicit_formal_substitution": true
+    },
+    "arithmetic_core_byte_exact_to_all_independent_sources": true,
+    "logical_injection_and_physical_page_permutation": {
+      "AST_exact": true
+    },
+    "unchanged_candidate": {
+      "AST_exact": true
+    },
+    "unchanged_group_lr": {
+      "AST_exact": true
+    },
+    "unchanged_local_step": {
+      "AST_exact": true
+    },
+    "unchanged_logical": {
+      "AST_exact": true
+    },
+    "unchanged_logical_gradients": {
+      "AST_exact": true
+    },
+    "unchanged_physical_rows": {
+      "AST_exact": true
+    },
+    "unchanged_planes": {
+      "AST_exact": true
+    },
+    "unchanged_row_start": {
+      "AST_exact": true
+    }
+  },
+  "current_wrapper": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_packed_adamw.py",
+    "sha256": "b9662c958ad34bddf20b56c84bf3aff12d75253e806a1489b967294d8df383af"
+  },
+  "disabled_frontend_branch": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_frontend_fx.py",
+    "sha256": "c682e7cf1974ff47082c31657439ab647d0bfb62162f56409f23b91380a7a6f3"
+  },
+  "independent_original_numerical_evidence": [
+    {
+      "report": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/RESULT.json",
+        "sha256": "a2852cb8b8d98b0dd6307c61c85eff672050a3fb1f43b84a567f35285fa5b368"
+      },
+      "status": "DYNAMIC_PACKED_ADAMW_COMPONENT_PASS",
+      "unchanged_arithmetic_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0"
+      },
+      "updates": 5
+    },
+    {
+      "report": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-packed-adamw5-tt-component-14066/RESULT.json",
+        "sha256": "db6a838d0f2a9f98df10af1379369139835f04abc8e4af560c57b16f592a1bff"
+      },
+      "status": "FP32_PACKED_DYNAMIC_ADAMW5_ORIGINAL_TT_COMPONENT_PASS",
+      "unchanged_arithmetic_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-packed-adamw5-tt-component-14066/source/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0"
+      },
+      "updates": 5
+    },
+    {
+      "report": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-clipping-adamw5-tt-component-14067/RESULT.json",
+        "sha256": "e22401633d4cc6aa05c27c1814c86c5ff51507192288553500ea8c466df161c2"
+      },
+      "status": "FP32_SOURCE_CLIPPING_DYNAMIC_ADAMW5_ORIGINAL_TT_COMPONENT_PASS",
+      "unchanged_arithmetic_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-clipping-adamw5-tt-component-14067/source/tt_finetune/runtime/scheduled_adamw_math.py",
+        "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0"
+      },
+      "updates": 5
+    }
+  ],
+  "limitations": [
+    "Source/native instance full terminal signed words/loss/ownership still mandatory.",
+    "No fresh independent optimizer test is inferred from shared-helper14418 trajectories.",
+    "14372 physical-copy signed-zero failure remains unwaived; no universal CPU-copy bit guarantee.",
+    "Nondefault grouped or FX-enabled schedules require their own qualified branch proof.",
+    "Exact execution peak DRAM/L1/CB UNKNOWN."
+  ],
+  "literal_arithmetic": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_adamw_math.py",
+    "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0"
+  },
+  "old_wrapper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dynamic-adamw-tiled-initialization-13970/source/tt_finetune/runtime/scheduled_packed_adamw.py",
+    "sha256": "0cada92d1fda365ce0b345510fb541e7589d0fbcb367863edf423ea3aa3dfa6b"
+  },
+  "original_scalar_domain": {
+    "LR": "FP32 32x32 field",
+    "group_order": "multiply full LR field by original per-parameter multiplier THEN slice[:1,:1]",
+    "state": [
+      "BF16",
+      "internalFP32"
+    ],
+    "step": "FP32 scalar",
+    "zero_LR": "same literal zero-safe arithmetic; moments and clocks still evolve"
+  },
+  "packing_relation": {
+    "aligned_count_path": "unchanged_original_pad_0_reshape_spelling",
+    "complete_original_parameter_moment_and_gradient_inputs": true,
+    "count": "prod(actual logical_shape)",
+    "extent": "ceil(count/1024)*1024",
+    "partial_path": "32-wide SDK literal Pad/Cat/View; logical index order is preserved; source SDK words remain authority",
+    "raw_publisher_excludes_every_physical_padding_and_unrelated_word_from_update": true
+  },
+  "schema": "SOURCE_TYPED_SCHEDULED_ADAMW_COMPOSITION_SOURCE_PROOF_V1",
+  "selected_variants": {
+    "actual_frontend_FX": false,
+    "optimizer_grouping": null
+  },
+  "source_padding": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/source_optimizer_padding.py",
+    "sha256": "788e10f0129a841433c14f520597385ee4d3159e989e9917f52083efbb2c491f"
+  },
+  "status": "CONCRETE_SOURCE_CONTINUITY_AND_DOMAIN_REVIEW_PENDING_ACTIVATION"
+}

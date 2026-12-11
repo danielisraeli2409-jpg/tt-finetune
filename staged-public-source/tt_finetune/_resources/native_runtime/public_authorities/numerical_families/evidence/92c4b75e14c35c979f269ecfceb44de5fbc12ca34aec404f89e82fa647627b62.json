@@ -1,0 +1,71 @@
+{
+  "schema": "EXERCISED_SOURCE547_BORROW_AND_SOURCE232_ERF_GELU_COMPOSITION_V1",
+  "source547": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source547-completed-norm-sources-001/SOURCE_547_001.json",
+    "sha256": "d71602637dfffa8d1595febbd7aa5f5b943cc873885b8c677e40767d44c71899"
+  },
+  "completed_source_helper_wholebytes": {
+    "original": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source547-completed-norm-sources-001/candidate-overlay-001/tt_finetune/runtime/dense_completed_norm_sources.py",
+      "sha256": "ca7273e87124f845d3cab61ca33eab7a23a1cd9d28690f66cdc83aa69806410b"
+    },
+    "current": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_completed_norm_sources.py",
+      "sha256": "ca7273e87124f845d3cab61ca33eab7a23a1cd9d28690f66cdc83aa69806410b"
+    },
+    "exact": true
+  },
+  "completed_source_qualification": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source547-completed-norm-sources-001/QUALIFICATION_001.json",
+    "sha256": "7f2f85cded411ed884decd8179d51fd74463d8e6fa180352f9f36d58291edd80"
+  },
+  "actual_selected_forward_owners": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/COMPLETED_NORM_SOURCE_SELECTION_001.json",
+    "sha256": "462ae1e0d3a0e58d3959b6be2e39687dd6ed2368a9bf6d4bb63e2f679f560fd3"
+  },
+  "pythia_strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "b688f82490668ec1eab0d205ac40a9ad4adf58ed0c017d32c4774ef35215405d"
+  },
+  "parallel_actual_memory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source547-001/pythia410-r32-b1-s512-strict5-001/PYTHIA_BASELINE_COMPLETE_DRAM_REVIEW_001.json",
+    "sha256": "dd6f62eada1b0e876b48d7df5c787b4e7407c6ca2a6cb03db808b4af5ecc159f"
+  },
+  "source232": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/SOURCE_232_001.json",
+    "sha256": "61e1b21ae29b4e734cc9aa5b1663ba30bc5c30ea4fd3bb2ef2cafe39fefc7f44"
+  },
+  "source232_lifecycle": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/PYTHIA410M_SOURCE232_D64_NUMERICAL_LIFECYCLE_001.json",
+    "sha256": "89472632ac01208e535ed82d22ca4d3d1536a93b905492602438027a9a7521e9"
+  },
+  "erf_GELU_wholebytes": {
+    "original": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source232-resident-partial-fifo-epochs-001/source-qualified-001/tt_finetune/runtime/dense_activation.py",
+      "sha256": "d7d31256dbd3cd1e88f52ec03a6b9b18d66bd5f8bb98883ffd1cb3775b6c7f34"
+    },
+    "current": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_activation.py",
+      "sha256": "d7d31256dbd3cd1e88f52ec03a6b9b18d66bd5f8bb98883ffd1cb3775b6c7f34"
+    },
+    "exact": true
+  },
+  "norm_math_is_separate_existing_Source552_child_authority": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+    "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+  },
+  "composed_norm_domain": {
+    "actual_source547_forward_local_identity_reuse": true,
+    "distinct_norm_owners": true,
+    "one_source_object_same_rows_width": true,
+    "existing_wait_true_seams_retained": true,
+    "join_gradient_source_retirement": false,
+    "layer_source_contract": "architecture_safe_compiled_tt_parallel_affine_replay",
+    "final_consumer_not_changed": true
+  },
+  "numerical_calls_or_equations_changed": false,
+  "new_oracle_or_silicon_runs": false,
+  "parallel_parent_attention_or_full_admission_NOT_granted": true,
+  "CodeGen_shared_affine_not_borrowed_as_parallel_parent": true,
+  "old_failures_NOT_waived": true
+}

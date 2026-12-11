@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "geometry": {
+        "batch_size": 2,
+        "causal": true,
+        "dimension": 64,
+        "heads": 3,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 32,
+        "score_scale": 0.125,
+        "tokens": 96,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_absolute_order_unchanged": true,
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "additional_L1_or_DRAM_bytes": 0,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "KV_INDEPENDENT_OUTPUT_COLUMN_PACKET_WITH_ORIGINAL_K_PHASE_AND_QUERY_EPOCH_V1",
+        "extra_per_core_CB_bytes": 8192,
+        "independent_FP32_output_column_tiles": 2,
+        "inverse_consumed_first_column_nonnegative": true,
+        "maximum_FP32_DEST_tiles": 4,
+        "no_additional_CB_DRAM_or_external_state": true,
+        "no_empty_FIFO_reset_or_rebase_assumption": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "omitted_operations": "ONLY_GUARD_APPROVED_LEADING_ZERO_FILL_SCALE_PACK_ADD_TRANSITIONS",
+        "original_K_phases": {
+          "dk": 1,
+          "dv": 1
+        },
+        "original_MMA_partial_reload_and_all_nonzero_PACKs_preserved": true,
+        "original_final_bank_and_original_absolute_epoch_parity_preserved": true,
+        "original_first_active_positive_zero_Add_preserved": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": false,
+        "private_DRAM_directory_bytes": 4096,
+        "reader_writer_guard_semaphores_CB_layout_and_ports_unchanged": true,
+        "removed_circular_buffer_cycles_are_integral_full_capacities": true,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      }
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 4,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 32,
+        "score_scale": 0.125,
+        "tokens": 160,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_absolute_order_unchanged": true,
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "additional_L1_or_DRAM_bytes": 0,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "KV_INDEPENDENT_OUTPUT_COLUMN_PACKET_WITH_ORIGINAL_K_PHASE_AND_QUERY_EPOCH_V1",
+        "extra_per_core_CB_bytes": 8192,
+        "independent_FP32_output_column_tiles": 2,
+        "inverse_consumed_first_column_nonnegative": true,
+        "maximum_FP32_DEST_tiles": 4,
+        "no_additional_CB_DRAM_or_external_state": true,
+        "no_empty_FIFO_reset_or_rebase_assumption": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "omitted_operations": "ONLY_GUARD_APPROVED_LEADING_ZERO_FILL_SCALE_PACK_ADD_TRANSITIONS",
+        "original_K_phases": {
+          "dk": 1,
+          "dv": 1
+        },
+        "original_MMA_partial_reload_and_all_nonzero_PACKs_preserved": true,
+        "original_final_bank_and_original_absolute_epoch_parity_preserved": true,
+        "original_first_active_positive_zero_Add_preserved": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": false,
+        "private_DRAM_directory_bytes": 4096,
+        "reader_writer_guard_semaphores_CB_layout_and_ports_unchanged": true,
+        "removed_circular_buffer_cycles_are_integral_full_capacities": true,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      }
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 4,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 384,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_absolute_order_unchanged": true,
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "additional_L1_or_DRAM_bytes": 0,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "KV_INDEPENDENT_OUTPUT_COLUMN_PACKET_WITH_ORIGINAL_K_PHASE_AND_QUERY_EPOCH_V1",
+        "extra_per_core_CB_bytes": 8192,
+        "independent_FP32_output_column_tiles": 4,
+        "inverse_consumed_first_column_nonnegative": true,
+        "maximum_FP32_DEST_tiles": 4,
+        "no_additional_CB_DRAM_or_external_state": true,
+        "no_empty_FIFO_reset_or_rebase_assumption": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "omitted_operations": "ONLY_GUARD_APPROVED_LEADING_ZERO_FILL_SCALE_PACK_ADD_TRANSITIONS",
+        "original_K_phases": {
+          "dk": 1,
+          "dv": 1
+        },
+        "original_MMA_partial_reload_and_all_nonzero_PACKs_preserved": true,
+        "original_final_bank_and_original_absolute_epoch_parity_preserved": true,
+        "original_first_active_positive_zero_Add_preserved": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": false,
+        "private_DRAM_directory_bytes": 4096,
+        "reader_writer_guard_semaphores_CB_layout_and_ports_unchanged": true,
+        "removed_circular_buffer_cycles_are_integral_full_capacities": true,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      }
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_absolute_order_unchanged": true,
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "additional_L1_or_DRAM_bytes": 0,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "KV_INDEPENDENT_OUTPUT_COLUMN_PACKET_WITH_ORIGINAL_K_PHASE_AND_QUERY_EPOCH_V1",
+        "extra_per_core_CB_bytes": 8192,
+        "independent_FP32_output_column_tiles": 4,
+        "inverse_consumed_first_column_nonnegative": true,
+        "maximum_FP32_DEST_tiles": 4,
+        "no_additional_CB_DRAM_or_external_state": true,
+        "no_empty_FIFO_reset_or_rebase_assumption": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "omitted_operations": "ONLY_GUARD_APPROVED_LEADING_ZERO_FILL_SCALE_PACK_ADD_TRANSITIONS",
+        "original_K_phases": {
+          "dk": 2,
+          "dv": 2
+        },
+        "original_MMA_partial_reload_and_all_nonzero_PACKs_preserved": true,
+        "original_final_bank_and_original_absolute_epoch_parity_preserved": true,
+        "original_first_active_positive_zero_Add_preserved": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": false,
+        "private_DRAM_directory_bytes": 4096,
+        "reader_writer_guard_semaphores_CB_layout_and_ports_unchanged": true,
+        "removed_circular_buffer_cycles_are_integral_full_capacities": true,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      }
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "proof": {
+        "active_epoch_arithmetic_and_absolute_order_unchanged": true,
+        "active_epoch_arithmetic_and_order_unchanged": true,
+        "additional_L1_or_DRAM_bytes": 0,
+        "all_seven_ports_consumed_values_checked_per_invocation": true,
+        "any_failed_check_selects_complete_original_math_on_every_core": true,
+        "bound": 65536,
+        "component_and_full_step_acceptance": false,
+        "contract": "KV_INDEPENDENT_OUTPUT_COLUMN_PACKET_WITH_ORIGINAL_K_PHASE_AND_QUERY_EPOCH_V1",
+        "extra_per_core_CB_bytes": 8192,
+        "independent_FP32_output_column_tiles": 4,
+        "inverse_consumed_first_column_nonnegative": true,
+        "maximum_FP32_DEST_tiles": 4,
+        "no_additional_CB_DRAM_or_external_state": true,
+        "no_empty_FIFO_reset_or_rebase_assumption": true,
+        "no_quadratic_or_sequence_sized_scratch": true,
+        "omitted_operations": "ONLY_GUARD_APPROVED_LEADING_ZERO_FILL_SCALE_PACK_ADD_TRANSITIONS",
+        "original_K_phases": {
+          "dk": 2,
+          "dv": 2
+        },
+        "original_MMA_partial_reload_and_all_nonzero_PACKs_preserved": true,
+        "original_final_bank_and_original_absolute_epoch_parity_preserved": true,
+        "original_first_active_positive_zero_Add_preserved": true,
+        "original_positive_zero_initialization_and_every_epoch_scale_FP32_PACK_Add_and_banks_retained": false,
+        "private_DRAM_directory_bytes": 4096,
+        "reader_writer_guard_semaphores_CB_layout_and_ports_unchanged": true,
+        "removed_circular_buffer_cycles_are_integral_full_capacities": true,
+        "source_prefix_predicate": "(query_epoch+1)*query_tiles<=first_key_tile",
+        "statistics_padding_not_a_math_operand": true
+      }
+    }
+  ],
+  "sources": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/column_KV_allocator_4989.py": "03d71d8b3de478f0338f0c693cd500cd162e238ea832fb72e2b06da2885491d4",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/column_KV_control_4988.py": "17ac03cb1597eb68156ad11873ffccd441a6df640961fd57ea73aecc90fddc86",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/column_packet_KV_4986.py": "add7f692ad7bc23d769be925c044679a0c8a39c67b9367935bad7c8bdb5e1088",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_column_KV_4987.py": "940d507f4d422ea3744cef585054fc7de44aea4d752a8d2b73f6ed218fcebeb8"
+  },
+  "status": "HOST_KV_COLUMN_PACKET_LITERAL_EPOCH_AND_RESOURCE_PASS;DEVICE_WORD_TEST_REQUIRED"
+}

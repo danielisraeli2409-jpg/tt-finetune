@@ -1,0 +1,58 @@
+{
+  "HOST_payload_bytes_after_close": 0,
+  "NOT_FULL_AOT_or_clean_performance": true,
+  "Original_TT": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/gptneo125-original-regeneration-001/original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "d3650a18e3e30c900491b88c0a8083653eebc6747316eb345c35d146215db2a6"
+  },
+  "actual_negative_zero_words": 0,
+  "all5_loss_raw_clipped_parameter_moment_words_exact": true,
+  "all_saved_words": 180486156,
+  "candidate_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/cpp-gptneo-normalized-global-audit5-card0-001/CPP_COMPACT_WORDS.bin",
+    "sha256": "2ec34a5c36bddccf08ce10254702ee01f28215595188c4a983d8fcf2fba167f4"
+  },
+  "dynamic_HOST_max_live_epochs": 1,
+  "dynamic_HOST_payload_peak_bytes": 53885056,
+  "full_native_physical_padding_compared": true,
+  "geometry": {
+    "B": 1,
+    "R": 32,
+    "S": 512
+  },
+  "model": {
+    "repo": "EleutherAI/gpt-neo-125m",
+    "revision": "21def0189f5705e2521767faed922f1f15e7d7db"
+  },
+  "original_reference_unmodified_and_ATen_gate_unwaived": true,
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalized-global-plans-002/compact-audit5-run-001/PROGRAM_001.json",
+    "sha256": "386c3008721834b205b3ed8a20c4746571f2b53de56638a06014a9d45ab98584"
+  },
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/cpp-gptneo-normalized-global-audit5-card0-001/RESULT.json",
+    "sha256": "500fc1f14d96320a9f45708db78f6c69a9cf46caecee8202c7df092c81d68cb9"
+  },
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_modular_normalized_strict5_001.py",
+    "sha256": "cec523418a1f545101f2f6f894d29004fd1356a316ee3128bb5a4eb0406ddeb1"
+  },
+  "runtime_expanded_instruction_vector": false,
+  "runtime_steps": 5,
+  "signed_tensor_records": 3600,
+  "signed_tensor_words": 132710400,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source557-padded-head-completions-001/SOURCE_557_001.json",
+    "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+  },
+  "source_sha256": "982afa51856087864f6d3ddb45e30cb1ad64fd425552c6cda274a0920c6ff5b6",
+  "source_word_authority": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/STRICT_FIVE_HOST_BOUNDARY_REFERENCE_REVIEW_001.json",
+    "sha256": "772bdb1e37f46830f5d36a5544b2f1b63dc7b1899b18bffe38cdb41a1bde10a2"
+  },
+  "status": "NORMALIZED_PRIVATE_MODULE_ORIGINAL_TT_STRICT5_PASS",
+  "typed_module_ABI_variant": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalized-global-plans-002/compact-audit5-run-001/VARIANT_BUNDLE_001.json",
+    "sha256": "1822a915f3e3b296759a4b4397142343af2471dc2e2d94dac6c2f0cda28a0de1"
+  }
+}

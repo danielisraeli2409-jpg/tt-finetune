@@ -1,0 +1,15 @@
+{
+  "actual_source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "no_accuracy_or_lifecycle_acceptance": true,
+  "observed": {
+    "elapsed_seconds": 18.01,
+    "exit_code": 0,
+    "host_telemetry": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/host_telemetry.jsonl",
+    "host_telemetry_sha256": "05b792cf3de991df8bdee54d123c09ba253a9149123ceb2035072576fadcfe9f",
+    "log": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/stage.log",
+    "log_sha256": "96162a92d53a7740df529435b39fee532d4465a89db9b7461916a1c4f34b6fb3",
+    "safety_event": null,
+    "stopped_pids": []
+  },
+  "source_runtime_inputs_unchanged": true
+}

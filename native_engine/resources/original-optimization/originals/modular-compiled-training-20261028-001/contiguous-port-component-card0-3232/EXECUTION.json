@@ -1,0 +1,15 @@
+{
+  "actual_source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "no_accuracy_or_lifecycle_acceptance": true,
+  "observed": {
+    "elapsed_seconds": 16.008,
+    "exit_code": 0,
+    "host_telemetry": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/contiguous-port-component-card0-3232/host_telemetry.jsonl",
+    "host_telemetry_sha256": "4d25cdc3f61ba63234b30fd873ebad2693d0783142d72d82dbddcf48caa05df5",
+    "log": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/contiguous-port-component-card0-3232/stage.log",
+    "log_sha256": "4f841b898f8c89100e4b613c0e6129584929a890b025f4a490e85e113b24ad5c",
+    "safety_event": null,
+    "stopped_pids": []
+  },
+  "source_runtime_inputs_unchanged": true
+}

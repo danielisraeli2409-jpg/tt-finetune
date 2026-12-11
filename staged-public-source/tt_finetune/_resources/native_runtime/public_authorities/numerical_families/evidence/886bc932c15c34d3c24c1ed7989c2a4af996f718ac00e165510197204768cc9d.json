@@ -1,0 +1,102 @@
+{
+  "CPU_training_byte_oracle": false,
+  "actual_FX_rotary_source_shape": [
+    1,
+    512,
+    16,
+    32
+  ],
+  "actual_adapter_tensors": 160,
+  "actual_forward_FX_variants": 2,
+  "actual_loss_dtype": "torch.float32",
+  "actual_losses": [
+    6.395989894866943,
+    4.237957000732422,
+    2.1769139766693115,
+    0.20817366242408752,
+    0.16611814498901367
+  ],
+  "actual_pair_rewrites": 80,
+  "actual_physical_sequences": [
+    [
+      512
+    ],
+    [
+      512
+    ],
+    [
+      512
+    ],
+    [
+      512
+    ],
+    [
+      512
+    ]
+  ],
+  "actual_reference_normalization": {
+    "implementation": "safe_explicit_layer_norm",
+    "norm_kind": "layer_norm",
+    "qualification": "explicit_fp32_moments_analytic_backward"
+  },
+  "actual_steps": 5,
+  "all_retained_reference_phase_assertions": 71,
+  "compiler_candidate_sha256": "00631cec1caeba14b907a61ed31aba027e5ca879c90feebdf3fb08c4f524d1b9",
+  "diagnostic_NOT_clean_performance": true,
+  "diagnostic_seconds": 194.026,
+  "existing_pair_FX_legalization_UNCHANGED": true,
+  "geometry": {
+    "B": 1,
+    "R": 32,
+    "S": 512,
+    "all_linear": true,
+    "alpha": 32,
+    "dtype": "BF16",
+    "ordinary_LoRA": true
+  },
+  "historical_S128_component_NOT_relabelled_as512": true,
+  "metadata_bindings": [
+    "c['no_external_numerical_installers_IN_NATIVE']",
+    "e['source_runtime_inputs_unchanged'] and e['reference_unchanged_before_after'] and (not e['original_ATen_gate_waived'])",
+    "HOST_CONFIG_IMPORT",
+    "ACTUAL_CANONICAL_CONFIG",
+    "ACTUAL_FX_GEOMETRY_NOT_OLD_COMPONENT"
+  ],
+  "model": {
+    "repo": "Salesforce/codegen-350M-mono",
+    "revision": "d9107f71cca463240db1143f4a75a927a27fcb27"
+  },
+  "native_accuracy_or_full_lifecycle_NOT_accepted": true,
+  "no_TT_or_device": {
+    "Blackhole_fds": [],
+    "TT_modules": []
+  },
+  "no_new_reference_repair": true,
+  "original_ATen_gate_waived": false,
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": "f23ba03931c69d2ee099ddcd349cff54159c042fb6ec5807566870bd5ad9d571",
+    "ACTUAL_MODEL_CALLABLE_SOURCE.json": "e42d61acf58fdba28cb0f57c006d34a1bd1dbb5902c189657c7a953964859fda",
+    "ACTUAL_RUNTIME_BEFORE_MODEL.json": "f23ba03931c69d2ee099ddcd349cff54159c042fb6ec5807566870bd5ad9d571",
+    "COMPILE_OPTIONS.json": "ebb3ddaede53a71bd3d1a0726270bbde0418652d2c1c6fe80c7815bbb342899f",
+    "CONTRACT.json": "23d6a615891bad8b0091429854dd2884130574f4bcea36d1405a812233b9c0f9",
+    "EXECUTION.json": "e791e32e08e19d071ae7cac24f2dfa5a7092413c7fa9f2e25d8eec1df2809c44",
+    "EXPLICIT_CANDIDATE_LOWERING_REPORT.json": "11107cb79fdf40461dfe4ebec936e0d43032f6e4b6131efd46c8eee6ce98cb15",
+    "IMPORTED_SOURCE_MAP.json": "ab2fa693bc6a2075551a0f5df0ab59dbe976f7a24287ade45d3ba256f069a973",
+    "ORIGINAL_CPU_AUDIT_COPIES.json": "10bc4cdef8b2dbea202355d2a8781373938bb6f026f865c84b4835eb0c0d178f",
+    "PRIVATE_COMPILE_OBSERVATION.json": "7f998f5cb7f351fbf438e7aeb3c88996e2bebf9d75e655157aa4e2311de99e11",
+    "RESULT.json": "7b60c12233721c2e36eb2daee9d8f0605ac90eaafad96ab64bd5815d53d41a1c",
+    "WORKER_CONFIG.json": "b819cbfb2dc10196e3fb3b95eaf9b543c34ad44bfc58cbb72fba0fad54ee92d9",
+    "train/profile_ir/backward.stablehlo.mlir": "0ab1691641a126f76ebcec775ad9de2f622f62d266618c4160b789fa1ae61313",
+    "train/profile_ir/cross_entropy.stablehlo.mlir": "6fe4de3c2db4421d8314b728a212e23063bc4a81e07a33f5a6ee046ee2a25176",
+    "train/training_metrics.json": "ae24247fc8946b1a92b89c31894ea196d89fd02518a5c5188b85b3fbcffdd6f7",
+    "worker_pjrt_runtime.json": "a9a1755a9364f3a03f31cdd98c00551f2bdeb1e63f70003327d621d41c549ec5"
+  },
+  "reference_accepted_for_strict_current_candidate": true,
+  "reference_compiler_repair_explicit": true,
+  "retained_reviewer_sha256": "753f04bb88b36a0245e84f582d7e12ca0b544f52338ec8c036e3e31beef44497",
+  "reviewer_sha256": "f48117c6c33991aacb959a9a66196f96fd09bf620778bd51fed23485323ca0a8",
+  "saved_finite_evolving_tensor_records_verified": 4000,
+  "source_sha256": "02bd5abdc33e1caf8b562c9d053bbdb92de33170035a714e98ec7bbb4f3e3362",
+  "status": "QUALIFIED_EXPLICIT_UNCHANGED_PAIR_FX_ORIGINAL229_R32_S512_REFERENCE5",
+  "transformed_AST_sha256": "8faa019c2785aada0a60e0f9859eaa428454fc565f8b965b33e1587188a6226b"
+}

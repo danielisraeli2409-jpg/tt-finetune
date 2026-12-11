@@ -1,0 +1,100 @@
+{
+  "schema": "SOURCE228_557_SHARED_BF16_ELECTED_ENDPOINT_COMPOSITION_PROOF_V1",
+  "historical_source557": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source557-padded-head-completions-001/SOURCE_557_001.json",
+    "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+  },
+  "historical_strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source557-001/codegen2b-r8-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "c79125ff8e6fe7e54011dbfd363f21909be151cf712d5f3c443a2f6b4bc165c9"
+  },
+  "actual_metrics": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source557-001/codegen2b-r8-b1-s128-strict5-001/train/training_metrics.json",
+    "sha256": "b366891870f74e2f73ef9385cd3ad9f7883b570bf5fa42ebdf5acad98a9996d6"
+  },
+  "original_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/codegen2b-original228-regeneration-001/original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "a7f6d5d3c14523ceed37e11b5f4bde21be8f122734f69f664dc4328b21e4bf46"
+  },
+  "original_reference_compiler_repair_explicit": true,
+  "current_math_files_byte_exact_source557": {
+    "runtime/dense_shared_affine_replay.py": "d9b0edee8beb4f923fda1177da66953cd0bb730731afeee2620097612d2020eb",
+    "runtime/dense_compiled_affine_norm.py": "216577ca8584a2a6ab89f22b2f18e0803682bcb31d47dff95c850a05b0c9f0c7",
+    "runtime/compiled_rms_norm_composite.py": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c",
+    "runtime/dense_compiled_biased_head.py": "5c0a241af533ced9ded697e6d7b4ce9daafaa443dd633c5a7e3c86857281b4c8",
+    "runtime/dense_interleaved_eager_attention.py": "7bd8b0a5948bfa4a4ded0dcd506a38e314c3b0c96c978a6e23a80e9b492e6786",
+    "runtime/dense_padded_interleaved_eager_attention.py": "0e941928a85bc2fd6cb22acbcc0bf29f1c2edf0247344461082bd2ea9dc3c3e0"
+  },
+  "immutable_old_snapshot_files_verified_against_source557_inventory": true,
+  "exact_method_AST": {
+    "dense_ordinary_layer.py:_add": "42043fa42a2f1c8d88105138ac8835a12fcf148273abb0d4c0332a9a203f4ab3",
+    "dense_ordinary_layer.py:_expression": "b0e33b5ffac8f2d528c99b9c8af34c3db5998aa0ad849581ae2aabdbd1e91c3a",
+    "dense_ordinary_layer.py:_activation_forward": "77f583192c1074c6325fb7a599303721df8a9a53933ed0f2377c8ed804472410",
+    "dense_ordinary_layer.py:_activation_backward": "df49284dd9a84e76d33753ebb0e09a870471cf4d95f7bd3fe0532bba11854358",
+    "dense_ordinary_layer.py:_norm_forward": "f08722ac427d5ec0357f42588d5e614d99470c26744b3f7b08325b73dd1037b6",
+    "dense_ordinary_layer.py:_norm_backward": "26e379417a252e2d40d80f6b7feec2e82630d69d96e75929787399e9c626d82e",
+    "dense_biased_causal_edges.py:project_logits": "39a504c960ad1c4bb88f65c9b4278f088922eeece07fae40a6ffca36feb9a325",
+    "dense_native_norm_causal_edges.py:forward": "f75d4c47481abc6a8198e11457bc3cc4627ee5272c20bc88c25fc6e95cfb6e59",
+    "dense_native_norm_causal_edges.py:backward": "1b0f73c675e7bf38ecb2d8206acd0a69d54baf98dc0aeba290a78aef3e3d3742"
+  },
+  "selected_shared_forward_AST": "298d1b20674f4480cb338eab8f694acbec69c9d2b2d319bfe6dd33704e85e137",
+  "selected_forward_requires": {
+    "module_bucket_absent": true,
+    "ordinary_DenseBlockContract": true
+  },
+  "loss_divisor_one_static_noop_AST": "33ad03d1501df50dfba87ebf86d4a2a4ac093aa7e2fa849c67a9b23f8435bdeb",
+  "nonunit_loss_divisor_requires_unchanged_OriginalSDK_literal_scalar_division_admission": true,
+  "actual_saved_BF16_election": {
+    "caller_dtype": "bf16",
+    "head_line": "%12 = \"ttnn.linear\"(%11, %arg1, %arg0) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, transpose_a = false, transpose_b = true}> : (tensor<128x2560xbf16, #ttnn_layout15>, tensor<51200x2560xbf16, #ttnn_layout6>, tensor<51200xbf16, #ttnn_layout5>) -> tensor<128x51200xbf16, #ttnn_layout16> loc(#loc12)",
+    "affine_caller_chain": [
+      "%11 = \"ttnn.typecast\"(%10) : (tensor<128x2560xf32, #ttnn_layout14>) -> tensor<128x2560xbf16, #ttnn_layout15> loc(#loc11)",
+      "%10 = \"ttnn.add\"(%9, %0) : (tensor<128x2560xf32, #ttnn_layout14>, tensor<1x2560xf32, #ttnn_layout1>) -> tensor<128x2560xf32, #ttnn_layout14> loc(#loc10)"
+    ],
+    "frozen_bias_dtype": "bf16",
+    "head_operation": "ttnn.linear",
+    "ttnn_sha256": "a3b85edab31ae78bde701c68c873309a3b6cbd17e13236cd33e830041d237be0",
+    "executable_sha256": "1a280e22c7a7a555bbb10f0fc1d8424396875133540423e06954eb9165201027",
+    "executable_path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source557-001/codegen2b-r8-b1-s128-strict5-001/xla-cache/332261819740733443385529542663237170712",
+    "contract": "actual_compiler_affine_biased_head_caller_election_v1",
+    "physical_rows": 128,
+    "physical_batch_size": 1,
+    "physical_sequence": 128,
+    "hidden_width": 2560,
+    "vocabulary": 51200,
+    "graph_hash_hex": "1876ee78a77c685b7a8dc3417e4cf7f9",
+    "runtime_identity": {
+      "pjrt_plugin_tt.so": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so",
+        "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22"
+      },
+      "libTTMLIRCompiler.so": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so",
+        "sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+      },
+      "libTTMLIRRuntime.so": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+        "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+      }
+    },
+    "frontend": {
+      "tt_legacy_compile": true,
+      "tt_use_aot_autograd": false,
+      "tt_enable_torch_fx_fusion_pass": false,
+      "enable_const_eval": false,
+      "tt_lazy_execution": true
+    },
+    "compiler_options": "inherited_worker_options_unchanged_bound_into_actual_graph_hash",
+    "shared_BF16_frozen_head_and_bias": true,
+    "FP32_weight_duplicate_bytes": 0,
+    "head_probe_executed": false,
+    "no_training_reference_replacement": true,
+    "numerical_or_lifecycle_accepted": false,
+    "physical_peak": "UNKNOWN"
+  },
+  "actual_forward_backward_calls": 5,
+  "F32_elected_head_executed_in_this_authority": false,
+  "shared_parent_activation": false,
+  "endpoint_only_proposal": true,
+  "Source_transport_is_independent_numerical_reference": false
+}

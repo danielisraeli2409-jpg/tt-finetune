@@ -1,0 +1,53 @@
+{
+  "BF16_input_words_preserved_without_FP_arithmetic": true,
+  "CB_bytes_per_core": 6144,
+  "core_grid": {
+    "end": [
+      10,
+      9
+    ],
+    "start": [
+      0,
+      0
+    ]
+  },
+  "image": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tiled-concat-wide-descriptor-1263/word-concat.ttnn",
+    "sha256": "1f1206c98700bea6a22dd04c690bda9a1404dba83e42e44d65b7bb2cd2f0b4be"
+  },
+  "metadata": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tiled-concat-wide-descriptor-1263/word-concat.json",
+    "sha256": "d4956a29d90ad06a8e25f9035f5a406ef0cc2dfdb82c23c80ca7334114744693"
+  },
+  "no_model_dispatch": true,
+  "output_columns": 12816,
+  "padding_policy": "positive_zero_unused_output_columns",
+  "physical_output_bytes": 65699840,
+  "plan_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/tiled_concat_words_1259.py",
+    "sha256": "fda9da09597b08f08c1d09fc915e2574af95639611334831bcc849a0c026679f"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_tiled_concat_descriptor_1262.py",
+    "sha256": "00cd112330252b8e4c21ea6273542cd2a972b20ea5595a8882d36b011a3d0c28"
+  },
+  "reused_resident_sources": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_dense_pair_concat.py",
+      "sha256": "de87e575bd3fe07f1c6367134a3099a63251530ad2c08fa97d2c514ea3e94902"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/dense_pair_concat_reader.cpp",
+      "sha256": "4310732603c1c66598ebe776280616e995ffbc2550b2f95c5dc1a11563d8733b"
+    }
+  ],
+  "rows": 2560,
+  "status": "HOST_DESCRIPTOR_READY;DEVICE_AND_TRAINING_PENDING",
+  "trace_replay": false,
+  "widths": [
+    2560,
+    10240,
+    8,
+    8
+  ]
+}

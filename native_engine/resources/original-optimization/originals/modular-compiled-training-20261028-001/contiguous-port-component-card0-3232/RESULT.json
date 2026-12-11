@@ -1,0 +1,1008 @@
+{
+  "all_owners_retained_until_actual_CQ_completion_and_device_close": true,
+  "all_selected_kernel_and_accessor_arguments_unchanged": true,
+  "cases": [
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 4,
+        "mask_fill": "NEGATIVE_INFINITY",
+        "query_start": 0,
+        "query_tokens": 128,
+        "reference_query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 128,
+        "window": null
+      },
+      "phase": "dq",
+      "trials": [
+        {
+          "outputs": [
+            {
+              "bytes_compared": 131072,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 933888,
+          "variant": 0
+        },
+        {
+          "outputs": [
+            {
+              "bytes_compared": 131072,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 1851392,
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 64,
+        "heads": 4,
+        "mask_fill": "NEGATIVE_INFINITY",
+        "query_start": 0,
+        "query_tokens": 128,
+        "reference_query_tokens": 128,
+        "score_scale": 0.125,
+        "tokens": 128,
+        "window": null
+      },
+      "phase": "statistics_correction",
+      "trials": [
+        {
+          "outputs": [
+            {
+              "bytes_compared": 131072,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 65536,
+              "finite": true,
+              "output": 1,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 65536,
+              "finite": true,
+              "output": 2,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 65536,
+              "finite": true,
+              "output": 3,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 2768896,
+          "variant": 0
+        },
+        {
+          "outputs": [
+            {
+              "bytes_compared": 131072,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 65536,
+              "finite": true,
+              "output": 1,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 65536,
+              "finite": true,
+              "output": 2,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 65536,
+              "finite": true,
+              "output": 3,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 3686400,
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": "NEGATIVE_INFINITY",
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "phase": "dq",
+      "trials": [
+        {
+          "outputs": [
+            {
+              "bytes_compared": 33554432,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 196706304,
+          "variant": 0
+        },
+        {
+          "outputs": [
+            {
+              "bytes_compared": 33554432,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 389709824,
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": "NEGATIVE_INFINITY",
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "phase": "statistics_correction",
+      "trials": [
+        {
+          "outputs": [
+            {
+              "bytes_compared": 33554432,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 8388608,
+              "finite": true,
+              "output": 1,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 8388608,
+              "finite": true,
+              "output": 2,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 8388608,
+              "finite": true,
+              "output": 3,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 582713344,
+          "variant": 0
+        },
+        {
+          "outputs": [
+            {
+              "bytes_compared": 33554432,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 8388608,
+              "finite": true,
+              "output": 1,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 8388608,
+              "finite": true,
+              "output": 2,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 8388608,
+              "finite": true,
+              "output": 3,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 775716864,
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": "NEGATIVE_INFINITY",
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "phase": "dq",
+      "trials": [
+        {
+          "outputs": [
+            {
+              "bytes_compared": 67108864,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 1161674752,
+          "variant": 0
+        },
+        {
+          "outputs": [
+            {
+              "bytes_compared": 67108864,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 1547616256,
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": "NEGATIVE_INFINITY",
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "phase": "statistics_correction",
+      "trials": [
+        {
+          "outputs": [
+            {
+              "bytes_compared": 67108864,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 16777216,
+              "finite": true,
+              "output": 1,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 16777216,
+              "finite": true,
+              "output": 2,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 16777216,
+              "finite": true,
+              "output": 3,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 1933557760,
+          "variant": 0
+        },
+        {
+          "outputs": [
+            {
+              "bytes_compared": 67108864,
+              "finite": true,
+              "output": 0,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 16777216,
+              "finite": true,
+              "output": 1,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 16777216,
+              "finite": true,
+              "output": 2,
+              "signed_words_exact": true
+            },
+            {
+              "bytes_compared": 16777216,
+              "finite": true,
+              "output": 3,
+              "signed_words_exact": true
+            }
+          ],
+          "retained_allocator_bytes": 2319499264,
+          "variant": 1
+        }
+      ]
+    }
+  ],
+  "component_only_NOT_model_or_independent_numerical_acceptance": true,
+  "device_closed": true,
+  "device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "full_step_autonomy": false,
+  "initial_DRAM_bytes": 0,
+  "memory_views": [
+    {
+      "end_monotonic_ns": 21290204367168,
+      "index": 0,
+      "phase": "contiguous_port_bridge_open",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 0,
+          "free_bytes_per_bank": 4277141376,
+          "largest_free_per_bank": 4277141376,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21290204349420,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21291323098275,
+      "index": 1,
+      "phase": "original_2D_linear_ports",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 116736,
+          "enum": 0,
+          "free_bytes_per_bank": 4277024640,
+          "largest_free_per_bank": 4277000064,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21291323082732,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21291324866085,
+      "index": 2,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 231424,
+          "enum": 0,
+          "free_bytes_per_bank": 4276909952,
+          "largest_free_per_bank": 4276885376,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21291324848126,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21292216892046,
+      "index": 3,
+      "phase": "original_2D_linear_ports",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 346112,
+          "enum": 0,
+          "free_bytes_per_bank": 4276795264,
+          "largest_free_per_bank": 4276770688,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21292216860639,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21292218415673,
+      "index": 4,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 460800,
+          "enum": 0,
+          "free_bytes_per_bank": 4276680576,
+          "largest_free_per_bank": 4276656000,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21292218384521,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21293600762267,
+      "index": 5,
+      "phase": "original_2D_linear_ports",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 24588288,
+          "enum": 0,
+          "free_bytes_per_bank": 4252553088,
+          "largest_free_per_bank": 4247285632,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21293600712109,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21293740931710,
+      "index": 6,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 48713728,
+          "enum": 0,
+          "free_bytes_per_bank": 4228427648,
+          "largest_free_per_bank": 4222111616,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21293740880609,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21294933391985,
+      "index": 7,
+      "phase": "original_2D_linear_ports",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 72839168,
+          "enum": 0,
+          "free_bytes_per_bank": 4204302208,
+          "largest_free_per_bank": 4196937600,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21294933338884,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21295114914545,
+      "index": 8,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 96964608,
+          "enum": 0,
+          "free_bytes_per_bank": 4180176768,
+          "largest_free_per_bank": 4171763584,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21295114858154,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21296732384817,
+      "index": 9,
+      "phase": "original_2D_linear_ports",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 145209344,
+          "enum": 0,
+          "free_bytes_per_bank": 4131932032,
+          "largest_free_per_bank": 4113033088,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21296732319931,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21297028874728,
+      "index": 10,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 193452032,
+          "enum": 0,
+          "free_bytes_per_bank": 4083689344,
+          "largest_free_per_bank": 4071081856,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21297028808612,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21298481675144,
+      "index": 11,
+      "phase": "original_2D_linear_ports",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 241694720,
+          "enum": 0,
+          "free_bytes_per_bank": 4035446656,
+          "largest_free_per_bank": 4020742016,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21298481603002,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21298856242485,
+      "index": 12,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 289937408,
+          "enum": 0,
+          "free_bytes_per_bank": 3987203968,
+          "largest_free_per_bank": 3970402176,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21298856164103,
+      "tid": 613670
+    },
+    {
+      "end_monotonic_ns": 21298869591814,
+      "index": 13,
+      "phase": "contiguous_4D_port_bridge",
+      "pools": [
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 3,
+          "free_bytes_per_bank": 0,
+          "largest_free_per_bank": 0,
+          "num_banks": 8,
+          "pool": "TRACE",
+          "total_bytes_per_bank": 0
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 2,
+          "free_bytes_per_bank": 65536,
+          "largest_free_per_bank": 65536,
+          "num_banks": 110,
+          "pool": "L1_SMALL",
+          "total_bytes_per_bank": 65536
+        },
+        {
+          "allocated_bytes_per_bank": 0,
+          "enum": 1,
+          "free_bytes_per_bank": 1395968,
+          "largest_free_per_bank": 1395968,
+          "num_banks": 110,
+          "pool": "L1",
+          "total_bytes_per_bank": 1395968
+        },
+        {
+          "allocated_bytes_per_bank": 289937408,
+          "enum": 0,
+          "free_bytes_per_bank": 3987203968,
+          "largest_free_per_bank": 3970402176,
+          "num_banks": 8,
+          "pool": "DRAM",
+          "total_bytes_per_bank": 4277141376
+        }
+      ],
+      "start_monotonic_ns": 21298869519978,
+      "tid": 613670
+    }
+  ],
+  "retained_test_owner_DRAM_bytes": 2319499264,
+  "status": "CONTIGUOUS_FP32_TILE_RANK_BRIDGE_NATIVE_SIGNED_WORD_PASS"
+}

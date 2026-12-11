@@ -1,0 +1,241 @@
+{
+  "NOT_clean_performance": true,
+  "all_Source308_existing_kernel_optimizer_Original_TT_dispatch_bytes_unchanged": true,
+  "cases": [
+    {
+      "compact_stat_padding_finite_but_NOT_directly_exact_compared": true,
+      "comparison": {
+        "dk": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dq": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dv": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "forward": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "geometry": {
+        "B": 1,
+        "D": 64,
+        "H": 2,
+        "S": 128
+      },
+      "signed_FP32_words": 65536,
+      "source_CB_bytes_NOT_measured_peak": {
+        "dkdv": 167936,
+        "dq": 167936,
+        "forward": 106496,
+        "row_correction": 167936
+      }
+    },
+    {
+      "compact_stat_padding_finite_but_NOT_directly_exact_compared": true,
+      "comparison": {
+        "dk": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dq": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dv": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "forward": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 2,
+        "S": 160
+      },
+      "signed_FP32_words": 163840,
+      "source_CB_bytes_NOT_measured_peak": {
+        "dkdv": 241664,
+        "dq": 241664,
+        "forward": 147456,
+        "row_correction": 241664
+      }
+    },
+    {
+      "compact_stat_padding_finite_but_NOT_directly_exact_compared": true,
+      "comparison": {
+        "dk": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dq": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dv": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "forward": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "geometry": {
+        "B": 1,
+        "D": 64,
+        "H": 2,
+        "S": 512
+      },
+      "signed_FP32_words": 262144,
+      "source_CB_bytes_NOT_measured_peak": {
+        "dkdv": 167936,
+        "dq": 167936,
+        "forward": 106496,
+        "row_correction": 167936
+      }
+    },
+    {
+      "compact_stat_padding_finite_but_NOT_directly_exact_compared": true,
+      "comparison": {
+        "dk": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dq": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "dv": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "forward": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "geometry": {
+        "B": 1,
+        "D": 32,
+        "H": 2,
+        "S": 128
+      },
+      "signed_FP32_words": 32768,
+      "source_CB_bytes_NOT_measured_peak": {
+        "dkdv": 131072,
+        "dq": 131072,
+        "forward": 86016,
+        "row_correction": 131072
+      }
+    }
+  ],
+  "control_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source309-two-axis-fp32-probability-001/fp32-probability-component-001/CONTROL_WORDS_001.pt",
+    "sha256": "9baf8640eaa1676a877bc908a55c1066f8969b695b45bce7d5c4ca74d9081817"
+  },
+  "controls_reused_NOT_rerun": true,
+  "diagnostic_elapsed_seconds": 28.004,
+  "execution_sha256": "b8bf867384b616ec4afb23b59e6f974160d03e91226c0de592f5ff49d2d94d62",
+  "host_tests": 371,
+  "invocation": "172e3f2e67ef41af884e5d9b9b23ac51",
+  "no_ATen_fallback": true,
+  "query_chunked_accumulation_GQA_model_STRICT5_FULL_and_physical_memory_acceptance": false,
+  "result_sha256": "b9d9f815259ee419f33e2b201c8f33429c8d3db80b461703ef3395433b5da5f2",
+  "reviewer_sha256": "2d2be103768e5b7d724905702bd57354ec2aaedc6d9b973580b45769600e452d",
+  "role_specific_MMA_vs_copy_transpose_FIFO_correction": true,
+  "signed_FP32_words": 524288,
+  "source_seal_sha256": "58ba50e73a87efeda1f56b736508da6bdac95a17c0c6521dc9e147586f57961b",
+  "source_sha256": "a190cc7479abbbbc040c988eaa21fad69bec4c8d1f3e4c65f831016dbac6f8fa",
+  "status": "TWO_AXIS_FULL_FP32_COMPONENT_EXACT_NOT_MODEL_OR_MEMORY_ACCEPTANCE",
+  "unit": "tt-finetune-two-axis-full-fp32-source310-component-v1-20261020.service"
+}

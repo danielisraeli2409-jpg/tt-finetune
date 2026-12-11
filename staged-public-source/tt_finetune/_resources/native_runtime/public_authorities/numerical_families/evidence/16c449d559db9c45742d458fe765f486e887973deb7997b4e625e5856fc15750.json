@@ -1,0 +1,188 @@
+{
+  "actual_Source_Native_full_signed_state_loss_padding_initialization_RNG_capacity_CQ_resume_gates_still_required": true,
+  "chain_selected_changes": [
+    "tuple-tree boundary is structural recursion through existing completed Tensor boundary, no numerical arithmetic; physical/CQ authority remains separate",
+    "plural lane validate_lanes is actual dtype/device admission, no tensor arithmetic",
+    "source_module_norm_owners returns empty for this required frozenRMS leaf class, so added source-module refresh/gradmerge loops perform no work",
+    "dict(values) preserves actual original named dictionary order/identities; current bound child gradients must cover exact actual source layout"
+  ],
+  "full_production_or_Hardware_claim": false,
+  "historical_Source14090_is_independent_OriginalTT_reference": false,
+  "precision_or_RNG_changes": false,
+  "remaining_scope": [
+    "stochastic sourcefeatures",
+    "trainablebase/endpointmodules",
+    "multipleconstructedbuckets",
+    "otherNorm/attention/parallel/scaled/LayerNormDensecontracts",
+    "additional selected projectionfamilies such asdeterministicDoRA require explicitparentconsumer delta"
+  ],
+  "required_typed_children": [
+    "RMS14302/14515 exactfusedprimal+literalVJP",
+    "GQA14329/14518 exactSourceposition/root/repeat +4actualrawtables",
+    "DenseProjection14527/source555 fulltables orliteralFrozen/IA314067 completegraph",
+    "DenseGatedMLP+residual SAMEsource555SwiGLU+ADD all actualtables",
+    "FrozenDense endpoints exactSource555/181head/loss +actualfinalnormchild",
+    "source-orderedClip andexactscheduled/legacyAdamW/fulltypedstate"
+  ],
+  "schema": "FIXED_ORDINARY_FROZEN_RMS_DENSE_PARENT_SOURCE_COMPOSITION_V1",
+  "source_bodies": [
+    {
+      "class": "DenseOrdinaryLayer",
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "b5e5540a60d123bbc5c1c8e243dfe49bbeda7255960ab4e7c0f5babed0ae50d4"
+      },
+      "historical_Source_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "9aa94a17b86a5808d1cf4e213db898caa086db700d3df657795774a49cb9bbee"
+      },
+      "methods": [
+        {
+          "full_AST_exact": true,
+          "function": "_forward",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": false,
+          "function": "_backward_dropout",
+          "scope": "EXACT_ONLY_ACTUAL_B_S_VIEW_REPAIR;B1WORDS_UNCHANGED;B2PARENT_HARDWARE_PENDING"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "backward",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "_expression",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "_expression_adjoint",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "_norm_forward",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "_norm_backward",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "refresh",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "rebind",
+          "scope": "ENTIRE_AST_EXACT"
+        }
+      ]
+    },
+    {
+      "class": "DenseTrainingEngine",
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_training_engine.py",
+        "sha256": "afdbca342362f1baac49559f4f2c651ab7e22941b60d072737043dd4571479e7"
+      },
+      "historical_Source_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_training_engine.py",
+        "sha256": "bda6f81fba286014de1ffbc51ed5c3b43d65576d4496bd9fb32bdcd7309e963c"
+      },
+      "methods": [
+        {
+          "full_AST_exact": true,
+          "function": "forward_hidden",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "recompute_hidden",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "backward_raw",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "step",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "step_tokens",
+          "scope": "ENTIRE_AST_EXACT"
+        }
+      ]
+    },
+    {
+      "class": "DenseLayerChain",
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_layer_chain.py",
+        "sha256": "8914c59e2a03a9547752d1a7ef633d4012757185c5fc6d74d89ffecf400c93e7"
+      },
+      "historical_Source_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_layer_chain.py",
+        "sha256": "95fbe3d181accd0a44302024794553e39a9619a0b2b7207b1268e78955e55cf7"
+      },
+      "methods": [
+        {
+          "full_AST_exact": false,
+          "function": "forward_hidden",
+          "scope": "EXPLICIT_SELECTED_BRANCH_SOURCE_REVIEW_REQUIRED"
+        },
+        {
+          "full_AST_exact": false,
+          "function": "backward_raw",
+          "scope": "EXPLICIT_SELECTED_BRANCH_SOURCE_REVIEW_REQUIRED"
+        },
+        {
+          "full_AST_exact": false,
+          "function": "_boundary",
+          "scope": "EXPLICIT_SELECTED_BRANCH_SOURCE_REVIEW_REQUIRED"
+        }
+      ]
+    },
+    {
+      "class": "DenseGatedMLP",
+      "current_source": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "e924f7c0231ea59c648c3a58b69e89f286cbe8daf754be83bc207479f5da0b94"
+      },
+      "historical_Source_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "0e75a3e82234240960d4d86fe33e08432fc370d8dcb88eaaa07f91de07519073"
+      },
+      "methods": [
+        {
+          "full_AST_exact": true,
+          "function": "forward",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "backward",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "refresh",
+          "scope": "ENTIRE_AST_EXACT"
+        },
+        {
+          "full_AST_exact": true,
+          "function": "rebind",
+          "scope": "ENTIRE_AST_EXACT"
+        }
+      ]
+    }
+  ],
+  "status": "STAGED_REVIEW_NOT_ADMISSION"
+}

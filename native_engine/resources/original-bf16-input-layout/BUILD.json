@@ -1,0 +1,33 @@
+{
+  "schema": "ORIGINAL_BF16_LAYOUT_TOOLS_V1",
+  "files": {
+    "source": {
+      "path": "rewrite_BF16_input_layouts10562.cpp",
+      "sha256": "5bff1c1144feb657212da6bf0f13d6be885a8d5b475e1119e130a824649c98a5"
+    },
+    "header": {
+      "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec",
+      "package_path": "_resources/native_compiler/creators/qualified_schema_ordered_002.h"
+    },
+    "schema": {
+      "path": "normalization/schema.bfbs",
+      "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+    },
+    "raw_clone": {
+      "path": "modular_raw_vector_override_3102.h",
+      "sha256": "cb62f06fc72129566a5e9fc6b0a453ffbd8658b8a655e5bb4b2e8685c8457ef4"
+    },
+    "helper": {
+      "path": "rewrite_BF16_input_layouts",
+      "sha256": "5079bbf4780661798d365afc2fccd2f6fc1e6d9129ff1e2e824ded5da4f788af"
+    },
+    "exporter": {
+      "path": "expose-bf16-layout-owner",
+      "sha256": "440d50a442c76121041dabfcc739985c502aa63263112fcb9b556c2fa82cec7f"
+    },
+    "exporter_source": {
+      "path": "expose_bf16_layout_owner.cpp",
+      "sha256": "c888e083bf9f30f66a0cb48218ee99a6a9852d21da03a783a21d6a82ec3031b9"
+    }
+  }
+}

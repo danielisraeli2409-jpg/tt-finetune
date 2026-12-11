@@ -1,0 +1,11 @@
+{
+ global:
+  _ZN4ttnn4prim32EmbeddingBackwardDeviceOperation17create_descriptorERKNS0_23EmbeddingBackwardParamsERKNS0_23EmbeddingBackwardInputsERN2tt8tt_metal6TensorE;
+  tt_finetune_embedding_bw_repair_contract;
+  tt_finetune_embedding_bw_repair_snapshot;
+  tt_finetune_embedding_bw_repair_binding;
+  tt_finetune_embedding_bw_repair_capture_next;
+  tt_finetune_embedding_bw_repair_read_completed;
+  tt_finetune_embedding_bw_repair_capture_proof;
+ local: *;
+};

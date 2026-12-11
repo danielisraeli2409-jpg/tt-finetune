@@ -1,0 +1,301 @@
+{
+  "CPU_training_byte_oracle": false,
+  "actual_adapter_tensors": 240,
+  "actual_geometry": {
+    "B": 1,
+    "R": 8,
+    "S": 128,
+    "alpha": 8
+  },
+  "actual_reference_normalization": {
+    "implementation": "safe_explicit_layer_norm",
+    "norm_kind": "layer_norm",
+    "qualification": "explicit_fp32_moments_analytic_backward"
+  },
+  "actual_steps": 5,
+  "all_regenerated_signed_tensor_hashes_match_historical_qualified_metadata": true,
+  "bound_reference_profile": {
+    "comparison_scope": "first5_of_independently_qualified20",
+    "historical_qualified20": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/bloom-3b-original20-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+      "sha256": "fc325074497c9ce8e054bbaf033bb7bb2b045536fa2d1e6e3ab723fc35ba1939"
+    },
+    "normalization": {
+      "implementation": "safe_explicit_layer_norm",
+      "norm_kind": "layer_norm",
+      "qualification": "explicit_fp32_moments_analytic_backward"
+    },
+    "source": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/SOURCE_288_001.json",
+      "sha256": "8648b8b64c7e24462679d2e101f3f3bea402c3ada3c283e0f5b7ca4598a51ae6"
+    }
+  },
+  "explicit_repair_receipt": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-frozen-original5-recovery-card1-2652/EXPLICIT_QUALIFIED_COMPILER_REPAIRS.json",
+    "sha256": "c69ccdfea9e79d2f56fffb2021e3364035cfc41ac9f070edbf22686b4ea25e9b"
+  },
+  "full_pretrained_loading_verified": true,
+  "historical_comparison_steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "historical_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/bloom-3b-original20-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "fc325074497c9ce8e054bbaf033bb7bb2b045536fa2d1e6e3ab723fc35ba1939"
+  },
+  "losses": [
+    1.296875,
+    1.0546875,
+    0.52734375,
+    0.298828125,
+    0.2373046875
+  ],
+  "model": {
+    "repo": "bigscience/bloom-3b",
+    "revision": "52bc5b43010b4844513826b8be3f78c7344c37d7"
+  },
+  "native_accuracy_or_full_lifecycle_accepted": false,
+  "no_NEW_reference_or_compiler_or_math_repair": true,
+  "no_TT_or_device": {
+    "TT_maps": [],
+    "TT_modules": [],
+    "device_fds": []
+  },
+  "original_ATen_gate_waived": false,
+  "original_TT_reference_unmodified": false,
+  "original_architecture_safe_contract_unmodified": true,
+  "pretrained_loading_evidence": {
+    "complete": true,
+    "schema": "reported_parameter_loading_complete"
+  },
+  "qualified_existing_compiler_repairs": [
+    {
+      "historical_executed_copy": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/bloom-3b-original20-001/executed_layout_candidate.py",
+        "sha256": "f67642c4eeb33cae98e9c5fdac8581d26d2023b41a3802788691fe2ad5dd6950"
+      },
+      "kind": "STATIC_SELECT_2D_LAYOUT",
+      "source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/static_select_2d_layout_candidate_002.py",
+        "sha256": "f67642c4eeb33cae98e9c5fdac8581d26d2023b41a3802788691fe2ad5dd6950"
+      }
+    },
+    {
+      "historical_executed_copy": null,
+      "historical_source_digest": "f1ab788f7bb9854a8a267d6b0af7484415a681736d10826b7ce2a554c04b3566",
+      "kind": "PER_FORWARD_DYNAMO_CODE_CACHE_LIFETIME",
+      "source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288_bloom3b_original5_001.py",
+        "sha256": "f1ab788f7bb9854a8a267d6b0af7484415a681736d10826b7ce2a554c04b3566"
+      }
+    }
+  ],
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": "5cd3acfe4df3192af475008435188a7b765a31fb1b04bab3f829189f3d28525f",
+    "ACTUAL_MODEL_CALLABLE_SOURCE.json": "89dd53e302bdce2508772048e951d8a95539fb8ff80681701031b7fd1f9d3ace",
+    "ACTUAL_PHYSICAL_DEVICE_001.json": "3b7b31f76aef134c2d00ce9147c201d6ff376f7fa311fcc7c6fef26f7fd81cb5",
+    "ACTUAL_RUNTIME_BEFORE_MODEL.json": "5cd3acfe4df3192af475008435188a7b765a31fb1b04bab3f829189f3d28525f",
+    "COMPILE_OPTIONS.json": "6e4ae2a84e36cabbaa68f7ed49e2fa8a60e00aab085b9d4679bef071cda8cc37",
+    "CONTRACT.json": "a217672108982439643a134a00a8faba28d0be319be0a70fe32473f161117461",
+    "EXECUTION.json": "736d9217f1e44fda54437711c520c7eb25f9d535be9ade871d4a62a02b43a6f8",
+    "EXPLICIT_QUALIFIED_COMPILER_REPAIRS.json": "c69ccdfea9e79d2f56fffb2021e3364035cfc41ac9f070edbf22686b4ea25e9b",
+    "IMPORTED_SOURCE_MAP.json": "2fa72cbc03a3a7ed6b3cd85e11ff3759b2127aa45d1afa9063483b283790aa04",
+    "ORIGINAL_ATEN_COUNTER_SNAPSHOT.json": "dc854214d3f147e2e6d94de2a0dc933cb8cd2b5c6017cc7a674b4d02dfcd560e",
+    "ORIGINAL_CPU_AUDIT_COPIES.json": "8fb14175e5cf7b8733ece5c40608afd34a57f3d2a814342e24e347446d0c926f",
+    "PRIVATE_COMPILE_OBSERVATION.json": "2365d6f7de28c7c475edd1f159fd4a9fc72046a94fc30f79af9e81c6fd0e87dc",
+    "RESULT.json": "2a02a388bf2888d8a1f4b7bb640d62d03aff0805aa6ff881361e48ad1ade36a7",
+    "WORKER_CONFIG.json": "5f7328dec198883fe5598f4ed863f942dafa77cacb11feb91bc2258691838342",
+    "train/training_metrics.json": "19e38a71f6f3a852e0580565ae41df56de805b8866e58a2d2fdd8bb9de152139",
+    "worker_pjrt_runtime.json": "9bf8a43de54223edcbef86b1e086790bf3555d84513938ebf9ed730f73573f80"
+  },
+  "records": [
+    {
+      "field": "raw_gradients",
+      "sha256": "a87a160c97afd163d8baf93e87a17451d83d559281fdb7baf67d914f4f052677",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 240
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "f41e6b5b004661eebf1305234bd665d23cfc2c8a73a239908afcfee252cbbfb4",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 240
+    },
+    {
+      "field": "parameters",
+      "sha256": "0477b585a863303e46cd5eb265fe43611b1148aa32fe535e5b99e031096badac",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 240
+    },
+    {
+      "field": "first_moment",
+      "sha256": "2431f1b022e5b187ab6d5b03cb25f742b69409c2bd4e058e79e598b813875902",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 240
+    },
+    {
+      "field": "second_moment",
+      "sha256": "efd6e706234c9d3e17977bc4eba0a380257b528348f54caf116fe5c8ea3a3b98",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 240
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "cfca902894fd91235d90d530e5a8c5db221abbe4e0b87170e37293ed1a576932",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 240
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "11b63cb79e419bdaad3272170a07c99b721433d22102e57b68cf67940e26083e",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 240
+    },
+    {
+      "field": "parameters",
+      "sha256": "cce4eeca772e136ddc0dafa03012d2318c30abf893379cc83222a323817d42ba",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 240
+    },
+    {
+      "field": "first_moment",
+      "sha256": "50eb8ad33f3368c7d754a9557a1efb3cbca667b1749ab82c749e65aed718a5ba",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 240
+    },
+    {
+      "field": "second_moment",
+      "sha256": "3acc84e8a1c9972f80819a0cee8fa461769550817a7770d09536ee30d61f6f93",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 240
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "10abedb8ae6128b7de35621886c5a2cb36c26cf05f2e2599e3f0c70f47894d27",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 240
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "fa080051f58d9c6f6f5eabdbf6b16914971200afeeab2cb20443585e3a35f71f",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 240
+    },
+    {
+      "field": "parameters",
+      "sha256": "b22175f4b7e50486dfdebfb688c0dc04532b67355665521eeea2b1516d42d56f",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 240
+    },
+    {
+      "field": "first_moment",
+      "sha256": "c03854d7a4262182428c17b99c30b7e46ea0e5a590bff03a5849c7614aba1e0e",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 240
+    },
+    {
+      "field": "second_moment",
+      "sha256": "ddc24431e6dc12ebff4c9c6abef2f614e24c44ce08fe870661868b60aacfe130",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 240
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "67e7989d62d607821e41bc739b30a22ac0fe6559dc4c284752a4335089a0299f",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 240
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "67e7989d62d607821e41bc739b30a22ac0fe6559dc4c284752a4335089a0299f",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 240
+    },
+    {
+      "field": "parameters",
+      "sha256": "95c11232d41ac0859ee5aa7573288986108c078e135e3e18491b5003d77bf93d",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 240
+    },
+    {
+      "field": "first_moment",
+      "sha256": "8247643e7e1755c3c19e4cee9bc33d75bdc8c4527b9d78de343b01fe8e61f886",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 240
+    },
+    {
+      "field": "second_moment",
+      "sha256": "7b3f874516edcf7de6260fc77dbef04d728c16175a471aa99e0c3c09336cdb3f",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 240
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "ba07b1e64d10b09aab87682ff3f77d48aa6ac87be5e2f7d070c593a85df49b93",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 240
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "ba07b1e64d10b09aab87682ff3f77d48aa6ac87be5e2f7d070c593a85df49b93",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 240
+    },
+    {
+      "field": "parameters",
+      "sha256": "fc5e81392ebda1552f045d24764d38a5188e7c8941e794df15fc5a02f45b9d89",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 240
+    },
+    {
+      "field": "first_moment",
+      "sha256": "c5bb9ab37a5ab706087b86f1504a2f56655c063e0698c1959f9025b295a73467",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 240
+    },
+    {
+      "field": "second_moment",
+      "sha256": "90b1b0e9d0c904e1fb982759ce8327d09a4766319022b90ab59e0d923d4eeac7",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 240
+    }
+  ],
+  "reference_accepted_for_strict_current_candidate": true,
+  "reference_compiler_repair_explicit": true,
+  "regeneration_of_removed_heavy_copies": true,
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_family_frozen_static_2650.py",
+    "sha256": "63948a4fa7e9e8fe1d3c2bf55f57504014b02007d4de558c587f005d0d3122ba"
+  },
+  "saved_finite_evolving_tensor_records_verified": 6000,
+  "source_sha256": "e97d6ebeacc003914e4564ec18c43f2d0d8b66c0cf1eb0f7047f25cc19e5f992",
+  "status": "REGENERATED_UNCHANGED_QUALIFIED_FROZEN20_PREFIX5"
+}

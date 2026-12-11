@@ -1,0 +1,75 @@
+{
+  "CPU_byte_oracle": false,
+  "actual_first_input_root": "current plan widens add to FP32, original compiled TT adds BF16 operands directly",
+  "exhaustive_compiler_byte_seal": false,
+  "generic_compute_ELF_samples": [
+    {
+      "comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/compiled-actual-embedding-input-001/metal-cache/tt-metal-cache1610542700024969378/kernels/cq_dispatch_subordinate_compute/756747244554106473/trisc1/trisc1.elf",
+      "sha256": "20d0d0509367abc865526ec8410dce3d3912c78dbbc8710b35270a2578fc2bd6"
+    },
+    {
+      "comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/compiled-actual-embedding-input-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_no_bcast/14662954848996370004/trisc1/trisc1.elf",
+      "sha256": "a2dae5a8bd16da27fd428f5ed12dfea2f1a4bb9cec85d95ab3b8bc92bf1c0366"
+    }
+  ],
+  "original_scalar_gate_FAILED_unwaived": true,
+  "production_changes": false,
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": "f8efc0158443436850bc644e90f9c9413c63aa1af700bf01ea544d7f00a49506",
+    "CONTRACT.json": "21882e7f9d9455d75fcd565bcddf1347f57e511a88313f276a9bccf381588cd4",
+    "EXECUTION.json": "723752448c0714fabd3809ca62a708a72007f6d84c0b0ceff0b937698a4c4b02",
+    "IMPORTED_SOURCE_MAP.json": "5353e60e14842f8560be37e2c95fb4c9b629dda7f029ffdeef3b748a3b7c3ce8",
+    "PRIVATE_COMPILE_OBSERVATION.json": "e073086f9b2da72eb4901c878e5f769a93cb3801ed2fd1c2fd4220c3a3c11b85",
+    "RESULT.json": "a77416341f2dac60a5fd36704fd37ba4a48069e51219b518ebf35fdc1cd69ed2",
+    "TENSORS.pt": "15dd6c2703ba8eda1d4661964495b8a2ff481769104391e8118b63dfc79baa96",
+    "harness.py": "f774c3c3f737807377fc540692bceaf5b9c2059e5e9744d9f0d290ca73a9f5be"
+  },
+  "reference_replaced": false,
+  "rows": [
+    {
+      "comparisons": {
+        "compiled_TT_BF16_add": {
+          "vs_native_words": 9948,
+          "vs_original_words": 0
+        },
+        "current_library_plan": {
+          "vs_native_words": 0,
+          "vs_original_words": 9948
+        },
+        "direct_TT_BF16_add": {
+          "vs_native_words": 9948,
+          "vs_original_words": 0
+        }
+      },
+      "step": 1
+    },
+    {
+      "comparisons": {
+        "compiled_TT_BF16_add": {
+          "vs_native_words": 9958,
+          "vs_original_words": 0
+        },
+        "current_library_plan": {
+          "vs_native_words": 0,
+          "vs_original_words": 9958
+        },
+        "direct_TT_BF16_add": {
+          "vs_native_words": 9958,
+          "vs_original_words": 0
+        }
+      },
+      "step": 2
+    }
+  ],
+  "saved_original_program": {
+    "function": "main",
+    "input_add": "%55 = \"ttnn.add\"(%54, %43) : (tensor<128x768xbf16, #ttnn_layout22>, tensor<128x768xbf16, #ttnn_layout22>) -> tensor<128x768xbf16, #ttnn_layout22> loc(#loc322)",
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-original-hidden-output-capture-001/xla-cache/77880030346694569158701862324446438467",
+    "sha256": "b3758d19d866607d1db69cafe744dda11a9e8ede295c287b8e82412860694a4b"
+  },
+  "scope": "Storage/provenance review of the FIRST actual input mismatch, not whole acceptance.",
+  "source_sha256": "186a3a728d5bcba439bdb769c9d28042379436d15a0f2fd7228395855853e410",
+  "whole_model_numerical_accepted": false
+}

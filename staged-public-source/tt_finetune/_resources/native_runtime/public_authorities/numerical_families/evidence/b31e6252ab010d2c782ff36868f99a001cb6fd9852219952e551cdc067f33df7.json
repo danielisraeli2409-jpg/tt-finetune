@@ -1,0 +1,2076 @@
+{
+  "SOURCE_transport_is_NOT_elected_independent_reference": true,
+  "actual_original_TT_component_arrays_are_the_matched_independent_authority": true,
+  "components": [
+    {
+      "actual_source_and_owner_fallbacks_empty": true,
+      "completed_process_exit0_and_no_safety_event": true,
+      "generations": [
+        {
+          "generation": 1,
+          "input_words": {
+            "q": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 150009,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/PARAMETER_BOUNDARIES_generation1.pt",
+            "sha256": "4361df55708a596b629080553920dbbd7da35e4eef196da93bd691709dbaf664"
+          },
+          "parameters": {
+            "k.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.base_layer.weight": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_B.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "q": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "v": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 16384,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 413921,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/SIGNED_generation1.pt",
+            "sha256": "c2fd99386208c65889c30c389f7738cd854f23bfd425b4f1c9d42ca434c6f241"
+          }
+        },
+        {
+          "generation": 2,
+          "input_words": {
+            "q": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 150009,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/PARAMETER_BOUNDARIES_generation2.pt",
+            "sha256": "8a36a4a275aa3b7d0d930dc6b6aaabaf03a0d40a0176662d2fa24520c3bde5cc"
+          },
+          "parameters": {
+            "k.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.base_layer.weight": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_B.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "q": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "v": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 16384,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 413921,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/SIGNED_generation2.pt",
+            "sha256": "04d1177964e350f019c4f9e60d85a37df00aafd8f7baf192d9b3c446ae5b3ec6"
+          }
+        }
+      ],
+      "geometry": {
+        "B": 1,
+        "R": 8,
+        "S": 128,
+        "alpha": 8,
+        "case": "partial_qv"
+      },
+      "job": "14527",
+      "raw_full_words_independently_recompared": true,
+      "report": {
+        "bytes": 11155,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/COMPARISON.json",
+        "sha256": "67363959040a0cfca4f526eca3dc140df0bf5f111a5c05eac6faed7bd9ffd6e0"
+      },
+      "request": {
+        "bytes": 494529,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/REQUEST.json",
+        "sha256": "85d7c9b370ce67d90276abbfb844c15c3b8dcd6e360f9cabb3dcda22dd466271"
+      },
+      "selected_output_dX_dA_dB_only_NOT_full_model_AdamW_or_physical_peak": true,
+      "source_root": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-final-coherent-wheels-20261111/build-008-installed-cache-correction/source-snapshot",
+      "supervision": {
+        "bytes": 189,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/supervision.json",
+        "sha256": "5212d2565f2a11d18bdbdea064675a5af22ac5acc75be005511860a7e0fddba9"
+      },
+      "widths": [
+        [
+          272,
+          272
+        ],
+        [
+          272,
+          8
+        ],
+        [
+          272,
+          272
+        ]
+      ]
+    },
+    {
+      "actual_source_and_owner_fallbacks_empty": true,
+      "completed_process_exit0_and_no_safety_event": true,
+      "generations": [
+        {
+          "generation": 1,
+          "input_words": {
+            "k": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 157229,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/PARAMETER_BOUNDARIES_generation1.pt",
+            "sha256": "d2326aec90a05f5655ecc6410fbcdad5c9cb84bed7a34308f938e4247566ae71"
+          },
+          "parameters": {
+            "k.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "k.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "k.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.base_layer.weight": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_B.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "k": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "q": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "v": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 1077955,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/SIGNED_generation1.pt",
+            "sha256": "003e1a12dc800ecf6921a4e4e10d268b2ac8756b041462e4311158aef91f60b7"
+          }
+        },
+        {
+          "generation": 2,
+          "input_words": {
+            "k": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 157229,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/PARAMETER_BOUNDARIES_generation2.pt",
+            "sha256": "9ad68cac33f6b15f500b0d1925cc9d5552e466432442637e580fd570eb09f7c9"
+          },
+          "parameters": {
+            "k.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "k.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "k.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.base_layer.weight": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_B.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "k": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "q": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "v": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 1077955,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/SIGNED_generation2.pt",
+            "sha256": "d430cb4f945ee2f7cf3dbde2a447c709a7d91aa979028e45210d36ec208c2aeb"
+          }
+        }
+      ],
+      "geometry": {
+        "B": 2,
+        "R": 8,
+        "S": 128,
+        "alpha": 16,
+        "case": "qkv_all",
+        "scale": 2.0
+      },
+      "job": "14533",
+      "raw_full_words_independently_recompared": true,
+      "report": {
+        "bytes": 14996,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/COMPARISON.json",
+        "sha256": "ae89a9b965ecd6d38a2b402ee853025efb7ee0fc742ef96f9856811c3c1991f7"
+      },
+      "request": {
+        "bytes": 485920,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/REQUEST.json",
+        "sha256": "d73dcd0c718dcf9740d5082e9bbafad2b77ff35327b449cf866ec8ab4cc4c645"
+      },
+      "selected_output_dX_dA_dB_only_NOT_full_model_AdamW_or_physical_peak": true,
+      "source_root": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source",
+      "supervision": {
+        "bytes": 189,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-qkv-nonunity-original-control-14533/supervision.json",
+        "sha256": "e3eb7f18c3bd344e4146bc00ec7a1c9be57d9596f9d465b47f781520d4c6542c"
+      },
+      "widths": [
+        [
+          280,
+          280
+        ],
+        [
+          280,
+          280
+        ],
+        [
+          280,
+          280
+        ]
+      ]
+    },
+    {
+      "actual_source_and_owner_fallbacks_empty": true,
+      "completed_process_exit0_and_no_safety_event": true,
+      "generations": [
+        {
+          "generation": 1,
+          "input_words": {
+            "q": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 150009,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/PARAMETER_BOUNDARIES_generation1.pt",
+            "sha256": "4361df55708a596b629080553920dbbd7da35e4eef196da93bd691709dbaf664"
+          },
+          "parameters": {
+            "k.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.base_layer.weight": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_B.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "q": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "v": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 807201,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/SIGNED_generation1.pt",
+            "sha256": "8fdad752f439f0216dc89ace6d9761091537032309433819242e003ca0ebe866"
+          }
+        },
+        {
+          "generation": 2,
+          "input_words": {
+            "q": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                64
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 150009,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/PARAMETER_BOUNDARIES_generation2.pt",
+            "sha256": "bd790f5ab32f99582eedb929b87557a8fe4a00afebd390a099c49e143255be72"
+          },
+          "parameters": {
+            "k.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.base_layer.weight": {
+              "bytes": 32768,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "q.lora_B.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                128,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.base_layer.weight": {
+              "bytes": 16384,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "v.lora_B.default.weight": {
+              "bytes": 1024,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                64,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "q": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  128,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "v": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 1024,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  64,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 32768,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  64
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 807201,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/SIGNED_generation2.pt",
+            "sha256": "25c9f20acbb4439a5ad42b336d247e5474138412fa7fbdc2c4e3779769dceee2"
+          }
+        }
+      ],
+      "geometry": {
+        "B": 2,
+        "R": 8,
+        "S": 128,
+        "alpha": 16,
+        "case": "qkv_partial",
+        "scale": 2.0
+      },
+      "job": "14534",
+      "raw_full_words_independently_recompared": true,
+      "report": {
+        "bytes": 11599,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/COMPARISON.json",
+        "sha256": "f81c4a6a450987d9bdc6e8940068394dd7664e4f85f4dabf9d49f10ec431b840"
+      },
+      "request": {
+        "bytes": 485924,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/REQUEST.json",
+        "sha256": "a9c7f5a9ce4405f171e4bccecc131ed9d7c99af7af95fb380bd582beaa8a7441"
+      },
+      "selected_output_dX_dA_dB_only_NOT_full_model_AdamW_or_physical_peak": true,
+      "source_root": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source",
+      "supervision": {
+        "bytes": 190,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-partial-qkv-original-control-14534/supervision.json",
+        "sha256": "0924a05556f4e0cc1e552b4a5fb70fbc03461331754e73eca0be24193db34080"
+      },
+      "widths": [
+        [
+          272,
+          272
+        ],
+        [
+          272,
+          8
+        ],
+        [
+          272,
+          272
+        ]
+      ]
+    },
+    {
+      "actual_source_and_owner_fallbacks_empty": true,
+      "completed_process_exit0_and_no_safety_event": true,
+      "generations": [
+        {
+          "generation": 1,
+          "input_words": {
+            "gate": {
+              "bytes": 131072,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                256
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up": {
+              "bytes": 131072,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                256
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 290815,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/PARAMETER_BOUNDARIES_generation1.pt",
+            "sha256": "d6726856f8b1c926b79dc7388e5e3ac73dbf29a4848515f0717bd2e2fe83fcf1"
+          },
+          "parameters": {
+            "gate.base_layer.weight": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "gate.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "gate.lora_B.default.weight": {
+              "bytes": 4096,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up.base_layer.weight": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up.lora_B.default.weight": {
+              "bytes": 4096,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "gate": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 4096,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  256,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 131072,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  256
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "up": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 4096,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  256,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 131072,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  256
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 1472801,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/SIGNED_generation1.pt",
+            "sha256": "8b0a07755b8f4c9c0a47bfce2efc9a2b013c83cd18f7407d9b0a3f2f9bdf768f"
+          }
+        },
+        {
+          "generation": 2,
+          "input_words": {
+            "gate": {
+              "bytes": 131072,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                256
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up": {
+              "bytes": 131072,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                256
+              ],
+              "signed_zero_not_elided": true
+            },
+            "x": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                2,
+                128,
+                128
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "parameter_artifact": {
+            "bytes": 290815,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/PARAMETER_BOUNDARIES_generation2.pt",
+            "sha256": "39257f872200c70df6105beb20517183ebbfcbc8cf3016d989f59c1338b23bea"
+          },
+          "parameters": {
+            "gate.base_layer.weight": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "gate.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "gate.lora_B.default.weight": {
+              "bytes": 4096,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                8
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up.base_layer.weight": {
+              "bytes": 65536,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up.lora_A.default.weight": {
+              "bytes": 2048,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                8,
+                128
+              ],
+              "signed_zero_not_elided": true
+            },
+            "up.lora_B.default.weight": {
+              "bytes": 4096,
+              "dtype": "torch.bfloat16",
+              "full_signed_words_exact": true,
+              "shape": [
+                256,
+                8
+              ],
+              "signed_zero_not_elided": true
+            }
+          },
+          "selected_projection_words": {
+            "gate": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 4096,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  256,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 131072,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  256
+                ],
+                "signed_zero_not_elided": true
+              }
+            },
+            "up": {
+              "da": {
+                "bytes": 2048,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  8,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "db": {
+                "bytes": 4096,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  256,
+                  8
+                ],
+                "signed_zero_not_elided": true
+              },
+              "dx": {
+                "bytes": 65536,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  128
+                ],
+                "signed_zero_not_elided": true
+              },
+              "output": {
+                "bytes": 131072,
+                "dtype": "torch.bfloat16",
+                "full_signed_words_exact": true,
+                "shape": [
+                  2,
+                  128,
+                  256
+                ],
+                "signed_zero_not_elided": true
+              }
+            }
+          },
+          "signed_artifact": {
+            "bytes": 1472801,
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/SIGNED_generation2.pt",
+            "sha256": "cdd394b71d1958b5e981118ca4db07967c047fc2c6c5caf3df04345c0e6d2c64"
+          }
+        }
+      ],
+      "geometry": {
+        "B": 2,
+        "R": 8,
+        "S": 128,
+        "alpha": 16,
+        "case": "gate_up",
+        "scale": 2.0
+      },
+      "job": "14535",
+      "raw_full_words_independently_recompared": true,
+      "report": {
+        "bytes": 11105,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/COMPARISON.json",
+        "sha256": "df565d9eb8e8f9f25cfa8ddd798ffdfdcde7c20a67a6e0d9af01b751e54ef739"
+      },
+      "request": {
+        "bytes": 485920,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/REQUEST.json",
+        "sha256": "abfa0c5269f0bdffd6611726464c523eb6474e0949f9b05bec68824e4ab05e81"
+      },
+      "selected_output_dX_dA_dB_only_NOT_full_model_AdamW_or_physical_peak": true,
+      "source_root": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source",
+      "supervision": {
+        "bytes": 191,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-gate-up-original-control-14535/supervision.json",
+        "sha256": "58fb70ce7c61823c1608a9e3812a7e7f6e774837efead805cb2c562704a1af8f"
+      },
+      "widths": [
+        [
+          528,
+          528
+        ],
+        [
+          528,
+          528
+        ]
+      ]
+    }
+  ],
+  "exact_current_sources_bound_to_actual_components": [
+    {
+      "actual14532": {
+        "bytes": 135618,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+      },
+      "current": {
+        "bytes": 135618,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+      },
+      "source": "runtime/dense_ordinary_layer.py"
+    },
+    {
+      "actual14532": {
+        "bytes": 15953,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "e924f7c0231ea59c648c3a58b69e89f286cbe8daf754be83bc207479f5da0b94"
+      },
+      "current": {
+        "bytes": 15953,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "e924f7c0231ea59c648c3a58b69e89f286cbe8daf754be83bc207479f5da0b94"
+      },
+      "source": "runtime/dense_gated_mlp.py"
+    },
+    {
+      "actual14532": {
+        "bytes": 29069,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source/tt_finetune/runtime/dense_projection.py",
+        "sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de"
+      },
+      "current": {
+        "bytes": 29069,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_projection.py",
+        "sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de"
+      },
+      "source": "runtime/dense_projection.py"
+    },
+    {
+      "actual14532": {
+        "bytes": 5171,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source/tt_finetune/kernels/interleaved_matmul_contract.py",
+        "sha256": "2d88ae1e3f733b5783377c0de459a75d7b211396dd44716b7a4bfc6ab8e2ce30"
+      },
+      "current": {
+        "bytes": 5171,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/interleaved_matmul_contract.py",
+        "sha256": "2d88ae1e3f733b5783377c0de459a75d7b211396dd44716b7a4bfc6ab8e2ce30"
+      },
+      "source": "kernels/interleaved_matmul_contract.py"
+    },
+    {
+      "actual14532": {
+        "bytes": 23901,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source/tt_finetune/kernels/tt_lang_native_lora_o_path.py",
+        "sha256": "21e317df60f4b006e470bd47870728d4d6bdee5e35fbfa08261cdc87d5e51b49"
+      },
+      "current": {
+        "bytes": 23901,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_native_lora_o_path.py",
+        "sha256": "21e317df60f4b006e470bd47870728d4d6bdee5e35fbfa08261cdc87d5e51b49"
+      },
+      "source": "kernels/tt_lang_native_lora_o_path.py"
+    },
+    {
+      "actual14532": {
+        "bytes": 22416,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/source/tt_finetune/kernels/tt_lang_native_frozen_lora_backward.py",
+        "sha256": "96d458ec109ee710b322654d33a8e52c007d680cb1278975a5fa00eecd5d9971"
+      },
+      "current": {
+        "bytes": 22416,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_native_frozen_lora_backward.py",
+        "sha256": "96d458ec109ee710b322654d33a8e52c007d680cb1278975a5fa00eecd5d9971"
+      },
+      "source": "kernels/tt_lang_native_frozen_lora_backward.py"
+    }
+  ],
+  "exact_physical_peak": "UNKNOWN",
+  "frozen14532_manifest": {
+    "bytes": 352332,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-batched-source-context-source-14532/SOURCE_MANIFEST.json",
+    "sha256": "f856042f13052f29af85573485318d9c2ec51d6560631a948cd016ba0b2bb01d"
+  },
+  "new_Source_or_Native_or_device_or_oracle_execution": false,
+  "no_claim_for_frozen_K_dX_unused_in_component_or_full_physical_padding_or_AdamW": true,
+  "no_numeric_tolerance_used_in_this_POST_review": true,
+  "schema": "INDEPENDENT_SAVED_ORIGINAL_TT_BATCHED_SHARED_LHS_WORD_REVIEW_V1",
+  "status": "FOUR_COMPONENTS_EIGHT_CHANGING_GENERATIONS_SIGNED_EXACT"
+}

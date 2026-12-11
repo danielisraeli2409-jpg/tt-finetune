@@ -1,0 +1,55 @@
+{
+  "contracts": [
+    {
+      "creator": {
+        "kind": "create_borrowed_host",
+        "bytes": 2097217536,
+        "data_type_enum": 2,
+        "itemsize": 2,
+        "shape": [
+          256008,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ]
+      },
+      "initializer": {
+        "kind": "CPU_creator_segment",
+        "origin": "ORIGINAL_HOST_CREATOR_ARGUMENTS;NEVER_DEVICE_READBACK_WORDS",
+        "bytes": 2097217536
+      },
+      "root_module_ports": [
+        {
+          "original_sha256": "d17a21218c9e31a7834c861ce7fd8bfdc56b084c9f27d04749d01bd5f1293972",
+          "root_port": 0,
+          "tiled_sha256": "0b0e8221916e09ebce0cfbc407b4d1976a589b491cdcd0cb04bf29056af74226"
+        },
+        {
+          "original_sha256": "a3a6817a88b7e74a73aff60e04fae48186639a9fa46b88be40b478cc4bd01221",
+          "root_port": 4,
+          "tiled_sha256": "ecef4daca736067fff63a8681d881806fcebc74f5fe845a9228af6ce9af1cc1b"
+        }
+      ],
+      "producer_script": {
+        "path": "prepare_static_tile_input_723.py",
+        "sha256": "dd501168abcc029d41f5862a0a502376c6b01372081f5329dcdd49ab9b5739d3"
+      },
+      "rewriter": {
+        "path": "static_tile_input_722",
+        "sha256": "426f2824e32d1c4acf56b5cc829c8c072555d790f5e35b8a07dcef4940b21250"
+      },
+      "owner_pressure_scope": {
+        "interval_bytes": 133066240,
+        "geometry": {
+          "B": 1,
+          "R": 8,
+          "S": 128
+        },
+        "startup_variants": 1,
+        "recurrent_variants": 2
+      }
+    }
+  ]
+}

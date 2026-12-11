@@ -1,0 +1,79 @@
+{
+  "ELF_mapping": {
+    "VA": 0,
+    "file_base": 0,
+    "filesz": 1163080,
+    "offset": 690416
+  },
+  "ELF_symbol": "00000000000a88f0 000000000001a740 V tt::target::ttnn::TTNNBinaryBinarySchema::data()::bfbsData",
+  "extractor": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/extract_modular_runtime_schema_001.py",
+    "sha256": "79d8a94020f76c34d28e45dc99d270f9dd9ad92ee2b962a62c8f1d38b0a289a3"
+  },
+  "fixtures": {
+    "copy": {
+      "TTSER_start": 0,
+      "bytes": 20288,
+      "extracted_flatbuffer": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/copy.ttnn",
+        "sha256": "e70ddbb05624c8cc7dc38a126a3307c6877670be5283af8fcaa73087b47b5a6f"
+      },
+      "offset": 10602,
+      "serialized_executable": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/word-chain-card0-002/xla-cache/167807628577352911303930241792705634207",
+        "sha256": "5638c568e8f8b0a6cc6bf10e8a22881844a6bd48ef796316ec24ed04dc631391"
+      },
+      "size_prefixed": true
+    },
+    "widen": {
+      "TTSER_start": 0,
+      "bytes": 17248,
+      "extracted_flatbuffer": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/widen.ttnn",
+        "sha256": "124b8f1b5232556be14a9f60113dafc684576ecd9e834b64ab9ce4a06d677163"
+      },
+      "offset": 9334,
+      "serialized_executable": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/word-chain-card0-002/xla-cache/276844546235494374242666262478895167808",
+        "sha256": "727a82e6b02e2a46b52a3c01504d65ceb2838b3470ea13760c6d7cf244640eaf"
+      },
+      "size_prefixed": true
+    }
+  },
+  "flatc": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-build-001/flatc",
+    "sha256": "f60930f69abfc8aedbe57ed3842cd12efff1fab32c338f2276d43870f70f87a3"
+  },
+  "generated_object_header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_generated.h",
+    "sha256": "20834a3d80295a45f4bdc8082972133e841beebeb785b3dbea935ec09c302384"
+  },
+  "header_command": [
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-build-001/flatc",
+    "--cpp",
+    "--cpp-std",
+    "c++17",
+    "--scoped-enums",
+    "--gen-name-strings",
+    "--gen-object-api",
+    "--gen-all",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs"
+  ],
+  "no_device_access": true,
+  "no_runtime_source_equivalence_or_new_execution_acceptance": true,
+  "old_upstream_generated_schema_rejected": "33bb759b936c9f12ce8f5d413fa9a99659b79523937f7591d5fd2be11521f778",
+  "raw_BFBS": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+    "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+  },
+  "raw_BFBS_hash_is_different_identity": true,
+  "runtime": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+    "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+  },
+  "runtime_loaded": false,
+  "runtime_schema_header_identity": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d",
+  "status": "QUALIFIED_RUNTIME_EMBEDDED_SCHEMA_EXTRACTED_NOT_EXECUTED"
+}

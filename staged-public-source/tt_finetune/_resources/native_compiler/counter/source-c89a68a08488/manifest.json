@@ -1,0 +1,36 @@
+{
+  "schema": "tt-native-qualified-counter-component-resource-v1",
+  "files": {
+    "component.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-package-13999/COMPONENT.json",
+      "sha256": "5420852e1198f47d448e7267299a858e80eb181477db4865d81d2b420f3db54e",
+      "bytes": 2181
+    },
+    "definition.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-reuse-13997/definition.json",
+      "sha256": "ad99f3df120d8abb202d256da132163c4c8d81eff96fce51f928c778f37c4b17",
+      "bytes": 21399
+    },
+    "module.ttnn": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ordinal-public-native-13987/cache/native/compilations/6a95a5986b7d4f0196bb6593cd0bc1e2/capture/binaries/binary-11-5.ttnn",
+      "sha256": "c89a68a08488ea80bddf7aa88a3bc57c7f38bf691362a0c2a6817afb60850c49",
+      "bytes": 38544
+    },
+    "metadata.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-frozen-input-plan-native-13991/cache/native/compilations/1232249a150f4aefaa876530b727e3fe/metadata/c89a68a08488ea80bddf7aa88a3bc57c7f38bf691362a0c2a6817afb60850c49.json",
+      "sha256": "2e049ad9b84106722c6e4540bb8dc3c0404392054d68fd568a50905660236a17",
+      "bytes": 57762
+    },
+    "signed_words.bin": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-scalar-runtime-seal-13998/component/SCALAR_WORDS.bin",
+      "sha256": "7e30dc9647dcf4537677116e392d79567ecbc6750c13f0f5782bf4f2bf765cef",
+      "bytes": 376832
+    },
+    "result.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-scalar-runtime-seal-13998/component/RESULT.json",
+      "sha256": "4c2ec0d1303db26c5fe782a904f6a93dc8c801a2ed87cd54549538241fab33d3",
+      "bytes": 10761
+    }
+  },
+  "scope": "ACTUAL_47104_FP32_SIGNED_WORD_COMPONENT;SPECIALIZED_SOURCE_SCALARS;NOT_MODEL_QUALIFICATION"
+}

@@ -1,0 +1,180 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/RESULT.json",
+    "sha256": "751cdb853156190be41dfc9dec9438c11897e5af6f5def15e554407cd060b60e"
+  },
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/PROGRAM.json",
+    "sha256": "38ff4c9fd9b7291bc8874aab0d9c67c6bcde9a9046336290cebe191af7f8e8d2"
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/PROGRAM.json",
+    "sha256": "9d1da930027c9aa05e96b412d7fc5164bf44c737fa82d70b66c662faa9fa595a"
+  },
+  "changes": [
+    {
+      "original": {
+        "image": {
+          "binary_id": 457,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-457.ttnn",
+          "sha256": "cec0f42ebd1fdd2e2fa380a4c5ae670c4820647b0488e459447af835833ef170"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-457.json",
+          "sha256": "3169ffcba454968523e751fe7c6ae72f9d3f53faf9645f3f757d449161589e40"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 457,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-457.ttnn",
+          "sha256": "43dd13e215f8679126b2893fe68a80176cb2910ef1b4009dc89e66282fc0643d"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-457.json",
+          "sha256": "fa264a79687ff187874954acb6045ada3f9b0dece49b10e282fe473a0a8ad102"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/source-457/before.cpp",
+        "sha256": "21b64f477ee1fc620933180f93eeaf54b21f25048d95efd5a5d95af1bcc5fe09"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/source-457/after.cpp",
+        "sha256": "80c025847314ed74e453dc33e1e6c259c72ddd247cddcacc99d7b51c17b56e28"
+      },
+      "geometry_proof": {
+        "sequence_tiles": 64,
+        "head_dimension_tiles": 3,
+        "capacity": 4,
+        "mode": 0,
+        "retained_channels": {
+          "0": [
+            4096,
+            4
+          ],
+          "2": [
+            2048,
+            4
+          ]
+        },
+        "edits": [
+          {
+            "before": "noc.async_write_zeros(q,capacity*4096);",
+            "after": "if(inner==0){noc.async_write_zeros(q,capacity*4096);}"
+          },
+          {
+            "before": "noc.async_write_zeros(dy,capacity*2048);",
+            "after": "if(inner==0){noc.async_write_zeros(dy,capacity*2048);}"
+          },
+          {
+            "before": "noc.async_read(query,CoreLocalMem<uint32_t>(q.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});",
+            "after": "if(inner==0){noc.async_read(query,CoreLocalMem<uint32_t>(q.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});}"
+          },
+          {
+            "before": "noc.async_read(gradient,CoreLocalMem<uint32_t>(dy.get_write_ptr()+d*2048),2048,{.page_id=qrow*dt+d},{});",
+            "after": "if(inner==0){noc.async_read(gradient,CoreLocalMem<uint32_t>(dy.get_write_ptr()+d*2048),2048,{.page_id=qrow*dt+d},{});}"
+          }
+        ],
+        "inverse_original_reader_exact": true,
+        "same_physical_CB_wrap": true,
+        "single_writer_for_each_retained_channel": true,
+        "original_FIFO_publications_waits_and_barriers_preserved": true,
+        "original_Compute_Writer_and_CB_descriptors_unchanged": true,
+        "no_new_allocation_or_FP_math_or_RNG_change": true,
+        "actual_training_and_memory_acceptance": "PENDING"
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 459,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-459.ttnn",
+          "sha256": "d70b3da6732eb4b8669c0fdca6331301f1f34263bd759cfb5546a80a836be9e8"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-459.json",
+          "sha256": "274e3308aa498545a8a336c1dcdc6f2be01e257628c4d958db7eb658e77ed1ff"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 459,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-459.ttnn",
+          "sha256": "1bf46c80036ff524df64a91d551454a1da05ac09efcc00094be3a0bceddd4dba"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-459.json",
+          "sha256": "5db5482dd03cdf0175630222e30cf3b9f1ecfcdb20ff64f24a00df537ca35e48"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/source-459/before.cpp",
+        "sha256": "8c72fdacc3aeb2531b6f359dc260589de0052a15e07c83133bd58d729b0128b6"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/source-459/after.cpp",
+        "sha256": "1a5a3c3a0672191ba657657f574d0f81aaa8933ab53ba42310b8ae70b1268244"
+      },
+      "geometry_proof": {
+        "sequence_tiles": 64,
+        "head_dimension_tiles": 3,
+        "capacity": 4,
+        "mode": 1,
+        "retained_channels": {
+          "0": [
+            4096,
+            4
+          ],
+          "2": [
+            2048,
+            4
+          ]
+        },
+        "edits": [
+          {
+            "before": "noc.async_write_zeros(q,capacity*4096);",
+            "after": "if(inner==0){noc.async_write_zeros(q,capacity*4096);}"
+          },
+          {
+            "before": "noc.async_write_zeros(dy,capacity*2048);",
+            "after": "if(inner==0){noc.async_write_zeros(dy,capacity*2048);}"
+          },
+          {
+            "before": "noc.async_read(query,CoreLocalMem<uint32_t>(q.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});",
+            "after": "if(inner==0){noc.async_read(query,CoreLocalMem<uint32_t>(q.get_write_ptr()+d*4096),4096,{.page_id=qrow*dt+d},{});}"
+          },
+          {
+            "before": "noc.async_read(gradient,CoreLocalMem<uint32_t>(dy.get_write_ptr()+d*2048),2048,{.page_id=qrow*dt+d},{});",
+            "after": "if(inner==0){noc.async_read(gradient,CoreLocalMem<uint32_t>(dy.get_write_ptr()+d*2048),2048,{.page_id=qrow*dt+d},{});}"
+          }
+        ],
+        "inverse_original_reader_exact": true,
+        "same_physical_CB_wrap": true,
+        "single_writer_for_each_retained_channel": true,
+        "original_FIFO_publications_waits_and_barriers_preserved": true,
+        "original_Compute_Writer_and_CB_descriptors_unchanged": true,
+        "no_new_allocation_or_FP_math_or_RNG_change": true,
+        "actual_training_and_memory_acceptance": "PENDING"
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    }
+  ],
+  "tool_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-reader-tool12935/BUILD.json",
+    "sha256": "98374a37554ab7ecd6ccc8857d0976c966cc4fd6e5bd5e1229a0635e7aa2ec34"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_attention_q_dy_braced13035.py",
+    "sha256": "105ebe1f2c522bc7773dc3532c9a846c7f5457de2c6aed2a1e1501844540a89a"
+  },
+  "transformer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/reuse_attention_q_dy_braced13034.py",
+    "sha256": "a07bf54c70afe9ebe0df781160232a6ec93c8c25e525f4b4f1d7d911ad07f7ec"
+  },
+  "inverse_original_program_exact": true,
+  "no_model_name_dispatch": true,
+  "no_new_allocation_or_FP_math_or_reduction_change": true,
+  "actual_speed_and_model_accuracy": "PENDING"
+}

@@ -1,0 +1,25 @@
+{
+  "attention_adjoint_contracts": [
+    {
+      "consumer_sha256": "27b387cda4210e7d82e26eb52b4e7dea5c89e28f99febea6f1cb751c185dab58",
+      "elided_operations_per_consumer": {
+        "EltwiseBinaryOp": 6,
+        "FullOp": 7,
+        "GenericOp": 1,
+        "MatmulOp": 15,
+        "PermuteOp": 6,
+        "SliceOp": 2
+      },
+      "producer_sha256": "9da8fdba4b78ae0e18eb4f6ad5f59dbead4232537e9c5e276a093f86ded5dd33"
+    }
+  ],
+  "contracts": [
+    {
+      "consumer_sha256": "30a01cadcefb8b35eae4a23614a4a4b31b3248d5dd367edd27111ea403287786",
+      "producer_sha256": "eb0bd7d9ad7657a47d9f3539ed0d50f1cf340ba84d1608b9ee9c75700cc7f0bc",
+      "removed_linears_per_step": 72,
+      "removed_matmuls_per_step": 72
+    }
+  ],
+  "schema": "ORIGINAL_QUALIFIED_BIASED_LINEAR_IMAGE_PAIR_V1"
+}

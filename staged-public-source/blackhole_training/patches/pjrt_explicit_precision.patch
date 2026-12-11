@@ -1,0 +1,33 @@
+--- a/pjrt_implementation/src/api/module_builder/module_builder.cc
++++ b/pjrt_implementation/src/api/module_builder/module_builder.cc
+@@ -1031,11 +1031,28 @@
+     if (!tt_pjrt_status_is_ok(status)) {
+       return status;
+     }
+-    options.computeCfgMathFidelity = math_fidelity;
++    // Assignment does not mark an LLVM option as explicitly supplied.
++    // resolveOptimizationLevelOptions would consequently erase this override
++    // at optimization levels above zero. Parse an occurrence after validating
++    // the public spelling so the numerical contract survives resolution.
++    const std::string fidelity =
++        math_fidelity == mlir::tt::ttnn::OptionalMathFidelity::Undefined
++            ? "undefined"
++            : compile_options.math_fidelity.value();
++    if (options.computeCfgMathFidelity.addOccurrence(
++            0, "compute-cfg-math-fidelity", fidelity)) {
++      LOG_F(ERROR, "Failed to apply explicit math fidelity option");
++      return tt_pjrt_status::kInvalidArgument;
++    }
+   }
+ 
+   if (compile_options.fp32_dest_acc_en.has_value()) {
+-    options.computeCfgFp32DestAccEn = compile_options.fp32_dest_acc_en.value();
++    if (options.computeCfgFp32DestAccEn.addOccurrence(
++            0, "compute-cfg-fp32-dest-acc-en",
++            compile_options.fp32_dest_acc_en.value() ? "true" : "false")) {
++      LOG_F(ERROR, "Failed to apply explicit FP32 accumulation option");
++      return tt_pjrt_status::kInvalidArgument;
++    }
+   }
+ 
+   options.enableFusingConv2dWithMultiplyPattern =

@@ -1,0 +1,46 @@
+{
+  "actual_DRAM_peak_bytes": 2128341504,
+  "all8400_signed_records_and22_gates_exact": true,
+  "attention": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen25-05b-r32-b1-s128-strict5-001/STREAMED_SPLIT_ROOT_PHYSICAL_REVIEW_001.json",
+    "sha256": "bbc72a8acea2a29778a65591d004e66b18ed6b9ee5f7ed532321ad7a6b85528e"
+  },
+  "complete_DRAM": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen25-05b-r32-b1-s128-strict5-001/CURRENT_SOURCE_COMPLETE_DRAM_REVIEW_002.json",
+    "sha256": "fc548b798c243d23de9e727b7491a62707bd0671667cc372bdf215e6a7757d49"
+  },
+  "estimated_peak_bytes": 3723396864,
+  "geometry": {
+    "B": 1,
+    "R": 32,
+    "S": 128
+  },
+  "global_L1_NoC_peak": "UNKNOWN",
+  "model": {
+    "repo": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  },
+  "new_FULL_STRICT20_clean_speed_or_other_RBS_accepted": false,
+  "projection": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen25-05b-r32-b1-s128-strict5-001/STREAMED_EPILOGUE_PHYSICAL_REVIEW_001.json",
+    "sha256": "0e408cc4dd04318f6c66c2487052cc4ebd8853c0e645b8c92e730d5341eec52a"
+  },
+  "projection_maximum_CB_bytes_per_core": 28672,
+  "qualified_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/qwen25-original-regeneration-001/original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "818fc0db1bc0feabd3b2bd0c1a7110ff54b49898407abee060db0fb7f336c123"
+  },
+  "raw_original_reference_unmodified": true,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "source_runtime_kernel_and_reference_changes_this_control": false,
+  "source_sha256": "c30a75fb6a177711f84aeac29cc921bf8315b6603c83f394e795e8913d1578ac",
+  "status": "SOURCE555_QWEN25_R32_B1_S128_STRICT5_AND_ACTUAL_PHYSICAL_PASS",
+  "strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen25-05b-r32-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "c09ac1d69714d4f1795ec448bafd3fc677d18dba0653cd842c092fb378ce3f40"
+  },
+  "validation_status": "STRICT_5_PASS"
+}

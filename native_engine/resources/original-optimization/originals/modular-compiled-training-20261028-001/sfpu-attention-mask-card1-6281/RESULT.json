@@ -1,0 +1,160 @@
+{
+  "CB_bytes_per_core": 28672,
+  "DRAM_and_L1_foreign_holders_preserved": true,
+  "all_raw_words_exact": true,
+  "cases": [
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 0,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary93",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 1,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary93",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 2,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary93",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 3,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary93",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 0,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary407",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 1,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary407",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 2,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary407",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 3,
+      "input_state_padding_unchanged": true,
+      "label": "xglm564-sfpu-rng-plan-6249-binary407",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 0,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary91",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 1,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary91",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 2,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary91",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 3,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary91",
+      "mask_cb": 22,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 0,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary501",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 1,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary501",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 2,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary501",
+      "mask_cb": 6,
+      "words": 131072
+    },
+    {
+      "different_words": 0,
+      "first": [],
+      "generation": 3,
+      "input_state_padding_unchanged": true,
+      "label": "xglm75-sfpu-rng-plan-6224-binary501",
+      "mask_cb": 6,
+      "words": 131072
+    }
+  ],
+  "compared_uint32_words": 2097152,
+  "device_closed": true,
+  "math_approx_mode": true,
+  "physical_device_fds": [
+    "/dev/tenstorrent/1",
+    "/dev/tenstorrent/1"
+  ],
+  "scope": "MASK_WORD_COMPONENT_ONLY;NO_ATTENTION_OUTPUT_OR_TRAINING_ACCEPTANCE",
+  "status": "SFPU_ATTENTION_MASK_WORD_PASS"
+}

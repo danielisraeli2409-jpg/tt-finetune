@@ -1,0 +1,135 @@
+{
+  "all_other_layer_methods_entire_AST_identical": true,
+  "changed_methods": [
+    "DenseOrdinaryLayer.__init__"
+  ],
+  "constructor_change_separately_proven": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/COHERENT_NUMERICAL_REVIEW_DELTA_v1/DENSE_PARTIAL_CONTEXT_SOURCE_PROOF.json",
+    "sha256": "d9186237f2c17e29952c99b19c9e850083a87f9e26f29ba824c72987fd441e00"
+  },
+  "current_layer": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "b5e5540a60d123bbc5c1c8e243dfe49bbeda7255960ab4e7c0f5babed0ae50d4"
+  },
+  "new_partial_QKV_caller_does_NOT_replace_unscaled_leaf_independent_authority": true,
+  "no_parent_or_lifecycle_acceptance": true,
+  "no_source_numerical_or_hardware_execution": true,
+  "old_all_active_constructor_branch_entire_AST_unchanged": true,
+  "original_layer": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-generic-dense-closure-20261111/PARTIAL_SHARED_LHS_FIX_v1/baseline/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "2070ff3fbde8e980b783267becaaaa0da0b43b1f87a3cd806eb8ddc165f5577f"
+  },
+  "schema": "UNCHANGED_UNSCALED_CHILDREN_PARTIAL_CONSTRUCTOR_SOURCE_CONTINUITY_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED",
+  "unchanged_methods": [
+    {
+      "AST_sha256": "9a25588f508e0eecc75912bd7b37ba23f7a093925bb622bf9412c33cb17d2d92",
+      "method": "_AttentionContext.save_for_backward"
+    },
+    {
+      "AST_sha256": "f608429648c840761ebfc4400cf10ab730c6bf2e5fc940ed8888b7457b5b8040",
+      "method": "_UnrotatedAttention.forward"
+    },
+    {
+      "AST_sha256": "faf8ba7e3658bbfdeb4f3908e28213c2272a83949039be450e492cf3c234ba6c",
+      "method": "_UnrotatedAttention.backward"
+    },
+    {
+      "AST_sha256": "d76b087b22b40b44efd072bac731950e7ce79f2eb75653497f0db9537de0ee48",
+      "method": "DenseOrdinaryLayer.from_model"
+    },
+    {
+      "AST_sha256": "7e9c9b94c0398da583d517d9a5927e2ba32c3f5318d55ae292b2a82e3304522b",
+      "method": "DenseOrdinaryLayer.observe_frozen_baddbmm_model"
+    },
+    {
+      "AST_sha256": "22d4d55508dac052ae4d0d1689746ad9d703d03e53b53c7731d34c93487bddc9",
+      "method": "DenseOrdinaryLayer.from_frozen_baddbmm_model"
+    },
+    {
+      "AST_sha256": "710aea8bb6a92357bf5043a2609283a9234db1ce6b49ff64a7838f9ab2a32748",
+      "method": "DenseOrdinaryLayer.refresh"
+    },
+    {
+      "AST_sha256": "f70165657fd51df66dff0e5981ad54038fb0c743ab2d4f4d31bed0ff6c0be6b0",
+      "method": "DenseOrdinaryLayer._add"
+    },
+    {
+      "AST_sha256": "1999aa3967e2dd5564605954960146231bcfb01a044a8e1dcb61b9169c615ab2",
+      "method": "DenseOrdinaryLayer._expression"
+    },
+    {
+      "AST_sha256": "65c1dc785f4652aab7365723defe59fe230dd3e33f7ffbdb38975963ea702c5a",
+      "method": "DenseOrdinaryLayer._expression_adjoint"
+    },
+    {
+      "AST_sha256": "6e9018f6d6d8a93bf398608780b98d64d78c4443a62871aed4c71152a3e058cf",
+      "method": "DenseOrdinaryLayer._drop_output"
+    },
+    {
+      "AST_sha256": "869a92431166d86d6b01d324f6205c6f8f72671feada0358bdacc13c6c64e17c",
+      "method": "DenseOrdinaryLayer._activation_forward"
+    },
+    {
+      "AST_sha256": "359db239fe5ca1cc940e3c6be0811556f9c7a0e32a6a7565953804e78e9eabaa",
+      "method": "DenseOrdinaryLayer._activation_backward"
+    },
+    {
+      "AST_sha256": "83d7682feb06deb37a3ce7600782abe6c54db3b0474ef7e162d313445dcc69a1",
+      "method": "DenseOrdinaryLayer._partial_projection_forward"
+    },
+    {
+      "AST_sha256": "59371a6904cd7d0c9702fc3e9c99dc41894058242d7e4d93939ddd8afa5a616e",
+      "method": "DenseOrdinaryLayer._partial_projection_backward"
+    },
+    {
+      "AST_sha256": "b5cd33aebd856307696239c5fd333ba0c1f0dfe1a3f574498ac56ed2d801693d",
+      "method": "DenseOrdinaryLayer._norm_forward"
+    },
+    {
+      "AST_sha256": "60d47e442a35656d552b49cea2c0f40add9383678fd2eaca38ab859fa6103c33",
+      "method": "DenseOrdinaryLayer._norm_backward"
+    },
+    {
+      "AST_sha256": "f3720bc5533fe1104758d22d5e02940464aa32049751eb06ed21c341db59d9ad",
+      "method": "DenseOrdinaryLayer._split_fused_qkv"
+    },
+    {
+      "AST_sha256": "2d56a5f47f6e145331b73e476d8c60f4a0b4589ef9292e259f64dcff50eeb050",
+      "method": "DenseOrdinaryLayer._join_fused_qkv"
+    },
+    {
+      "AST_sha256": "445764cec13f19f9cd7ec34b340ed6e27d533af401f8bea58585503a7688c6e0",
+      "method": "DenseOrdinaryLayer.forward"
+    },
+    {
+      "AST_sha256": "b5192b1a1d7d30364e133596e6d21353eb5c9c0b9e8a2cbacefe8f61e1110317",
+      "method": "DenseOrdinaryLayer._forward"
+    },
+    {
+      "AST_sha256": "7db2abb818ca4873d431eaa516e2dd32de0857349c5ba8583ff5a02786f5c7bb",
+      "method": "DenseOrdinaryLayer.backward"
+    },
+    {
+      "AST_sha256": "8c2f11e68d3706b59013a7ad69f7117d9a20919c875a96968485844e6692d534",
+      "method": "DenseOrdinaryLayer._post_norm_mlp_tree"
+    },
+    {
+      "AST_sha256": "caafe84553823f884fbc7341346c7662ef4e0ac89d93f3ad912489dbc41afeaf",
+      "method": "DenseOrdinaryLayer._forward_post_norm"
+    },
+    {
+      "AST_sha256": "c9967fd1448c5740ecf50127dab8122151cd295b2b51e7f50a18e8ecc0f8e1c8",
+      "method": "DenseOrdinaryLayer._backward_post_norm"
+    },
+    {
+      "AST_sha256": "7aec0b1f6e8e5f1aeafa9ba47173437e16720b5a98b8b4eba089287f3344e613",
+      "method": "DenseOrdinaryLayer._backward_dropout"
+    },
+    {
+      "AST_sha256": "b622f0516799deb0e0b57cfc4a14fc5de1f21218f03b8fb0ac46685e59f9dc94",
+      "method": "DenseOrdinaryLayer.rebind"
+    }
+  ],
+  "unscaled_norm_and_GQA_leaf_source_files_and_original_math_unchanged": true
+}

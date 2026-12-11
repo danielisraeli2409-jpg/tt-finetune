@@ -1,0 +1,2340 @@
+{
+  "mlir_and_golden_data_not_expanded": true,
+  "programs": [
+    {
+      "inputs": [
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 67
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 1,
+                  "y": 1
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 33
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "Float32",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 1,
+                  "y": 1
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 34
+        }
+      ],
+      "name": "main",
+      "operations": [
+        {
+          "debug_info": "experimental exact FP32 group handoff",
+          "loc_info": "exact-direct-FP32-group-H-reduce-v1",
+          "type": {
+            "chip_ids": [
+              0
+            ],
+            "mesh": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "out": {
+              "global_id": 0
+            }
+          },
+          "type_type": "GetDeviceOp"
+        },
+        {
+          "debug_info": "%33 = \"ttnn.typecast\"(%32) : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x16x4096x128xbf16, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, bf16>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"convert.34\")",
+          "loc_info": "loc(\"convert.34\")",
+          "type": {
+            "dtype": "BFloat16",
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 67
+            },
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "BFloat16",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 68
+            }
+          },
+          "type_type": "TypecastOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%32) <{force = false}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"convert.34\")",
+          "loc_info": "loc(\"convert.34\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 67
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "%34 = \"ttnn.to_layout\"(%arg32) : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<65536x128xf32, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"p32.35\")",
+          "loc_info": "loc(\"p32.35\")",
+          "type": {
+            "dtype": null,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 1,
+                      "y": 1
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 33
+            },
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 69
+            }
+          },
+          "type_type": "ToLayoutOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg32) <{force = false}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<65536x128xf32, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"p32.35\")",
+          "loc_info": "loc(\"p32.35\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 1,
+                      "y": 1
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 33
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "%35 = \"ttnn.reshape\"(%34) <{shape = [1 : i32, 2 : i32, 8 : i32, 4096 : i32, 128 : i32]}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x2x8x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3, d4) -> (d0 * 65536 + d1 * 32768 + d2 * 4096 + d3, d4), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"reshape.36\")",
+          "loc_info": "loc(\"reshape.36\")",
+          "type": {
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 69
+            },
+            "memory_config": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 70
+            },
+            "shape": [
+              1,
+              2,
+              8,
+              4096,
+              128
+            ]
+          },
+          "type_type": "ReshapeOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%34) <{force = false}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"reshape.36\")",
+          "loc_info": "loc(\"reshape.36\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 69
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "experimental exact FP32 group handoff",
+          "loc_info": "exact-direct-FP32-group-H-reduce-v1",
+          "type": {
+            "device": {
+              "global_id": 0
+            },
+            "dtype": "Float32",
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 71
+            },
+            "shape": [
+              1,
+              2,
+              4096,
+              128
+            ]
+          },
+          "type_type": "EmptyOp"
+        },
+        {
+          "debug_info": "experimental exact FP32 group handoff",
+          "loc_info": "exact-direct-FP32-group-H-reduce-v1",
+          "type": {
+            "additional_args": [],
+            "additional_args_type": [],
+            "io_tensors": [
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 70
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 71
+              }
+            ],
+            "program": {
+              "cbs": [
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 0,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 1,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 2,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 3,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 4,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 32768
+                }
+              ],
+              "kernels": [
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "ReaderKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\"\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc0(0);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n constexpr uint32_t st=4096u/32,dt=128u/32;\n const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer packed(0),scaler(1),stage(4);\n dataflow_kernel_lib::calculate_and_prepare_reduce_scaler<1,ckernel::PoolType::SUM,ckernel::ReduceDim::REDUCE_COL>();\n for(uint32_t job=node;job<1024u;job+=110u){\n  const uint32_t d=job%dt,row=(job/dt)%st,kv=job/(dt*st),batch=kv/2u,head=(kv%2u)*8u;\n  stage.reserve_back(8u);\n  const uint32_t stage_base=stage.get_write_ptr();\n  for(uint32_t member=0;member<8u;++member){\n   const uint32_t page=((batch*16u+head+member)*st+row)*dt+d;\n   noc0.async_read(input,CoreLocalMem<uint32_t>(stage_base+member*4096u),4096,{.page_id=page},{});\n  }\n  noc0.async_read_barrier();stage.push_back(8u);stage.wait_front(8u);\n  for(uint32_t logical_row=0;logical_row<32;++logical_row)for(uint32_t group_tile=0;group_tile<1u;++group_tile){\n   packed.reserve_back(1);noc0.async_write_zeros(packed,4096);noc0.write_zeros_l1_barrier();\n   const uint32_t destination=packed.get_write_ptr();\n   for(uint32_t member=group_tile*32;member<8u&&member<(group_tile+1)*32;++member)for(uint32_t right=0;right<2;++right){\n    noc_async_write(stage_base+member*4096u+face_offset(logical_row,right),get_noc_addr(destination+face_offset(member%32,right)),64);\n   }\n   noc_async_write_barrier();packed.push_back(1);\n  }\n  // All NoC reads of private staged tiles completed before the final push.\n  stage.pop_front(8u);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": []
+                  },
+                  "config": {
+                    "bfp8_pack_precise": false,
+                    "dst_full_sync_en": false,
+                    "fp32_dest_acc_en": true,
+                    "math_approx_mode": true,
+                    "math_fidelity": "HiFi4",
+                    "unpack_to_dest_modes": [
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default"
+                    ]
+                  },
+                  "config_type": "ComputeKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#define FP32_DEST_ACC_EN 1\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\"\n#include \"api/compute/common.h\"\n#include \"api/compute/compute_kernel_hw_startup.h\"\n#include \"api/dataflow/circular_buffer.h\"\ntemplate <uint32_t packed_rows_id, uint32_t scaler_id, uint32_t reduced_rows_id>\nFORCE_INLINE void exact_gqa_h_reduce(uint32_t tiles) {\n    for (uint32_t tile = 0; tile < tiles; ++tile) {\n        compute_kernel_lib::reduce<\n            PoolType::SUM, ReduceDim::REDUCE_COL,\n            packed_rows_id, scaler_id, reduced_rows_id,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile,\n            compute_kernel_lib::ReduceDataFormatReconfigMode::INPUT,\n            ReduceFp32Mode::Fast>(\n                compute_kernel_lib::ReduceInputBlockShape::single(),\n                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\n                compute_kernel_lib::NoAccumulation{});\n    }\n}\nvoid kernel_main(){\n const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n compute_kernel_hw_startup(0,1,2);\n for(uint32_t job=node;job<1024u;job+=110u)exact_gqa_h_reduce<0,1,2>(32);\n CircularBuffer scaler(1);scaler.pop_front(1);\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "WriterKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc1(1);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer reduced(2),assembled(3);\n for(uint32_t job=node;job<1024u;job+=110u){\n  assembled.reserve_back(1);const uint32_t destination=assembled.get_write_ptr();\n  for(uint32_t row=0;row<32;++row){\n   reduced.wait_front(1);const uint32_t source=reduced.get_read_ptr();\n   for(uint32_t right=0;right<2;++right)noc_async_write(source+face_offset(0,right),get_noc_addr(destination+face_offset(row,right)),64);\n   noc_async_write_barrier();reduced.pop_front(1);\n  }\n  assembled.push_back(1);assembled.wait_front(1);\n  noc1.async_write(CoreLocalMem<uint32_t>(assembled.get_read_ptr()),output,4096,{},{.page_id=job});\n  noc1.async_write_barrier();assembled.pop_front(1);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                }
+              ],
+              "semaphores": []
+            },
+            "program_type": "ProgramDescriptor"
+          },
+          "type_type": "GenericOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%35) <{force = false}> : (tensor<1x2x8x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3, d4) -> (d0 * 65536 + d1 * 32768 + d2 * 4096 + d3, d4), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"reduce.43\")",
+          "loc_info": "loc(\"reduce.43\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 70
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "%37 = \"ttnn.typecast\"(%36) : (tensor<1x2x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x2x4096x128xbf16, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, bf16>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"convert.44\")",
+          "loc_info": "loc(\"convert.44\")",
+          "type": {
+            "dtype": "BFloat16",
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 71
+            },
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "BFloat16",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 72
+            }
+          },
+          "type_type": "TypecastOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%36) <{force = false}> : (tensor<1x2x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"convert.44\")",
+          "loc_info": "loc(\"convert.44\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 71
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "%38 = \"ttnn.to_layout\"(%arg33) : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<65536x128xf32, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"p33.45\")",
+          "loc_info": "loc(\"p33.45\")",
+          "type": {
+            "dtype": null,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 1,
+                      "y": 1
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 34
+            },
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 73
+            }
+          },
+          "type_type": "ToLayoutOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%arg33) <{force = false}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<65536x128xf32, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"p33.45\")",
+          "loc_info": "loc(\"p33.45\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 1,
+                      "y": 1
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 34
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "%39 = \"ttnn.reshape\"(%38) <{shape = [1 : i32, 2 : i32, 8 : i32, 4096 : i32, 128 : i32]}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x2x8x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3, d4) -> (d0 * 65536 + d1 * 32768 + d2 * 4096 + d3, d4), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"reshape.46\")",
+          "loc_info": "loc(\"reshape.46\")",
+          "type": {
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 73
+            },
+            "memory_config": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 74
+            },
+            "shape": [
+              1,
+              2,
+              8,
+              4096,
+              128
+            ]
+          },
+          "type_type": "ReshapeOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%38) <{force = false}> : (tensor<1x16x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 65536 + d1 * 4096 + d2, d3), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"reshape.46\")",
+          "loc_info": "loc(\"reshape.46\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  16,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 73
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "experimental exact FP32 group handoff",
+          "loc_info": "exact-direct-FP32-group-H-reduce-v1",
+          "type": {
+            "device": {
+              "global_id": 0
+            },
+            "dtype": "Float32",
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 75
+            },
+            "shape": [
+              1,
+              2,
+              4096,
+              128
+            ]
+          },
+          "type_type": "EmptyOp"
+        },
+        {
+          "debug_info": "experimental exact FP32 group handoff",
+          "loc_info": "exact-direct-FP32-group-H-reduce-v1",
+          "type": {
+            "additional_args": [],
+            "additional_args_type": [],
+            "io_tensors": [
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    8,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 74
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "Float32",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    2,
+                    4096,
+                    128
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 75
+              }
+            ],
+            "program": {
+              "cbs": [
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 0,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 1,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 2,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 8192
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 3,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 4,
+                      "dtype": "Float32",
+                      "page_size": 4096
+                    }
+                  ],
+                  "total_size": 32768
+                }
+              ],
+              "kernels": [
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "ReaderKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp\"\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc0(0);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n constexpr uint32_t st=4096u/32,dt=128u/32;\n const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer packed(0),scaler(1),stage(4);\n dataflow_kernel_lib::calculate_and_prepare_reduce_scaler<1,ckernel::PoolType::SUM,ckernel::ReduceDim::REDUCE_COL>();\n for(uint32_t job=node;job<1024u;job+=110u){\n  const uint32_t d=job%dt,row=(job/dt)%st,kv=job/(dt*st),batch=kv/2u,head=(kv%2u)*8u;\n  stage.reserve_back(8u);\n  const uint32_t stage_base=stage.get_write_ptr();\n  for(uint32_t member=0;member<8u;++member){\n   const uint32_t page=((batch*16u+head+member)*st+row)*dt+d;\n   noc0.async_read(input,CoreLocalMem<uint32_t>(stage_base+member*4096u),4096,{.page_id=page},{});\n  }\n  noc0.async_read_barrier();stage.push_back(8u);stage.wait_front(8u);\n  for(uint32_t logical_row=0;logical_row<32;++logical_row)for(uint32_t group_tile=0;group_tile<1u;++group_tile){\n   packed.reserve_back(1);noc0.async_write_zeros(packed,4096);noc0.write_zeros_l1_barrier();\n   const uint32_t destination=packed.get_write_ptr();\n   for(uint32_t member=group_tile*32;member<8u&&member<(group_tile+1)*32;++member)for(uint32_t right=0;right<2;++right){\n    noc_async_write(stage_base+member*4096u+face_offset(logical_row,right),get_noc_addr(destination+face_offset(member%32,right)),64);\n   }\n   noc_async_write_barrier();packed.push_back(1);\n  }\n  // All NoC reads of private staged tiles completed before the final push.\n  stage.pop_front(8u);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": []
+                  },
+                  "config": {
+                    "bfp8_pack_precise": false,
+                    "dst_full_sync_en": false,
+                    "fp32_dest_acc_en": true,
+                    "math_approx_mode": true,
+                    "math_fidelity": "HiFi4",
+                    "unpack_to_dest_modes": [
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default",
+                      "Default"
+                    ]
+                  },
+                  "config_type": "ComputeKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#define FP32_DEST_ACC_EN 1\n#include <cstdint>\n#include \"ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp\"\n#include \"api/compute/common.h\"\n#include \"api/compute/compute_kernel_hw_startup.h\"\n#include \"api/dataflow/circular_buffer.h\"\ntemplate <uint32_t packed_rows_id, uint32_t scaler_id, uint32_t reduced_rows_id>\nFORCE_INLINE void exact_gqa_h_reduce(uint32_t tiles) {\n    for (uint32_t tile = 0; tile < tiles; ++tile) {\n        compute_kernel_lib::reduce<\n            PoolType::SUM, ReduceDim::REDUCE_COL,\n            packed_rows_id, scaler_id, reduced_rows_id,\n            compute_kernel_lib::ReduceInputPolicy::WaitAndPopPerTile,\n            compute_kernel_lib::ReduceDataFormatReconfigMode::INPUT,\n            ReduceFp32Mode::Fast>(\n                compute_kernel_lib::ReduceInputBlockShape::single(),\n                compute_kernel_lib::ReduceInputMemoryLayout::contiguous(),\n                compute_kernel_lib::NoAccumulation{});\n    }\n}\nvoid kernel_main(){\n const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n compute_kernel_hw_startup(0,1,2);\n for(uint32_t job=node;job<1024u;job+=110u)exact_gqa_h_reduce<0,1,2>(32);\n CircularBuffer scaler(1);scaler.pop_front(1);\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "WriterKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 3
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 4
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "\n#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nnamespace {constexpr uint32_t face_offset(uint32_t row,uint32_t right){return ((row/16)*2+right)*1024+(row%16)*64;}}\nvoid kernel_main(){\n Noc noc1(1);const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,5>(),0>(),get_common_arg_val<uint32_t>(0),4096);\n CircularBuffer reduced(2),assembled(3);\n for(uint32_t job=node;job<1024u;job+=110u){\n  assembled.reserve_back(1);const uint32_t destination=assembled.get_write_ptr();\n  for(uint32_t row=0;row<32;++row){\n   reduced.wait_front(1);const uint32_t source=reduced.get_read_ptr();\n   for(uint32_t right=0;right<2;++right)noc_async_write(source+face_offset(0,right),get_noc_addr(destination+face_offset(row,right)),64);\n   noc_async_write_barrier();reduced.pop_front(1);\n  }\n  assembled.push_back(1);assembled.wait_front(1);\n  noc1.async_write(CoreLocalMem<uint32_t>(assembled.get_read_ptr()),output,4096,{},{.page_id=job});\n  noc1.async_write_barrier();assembled.pop_front(1);\n }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                }
+              ],
+              "semaphores": []
+            },
+            "program_type": "ProgramDescriptor"
+          },
+          "type_type": "GenericOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%39) <{force = false}> : (tensor<1x2x8x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3, d4) -> (d0 * 65536 + d1 * 32768 + d2 * 4096 + d3, d4), <1x1>, memref<2048x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"reduce.53\")",
+          "loc_info": "loc(\"reduce.53\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  8,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 74
+            }
+          },
+          "type_type": "DeallocateOp"
+        },
+        {
+          "debug_info": "%41 = \"ttnn.typecast\"(%40) : (tensor<1x2x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> tensor<1x2x4096x128xbf16, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, bf16>, #ttnn.buffer_type<dram>>, <interleaved>>> loc(\"convert.54\")",
+          "loc_info": "loc(\"convert.54\")",
+          "type": {
+            "dtype": "BFloat16",
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 75
+            },
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "BFloat16",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 76
+            }
+          },
+          "type_type": "TypecastOp"
+        },
+        {
+          "debug_info": "\"ttnn.deallocate\"(%40) <{force = false}> : (tensor<1x2x4096x128xf32, #ttnn.ttnn_layout<(d0, d1, d2, d3) -> (d0 * 8192 + d1 * 4096 + d2, d3), <1x1>, memref<256x4x!ttcore.tile<32x32, f32>, #ttnn.buffer_type<dram>>, <interleaved>>>) -> () loc(\"convert.54\")",
+          "loc_info": "loc(\"convert.54\")",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  2,
+                  4096,
+                  128
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 75
+            }
+          },
+          "type_type": "DeallocateOp"
+        }
+      ],
+      "outputs": [
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              16,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 68
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              2,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              2,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 72
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              2,
+              4096,
+              128
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              2,
+              4096,
+              128
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 76
+        }
+      ],
+      "private": false
+    }
+  ],
+  "schema_hash": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d"
+}

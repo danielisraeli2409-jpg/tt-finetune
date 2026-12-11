@@ -1,0 +1,114 @@
+{
+  "status": "HOST_TILED_CONCAT_INDEX_AND_SIGNED_WORD_GUARDS_PASS",
+  "cases": [
+    {
+      "rows": 256,
+      "widths": [
+        1,
+        1
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 512
+    },
+    {
+      "rows": 256,
+      "widths": [
+        3,
+        5,
+        17
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 6400
+    },
+    {
+      "rows": 256,
+      "widths": [
+        31,
+        1,
+        33
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 16640
+    },
+    {
+      "rows": 256,
+      "widths": [
+        17,
+        63,
+        65
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 37120
+    },
+    {
+      "rows": 256,
+      "widths": [
+        32,
+        64,
+        32
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 32768
+    },
+    {
+      "rows": 1024,
+      "widths": [
+        1024,
+        4096,
+        8,
+        8
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 5259264
+    },
+    {
+      "rows": 256,
+      "widths": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "all_valid_signed_words_exact": true,
+      "defined_padding_zero": true,
+      "unique_complete_physical_writes": true,
+      "logical_words": 24576
+    }
+  ],
+  "negatives_rejected": [
+    "FP32",
+    "sharded",
+    "wrong_axis",
+    "row_tail",
+    "column_mismatch"
+  ],
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/check_tiled_concat_words10861.py",
+    "sha256": "c27942bb7c3e0c1de61d38c068c460641c10fcb1b4da2f0e3fbc100cb318b7c6"
+  },
+  "selector": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_tiled_last_concat10859.py",
+    "sha256": "c912b4f34515c90230d210f843f9d22ac9fb835dc551e37324e890a7347230e5"
+  },
+  "scope": "HOST_ONLY;NOT_DEVICE_NUMERICAL_OR_PHYSICAL_ACCEPTANCE"
+}

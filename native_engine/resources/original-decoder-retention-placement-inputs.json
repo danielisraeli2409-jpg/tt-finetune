@@ -1,0 +1,65 @@
+{
+  "schema": "ORIGINAL_RETENTION_PLACEMENT_INPUTS_V1",
+  "review_sha256": "e39f8f3fe7314ac48b85f6485e41a113b6894499a8c9c10721eecfe111ef87e3",
+  "observed_result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-owned-view-card0-5336/RESULT.json",
+    "sha256": "e3986132500a125e52839e9fb1765aed227214f45f285b5843cd0ba23e4e5554"
+  },
+  "observed_execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-owned-view-card0-5336/EXECUTION.json",
+    "sha256": "1b70e89c67a605b78e0f7d0d636014a9bf57d9aff62a0aeff52d90626af89184"
+  },
+  "observed_samples": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-owned-view-card0-5336/UNCHANGED_UNINSTRUMENTED4_PHYSICAL_SAMPLES.json",
+    "sha256": "e5a91a5e3da069b37cffe5f17263af9bc2dc041533657ef866543eab78834533"
+  },
+  "observed_contract": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-owned-view-card0-5336/CONTRACT.json",
+    "sha256": "d7be69402da3938ed1613000281af0aeb5680f946c2386fc7bcb04e6bc29c32f"
+  },
+  "observed_program_archive": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pointwise-owned-view-training-5331/0/PROGRAM.json.zst",
+    "sha256": "85878c626d781958153f359d1994e6d814fab85ec42ed7ab7f3d8067125d3640"
+  },
+  "baseline_result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/current-recompute-control-5045/0/RESULT.json",
+    "sha256": "bca390e1b9ef2275cd61703aaec913f39378be5fa858e7488ed9d95fb0d28329"
+  },
+  "baseline_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/current-recompute-control-5045/0/PROGRAM.json",
+    "sha256": "dd98fac0705833a27cb966ba4c2c2fc828f90dff23bba77b62b4bffe1b5c7f63"
+  },
+  "baseline_program_archive": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/current-recompute-control-5045/0/PROGRAM.json.zst",
+    "sha256": "7b903efa792626dd36a568cf41c451d48a94cd1a93b6742710dc1d833d7a2e3b"
+  },
+  "retained_port_plan": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/current-full-retention-proof-5054/0/PORT_PLAN.json",
+    "sha256": "5abe4694cfd16068f76c805eb4f0be56ba44b1a3811f7a1c53330e158c66d6ff"
+  },
+  "capacity_failure_result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-repriced-retention-card0-5345/RESULT.json",
+    "sha256": "95e319ef55a7b7d1cb9e479feb16b10edc222d2ced88b5176f280438d88aa777"
+  },
+  "capacity_failure_execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-repriced-retention-card0-5345/EXECUTION.json",
+    "sha256": "8f044e007c09d0893bb0ce2ded87cb3c45759e090db936217b75c980d62c31a6"
+  },
+  "capacity_failure_log": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-repriced-retention-card0-5345/stage.log",
+    "sha256": "b56ce4b90609e380901b02e0efe06eeefa9175120277edaf1090b45a8abb7b53"
+  },
+  "additional_reservations": [
+    {
+      "name": "second_retention_observed",
+      "log": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-reservation-retention-card0-5355/stage.log",
+        "sha256": "4bc68ad74a02996e4a6f653b2f0f32f1cd28a60179bf56f00227e7d0945438c9"
+      }
+    }
+  ],
+  "prior_selection": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/RETENTION_AFTER_POINTWISE_5339.json",
+    "sha256": "a6dd109ce3b03690bede07aa5a721c4383dce6ed978e209fc78b32e3650bccef"
+  }
+}

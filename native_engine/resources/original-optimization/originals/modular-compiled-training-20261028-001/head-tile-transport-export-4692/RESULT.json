@@ -1,0 +1,1601 @@
+{
+  "cases": [
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_0.json",
+        "sha256": "6a5c08a0dd67e6db17a96d740038f784a6019b018a9eb3ca42ecf0d8bc1a4859"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/RESULT.json",
+        "sha256": "d6ae84fcb312c5ade92326f9661635c7ca65f04bdb5594bc469f622425c246e5"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/CONTRACT.json",
+        "sha256": "5614b3b7d4d040785917e464cd9db4440bfdf18074c22febe25a3ca78f5feb4c"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "BFloat16",
+                "page_size": 2048
+              }
+            ],
+            "total_size": 8192
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=60u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=60u,heads=3u,st=5u,dt=2u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/EXECUTION.json",
+        "sha256": "3b0299a853894387f8523408f1ab9e5e566f40283cb010c365ad7687dd20a110"
+      },
+      "geometry": {
+        "B": 2,
+        "D": 64,
+        "H": 3,
+        "S": 160,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B2-H3-S160-D64-BFloat16-split.ttnn",
+        "sha256": "8fb1b77bbf4325dd5119853457b827e4bd0ec05352b4f3e44e66444e9fc2dae4"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B2-H3-S160-D64-BFloat16-split.json",
+        "sha256": "8ad31d77435f1b1c781cf8542ffd3ded8fcb47dee4a27fc6f75e69ac93eed915"
+      },
+      "physical_BF16_negative_zero": true,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/159174501524310007252876872879155973987",
+          "sha256": "0f2c7e809f09ab8626e9876b531ba2887a5c14bd430d5e77dfffab871126702f"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/58393960290267159446386198524624497298",
+          "sha256": "c51143abaced54dce4d51bcf61c213a2c0dea7c4dcf7eb8afd97820b55137041"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/92450338014138417600397861374555264999",
+          "sha256": "8ea0e1a3849d8452a85ebf6a96e336b42bc450889fb37eaccb633452220de475"
+        }
+      ]
+    },
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_1.json",
+        "sha256": "daeb2e95696cfcbb0663c15c42231d506d2c5b9b1ce95aa743f6a4b6da470d3f"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/RESULT.json",
+        "sha256": "d6ae84fcb312c5ade92326f9661635c7ca65f04bdb5594bc469f622425c246e5"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/CONTRACT.json",
+        "sha256": "5614b3b7d4d040785917e464cd9db4440bfdf18074c22febe25a3ca78f5feb4c"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "BFloat16",
+                "page_size": 2048
+              }
+            ],
+            "total_size": 8192
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=60u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=60u,heads=3u,st=5u,dt=2u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t q=(tile/dt)%st,h=(tile/(dt*st))%heads,b=tile/(dt*st*heads);\n        const uint32_t target=((b*st+q)*heads+h)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/EXECUTION.json",
+        "sha256": "3b0299a853894387f8523408f1ab9e5e566f40283cb010c365ad7687dd20a110"
+      },
+      "geometry": {
+        "B": 2,
+        "D": 64,
+        "H": 3,
+        "S": 160,
+        "direction": "merge",
+        "kind": "BFloat16"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B2-H3-S160-D64-BFloat16-merge.ttnn",
+        "sha256": "d359e81454472e5d76a9d4fa4939b69dfd03cb542eee0cde296c1843ed01947d"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B2-H3-S160-D64-BFloat16-merge.json",
+        "sha256": "62d73d530f3e37a38c7c68f0b0cecb5f503774423217cc49947db84f0e0a0d47"
+      },
+      "physical_BF16_negative_zero": true,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/219538213341217761830236463239749109325",
+          "sha256": "d75ea35a58a0600c2becf035b7ebded8a542e04b41a394dad9b9ed22b30ef568"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/316657817657862831956316021274309974532",
+          "sha256": "a9791447e88c056cf8b632a47a925ea2691dd706d4862de03eacc79849bec804"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/320212899753997187013952424281949966856",
+          "sha256": "3647ec39e526664747752f667b971e33f31f53d6541f633cf51200260588b937"
+        }
+      ]
+    },
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_2.json",
+        "sha256": "f2ef130e1999259b6b47be7775dfae169f1f6e4dbd545f0808548826e96ab058"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/RESULT.json",
+        "sha256": "d6ae84fcb312c5ade92326f9661635c7ca65f04bdb5594bc469f622425c246e5"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/CONTRACT.json",
+        "sha256": "5614b3b7d4d040785917e464cd9db4440bfdf18074c22febe25a3ca78f5feb4c"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "Float32",
+                "page_size": 4096
+              }
+            ],
+            "total_size": 16384
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=4096u,tiles=8192u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=4096u,tiles=8192u,heads=16u,st=128u,dt=4u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/EXECUTION.json",
+        "sha256": "3b0299a853894387f8523408f1ab9e5e566f40283cb010c365ad7687dd20a110"
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "S": 4096,
+        "direction": "split",
+        "kind": "Float32"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H16-S4096-D128-Float32-split.ttnn",
+        "sha256": "d56bcb26c30a9f6dbade23ea634f43852208c9fe6bd65bde017d7347559d7ad4"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H16-S4096-D128-Float32-split.json",
+        "sha256": "a61a34a5aa3af66283df69996ce351f0c0136fead48afc1a80c516f962dc38a1"
+      },
+      "physical_BF16_negative_zero": false,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/208007414275077582612355816554654688085",
+          "sha256": "045a8da5e261b13c4987dbcdd1af4d3ee665f31d88138237a0a6ba4d7bf384bf"
+        }
+      ]
+    },
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_3.json",
+        "sha256": "03ad5dec1f4ce5a253552819977e28e24ea198ae7b7b96ebc1e9f60ab0c77824"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/RESULT.json",
+        "sha256": "d6ae84fcb312c5ade92326f9661635c7ca65f04bdb5594bc469f622425c246e5"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/CONTRACT.json",
+        "sha256": "5614b3b7d4d040785917e464cd9db4440bfdf18074c22febe25a3ca78f5feb4c"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "BFloat16",
+                "page_size": 2048
+              }
+            ],
+            "total_size": 8192
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=8192u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=8192u,heads=16u,st=128u,dt=4u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/EXECUTION.json",
+        "sha256": "3b0299a853894387f8523408f1ab9e5e566f40283cb010c365ad7687dd20a110"
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "S": 4096,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H16-S4096-D128-BFloat16-split.ttnn",
+        "sha256": "0ea0ee82ab8239b4a1acfa519be2d7b849549f1615628e0622ccd9f4a4f20837"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H16-S4096-D128-BFloat16-split.json",
+        "sha256": "84d7c2d4fa14ac409d4d18cc2b926d2fbae67c8b08c96bd87c7acd9ff6bd9185"
+      },
+      "physical_BF16_negative_zero": true,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/111550555934139712365351726716997175120",
+          "sha256": "4176bdb064990c1e3df617212bff43eeb385f9db25d8f9eaffbf382b42b9ff4e"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/121277845081671605156872578375673974805",
+          "sha256": "301daa45fb48656f3abd6833ce54c0a49d957686df913964fa0f2951adebe62c"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/273346313849915302892682980058780071540",
+          "sha256": "bf261c7ad0d45b194c3a5e1667a3984245315e698b91143b49b7e440d2992c40"
+        }
+      ]
+    },
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_4.json",
+        "sha256": "b16889690de652fd422f165e367f67a40cd9a401663f5fb7b232dbec61cb5f07"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/RESULT.json",
+        "sha256": "d6ae84fcb312c5ade92326f9661635c7ca65f04bdb5594bc469f622425c246e5"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/CONTRACT.json",
+        "sha256": "5614b3b7d4d040785917e464cd9db4440bfdf18074c22febe25a3ca78f5feb4c"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "BFloat16",
+                "page_size": 2048
+              }
+            ],
+            "total_size": 8192
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=1024u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=1024u,heads=2u,st=128u,dt=4u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/EXECUTION.json",
+        "sha256": "3b0299a853894387f8523408f1ab9e5e566f40283cb010c365ad7687dd20a110"
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 2,
+        "S": 4096,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H2-S4096-D128-BFloat16-split.ttnn",
+        "sha256": "b02dcf75851dbb4597ddf1a663c6d27f4e106f8dd9d0bc87bebe7f610c1996cc"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H2-S4096-D128-BFloat16-split.json",
+        "sha256": "dd58d38e0646f7231e521f6e9c70ffe6a40007476b2b525948cc0bf74e345f9c"
+      },
+      "physical_BF16_negative_zero": true,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/119538523563009393009986684513721170832",
+          "sha256": "65290b518e9f59e623c46617d2c74bff3a037a6185b0081b88d335bb2d684d02"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/258286883085797367221073784128713040110",
+          "sha256": "0b5974a479d8020c7bed8233db5b5e7c4cd8a165da8de50347b1c273db8843a8"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/xla-cache/276337143580569382136339464361638614835",
+          "sha256": "d32af102912fa06e9ae626507440c8143c7c999bcbad2f999e69ccb35de32258"
+        }
+      ]
+    },
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/PROGRAM_0.json",
+        "sha256": "82a236c87535e2ec1cf785ef5e5aaaf7caba8131737904e34579cbcf5756fb8b"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/RESULT.json",
+        "sha256": "46492b678a0f5b59dd082c84d1fb0d66e4705712a469cafa7c07fed083ce75f7"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/CONTRACT.json",
+        "sha256": "40d1f9fc87f61d56076a079037b0ff04ff178fc5b55608c78a86610659bda7fc"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "Float32",
+                "page_size": 4096
+              }
+            ],
+            "total_size": 16384
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=4096u,tiles=16384u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=4096u,tiles=16384u,heads=32u,st=128u,dt=4u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/EXECUTION.json",
+        "sha256": "84bead820986765efb93bc7a0dd5311c13825cbef89cd363b033bf4d36c9f3aa"
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 32,
+        "S": 4096,
+        "direction": "split",
+        "kind": "Float32"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H32-S4096-D128-Float32-split.ttnn",
+        "sha256": "e1eddc04920253bdaa046ed85c9f780b1626f91896df9c5950210f69157eb73b"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H32-S4096-D128-Float32-split.json",
+        "sha256": "b8385b5d091f7f9590b334218edda13c22639213c8b78b288f888e24a3e34de0"
+      },
+      "physical_BF16_negative_zero": false,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/xla-cache/166273057699940133102277437070527122669",
+          "sha256": "80ebe2fe0cb2bec8da5a299bfe2e7a135222f62acf7c98645154f33f711d2b8f"
+        }
+      ]
+    },
+    {
+      "actual_program": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/PROGRAM_1.json",
+        "sha256": "1bff982a13b0d69ac422bd8808bd72753578eea29109b2d7f9ebb8957371ae9a"
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/RESULT.json",
+        "sha256": "46492b678a0f5b59dd082c84d1fb0d66e4705712a469cafa7c07fed083ce75f7"
+      },
+      "contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/CONTRACT.json",
+        "sha256": "40d1f9fc87f61d56076a079037b0ff04ff178fc5b55608c78a86610659bda7fc"
+      },
+      "descriptor": {
+        "cbs": [
+          {
+            "core_range": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "formats": [
+              {
+                "buffer_index": 0,
+                "dtype": "BFloat16",
+                "page_size": 2048
+              }
+            ],
+            "total_size": 8192
+          }
+        ],
+        "kernels": [
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "ReaderKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=4096u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": []
+            },
+            "config": {
+              "bfp8_pack_precise": false,
+              "dst_full_sync_en": false,
+              "fp32_dest_acc_en": true,
+              "math_approx_mode": false,
+              "math_fidelity": "HiFi4",
+              "unpack_to_dest_modes": [
+                "Default"
+              ]
+            },
+            "config_type": "ComputeKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+            "source_type": "SOURCE_CODE"
+          },
+          {
+            "common_rt_args": {
+              "args": [
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgBufferAddressOfTensor"
+                }
+              ]
+            },
+            "config": {},
+            "config_type": "WriterKernelConfig",
+            "core_ranges": {
+              "core_ranges": [
+                {
+                  "end_coord": {
+                    "x": 10,
+                    "y": 9
+                  },
+                  "start_coord": {
+                    "x": 0,
+                    "y": 0
+                  }
+                }
+              ]
+            },
+            "ct_args": {
+              "args": [
+                {
+                  "arg": {
+                    "buffer_index": 0
+                  },
+                  "arg_type": "KernelArgCBBufferIndex"
+                },
+                {
+                  "arg": {
+                    "operand_index": 0
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                },
+                {
+                  "arg": {
+                    "operand_index": 1
+                  },
+                  "arg_type": "KernelArgTensorAccessorArgs"
+                }
+              ]
+            },
+            "rt_args": [],
+            "source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=2048u,tiles=4096u,heads=8u,st=128u,dt=4u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+            "source_type": "SOURCE_CODE"
+          }
+        ],
+        "semaphores": []
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/EXECUTION.json",
+        "sha256": "84bead820986765efb93bc7a0dd5311c13825cbef89cd363b033bf4d36c9f3aa"
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 8,
+        "S": 4096,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H8-S4096-D128-BFloat16-split.ttnn",
+        "sha256": "501655e10bb065b1ca2fab0c33b427467f114b1f90696e897c9e5d756dd753f9"
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H8-S4096-D128-BFloat16-split.json",
+        "sha256": "0bc0c4c626a01d8e0147e9ca4cc6fc9e522f2663f5d18b55de4af1f86ad0efb1"
+      },
+      "physical_BF16_negative_zero": true,
+      "source_caches": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/xla-cache/237259557698877299074708061922260567373",
+          "sha256": "d08e67575c13f6a19e63df7b297cd9701dd98b302648dc28c5337b034973ab55"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/xla-cache/238836203194893089120544508868229761193",
+          "sha256": "993c175dd2762d92e971098b5781f3a37218f2a02bfb4cf18f7f85aa1a4e8285"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/head-tile-device-chain-card1-4696/xla-cache/5548464915461500820797559914953180730",
+          "sha256": "efc1c4b8b503e091737eb59dc2e05a56824e6d17e75dfaac740a152679658100"
+        }
+      ]
+    }
+  ],
+  "no_model_or_full_state_or_physical_peak_or_clean_performance_acceptance": true,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/export_head_tile_transport_4692.py",
+    "sha256": "aa47ac99aef48f869e2b14ac92d4726329bf70888b630a9c7c3328e288d2b76d"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/head_tile_transport_4674.py",
+    "sha256": "f06a3c7c989a231d9ac85336b6f12c0193ef0694063ead5694d609b7ce7169a1"
+  },
+  "status": "NATIVE_TESTED_DIRECT_HEAD_TILE_DESCRIPTORS_EXPORTED;MODEL_PENDING"
+}

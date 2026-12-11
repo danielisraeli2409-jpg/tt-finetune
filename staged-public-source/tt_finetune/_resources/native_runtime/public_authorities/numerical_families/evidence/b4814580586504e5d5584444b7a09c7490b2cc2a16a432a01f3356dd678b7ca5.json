@@ -1,0 +1,795 @@
+{
+  "actual_adapter_tensors": 192,
+  "actual_loss_dtype": "torch.bfloat16",
+  "actual_reference_normalization": {
+    "implementation": "safe_explicit_layer_norm",
+    "norm_kind": "layer_norm",
+    "qualification": "explicit_fp32_moments_analytic_backward"
+  },
+  "actual_steps": 20,
+  "actual_subtile_permutation_rewrites": 48,
+  "compiler_candidate_sha256": "cdcbc2e45f677ac91a02931b7b327b0f2eaaca817e94b9c8a38206fbb5b0caa3",
+  "diagnostic_NOT_clean_performance": true,
+  "diagnostic_seconds": 248.035,
+  "historical_contracts_NOT_replaced": true,
+  "installed_HF_model_helper_unchanged": true,
+  "losses": [
+    0.41015625,
+    0.5078125,
+    0.45703125,
+    0.447265625,
+    0.421875,
+    0.4140625,
+    0.42578125,
+    0.365234375,
+    0.37109375,
+    0.37890625,
+    0.333984375,
+    0.328125,
+    0.314453125,
+    0.337890625,
+    0.333984375,
+    0.35546875,
+    0.279296875,
+    0.30078125,
+    0.310546875,
+    0.2734375
+  ],
+  "model": {
+    "repo": "EleutherAI/pythia-410m",
+    "revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"
+  },
+  "native_accuracy_or_full_lifecycle_accepted": false,
+  "no_CPU_training_byte_oracle": true,
+  "no_TT_or_device": {
+    "Blackhole_fds": [],
+    "TT_modules": []
+  },
+  "old_specialized_D64_reference_NOT_replaced": true,
+  "original_ATen_gate_waived": false,
+  "planner": {
+    "exact_pinned_tokenizer_revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+    "fixture_sha256": "019ab6d73f1ce0771ecf02583727dc024b00dbcc2be7afaf84111fc879d639e5",
+    "label_ABI": "generic S-1 vs native ignored prefix S, same127 targets",
+    "planner_sha256": "41981dcca1ba4174ae259fc9670772313a3dfc47beb563066a2c757a800d98a0"
+  },
+  "qualified_five_step_prefix_preserved": true,
+  "qualified_short_native": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-native5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "87d2b3c842d4da7bfc2dd1deef63d0cbf87dbf449e99224199791f78593ebf7c"
+  },
+  "qualified_short_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-subtile-repaired-original5-001/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "7ea891b5380023a0679bd96740d8fe72a92598c1ae0f3107fc01f36c747a42c9"
+  },
+  "raw_original_failures_preserved": true,
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": "bbceaf78b9efe923def9740e38c97f3e96dfd4daf1c5b493bece389128b17d0b",
+    "ACTUAL_MODEL_CALLABLE_SOURCE.json": "bf9b54c84123bd7e019b570c202a23a429ef3af01863053463ede9acb266a406",
+    "ACTUAL_RUNTIME_BEFORE_MODEL.json": "bbceaf78b9efe923def9740e38c97f3e96dfd4daf1c5b493bece389128b17d0b",
+    "COMPILE_OPTIONS.json": "ebb3ddaede53a71bd3d1a0726270bbde0418652d2c1c6fe80c7815bbb342899f",
+    "CONTRACT.json": "8663317fc92d14cc940525392bec3a9044fa6a57aab6db9c9aa158a5c310e4a4",
+    "EXECUTION.json": "83c04bbe6ec237879a23fc07f71116eadae9ef26ab797f455be014ecd2f4dbaa",
+    "EXPLICIT_CANDIDATE_LOWERING_REPORT.json": "2b3af2a6625c169f31e1ff520194cb2bfb8927d405d991fa1817a8b906c1d8b6",
+    "IMPORTED_SOURCE_MAP.json": "bcbd6152afb39f07090e0645088d321d6cb5ab0eaafcb8b2f99bcc63eeb67590",
+    "ORIGINAL_CPU_AUDIT_COPIES.json": "50def9093dd9de2031fa8f58a00195764187c0f02d43e87bc7b5fb4ede9ac738",
+    "PRIVATE_COMPILE_OBSERVATION.json": "06ba9d4da9f974a7d09bf87644b451165bde4fc0138393d20784f8c28cdf86be",
+    "RESULT.json": "35c9e002c182e318e73847a78d43d76f63b7eb1541d21361ff42a4ebad837c93",
+    "WORKER_CONFIG.json": "eb27d5fb065a7a8810f547344631d89af4b794c0a42cb619ebc74ee96600d267",
+    "train/profile_ir/backward.stablehlo.mlir": "7a49ee1cb02fcf867f71727c8bcadddef0afc58abdf24ad21561fa99cd27b224",
+    "train/profile_ir/cross_entropy.stablehlo.mlir": "5202edf88f0c96d98c7d6886d048a472dd02457acc272d6fa2f3bbfcf8df4482",
+    "train/training_metrics.json": "bb3e7d071355115fa0d95cbf5b18c248128e7fbee57c29b4c6766ae134e2c0ed",
+    "worker_pjrt_runtime.json": "9ed10160a0d2eeab81885557d9690e6c0882e74fe49f1b935ae8d54bcaa772db"
+  },
+  "records": [
+    {
+      "field": "raw_gradients",
+      "sha256": "26cc007f7bcea15fa9d134b84eea66bc707ec4ba5c0682027f82667377578734",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "a985c469b7eefe39aa33ed64b7b75fdb1c1d7ba23006ee202527fae5339c91bf",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "899d888f00ec7f4aa961fb9ef9f9629c7016c0fe0541bc84e178694744aef2f4",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "05eb51211d5aab4bb4f0d6a5ad89f1ce513143c84d7b8dd80abe71bdf6bddc92",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "811050b7886929d02b653e20b18f36753a98e8af5cc57a6e9675d995fb0e3e29",
+      "signed_hashes_verified": true,
+      "step": 1,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "febd4f77fb1985e1f025b7f915e8bf8db7df0ea29e8352206dc271bfa40ceed6",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "06af8678148a4b171173da69af26fdbaae4e71bccc9489265239d4cf273a1da1",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "6e1cc8f6edc4b1b76205a9b48926e3faf11655f6b300d887b2d6c08891f598ba",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "7f26a578e53a4bbc4fa2a134f44f9439c5241baa74031ff0ee9b0c2ff7380f90",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "2b0022a841f8ed52c726956e7b189139d5eaf52dda39b1b561d51f6b05823b26",
+      "signed_hashes_verified": true,
+      "step": 2,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "3a9c81f4ba5dd568c65e49e33403cb0b78fec49ad0ba1271e867f542a2dbedc2",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "db94d5fb80cff68e96b42c9d7b47c4575b1e71eca8d6e779b1caa9d0b37a16ff",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "c7d17a2fb571b6e30f9d238f234c40169b92a8a0df2108095699910bc64860f9",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "6ae69e80796d130c6e5f94376c9c2a0a4bee3f9b38d9c5a0a71e6a3f7cc6faf3",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "03eb7a71d9458a3a78f4e1326ab24cb5778f2b7eef67407ef3fdabc9c21c9e17",
+      "signed_hashes_verified": true,
+      "step": 3,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "1af1f40ec0aa6f591b0ac53b16c09a17111397592fcc171c4259bbaf05a6ec06",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "2a42d5d6ff1e30fac4034e7560034a5136815d60ad923c2a1f571374293dcfe9",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "90cef3653c8b5b093dc67f614664ea1c8a866f2a054a3802b90d766cecf52270",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "1821f6e990bf949774feac6c2af80a24cf75d8ea477be2f85c7def28aa0ab5fb",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "5e68d95029d0c3ec6552eec1a8e3812620c23a1101185e104ecf3dd02219dd0e",
+      "signed_hashes_verified": true,
+      "step": 4,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "c51684501c407c42a097531a126aa1a5590175fce4c99e774219b3b7d37435bc",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "178048b729c8f990f663e9c8435de816b465480ec257bdacc425e811cf58ea8a",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "25e474343dc09d2c7901d640aa87c7941ce3a5bb2aa1ecce23cd326b524b9df5",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "90f80285da2ebdf84fc0606ab1eba01486422c3cd5b176ef497e4c4a585be8b4",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "d4c76b21d0d038b1d9e75a9b7da8113309c07ed5db8c1027ee533a41d00c5e4b",
+      "signed_hashes_verified": true,
+      "step": 5,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "11e7825b95a27400b2bb0f9f510fa8768083dc4bd822047f6cba4fd107d15373",
+      "signed_hashes_verified": true,
+      "step": 6,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "366c0c293db9db755b10ba8e8bb0e4d9bdd73679ba2a12eb600fd629eee8cef0",
+      "signed_hashes_verified": true,
+      "step": 6,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "b3cfc044739d8b0ba85bcb8159d85563217c486d65db43bae03787a61e466967",
+      "signed_hashes_verified": true,
+      "step": 6,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "41cd2efdb2689efcf9629c2a8b08ba6fda2561e266893d0ff553e163614baac6",
+      "signed_hashes_verified": true,
+      "step": 6,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "5d088584937ecea63f56eacc9d189525d6c7019dbff747f537265bfb4eed4b0c",
+      "signed_hashes_verified": true,
+      "step": 6,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "95e11dbf19e17068ceeea4268b4bedfb5b621db4e0aa019de95112298cf2f175",
+      "signed_hashes_verified": true,
+      "step": 7,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "8f4dca4b7566a3191c9a678968b582167895d3bb3fdaa848412c7bf24ddcc577",
+      "signed_hashes_verified": true,
+      "step": 7,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "9e841c2389b12b36cb383cce3b4fff8f835262a0ec202ddb4320f788e27a16a7",
+      "signed_hashes_verified": true,
+      "step": 7,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "eb9cd2cf80fcae2e15dbe632e8e219efeb2f049e2caa85d68accbed0dce4e8b3",
+      "signed_hashes_verified": true,
+      "step": 7,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "6734e7992a9d6f10dc7297aa5839fbc8c76e9d7bc02246b2493355687a344970",
+      "signed_hashes_verified": true,
+      "step": 7,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "5aba168c93234ed3b7da8eefaf67ca046c85b33e5b5cb1bea71e80e5275bf32f",
+      "signed_hashes_verified": true,
+      "step": 8,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "5e016087aec8e1cad9220248cbc1efeb927bae2cae7ecdfc239148b07a6ba3ef",
+      "signed_hashes_verified": true,
+      "step": 8,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "3db2d44c930ade9e4f225cac56326f05650cfb90334d1042c8f105003c52ccbf",
+      "signed_hashes_verified": true,
+      "step": 8,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "b4f18b57282f960e28925087c3408b56fc75f4fdbc40e8e9d84bff4fbeabb20a",
+      "signed_hashes_verified": true,
+      "step": 8,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "e6efb80af2f2aeb5c995481d29bcf853d6c5cce71c6dcc68a5e7ded2ca7606cc",
+      "signed_hashes_verified": true,
+      "step": 8,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "aa32c8a6334574f8ba311c1296b6d6cc901dbc7c6179f3172a94814352a93f96",
+      "signed_hashes_verified": true,
+      "step": 9,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "c1d8efdd18e19293fd74bb3f7edecc3aa9eed76165271b05d8e085656ffdf8f5",
+      "signed_hashes_verified": true,
+      "step": 9,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "4e78d5e9fdc565088837cf558f624ee2987c9ada169c1a8835910d4613b0c3a4",
+      "signed_hashes_verified": true,
+      "step": 9,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "9ef5c942a36a57ef55500a8da670f53ab592ad33a03d9a03f8cefc7932c63201",
+      "signed_hashes_verified": true,
+      "step": 9,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "0ffe9dcc1df085764a6b566d520b706c2b7d145a872dc466437bfc2b15cad82e",
+      "signed_hashes_verified": true,
+      "step": 9,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "91c6a7ecd2d8bcb38f7a6e5fbf765efc42ffeb1c6fa729e76c7e0a782d4055fc",
+      "signed_hashes_verified": true,
+      "step": 10,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "ba76524ea667f03bb7d5cef2a4b242c1120fa7c74563c82bfc694ac80c178654",
+      "signed_hashes_verified": true,
+      "step": 10,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "31f8a4ff368cc6413d249d8541085e02f52be8583d45be9362b8e76f18fd17be",
+      "signed_hashes_verified": true,
+      "step": 10,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "affb8c7c293dc42c43bbf84b3666e443db472ae0a6b3eba5a07caa893766b772",
+      "signed_hashes_verified": true,
+      "step": 10,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "93ec40f8d37c7072c2d1d1e16bcbf5449fb8095f482622ff6fd4ad29b0d8491e",
+      "signed_hashes_verified": true,
+      "step": 10,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "bd2cce9306d8bc8a07b889b8a1890f9ce205e81e10830bb621a8bbc4464b862e",
+      "signed_hashes_verified": true,
+      "step": 11,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "ea4f10cbb226d8989ced07e983e92f714127637734ed47f0cc0b128a9815b9ae",
+      "signed_hashes_verified": true,
+      "step": 11,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "033ac36bad34e65ef0294e7863afe7ac66b40cb4bfadc27f4a264e5d18f53e2f",
+      "signed_hashes_verified": true,
+      "step": 11,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "5ddf6d06c7f861422b0d646e5ec504cc65cd1ff8a12ee2a4eb63936e4d654e77",
+      "signed_hashes_verified": true,
+      "step": 11,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "95aa609e546f1faf464bbb08ad763e1258b27eb1a1ce138049ac4f80af606efa",
+      "signed_hashes_verified": true,
+      "step": 11,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "0169070376927318b8f787b7e16e118b54cc6ca6416eeecda21c6ca8d6b39227",
+      "signed_hashes_verified": true,
+      "step": 12,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "61f4b2d5c369b7bc62b9fa63881ae09627b0b7cce19f9c8f3633cda8289da15b",
+      "signed_hashes_verified": true,
+      "step": 12,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "689f4d950168c7b5b5a3a7f7d7ac08e0899a8e253ebaf6181bf7648c5e77f68b",
+      "signed_hashes_verified": true,
+      "step": 12,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "04f927f2f58cda89edc6430b12c68d71b6f8c7a233ea73f1d7237ac7fe682799",
+      "signed_hashes_verified": true,
+      "step": 12,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "7f855589b253b34c037bd7cbeab49020ab1f7e4dfffa3ed3320e0df4dd474551",
+      "signed_hashes_verified": true,
+      "step": 12,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "31a57603d8b65fec5d1e1b2726142a5edfb713d2c682c1117ed736d633808372",
+      "signed_hashes_verified": true,
+      "step": 13,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "f28902c4a7bb77cba02681135715803dc77a6bd67d6e627c3b27d5bf0d06ef92",
+      "signed_hashes_verified": true,
+      "step": 13,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "fbe10546b3151598d36de74f3e8f3b2c9bfb4c1c1894f54c5085bd2e40f2b4e2",
+      "signed_hashes_verified": true,
+      "step": 13,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "0405a43054ebd4b1ce27c61267375f3d152244f476458e0b50a426896571626b",
+      "signed_hashes_verified": true,
+      "step": 13,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "4305f4b51da738650cbad508868a82d62f3f756d3569752d0c15b011ed27ce77",
+      "signed_hashes_verified": true,
+      "step": 13,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "0ce5214e56fd180a2d5ae1f3a6c1e42bb2238ee109a3335b1ae333794d2981cd",
+      "signed_hashes_verified": true,
+      "step": 14,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "819c90034841162d0f7dc8f58b8d1e62a802e02a874e905095ec2a3f7bef3991",
+      "signed_hashes_verified": true,
+      "step": 14,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "20d7d411675d2c1122026e59346c1b8fb9202615899dc8f212397dacff9645ba",
+      "signed_hashes_verified": true,
+      "step": 14,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "b7ba0a4ca29f40799f23670e430a64f601f600d5865e04cb58562508bf14bb57",
+      "signed_hashes_verified": true,
+      "step": 14,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "9f2853c1f5b0493840665a7db8b3e517b29842946b0b5d98f38a501e2dd09397",
+      "signed_hashes_verified": true,
+      "step": 14,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "0aa3a42d0970defc88b562ad18b98ec1d2bd78ce41dbca8d608f123bbccbd42c",
+      "signed_hashes_verified": true,
+      "step": 15,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "4804cedd029c31cc91872a81e9abb95cc3fd4c89c22a94c01d2c6e33c818ab10",
+      "signed_hashes_verified": true,
+      "step": 15,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "c24fcf39b6f4e768c09f463cc48c40a2cd6923dd5824352529c26fc3ef115ba1",
+      "signed_hashes_verified": true,
+      "step": 15,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "9dc8ae0df25e26048b000dfc5086c1122eb5ebe994297202746bbae5029e09e7",
+      "signed_hashes_verified": true,
+      "step": 15,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "cee00c93e4ef4d82e65900c378f2614515855bef2dc9aea89aff4a8479e305f3",
+      "signed_hashes_verified": true,
+      "step": 15,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "24c1099be17f347d317a6b8e9896b1a53d9158902042131a689624ce68a1ac01",
+      "signed_hashes_verified": true,
+      "step": 16,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "fe132cbc263ec7aa62119408e57bf85a7b36ae94ab16b1abf26421e6dccf00b1",
+      "signed_hashes_verified": true,
+      "step": 16,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "ded50e39d911b5d77035b1b917199b1970033b154cb03ef64ec9d920962d94e8",
+      "signed_hashes_verified": true,
+      "step": 16,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "59b991ef6b199f5c93d0ef6e33e72d39e523b5c02d4d127a493e01875ad9f4ba",
+      "signed_hashes_verified": true,
+      "step": 16,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "170eecee9a85b2dc7f9222b3f2aa1eae101d98a5e1d569624dcdc0e71582a110",
+      "signed_hashes_verified": true,
+      "step": 16,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "4596b7b1e710d24ce806852acba679527b35d054264764d8cec5ac750b1f6c51",
+      "signed_hashes_verified": true,
+      "step": 17,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "e7cef1d6dba70f7c2c26fb800af87818ead8d8d36d0b0dbbfeb0acdf032fcefc",
+      "signed_hashes_verified": true,
+      "step": 17,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "67d1dafd112bb2075471c23c6760c327907fa2006e9bef9100d5179e54a58b33",
+      "signed_hashes_verified": true,
+      "step": 17,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "2154497a418d737e3c95764437cad7bd24a535ff7f1b656cdc9a3258e7261fa7",
+      "signed_hashes_verified": true,
+      "step": 17,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "3a148544303b18732c0010225fedce05f09dd5a172b7fd054a9cb900a5724719",
+      "signed_hashes_verified": true,
+      "step": 17,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "65f65d08d9209ed2a83e6bd255424ce080ef037993a49034d2235d24733f34f8",
+      "signed_hashes_verified": true,
+      "step": 18,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "d3d400d4060ec3ff7c3275c8cdcdaac5dd5d94039dedc15bde45dce1b4410991",
+      "signed_hashes_verified": true,
+      "step": 18,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "9e59586c92188eb22b02a3ea0303b3c66023fc7913e34e20f8e899cacb191f84",
+      "signed_hashes_verified": true,
+      "step": 18,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "33cf91b72d5f8ca87a5c66bb549e5f6c151395d3359445676c5187b6a23a3d3f",
+      "signed_hashes_verified": true,
+      "step": 18,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "51f63f9b5384ffb484fc2d4253ff8afb0f55f104d39bde82a51c2a7dc0fe347a",
+      "signed_hashes_verified": true,
+      "step": 18,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "8809ec103223ca13e280cf66588219b93a19296fc485239512fd1eaccf4072ed",
+      "signed_hashes_verified": true,
+      "step": 19,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "c1d7e94a844341087d84e7655dc68e13114c7d2513cd042d4d1395a43b7ae528",
+      "signed_hashes_verified": true,
+      "step": 19,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "345ea7fcdac772c35bd3648d0b599c14625931915b55d61140418ad56a0c6f3a",
+      "signed_hashes_verified": true,
+      "step": 19,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "f175ab705743ffa6f5e85376f41e1844090b8aa0a628e99d485cbceb6f70091d",
+      "signed_hashes_verified": true,
+      "step": 19,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "116d469a1812a40be2be9e83005dbe2ed1ea65b67aa5713f33fe9d6a592c5c02",
+      "signed_hashes_verified": true,
+      "step": 19,
+      "tensors": 192
+    },
+    {
+      "field": "raw_gradients",
+      "sha256": "8c463ce23321af25a3d801171f3f3bacc4676e561994f37a60ab163011bcb657",
+      "signed_hashes_verified": true,
+      "step": 20,
+      "tensors": 192
+    },
+    {
+      "field": "clipped_gradients",
+      "sha256": "6004fc02915e5a6667b2ac80e37d972da989bafa8b3f5ef6326db0e1c44c1dff",
+      "signed_hashes_verified": true,
+      "step": 20,
+      "tensors": 192
+    },
+    {
+      "field": "parameters",
+      "sha256": "82e45bc79bffb5874b49bd8e4b35352cc0a7cc246593325f376474b9e35e64fb",
+      "signed_hashes_verified": true,
+      "step": 20,
+      "tensors": 192
+    },
+    {
+      "field": "first_moment",
+      "sha256": "0d50113ec7358fabe28c71b8fffcda1f84df85b5fc4c3896b5f38983b87786b0",
+      "signed_hashes_verified": true,
+      "step": 20,
+      "tensors": 192
+    },
+    {
+      "field": "second_moment",
+      "sha256": "486657a7dce148c3aceb61397b13e5006efff5d4fd739f844ad4ed22aba92cd9",
+      "signed_hashes_verified": true,
+      "step": 20,
+      "tensors": 192
+    }
+  ],
+  "reference_accepted_for_strict_current_candidate": true,
+  "reference_compiler_repair_explicit": true,
+  "reviewer_sha256": "4f79db0bba02ac7e9117db5d7a85787aed64b2f7d2a471034c4f6974ac5d3f68",
+  "reviewer_template_sha256": "4b049cbea465c142147c6a773b42996cf7578f1fff980a7076bd1664c89dd28a",
+  "reviewer_translation_AST_sha256": "c64d711645b8df4f6fec1eb183d74383f56cbeea4fe4e7a3f01088359f9a79bc",
+  "saved_finite_evolving_tensor_records_verified": 19200,
+  "source_sha256": "f017a8de33f6b91b07f056a6bdaae6c25a7ff3340fa347134ec3a6a75c1307b8",
+  "status": "QUALIFIED_EXPLICIT_SUBTILE_FX_REPAIRED_ORIGINAL232_REFERENCE20",
+  "unchanged_original_optimizer_and_precision": true
+}

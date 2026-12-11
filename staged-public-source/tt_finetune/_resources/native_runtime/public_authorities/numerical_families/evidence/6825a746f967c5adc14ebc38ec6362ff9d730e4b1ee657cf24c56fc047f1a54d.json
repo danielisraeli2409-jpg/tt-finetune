@@ -1,0 +1,29 @@
+{
+  "actual_Source_ID_preserved": true,
+  "actual_identity_relation": {
+    "actual_Source_identity_not_rewritten": true,
+    "actual_Source_operation_id": "tt_finetune.experimental.bounded_gqa_reduce.3b5a92c76f4e44bc639a4415794203b7b3df5a0ebba18d13ee39b214100dcf40",
+    "actual_Source_version_tag": "3b5a92c76f4e44bc639a4415794203b7b3df5a0ebba18d13ee39b214100dcf40",
+    "archived_CPP_source_keys_and_SHA256": {
+      "/tmp/tt-finetune-modular-install-20261111-008/lib/python3.12/site-packages/tt_finetune/kernels/cpp/gqa_reduce_compute.cpp": "bd783b6e038c4368138199d38f477ca8c345baaa14843d406d7d4a3226641b88",
+      "/tmp/tt-finetune-modular-install-20261111-008/lib/python3.12/site-packages/tt_finetune/kernels/cpp/gqa_reduce_reader.cpp": "18132cee8ffd6e43182759fdbf2f47be93032e19f792ed42ef196b2128c6e433",
+      "/tmp/tt-finetune-modular-install-20261111-008/lib/python3.12/site-packages/tt_finetune/kernels/cpp/gqa_reduce_writer.cpp": "3e4497fb151384de03d68f4622be01c1f1639874ab57b0a4dba4dd1fdcc8ef0a"
+    },
+    "archived_factory_source": "/tmp/tt-finetune-modular-install-20261111-008/lib/python3.12/site-packages/tt_finetune/kernels/tt_lang_bounded_gqa_reduce.py",
+    "archived_request": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-default-source-control-14499/cache/native/compilations/6a9400d076da4d33945aae29d68c8af4/capture/request.json",
+      "sha256": "1bd04e42cd5cb2c73c85410907c4b7e2cc48acfcbf0cffd0b1174fc585b1df96"
+    },
+    "current_rebuilt_operation_id": "tt_finetune.experimental.bounded_gqa_reduce.c4c15cc42e411e2f41773bf3976b68502763f8657bd38dab66f2f7d82c0870b6",
+    "current_rebuilt_version_tag": "c4c15cc42e411e2f41773bf3976b68502763f8657bd38dab66f2f7d82c0870b6",
+    "identity_document_sha256": "c2a69cb3d2934efa9894e6fdcd1e79b3c09d90cb2433fa486d08d055c58f8fbb",
+    "numerical_program_geometry_and_content_hashes_unchanged": true,
+    "recomputed_actual_Source_identity": "3b5a92c76f4e44bc639a4415794203b7b3df5a0ebba18d13ee39b214100dcf40",
+    "relation": "ORIGINAL_GQA_ABSOLUTE_CPP_KEY_CONSTRUCTOR_IDENTITY_V1"
+  },
+  "numerical_program_closure_ports_CPP_hashes_and_source_geometry_match": true,
+  "prefix_only_or_arbitrary_ID_waiver": false,
+  "schema": "SOURCE555_GQA_ARCHIVED_CPP_KEY_IDENTITY_WITNESS_V1",
+  "source555_literal_identity_function_byte_exact": true,
+  "state": "PENDING_MAIN_REVIEW_NOT_ACTIVE"
+}

@@ -1,0 +1,404 @@
+{
+  "actual_batch_word_join": [
+    {
+      "actual_ids_and_effective_labels_equal": true,
+      "step": 1
+    },
+    {
+      "actual_ids_and_effective_labels_equal": true,
+      "step": 2
+    },
+    {
+      "actual_ids_and_effective_labels_equal": true,
+      "step": 3
+    },
+    {
+      "actual_ids_and_effective_labels_equal": true,
+      "step": 4
+    },
+    {
+      "actual_ids_and_effective_labels_equal": true,
+      "step": 5
+    }
+  ],
+  "all22_native_gates": {
+    "actual_batch": true,
+    "actual_native": true,
+    "actual_physical_sequence": true,
+    "actual_rank": true,
+    "actual_resident_sequence": true,
+    "adapter_changed": true,
+    "completed": true,
+    "evolving_step_count": true,
+    "final_adapter_finite": true,
+    "final_optimizer_finite": true,
+    "finite_losses": true,
+    "five_category_evolving_hashes_complete": true,
+    "launcher_completed": true,
+    "no_fallback": true,
+    "no_preload": true,
+    "physical_tokens": true,
+    "qualified_compiler": true,
+    "qualified_plugin": true,
+    "qualified_runtime": true,
+    "raw_gradient_finite": true,
+    "raw_gradient_nonzero": true,
+    "step_count": true
+  },
+  "checkpoint": {
+    "adapters_exact": true,
+    "checkpoint_sha256": "a92313074e5af6c5a7e201882934931ce557172de7859d14cd6d9a4f4ba8265a",
+    "full_physical_padding_resume_NOT_tested": true,
+    "independent_packed_moment_unpack": "PASS_RECORDED_DENSE_REGION_ABI",
+    "packed_optimizer_finite": true,
+    "saved_optimizer_step": 5
+  },
+  "clean_timing_accepted": false,
+  "descriptor_bundle_sha256": "a38a9b710c1faacb2f1d4bd636a8cdebfd5323fa0acca1e73d4649f19a0da6a3",
+  "earliest_divergence": null,
+  "effective_source_identity": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/BLOOM_EFFECTIVE_CANDIDATE_SOURCE_IDENTITY_2613.json",
+    "sha256": "387b397079b6c6f2ecb496f4fa14ef9412c8cab3473b10896d0a6260e48b4029"
+  },
+  "external_physical_row_schedule_explicit": true,
+  "family_or_lifecycle_acceptance_NOT_granted": true,
+  "full_lifecycle_accepted": false,
+  "geometry": {
+    "B": 1,
+    "R": 8,
+    "S": 128
+  },
+  "historical_FULL_NOT_relabelled_current": true,
+  "initial_data_LR_and_optimizer_join": true,
+  "inner_arithmetic_precision_and_reduction_order_unchanged": true,
+  "later_steps_NOT_proven": true,
+  "model": {
+    "repo": "bigscience/bloom-560m",
+    "revision": "ac2ae5fab2ce3f9f40dc79b5ca9f637430d24971"
+  },
+  "native_execution_family": "dense_streamed_resident_experimental",
+  "no_NEW_reference_math_or_compiler_repair": true,
+  "no_TT_or_device": {
+    "TT_maps": [],
+    "TT_modules": [],
+    "device_fds": []
+  },
+  "no_external_native_numerical_or_compiler_installer": true,
+  "original_ATen_gate_NOT_waived": true,
+  "original_reference_compiler_repair_explicit": true,
+  "original_reference_not_modified_or_rerun": false,
+  "qualified_original_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-r8-original5-regenerated-card0-197/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "7d0a5bb1cf0a777fb0e25cb1f8326f9a8d22377c267558f87bcd0f448302ed56"
+  },
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/ACTUAL_LOADED_RUNTIME.json",
+      "sha256": "a5135851daaa324c8525e9d63e43501e4069d4f20209df74b2f3892a762c5c7f"
+    },
+    "CONTRACT.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/CONTRACT.json",
+      "sha256": "aa0f8e20d2e01b7737bfa6e68f12ef8324d2d1ea6bcf31971ea62436d7bc8c3c"
+    },
+    "EXECUTION.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/EXECUTION.json",
+      "sha256": "f535b659b3f21d4906d5f7285cccd6cf0ac4a9997e9c8054d4e435fbe2fccdd0"
+    },
+    "HOST_AUDIT_COPIES.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/HOST_AUDIT_COPIES.json",
+      "sha256": "c6a8cae7f29e562886025ad17b272a9c10da8718e518c58eb5d4bbdaff8ad78a"
+    },
+    "IMPORTED_SOURCE_MAP.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/IMPORTED_SOURCE_MAP.json",
+      "sha256": "98d9568222510bc6651b8161f36ea1b241af88a45902215060ac15be8016903f"
+    },
+    "PRIVATE_COMPILE_OBSERVATION.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/PRIVATE_COMPILE_OBSERVATION.json",
+      "sha256": "81ebe42e5530df4db0aa27110c96d792ed29b3405492d9e7cbedd706620ae421"
+    },
+    "RESULT.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/RESULT.json",
+      "sha256": "6b56e571f25b61188fec30906ba07ec59795c6c3ed913a010743c82c736cbf86"
+    },
+    "train/training_metrics.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/train/training_metrics.json",
+      "sha256": "5f7b388e7b29964ee647759f9708241d04591bc928c5d3df6899220827a9bef6"
+    },
+    "worker_pjrt_runtime.json": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/worker_pjrt_runtime.json",
+      "sha256": "5e2f47b8aed57aeeab637447e7464cd7d377dcdaf7490c8fe93d22d3a4cf309b"
+    }
+  },
+  "reference_restoration_explicit": true,
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_final_frozen_rows_native_2622.py",
+    "sha256": "a177c1aef1bd027cb89cf3861e65437776098409f96a77eee0ae37f00b9f9668"
+  },
+  "signed_zero_NOT_waived": true,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/SOURCE_560_001.json",
+    "sha256": "1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab"
+  },
+  "source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "stochastic_input_qualification": {
+    "active_stochastic_consumers": false,
+    "cosine_on_unjoined_masks_NOT_primary_accuracy_gate": false,
+    "first_step_parameter_batch_join_does_NOT_prove_random_input_join": false,
+    "independent_trajectories_cannot_explain_first_step_state_but_random_inputs_may_differ": false,
+    "native_drop_runtime": null,
+    "native_mathematical_defect_proved": false,
+    "no_matched_mask_reference_repair_or_new_model_run": true,
+    "original_drop_runtime": {
+      "calls_per_forward": 0,
+      "contract": "model_has_no_training_dropout",
+      "initial_micro_step": 0
+    },
+    "stochastic_input_join": "NOT_APPLICABLE_NO_ACTIVE_DROPOUT"
+  },
+  "strict_steps": [
+    {
+      "categories": {
+        "clipped_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "first_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "parameters": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "raw_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "second_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        }
+      },
+      "loss_bit_exact": true,
+      "native_loss": 0.50390625,
+      "original_loss": 0.50390625,
+      "step": 1
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "first_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "parameters": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "raw_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "second_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        }
+      },
+      "loss_bit_exact": true,
+      "native_loss": 0.39453125,
+      "original_loss": 0.39453125,
+      "step": 2
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "first_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "parameters": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "raw_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "second_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        }
+      },
+      "loss_bit_exact": true,
+      "native_loss": 0.328125,
+      "original_loss": 0.328125,
+      "step": 3
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "first_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "parameters": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "raw_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "second_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        }
+      },
+      "loss_bit_exact": true,
+      "native_loss": 0.259765625,
+      "original_loss": 0.259765625,
+      "step": 4
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "first_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "parameters": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "raw_gradients": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        },
+        "second_moment": {
+          "actual_saved_word_comparison": true,
+          "differences": {},
+          "differing_tensors": 0,
+          "exact": true,
+          "signed_zero_NOT_waived": true,
+          "tensors": 192
+        }
+      },
+      "loss_bit_exact": true,
+      "native_loss": 0.21484375,
+      "original_loss": 0.21484375,
+      "step": 5
+    }
+  ],
+  "strict_words_exact": true,
+  "total_tensor_records": 4800,
+  "typed_actual_frozen_score_owner_gate": true,
+  "validation_status": "STRICT_5_PASS"
+}

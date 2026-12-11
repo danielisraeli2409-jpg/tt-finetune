@@ -1,0 +1,199 @@
+{
+  "actual_device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "cases": [
+    {
+      "allocator_snapshots_NOT_peak": {
+        "candidate": {
+          "DRAM": {
+            "banks": 8,
+            "free_per_bank": 4258127744,
+            "largest_free_per_bank": 4256030592,
+            "total_per_bank": 4277141376
+          },
+          "L1": {
+            "banks": 110,
+            "free_per_bank": 1461504,
+            "largest_free_per_bank": 1461504,
+            "total_per_bank": 1461504
+          }
+        },
+        "original": {
+          "DRAM": {
+            "banks": 8,
+            "free_per_bank": 4258131840,
+            "largest_free_per_bank": 4256034688,
+            "total_per_bank": 4277141376
+          },
+          "L1": {
+            "banks": 110,
+            "free_per_bank": 1461504,
+            "largest_free_per_bank": 1461504,
+            "total_per_bank": 1461504
+          }
+        }
+      },
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "generation": 0,
+      "geometry": {
+        "a": [
+          4096,
+          11008
+        ],
+        "b": [
+          2048,
+          11008
+        ]
+      },
+      "median_component_ms": {
+        "candidate": 3.170756,
+        "original": 5.743096
+      },
+      "plan": {
+        "CB_bytes_per_core": 679936,
+        "actual_complete_L1_peak": "UNKNOWN",
+        "allocator_L1_pool_per_core": 1395968,
+        "candidate_M_blocks_per_core": 1,
+        "code_workspace_reserve_bytes": 131072,
+        "no_performance_acceptance": true,
+        "old_M_blocks_per_core": 13,
+        "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+        "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+      },
+      "synchronized_component_ms": {
+        "candidate": [
+          3.233322,
+          3.170756,
+          3.165837
+        ],
+        "original": [
+          5.743096,
+          5.977531,
+          5.719888
+        ]
+      }
+    },
+    {
+      "allocator_snapshots_NOT_peak": {
+        "candidate": {
+          "DRAM": {
+            "banks": 8,
+            "free_per_bank": 4258127744,
+            "largest_free_per_bank": 4256030592,
+            "total_per_bank": 4277141376
+          },
+          "L1": {
+            "banks": 110,
+            "free_per_bank": 1461504,
+            "largest_free_per_bank": 1461504,
+            "total_per_bank": 1461504
+          }
+        },
+        "original": {
+          "DRAM": {
+            "banks": 8,
+            "free_per_bank": 4258127744,
+            "largest_free_per_bank": 4256030592,
+            "total_per_bank": 4277141376
+          },
+          "L1": {
+            "banks": 110,
+            "free_per_bank": 1461504,
+            "largest_free_per_bank": 1461504,
+            "total_per_bank": 1461504
+          }
+        }
+      },
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "generation": 1,
+      "geometry": {
+        "a": [
+          4096,
+          11008
+        ],
+        "b": [
+          2048,
+          11008
+        ]
+      },
+      "median_component_ms": {
+        "candidate": 3.311857,
+        "original": 5.903917
+      },
+      "plan": {
+        "CB_bytes_per_core": 679936,
+        "actual_complete_L1_peak": "UNKNOWN",
+        "allocator_L1_pool_per_core": 1395968,
+        "candidate_M_blocks_per_core": 1,
+        "code_workspace_reserve_bytes": 131072,
+        "no_performance_acceptance": true,
+        "old_M_blocks_per_core": 13,
+        "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+        "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+      },
+      "synchronized_component_ms": {
+        "candidate": [
+          3.332775,
+          3.275427,
+          3.311857
+        ],
+        "original": [
+          5.903917,
+          5.912357,
+          5.694364
+        ]
+      }
+    }
+  ],
+  "component_only": true,
+  "device_closed": true,
+  "full_step_speedup": "UNKNOWN",
+  "initial_allocator": {
+    "DRAM": {
+      "banks": 8,
+      "free_per_bank": 4277141376,
+      "largest_free_per_bank": 4277141376,
+      "total_per_bank": 4277141376
+    },
+    "L1": {
+      "banks": 110,
+      "free_per_bank": 1461504,
+      "largest_free_per_bank": 1461504,
+      "total_per_bank": 1461504
+    }
+  },
+  "logical_mapping": {
+    "actual_device_fds": [
+      "/dev/tenstorrent/0",
+      "/dev/tenstorrent/0"
+    ],
+    "cluster_chip_ids_are_NOT_Linux_device_minors": true,
+    "requested_PCI_BDF": "0000:02:00.0",
+    "selected_logical_id": 0,
+    "selected_physical_index": 0,
+    "visible_cluster_PCIe_chip_mapping": {
+      "0": 0
+    }
+  },
+  "no_XLA_or_ATen_numerical_execution": true,
+  "no_full_model_acceptance": true,
+  "status": "PROJECTION_OUTPUT_ROW_REUSE_COMPONENT_SIGNED_WORD_PASS"
+}

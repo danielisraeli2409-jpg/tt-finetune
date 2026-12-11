@@ -1,0 +1,104 @@
+{
+  "schema": "ORIGINAL_SOURCE555_PACKED_UPDATE_SELECTED_TAIL_PROOF_V1",
+  "state": "PENDING_MAIN_REVIEW",
+  "original_source_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "original_file_roots": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/resident_engine.py",
+      "sha256": "38fee39a551bd75faaad3c621e521ca750936b255a0fd0dc1699b0a056932baa"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/resident_training_ops.py",
+      "sha256": "61966afde41d8060a93631115982dab58955b36e093762bbf2f9bea1b84d9af7"
+    }
+  ],
+  "exact_original_generator_and_CPP_files": [
+    {
+      "file": "runtime/descriptor_builder.py",
+      "sha256": "a0051ee4be25d34e77aadd0b8c1fe4083c0c008b11d7b9726dd10e087bfc7ac3"
+    },
+    {
+      "file": "runtime/descriptor_provenance.py",
+      "sha256": "3b530659b67faf204719c252bb2fed51a5b52e3856b05c4a1a4b76b05c5c7bdc"
+    },
+    {
+      "file": "kernels/adamw_descriptor_bundle.py",
+      "sha256": "45f4427e1949cd10d2d98ff7b58d93563c85869a2ab5be2d5bcc87c34822b244"
+    },
+    {
+      "file": "kernels/tt_lang_adamw_descriptor_owner.py",
+      "sha256": "9ecbd69b2f2c9bb7b4b84d0d3a3258007d337fef21b07703aa1c359dda6bc002"
+    },
+    {
+      "file": "kernels/tt_lang_adamw.py",
+      "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+    },
+    {
+      "file": "kernels/tt_lang_adamw_exact.py",
+      "sha256": "9b163d223aae464471aa6b41cd2e61f732fa055317ce8d69803ce269fc7e69ad"
+    },
+    {
+      "file": "kernels/tt_lang_program_composition.py",
+      "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_moments_compute.cpp",
+      "sha256": "5809381288ddf255af3033fa7634c458d34b34177d565ee1d87f38aaf74f14a3"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_denominator_compute.cpp",
+      "sha256": "3e2351341e1ab99c2ff3b9b2478e77a6cfa07b6c38fc360962fc8286b199aceb"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_epsilon_compute.cpp",
+      "sha256": "4886eff05d8487d10e5058c6df01ef42abfa34b3f3a5956a2c2846d02a6cc30a"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_parameter_compute.cpp",
+      "sha256": "ddd26b7a1aa284ca3e55cfa183bf216f8c5a7fbcdef9182024d35fb4b9e6e9a7"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_parameter_prepare_compute.cpp",
+      "sha256": "066f5bd111a32e136e6cbc93b438362d294667df1c030c417fcdaf461fa7a4ca"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_parameter_finalize_compute.cpp",
+      "sha256": "25e658f0658df21865dfda5f601c5023cb3cb806281f66800952e128f896be8b"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_parameter_add_compute.cpp",
+      "sha256": "205b235d73ec3d84554d736341554cd1c01af2cbd0d1656787ed28c551856092"
+    },
+    {
+      "file": "kernels/cpp/adamw_exact_parameter_commit_compute.cpp",
+      "sha256": "1fafd6949a0a1876bd933cac0324851ffab04eb051fabc0ce9a5889258bcfbce"
+    }
+  ],
+  "original_8operand_update_tail_AST_exact": "08a0db8ab9c6c2b61a700b4de4b6c0b6a5cbc2cc6048c6e34a492f41fca697cf",
+  "original_scalar_AST_exact": {
+    "_adamw_scalars": "87fc03f40856c12abb36264d3bbea9829401e8f0060399ed944dbf660b9bc61f",
+    "_adamw_schedule_steps": "04f3f06133e85e97f8cf9af74da88e0f6fa48bbda13e170fd1bd0efe651756c2"
+  },
+  "current_selected_source_scope": {
+    "schema": "ORIGINAL_PACKED_ADAMW_SELECTED_SOURCE_AST_V1",
+    "original_8operand_update_tail": "08a0db8ab9c6c2b61a700b4de4b6c0b6a5cbc2cc6048c6e34a492f41fca697cf",
+    "complete_selected_caller": "9bc264dc72bff577a363130a15dcd94c8afb461c6b797429347ec136bef2928b",
+    "scalar_fields": "60a5030837f71da2948d037a571477b1224a6a1de09ed2ad7f67cfdf7116f1e4",
+    "scalar_preparation": "87fc03f40856c12abb36264d3bbea9829401e8f0060399ed944dbf660b9bc61f",
+    "scalar_counter_schedule": "04f3f06133e85e97f8cf9af74da88e0f6fa48bbda13e170fd1bd0efe651756c2",
+    "clip_policy_selection": "6377cb38780c6895f5dcb3964b172f5bc4cd362c9cf5f32a0b72531346739f01",
+    "disabled_identity": "clipped = gradients",
+    "source_typed_and_scheduled_branches_NOT_admitted": true
+  },
+  "sole_tail_normalization": "Only self.clipped_gradient_output = clipped retention member omitted; no RHS operation permitted",
+  "disabled_gradient_branch": "Exact current clipped=gradients identity; actual source maximumNone/zero clipping programs required",
+  "typed_scheduled_or_source_module_branches_NOT_admitted": true,
+  "actual_source_owner_flags_and_scalar_typed_ports_required": true,
+  "fresh_original_deviceless_program_tables_must_equal_actual_complete_artifact": true,
+  "source_transport_NOT_independent_reference": true,
+  "full_physical_signed_padding_CQ_capacity_guards_mandatory": true,
+  "OriginalTT_full_no_clip_or_current_model_acceptance_NOT_granted": true
+}

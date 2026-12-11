@@ -1,0 +1,175 @@
+{
+  "schema": "MIXED_CLIP_LOGICAL_SCOPE_REVIEW_CANDIDATE_V1",
+  "status": "LOGICAL_SCOPE_ONLY;NO_FULL_PHYSICAL_ACCEPTANCE",
+  "independent_reference_scope": "INDEPENDENT_LOGICAL_NORM_COEFFICIENT_AND_NAMED_GRADIENTS_ONLY",
+  "original_execution_and_reference": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14202/max_1p0_COMPARISON.json",
+      "sha256": "81672781a9d410278dc6642c63f7ab567d1a5def4d381a41903e61f86d705da3"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14202/max_1p0_ORIGINAL_EXECUTION_RECEIPT.json",
+      "sha256": "24e6d3deadd059b84ab0b0f2d3722581b6784ef46435130693dd499a941bdb5b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14202/max_1p0_IMMUTABLE_14195_REFERENCE_REGRESSION.json",
+      "sha256": "35ff7d9e7a4c702c0bd3e40ab43194da0b5ce062c97ba38e1be70855bfdeaf5b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14202/REFERENCE_CONTRACT.json",
+      "sha256": "167a7d5e4520e97a159eea02ff3e9eac3244b35f8f55867459b26355ce1cf2b8"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14202/RESULT.json",
+      "sha256": "349b759c33a3242dcf9dbe4bd504d2ec37106ca4212312894a1d8d10f2045510"
+    }
+  ],
+  "actual_14202_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/runtime/dense_mixed_lane_update.py",
+    "sha256": "55e7cda0254bfee310557da801cae168d59ad954980e034c037d4ca8bf606811"
+  },
+  "current_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_mixed_lane_update.py",
+    "sha256": "55e7cda0254bfee310557da801cae168d59ad954980e034c037d4ca8bf606811"
+  },
+  "old_and_current_method_ASTs_exact": true,
+  "method_AST_sha256": {
+    "__init__": "be3f66dda8bf2a63abff9e4edfa300b00f12b3b28aeedf72110d9e58c9e3507b",
+    "provenance": "b53590ed46cf82873553d4b02b2981a60508754fc13854f889a72d01044d85aa",
+    "_publish": "b9b655e4eb6633be1a68edba0268f7b0a58b138af408947defb0c98bb70e4b8d",
+    "__call__": "b59d5dd0c95b35441297d0e134b8c2835acf503f5f264e6e6ec2867b2c587e3d"
+  },
+  "logical_numerical_results": {
+    "norm": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "coefficient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "gradients": {
+      "bf16_matrix": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "fp32_vector": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "bf16_vector": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "fp32_matrix": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    }
+  },
+  "historical_overall_status_UNCHANGED": "FAILED",
+  "historical_all_signed_words_exact": false,
+  "historical_full_physical_and_padding_UNWAIVED": {
+    "physical_lanes": [
+      {
+        "exact": false,
+        "bit_exact": false,
+        "value_exact": true,
+        "mismatches": 32,
+        "bit_mismatches": 32,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ],
+    "padding": [
+      {
+        "exact": false,
+        "bit_exact": false,
+        "value_exact": true,
+        "mismatches": 32,
+        "bit_mismatches": 32,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ],
+    "unchanged_raw": [
+      {
+        "exact": false,
+        "bit_exact": false,
+        "value_exact": true,
+        "mismatches": 34,
+        "bit_mismatches": 34,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ]
+  },
+  "separate_raw_publisher_families_REQUIRED": [
+    "BF16_PHYSICAL_WORD_PUBLICATION_V1",
+    "FP32_PHYSICAL_WORD_PUBLICATION_V1"
+  ],
+  "family_validator": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_publication_owner_family.py",
+    "sha256": "d3196186edd73f2b16bea2a22c0e274d22e1dd5ed89f6e2426f708846377372b"
+  },
+  "new_join_metadata_only": true,
+  "actual_Source_Native_full_physical_instance_and_CQ_guards_required": true,
+  "registry_or_production_admission_promoted": false
+}

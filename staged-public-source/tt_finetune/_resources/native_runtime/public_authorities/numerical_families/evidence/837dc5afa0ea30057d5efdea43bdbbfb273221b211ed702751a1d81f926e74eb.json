@@ -1,0 +1,1101 @@
+{
+  "CPU_training_byte_oracle": false,
+  "SDK_compute_compiler_ELFs": [
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/10206639484069440982/trisc1/trisc1.elf",
+      "sha256": "409eef64e48be2791af2e3f04ddf02b2527b11d8410ee0b7dc9362cc998afc7c"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/10505407300028938637/trisc1/trisc1.elf",
+      "sha256": "fdb55d6104d673632661510f9a6744a874a15e8e0174d7ea2b42d5db6f1c9ca9"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/11095152579690481945/trisc1/trisc1.elf",
+      "sha256": "68705f07d80aad95ea899a9653ed7d2a03988253898b42765a2d1c42d9f7c655"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/116332810658460712/trisc1/trisc1.elf",
+      "sha256": "bb1c8ad508af412e6b774dc77f47ebb54360fc0e4334e07f554adc856515a195"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/11872019435635328745/trisc1/trisc1.elf",
+      "sha256": "2e133e6667d0d13798d13474b79f242f80f6b451167ca74de204b900af484ffb"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/11995619975785403241/trisc1/trisc1.elf",
+      "sha256": "b1c9af770c832b689d4fee1164d81ae07dde1a1ed062c0869717daaa3d63da2d"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/12274383220170243776/trisc1/trisc1.elf",
+      "sha256": "56d0013531d2dbed02a46158e7be6bf1859324c9b7ad10dedb77ab789f4f90ac"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/13317332264801565686/trisc1/trisc1.elf",
+      "sha256": "4c9d79ee958677a80c404f71ea6ce32b4d2262fc289ae5efb78811353b3a3744"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/13849340302411199291/trisc1/trisc1.elf",
+      "sha256": "14484d2ea487ce94c7f8017832b6375e5a954f7f141baf62b070401bf57cb449"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/14012389065133327057/trisc1/trisc1.elf",
+      "sha256": "04513f8287a3ecf3bcfcfa7efac595d2429edf6b6d7de521e1c09b983c0c80ad"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/14402707854424155608/trisc1/trisc1.elf",
+      "sha256": "f35d13dc32fdd29b7d4527f402677d51a84869304befafdebf44112972981ab4"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/14958497793562599420/trisc1/trisc1.elf",
+      "sha256": "a7831d394390613acd7e781b33f3cf4bb826161f058bbc370cebb776157c3414"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/17816060230137715213/trisc1/trisc1.elf",
+      "sha256": "948c9861c2473997fe4b874a74f5631d5cc7bb705f569ac9d77c7a59cb82e074"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/17945039982938141185/trisc1/trisc1.elf",
+      "sha256": "6b26eca0c7936c6b4c610eda8d1d62c4d64e3a9cf12b9a17ccf6ee1cc96bfe12"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/18161996874555668015/trisc1/trisc1.elf",
+      "sha256": "7421f9b6341301e5d2d3a221eee22dc8d45e2697acf4227cee4ef9718958e437"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/18271076222540222280/trisc1/trisc1.elf",
+      "sha256": "bf0870842776b6954236f36c818781462f2b9f51b5d14e7a6efb55be892d9911"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/3010318289600667414/trisc1/trisc1.elf",
+      "sha256": "c0eb9227de012a2f57dfbb88a2c74e26c61b3b736dc2bd728756c94f756abef1"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/3051314695339643125/trisc1/trisc1.elf",
+      "sha256": "8fc5af158b28aa8bdc871403c4f723c304bb2e7be7767907cbd69192b91bc41f"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/3557803502882457254/trisc1/trisc1.elf",
+      "sha256": "7d1ed4c9986e5e1f860747cf81101516e181b6873f48eafaad91ab2c91951449"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/4081272309578586013/trisc1/trisc1.elf",
+      "sha256": "e721e4f78e16b47814c7d8cffddcb6413eec1c392dc7c910c96a272e61a0fa96"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/4974569011693676565/trisc1/trisc1.elf",
+      "sha256": "2871ae59d618f7429c05053bc4dea87102da9261d97ba18557bf419f82afce9a"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/5027719600298925927/trisc1/trisc1.elf",
+      "sha256": "acdaeb62b85f9496342440a9c313bae36fee702a2a57149a747950841aee15e4"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/5319276610177235268/trisc1/trisc1.elf",
+      "sha256": "e97834b8ace01ac804d89a9372445e7a10063e36e830209bbe4875acf262a59c"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/6073795351166009383/trisc1/trisc1.elf",
+      "sha256": "f6253e64dbfe10ec069391ee5c175fa7736fac18766f9871229855c16f477aea"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/6226821975117902560/trisc1/trisc1.elf",
+      "sha256": "05c7cc84a5128ed882b46108ad7bf938aa8d3db98d80f7797f6bb32b0233fd4b"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/7192429247061454261/trisc1/trisc1.elf",
+      "sha256": "c51d1040f1905aad939d50098de2d28d7a01298b2cbfeeb249ea9bbbdeab0d39"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/7202707561157121181/trisc1/trisc1.elf",
+      "sha256": "5ab58087658df42daa1fa9e3eff4f2f420e537e0b6b772b787038b1c6d5010f0"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/bmm_large_block_zm_fused_bias_activation/8487412811877432527/trisc1/trisc1.elf",
+      "sha256": "4c6b5024248680e874e70c35cdbd9ac43245f4a2fb93938a206b8003a4ecbc6d"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/cq_dispatch_subordinate_compute/756747244554106473/trisc1/trisc1.elf",
+      "sha256": "ce65c73c67bb9dd22eef095c0c59573b2afeebbcb49c33c262e2ee3c41a1c3f3"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_no_bcast/14662954848996370004/trisc1/trisc1.elf",
+      "sha256": "7dddc3ea9a2b6c6844e95fd0ffa3cdbc084dd9f7f22d0eccfea28cb20fdf809b"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/12428601965502574189/trisc1/trisc1.elf",
+      "sha256": "8506554597d6102d2bf8fe5857fabff3405caa632d096eceecf68fe07f8f79a1"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/3250021908655512331/trisc1/trisc1.elf",
+      "sha256": "876a3b7cb8ca747d9d6d9efb440586badc5cc8134782c7319023637cfa1a6643"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/5136268173602109350/trisc1/trisc1.elf",
+      "sha256": "766c4796327d8f82aceb123ef57e9880fa73c2153cfa2a5eea31c8e45c91a354"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/5147083623920109136/trisc1/trisc1.elf",
+      "sha256": "b85189519f34b59d81eee14ea6465c44e3029d5c9004087a13d47493b9864194"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu/9809811420809914081/trisc1/trisc1.elf",
+      "sha256": "008536579d1693efd68a41a89765dbbad686c6596c8782d99fe11a214e53be1a"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/12625169746794164099/trisc1/trisc1.elf",
+      "sha256": "63fd04010dd03f65b0f9444e9f4a809b637bab9fa9dcb4d5bc7ed3e8faaf18c3"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/3110987419966994487/trisc1/trisc1.elf",
+      "sha256": "91afdbf469fa962c826c3ef68877504e157003e813c1270ca757112a5d5843c6"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/7443835381779960145/trisc1/trisc1.elf",
+      "sha256": "546eb2995106e02fa55b74312c116aae210b89453a1e8571fdc98c83597ba29a"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_no_bcast/7785859472177695635/trisc1/trisc1.elf",
+      "sha256": "0ddb953cfcd238e3f7db6d1ab3fdc5d01337065e3d8b78a1d1654c71b41fbeff"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_binary_sfpu_scalar_bcast/17745159844134837540/trisc1/trisc1.elf",
+      "sha256": "bd8eef6ce1fcb4c0d2afb56ed717017cd880d403a3f4265036a3233d81ea9c66"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/15228942009776340918/trisc1/trisc1.elf",
+      "sha256": "aa64b65424b08197cf47f0423ca876698b45d49f071cc6a0d88af72abc57accd"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/16353135122038998591/trisc1/trisc1.elf",
+      "sha256": "e41bcf1c07ae88b4c560db96ae41ac54641158c36de62f5ba2235812670ed230"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/16936068025454168313/trisc1/trisc1.elf",
+      "sha256": "e7bb6692cdd52e60a0ef1ea3200add24b49ff079a8987150ac8bdfd0c85d94fd"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/17333611710639897405/trisc1/trisc1.elf",
+      "sha256": "e4d222774dddb7d3ea628fadd787609f5d64c44e3769c942041a15f2a08c11b3"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/9293740578988593767/trisc1/trisc1.elf",
+      "sha256": "66817e334fa4be009ece4228bd4f401cb09af6c94ca47a0a39298d3ac687b4f5"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_sfpu/9711153675503460711/trisc1/trisc1.elf",
+      "sha256": "f958b164bb095f96cf9adb43eea38541594ecf2180802470a505a84a8768ceff"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/12975360137478342864/trisc1/trisc1.elf",
+      "sha256": "c9f82bd7394180bb46275c11f66af614ff8a9a99c02baaffc17be2f5f54a9673"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/14270239000147307259/trisc1/trisc1.elf",
+      "sha256": "00e3c0fb9e739974f3f25eb06e20166f6e0ed6cc5140456f5b51d4a48800e068"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/15094838974948878867/trisc1/trisc1.elf",
+      "sha256": "a6266031caa6701b01937c1b0cab72fc3a00fb0e5cb290470b95eb5a514b87d1"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/16269534163984497822/trisc1/trisc1.elf",
+      "sha256": "2edc71472775072b6c030888201f655ce8a40aaf3ee617daadd794954e01479a"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/1673101365439524506/trisc1/trisc1.elf",
+      "sha256": "da56aa3da113bce537b9b2378b8b144dc8c0fc6c3147020903736166d59629e6"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/17200413631349109395/trisc1/trisc1.elf",
+      "sha256": "76a6b1b02173360c22cd3da2697bf6bf7db2a95cf75d97941f8803041831c8cf"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/17797967341924901884/trisc1/trisc1.elf",
+      "sha256": "17e218e5807ac8b21110e77fa3cb053c99bfaa12e00dc93387883f59695706aa"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/2691135904088058129/trisc1/trisc1.elf",
+      "sha256": "74522ca32ae3fcec4b4cfdf1bb6fc80549fa69858f22a55a7ff74e6e3c7e4c2e"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/3024312495052556719/trisc1/trisc1.elf",
+      "sha256": "07f916108e048e8ed1cb3d05e46808e7ad6285a4419227d77c402e2c597e87b3"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/3696370380043221517/trisc1/trisc1.elf",
+      "sha256": "19678b9017f77bb5f3f4d17cb767df2ef8cbb7747d7e4ea8ee61e73735a12784"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/4202923265369659263/trisc1/trisc1.elf",
+      "sha256": "0412f1fb633ec551a34fcb11da17081c75c3dcd609e8221e0b7c16c3e5473d31"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/4216634658951719832/trisc1/trisc1.elf",
+      "sha256": "8202787a4acec4955f2d1bfd366690ac371ff73c764b8baf785ec019961bd350"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/4283392013253112506/trisc1/trisc1.elf",
+      "sha256": "73dd75f821db95f7c66dda2dbe6730cd02a22246b887b7544b6ed01a7d0ca256"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/5661010698949188582/trisc1/trisc1.elf",
+      "sha256": "7d4a0134434cdc1cadc0098a0898b76f425cebbff53b0e008fc17a831549d1f1"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/8057463726748663983/trisc1/trisc1.elf",
+      "sha256": "4b2444182f522d30b5fc3f15b2fbb2321dcffd75b36c09c96afb43b171255282"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/eltwise_typecast/9719230169224194207/trisc1/trisc1.elf",
+      "sha256": "ca4929658bedfb77da76779eec78f0a8b281745872eb7c618c6ae1e3d461693f"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/11908247063669110326/trisc1/trisc1.elf",
+      "sha256": "fef8f4bb9dd7939285adba0f2f003e754799da6ee1fc675f4a5177991c540402"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/1217325267303219709/trisc1/trisc1.elf",
+      "sha256": "affb0d1e3f81621c4f4fe96ee8e56abdc36eb4be13be74d05afc4215987a5685"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/2610395248287319352/trisc1/trisc1.elf",
+      "sha256": "4fae51ed1329a1b701c8b64c55c23af2a8c7cd0b5d2d4da6da682f70f2776bfb"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/6217348537435291789/trisc1/trisc1.elf",
+      "sha256": "27dc0246dff5d696790ab836b13de7210df56e75c9b10806895931fd3fd25d3d"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/fill_pad_compute/9260202230403076037/trisc1/trisc1.elf",
+      "sha256": "e370e3ed492dfee3412f0ab707da3706b8d82e203e940c77656fe89dc91208fb"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/13975546777422900111/trisc1/trisc1.elf",
+      "sha256": "5ed82ad02ed1f480f25f54afe10a09fc8fb55103462ba2ac91c4cf0c61e35af7"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/3394125108457370038/trisc1/trisc1.elf",
+      "sha256": "b109293a22123c138684a4926907cc10dff4ca312305335cb1cdfaa2ee5527a9"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/reduce/5809997839736640999/trisc1/trisc1.elf",
+      "sha256": "336d8914dc97dc4409f339f09a5e8a1361950b978b20f16bee6cd9dfbf6d842e"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/softmax/1126205240028147835/trisc1/trisc1.elf",
+      "sha256": "8b037c51ee4534014eb20a28ecbc316d27cd29e9fcb8f883e8544fd940b83e38"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/ternary_sfpu_col_scalar_bcast_ttt/14459061910106151129/trisc1/trisc1.elf",
+      "sha256": "b683ca09d875d767b74255f5c89fed1a2ed0f5e4affb5e8778bbc1e69ba1aa10"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/10344800865348195325/trisc1/trisc1.elf",
+      "sha256": "4c4b2df13d88b667a1a3602e9e8a9fa0ad4c664336149b09550f9fdbc37743f1"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/11928079754046582228/trisc1/trisc1.elf",
+      "sha256": "ed0bf271205b7d34496260c291338253cb49a0e1a2724e48ca43f9633d725338"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/14766774795533377563/trisc1/trisc1.elf",
+      "sha256": "e8fe82a08f003ee6d15d9c818aa68e1f26b0e3d592c67f30db1d21a408a15531"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/149416175945033230/trisc1/trisc1.elf",
+      "sha256": "7191f8af4f711709ce078b08c35f9bc3f828f54d4eae5ad83208d98839130416"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/18193224299272271841/trisc1/trisc1.elf",
+      "sha256": "71abeaf0c1634e81187f719d9723c1f81667efe59f671153b7acd4dac8efd914"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/386121707553108149/trisc1/trisc1.elf",
+      "sha256": "0d0f46c803914a11fc92d86345e647c512250afd5309eac59f22b31a877a4307"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/5400303266400668944/trisc1/trisc1.elf",
+      "sha256": "c0300e10007b3d17b68bae64d168cd314ce3565892886161010b2bd45bda3d55"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/5924392552482146803/trisc1/trisc1.elf",
+      "sha256": "e9e4d99a3a790c77c0f3be690eee548ac9d6408b66696a860bc35796a7c0d4e4"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize/9771974310551283330/trisc1/trisc1.elf",
+      "sha256": "6fbb5636b27353dca08c2eddc98939d3eb013ca4915e6da3c364d1768a48ff77"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/10291644492846796973/trisc1/trisc1.elf",
+      "sha256": "6c3b66c7506d43744266630780c5a8575934f82bf8865b291a298b735b90fc19"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/11654703731116261203/trisc1/trisc1.elf",
+      "sha256": "5acf30ab00f9b78f8be9b7b5f23814aaa6cefdd97919a078272656ef6af6b0cc"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/12183864071127012564/trisc1/trisc1.elf",
+      "sha256": "7aed53531eb816619b0b9d598c6a42fe3961c67b6f36244ce695f198452380b5"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/1315880829719802111/trisc1/trisc1.elf",
+      "sha256": "0965e9aa9cbeb363913f37464b3d9790bd071b68e9e285418e2221bf00304f25"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/13795142528096462990/trisc1/trisc1.elf",
+      "sha256": "68fbb97136f0f947914d13b783e41fdb05d897a5de421847e5b3e5a541b4991a"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/15307964587255994841/trisc1/trisc1.elf",
+      "sha256": "cf163e55083b8d08c48a898e8e62c614303907c545eb842cb9ff049c29265966"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/16800650507183828364/trisc1/trisc1.elf",
+      "sha256": "11485d54bbaf787e6210ea18b164690f6eef75f44401bf61eb4ea4e166a7c69f"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/17372107840269088726/trisc1/trisc1.elf",
+      "sha256": "4f161f9cf75ae4150126b90f9c5380349da7851bca930f3e2a6e77c29e1e8697"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/17402252300580811945/trisc1/trisc1.elf",
+      "sha256": "fc9fa018a5897b614fe5cf016cb22797823906bbf92855944aad6e49751b101c"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/17562033951811561693/trisc1/trisc1.elf",
+      "sha256": "09303303731e8934748551e003ef27478158778bff356d576a58724e944f76b8"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/193345558205089351/trisc1/trisc1.elf",
+      "sha256": "ca7b674ff23fc5b9ebdd68069120bdb38b07536c5788c186c50e58692d29cdd8"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/5866813695184228961/trisc1/trisc1.elf",
+      "sha256": "55c337bab4587ce6ad7ee41ea8efaf12393b82275bc6f635bb9c4d590b4b5c45"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/6220223941422701513/trisc1/trisc1.elf",
+      "sha256": "a4cc2c2050dd35965faf1d6fc99f91e0cdf75d6a204010dbf01faec6042282d7"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/6796904723507867066/trisc1/trisc1.elf",
+      "sha256": "8aa8a62632e3deb7eef6480a1418a53368820cecdd86173e3a7b59f4a3200e74"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/8251985832833744568/trisc1/trisc1.elf",
+      "sha256": "1ff5dd497245f94f6abe6330876dae5572f7ef3cebab8676bd6ef1836721d374"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/8980355147871171157/trisc1/trisc1.elf",
+      "sha256": "5bcae95e671125cdf3aaa8e5cd61f5c1f540f7f2a287ba3f38acdd1586c6ccbc"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/tilize_wh/8994939551135500661/trisc1/trisc1.elf",
+      "sha256": "71848a1c21ead3819d5128988316e776d920adf0d08212ecfec6ef47eff1df02"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/transpose_wh/13198379274490279255/trisc1/trisc1.elf",
+      "sha256": "b6421f3e746f8ac47846e82cbc9eed9fdf55d7b050ff1a582be6069e1f2cd279"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/transpose_wh/13355018500038191559/trisc1/trisc1.elf",
+      "sha256": "5eca5d5619a8326c1b00877f3f8dea21ca4bcf5c0414abb59cc8b2b15aea6746"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/transpose_wh/6440131832385977028/trisc1/trisc1.elf",
+      "sha256": "2c2e53e4fca8ff1c0118e19ee846ae7d45e77484bc1eed1ba2681c5eff3e236a"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/transpose_xw_tiled/15253306961543088495/trisc1/trisc1.elf",
+      "sha256": "ab77f30f426613dcb16ce8f7b7a3a7b2d02cbc2a956ab60796bbad02826bafc8"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/13128646315687640628/trisc1/trisc1.elf",
+      "sha256": "68be70176dc16880f432004c91c5dbcd8ec134fcef5e6b00c532ca2f21f5042f"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/1415785866409284317/trisc1/trisc1.elf",
+      "sha256": "f64243d633e22e936e7c777a051648c79feaba07cd1a2957c8e1a76f0c69f611"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/17901818257280104343/trisc1/trisc1.elf",
+      "sha256": "351742c95fa6b844d8cdb7f7801bd55275a7ba1bc181ef591b1e5c0c90a224c4"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize/2387900234946267518/trisc1/trisc1.elf",
+      "sha256": "8069a8a112c997d362eada051aa30d957d420f8a8423a4432cbee5dca04b6d06"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_variable_num_blocks/12553240516786951349/trisc1/trisc1.elf",
+      "sha256": "d224d39d987e67b8dd13a96e432b40404003c2ce23a310914b6b40f13c0b369c"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_variable_num_blocks/16753479532912362305/trisc1/trisc1.elf",
+      "sha256": "5d867448dae5bc9b13ace027b3abbbbb4f94a1a19d6f28f68c10af3d36d29700"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_variable_num_blocks/8044406633429222510/trisc1/trisc1.elf",
+      "sha256": "c70d403c4d38d74f4f00e276bef857c03543a940529a6a90aeed274c678fea75"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_wh/11704341237291625940/trisc1/trisc1.elf",
+      "sha256": "c3d5abeea6996d137c12e3527198b68cfe55983f192741124545f2a3b3e3159c"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_wh/12638362012045710439/trisc1/trisc1.elf",
+      "sha256": "58408408d885671ba5c17e1ad18a332ccddbafebf69cd59f9291243ba1166e7b"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_wh/13987657859351604132/trisc1/trisc1.elf",
+      "sha256": "dad4002ef87b2684ffbb487d6cf5c1906fc6116ee667582b85fff6d7ab2a8664"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_wh/14076032157786926313/trisc1/trisc1.elf",
+      "sha256": "1573275cdb29661126b9702b3d74f6f1eccf3026d37b3b31fe12fd4c3946bcdb"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_wh/14522535810085803158/trisc1/trisc1.elf",
+      "sha256": "13d4677d81515f3eaed719e67b17662896291c55bccd60e69627976eaeb7ea92"
+    },
+    {
+      "ELF_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (tenstorrent/sfpi:7.71.0[862]) 15.1.0\n\n",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/metal-cache/tt-metal-cache1610542700024969378/kernels/untilize_wh/241466146110134284/trisc1/trisc1.elf",
+      "sha256": "eb32621a4f6f0fddfeb627b3148692640ecbaa1969f602103a4002d0f1705db0"
+    }
+  ],
+  "actual_native_owner_compiled_proof": {
+    "tt_finetune.compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.0.0.07e9438a3caf265c": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.0.0.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.0.0.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x128xf32>, tensor<1x16x128x64xf32>, tensor<1x16x128x64xf32>) -> (tensor<1x16x128x64xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/115410191742527446870882943623497455156",
+        "sha256": "fa4d8a1f90b50d80cfbee12b851cca40e74faed62bdd10b271e2d2e4a24956e7"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.0.0.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.0.0.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x128xf32>, tensor<1x16x128x64xf32>, tensor<1x16x128x64xf32>) -> (tensor<1x16x128x64xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/159408404710243910027794830587034628765",
+        "sha256": "fa4d8a1f90b50d80cfbee12b851cca40e74faed62bdd10b271e2d2e4a24956e7"
+      }
+    ],
+    "tt_finetune.compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.1.0.07e9438a3caf265c": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.1.0.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.1.0.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x128xf32>, tensor<1x16x128x64xf32>, tensor<1x16x128x64xf32>) -> (tensor<1x16x128x64xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/161752321468332812240259471789657894348",
+        "sha256": "8efeb537fa7b9d054582ff212cdd0eb0011e11ba954d88e68ceaff003a73bdb9"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.1.0.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.128.1.16.128.64.torch.float32.1.0.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x128xf32>, tensor<1x16x128x64xf32>, tensor<1x16x128x64xf32>) -> (tensor<1x16x128x64xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/259996727536971270822505071859455955628",
+        "sha256": "8efeb537fa7b9d054582ff212cdd0eb0011e11ba954d88e68ceaff003a73bdb9"
+      }
+    ],
+    "tt_finetune.compiled_batched_matmul.1.16.128.64.1.16.128.128.torch.float32.1.0.07e9438a3caf265c": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.64.1.16.128.128.torch.float32.1.0.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.64.1.16.128.128.torch.float32.1.0.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x64xf32>, tensor<1x16x128x128xf32>, tensor<1x16x64x128xf32>) -> (tensor<1x16x64x128xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/118290316726184351153599268778543677589",
+        "sha256": "d6dc87cf014fb41bb6d1b98f22fb563381f015dc789e0f8dee0e170f6c5da87c"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.64.1.16.128.128.torch.float32.1.0.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.64.1.16.128.128.torch.float32.1.0.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x64xf32>, tensor<1x16x128x128xf32>, tensor<1x16x64x128xf32>) -> (tensor<1x16x64x128xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/307029920134617032489480188509431296702",
+        "sha256": "d6dc87cf014fb41bb6d1b98f22fb563381f015dc789e0f8dee0e170f6c5da87c"
+      }
+    ],
+    "tt_finetune.compiled_batched_matmul.1.16.128.64.1.16.128.64.torch.float32.0.1.07e9438a3caf265c": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.64.1.16.128.64.torch.float32.0.1.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.64.1.16.128.64.torch.float32.0.1.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x64xf32>, tensor<1x16x128x64xf32>, tensor<1x16x128x128xf32>) -> (tensor<1x16x128x128xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/36256089283773939162342569958074967447",
+        "sha256": "c381a619a62b5a28903dd61472dbd9d7021c4da357c62e392d5de3d68f23cf93"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %0 = ttir.tt_lang_op(%arg2, %arg1, %arg0) {arg_roles = \"in,in,out\", kernel_id = \"tt_finetune.compiled_batched_matmul.1.16.128.64.1.16.128.64.torch.float32.0.1.07e9438a3caf265c\", version_tag = \"compiled_batched_matmul.1.16.128.64.1.16.128.64.torch.float32.0.1.07e9438a3caf265c.07e9438a3caf265c949446ca6efafd201f15409985b75ff11920824403ff9132\"} : (tensor<1x16x128x64xf32>, tensor<1x16x128x64xf32>, tensor<1x16x128x128xf32>) -> (tensor<1x16x128x128xf32>) loc(#loc4)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/40782132234655822143346029353400268080",
+        "sha256": "c381a619a62b5a28903dd61472dbd9d7021c4da357c62e392d5de3d68f23cf93"
+      }
+    ],
+    "tt_finetune.native_frozen_lora_backward.m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %3:3 = ttir.tt_lang_op(%arg13, %2, %arg10, %arg9, %arg8, %arg7, %arg6, %arg5) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x1024xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>) loc(#loc22)",
+          "        %7:3 = ttir.tt_lang_op(%arg17, %6, %arg16, %arg15, %arg14, %3#0, %arg4, %arg3) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x1024xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>) loc(#loc26)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/61072331306459691723664753257875979847",
+        "sha256": "e9be7b266ac633c1c116146590af1b3f986ce954567eecaebc30db450f54913c"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %3:3 = ttir.tt_lang_op(%arg9, %2, %arg8, %arg7, %arg6, %arg5, %arg4, %arg3) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n1024.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x1024xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<1024x8xbf16>) loc(#loc14)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/77100339669692788117884458302074397897",
+        "sha256": "fa54122d121a78f2b4cbf7f099e111c90059c78bfc10c09adc3bfc135ea31608"
+      }
+    ],
+    "tt_finetune.native_frozen_lora_backward.m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %13:3 = ttir.tt_lang_op(%arg15, %12, %arg11, %arg10, %arg9, %arg8, %arg7, %arg6) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x3072xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>) loc(#loc34)",
+          "        %27:3 = ttir.tt_lang_op(%arg19, %26, %arg18, %arg17, %arg16, %13#0, %arg5, %arg4) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x3072xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>) loc(#loc48)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/312313980690851943362581343139124588917",
+        "sha256": "3da469ceeb6bfdfc1646b2b57a9283374ec6a811a0b189aa75ff9e00355d77a0"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %13:3 = ttir.tt_lang_op(%arg10, %12, %arg9, %arg8, %arg7, %arg6, %arg5, %arg4) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n3072.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x3072xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<3072x8xbf16>) loc(#loc25)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/57685442879842358022835835770977115361",
+        "sha256": "23866c503c992c3d75d222ae1b41a2c75cf68315d04ab79e7ac49e1d2649b941"
+      }
+    ],
+    "tt_finetune.native_frozen_lora_backward.m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %24:3 = ttir.tt_lang_op(%arg10, %23, %arg9, %arg8, %arg7, %arg6, %arg5, %arg4) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x4096xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>) loc(#loc30)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/130630402448442004422396914078688187797",
+        "sha256": "95fa874da8c368d00aad88fa8f8f34cb51b178dd0fc961a99130ce4c3f4914aa"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %24:3 = ttir.tt_lang_op(%arg15, %23, %arg11, %arg10, %arg9, %arg8, %arg7, %arg6) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x4096xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>) loc(#loc39)",
+          "        %43:3 = ttir.tt_lang_op(%arg19, %42, %arg18, %arg17, %arg16, %24#0, %arg5, %arg4) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k1024.n4096.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x1024xbf16>, tensor<128x4096xbf16>, tensor<128x8xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>, tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>) -> (tensor<128x1024xbf16>, tensor<8x1024xbf16>, tensor<4096x8xbf16>) loc(#loc58)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/318560187803059662305921943693368654862",
+        "sha256": "7f13ac01e4d5464d8c0673eef169577d7c8ab71ee9c98e8965cf5a750a188e25"
+      }
+    ],
+    "tt_finetune.native_frozen_lora_backward.m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %3:3 = ttir.tt_lang_op(%arg12, %2, %arg10, %arg9, %arg8, %arg7, %arg6, %arg5) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x4096xbf16>, tensor<128x1024xbf16>, tensor<128x8xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>, tensor<128x4096xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>) -> (tensor<128x4096xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>) loc(#loc21)",
+          "        %7:3 = ttir.tt_lang_op(%arg16, %6, %arg15, %arg14, %arg13, %3#0, %arg4, %arg3) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x4096xbf16>, tensor<128x1024xbf16>, tensor<128x8xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>, tensor<128x4096xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>) -> (tensor<128x4096xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>) loc(#loc25)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/201940604647557621667487713771040263066",
+        "sha256": "f52936b20152740614244441e03ae86b5bb1ba15394747747b258b21e2b6eb7a"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %3:3 = ttir.tt_lang_op(%arg9, %2, %arg8, %arg7, %arg6, %arg5, %arg4, %arg3) {arg_roles = \"in,in,in,in,in,out,out,out\", kernel_id = \"tt_finetune.native_frozen_lora_backward.m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9\", version_tag = \"native-frozen-lora-backward-m128.k4096.n1024.r32.logical8.s1.memclone.base0.v9\"} : (tensor<128x4096xbf16>, tensor<128x1024xbf16>, tensor<128x8xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>, tensor<128x4096xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>) -> (tensor<128x4096xbf16>, tensor<8x4096xbf16>, tensor<1024x8xbf16>) loc(#loc14)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/7861063088617420080385726054307899878",
+        "sha256": "2049251f13dd68f904a70837d9e68c8b2cec2f3835e828f547d5d11760d415a9"
+      }
+    ],
+    "tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %12:2 = ttir.tt_lang_op(%8, %9, %10, %11, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<1024x1024xbf16>, tensor<32x1024xbf16>, tensor<1024x32xbf16>, tensor<128x1024xbf16>, tensor<128x32xbf16>) -> (tensor<128x1024xbf16>, tensor<128x32xbf16>) loc(#loc19)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/110452074058929906185862842754577603150",
+        "sha256": "174cb3b3a8153056f4d86af86ebe2d4923fc95cf0864515a5dd511368fa146ad"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %17:2 = ttir.tt_lang_op(%14, %9, %15, %16, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<1024x1024xbf16>, tensor<32x1024xbf16>, tensor<1024x32xbf16>, tensor<128x1024xbf16>, tensor<128x32xbf16>) -> (tensor<128x1024xbf16>, tensor<128x32xbf16>) loc(#loc27)",
+          "        %18:2 = ttir.tt_lang_op(%8, %9, %10, %11, %17#0, %17#1) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<1024x1024xbf16>, tensor<32x1024xbf16>, tensor<1024x32xbf16>, tensor<128x1024xbf16>, tensor<128x32xbf16>) -> (tensor<128x1024xbf16>, tensor<128x32xbf16>) loc(#loc28)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/131263614857484539125693766108255797918",
+        "sha256": "07c41ce3473d9e85c6a86be06f0a91e1491f32fc0d62315b64ce23653fe6dea2"
+      }
+    ],
+    "tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %15:2 = ttir.tt_lang_op(%12, %8, %13, %14, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<3072x1024xbf16>, tensor<32x1024xbf16>, tensor<3072x32xbf16>, tensor<128x3072xbf16>, tensor<128x32xbf16>) -> (tensor<128x3072xbf16>, tensor<128x32xbf16>) loc(#loc25)",
+          "        %16:2 = ttir.tt_lang_op(%7, %8, %9, %10, %15#0, %15#1) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<3072x1024xbf16>, tensor<32x1024xbf16>, tensor<3072x32xbf16>, tensor<128x3072xbf16>, tensor<128x32xbf16>) -> (tensor<128x3072xbf16>, tensor<128x32xbf16>) loc(#loc26)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/267346379452266855906569407335706465110",
+        "sha256": "8463941a9fd46902cf16270492f351107e00a2f15b85db824abec7d2a2ab4fa7"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %11:2 = ttir.tt_lang_op(%7, %8, %9, %10, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n3072.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<3072x1024xbf16>, tensor<32x1024xbf16>, tensor<3072x32xbf16>, tensor<128x3072xbf16>, tensor<128x32xbf16>) -> (tensor<128x3072xbf16>, tensor<128x32xbf16>) loc(#loc18)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/71075917920221535995025686291424232597",
+        "sha256": "fd6e5e2d0c6227b2d9b046f7641d3482aff62e9feba6bef18e2cc25e0a79db40"
+      }
+    ],
+    "tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %11:2 = ttir.tt_lang_op(%7, %8, %9, %10, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<4096x1024xbf16>, tensor<32x1024xbf16>, tensor<4096x32xbf16>, tensor<128x4096xbf16>, tensor<128x32xbf16>) -> (tensor<128x4096xbf16>, tensor<128x32xbf16>) loc(#loc18)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/187983474652560637710408821135458517275",
+        "sha256": "14250fd589fac7dec3caa49c5f78436dec0566dda910c5a766fe8bbe9239cb02"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %15:2 = ttir.tt_lang_op(%12, %8, %13, %14, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<4096x1024xbf16>, tensor<32x1024xbf16>, tensor<4096x32xbf16>, tensor<128x4096xbf16>, tensor<128x32xbf16>) -> (tensor<128x4096xbf16>, tensor<128x32xbf16>) loc(#loc25)",
+          "        %16:2 = ttir.tt_lang_op(%7, %8, %9, %10, %15#0, %15#1) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1\", version_tag = \"native-lora-o-path-t128.h1024.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n4096.streamed-v1\"} : (tensor<128x1024xbf16>, tensor<4096x1024xbf16>, tensor<32x1024xbf16>, tensor<4096x32xbf16>, tensor<128x4096xbf16>, tensor<128x32xbf16>) -> (tensor<128x4096xbf16>, tensor<128x32xbf16>) loc(#loc26)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/273412810356516669625930896545479740588",
+        "sha256": "5d02c20a3b0f076179bcf39dc4e5107bdd15b273e88955434a24792bdfcb85c1"
+      }
+    ],
+    "tt_finetune.native_lora_o_path.t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1": [
+      {
+        "actual_native_owner_TTIR": [
+          "        %11:2 = ttir.tt_lang_op(%7, %8, %9, %10, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\", version_tag = \"native-lora-o-path-t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\"} : (tensor<128x4096xbf16>, tensor<1024x4096xbf16>, tensor<32x4096xbf16>, tensor<1024x32xbf16>, tensor<128x1024xbf16>, tensor<128x32xbf16>) -> (tensor<128x1024xbf16>, tensor<128x32xbf16>) loc(#loc18)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/268058535006890600847969377190193204226",
+        "sha256": "463bb0c86d8a68f3698d318ef7e006b9231b0f15ccb655f22c81bdf6884e6660"
+      },
+      {
+        "actual_native_owner_TTIR": [
+          "        %15:2 = ttir.tt_lang_op(%12, %8, %13, %14, %arg1, %arg0) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\", version_tag = \"native-lora-o-path-t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\"} : (tensor<128x4096xbf16>, tensor<1024x4096xbf16>, tensor<32x4096xbf16>, tensor<1024x32xbf16>, tensor<128x1024xbf16>, tensor<128x32xbf16>) -> (tensor<128x1024xbf16>, tensor<128x32xbf16>) loc(#loc25)",
+          "        %16:2 = ttir.tt_lang_op(%7, %8, %9, %10, %15#0, %15#1) {arg_roles = \"in,in,in,in,out,out\", kernel_id = \"tt_finetune.native_lora_o_path.t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\", version_tag = \"native-lora-o-path-t128.h4096.r8.s1.scaled.all_dram.wt0.rk2.rt1.active1.v9.n1024.streamed-v1\"} : (tensor<128x4096xbf16>, tensor<1024x4096xbf16>, tensor<32x4096xbf16>, tensor<1024x32xbf16>, tensor<128x1024xbf16>, tensor<128x32xbf16>) -> (tensor<128x1024xbf16>, tensor<128x32xbf16>) loc(#loc26)"
+        ],
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt2-medium-source198-promoted-block-component-001/xla-cache/58635652890749776671645142227183925671",
+        "sha256": "445cc19fdcc15f9a635dd55e730b6cd4f0d253619ca204bff8b661f0e9f1d801"
+      }
+    ]
+  },
+  "compared_elements": 786432,
+  "compared_tensor_leaves": 20,
+  "component_bit_exact": true,
+  "diagnostic_seconds": 54.007,
+  "family_accepted": false,
+  "full_lifecycle_accepted": false,
+  "geometry": {
+    "B": 1,
+    "D": 64,
+    "H": 1024,
+    "R": 8,
+    "S": 128,
+    "alpha": 8,
+    "heads": 16,
+    "intermediate": 4096
+  },
+  "inputs_and_adjoints": "actual embedding/batch/coefficient frames; synthetic incoming FP32 derivative",
+  "legacy_custom_Cpp_owner_boolean_preserved": false,
+  "model_fixture": {
+    "repo": "openai-community/gpt2-medium",
+    "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+  },
+  "native": "manual typed FP32 block, existing native LoRA-only projections and batched attention matmuls",
+  "production_changed": false,
+  "projection_component_review_sha256": "d226a473b0e5c78ac1d15137480fc4c5d06817b37c86604eed6955f183375dbc",
+  "receipts": {
+    "ACTUAL_LOADED_RUNTIME.json": "f1b0af6dd3622dc8819a406da1f4bcbc12da5e87a2d6e17b470ff6e7e0d487d7",
+    "CONTRACT.json": "02e709e93f8f709ebdbb2402b3650572c0cf5a0594f6564bdc7813bc00bec275",
+    "EXECUTION.json": "f2604191f9fd0ca5974f2bc3e24c02aa64e3229dd80eea13130bf91f6c253ed3",
+    "PRIVATE_COMPILE_OBSERVATION.json": "9e23be4d6ce8a00c40ae99e27d77acf398f6e5b1765d87cd9af5fb886966fb53",
+    "RESULT.json": "f8317837e17307846f901231d778513330128b57c805bcd16a0cc46e5acb5bd5",
+    "TENSORS.pt": "934950b8a0c62d4f8c394cb89614c834dbfdf77f94f91c6eafb4593b838251a3",
+    "worker_pjrt_runtime.json": "858d11465a6301831111b8d2dd7d1560ff458b88516355916979434d95bf9edb"
+  },
+  "reference": "unchanged installed architecture-safe compiled TT full first decoder block",
+  "reviewer_sha256": "41c70cc97b68c424b84800a62a72a34e9dd15c440fbe9ac0eee6032c3ddd933d",
+  "rows": [
+    {
+      "comparisons": [
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "down.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            4096
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "down.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1024,
+            8
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.float32",
+          "numerical_accepted": false,
+          "role": "dx",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1,
+            128,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.float32",
+          "numerical_accepted": false,
+          "role": "forward",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1,
+            128,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "o.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "o.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1024,
+            8
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "qkv.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "qkv.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            3072,
+            8
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "up.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "up.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            4096,
+            8
+          ],
+          "storage_equal": true
+        }
+      ],
+      "elements": 393216,
+      "saved_adapter_step": 1,
+      "tensor_leaves": 10
+    },
+    {
+      "comparisons": [
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "down.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            4096
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "down.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1024,
+            8
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.float32",
+          "numerical_accepted": false,
+          "role": "dx",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1,
+            128,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.float32",
+          "numerical_accepted": false,
+          "role": "forward",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1,
+            128,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "o.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "o.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            1024,
+            8
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "qkv.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "qkv.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            3072,
+            8
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "up.A",
+          "same_shape_and_dtype": true,
+          "shape": [
+            8,
+            1024
+          ],
+          "storage_equal": true
+        },
+        {
+          "all_finite": true,
+          "classification": "FINITE_COMPONENT_STORAGE_STABLE",
+          "dtype": "torch.bfloat16",
+          "numerical_accepted": false,
+          "role": "up.B",
+          "same_shape_and_dtype": true,
+          "shape": [
+            4096,
+            8
+          ],
+          "storage_equal": true
+        }
+      ],
+      "elements": 393216,
+      "saved_adapter_step": 2,
+      "tensor_leaves": 10
+    }
+  ],
+  "signed_zero_waived": false,
+  "source_sha256": "c9b6a2ddb23ba9f1c916913dbae696aeb40e29ac0dfb387df9db71e4aa646726",
+  "whole_training_accepted": false
+}

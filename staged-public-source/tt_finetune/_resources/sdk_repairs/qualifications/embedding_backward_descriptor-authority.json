@@ -1,0 +1,78 @@
+{
+  "schema": "QUALIFIED_NATIVE_SDK_REPAIR_AUTHORITY_V1",
+  "kind": "embedding_backward_descriptor",
+  "acceptance": "ACCEPTED_FOR_DECLARED_SEMANTIC_DOMAIN",
+  "numerical_contract": "REPAIRED_ORIGINAL_TT_DENSE_EMBEDDING_WEIGHT_VJP_BF16_V1",
+  "registry_presence_is_qualification": false,
+  "old_14150_dX_failure_waived": false,
+  "old_14150_failure": "Historical raw-XLA highlevel compiler mutable-statistic contract is FAILED; never overwritten or reused as matching dX",
+  "independent_source_authority_disclosure": "Unchanged original torch callable/autograd under explicit ownership-only SDK/compiler repair; literal14278 comparison separately preserved for norm",
+  "repair_dso_sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670",
+  "SDK_SHA256": {
+    "lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+    "lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+    "lib64/libtt_stl.so": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9",
+    "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation.hpp": "7a3a782978a6ec6c6cfdb8dcee963fbc3efbc870e0595d6e794d385f34cb4c19",
+    "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation_types.hpp": "9b8ba4b86423e5d07c131e55e3f5f60f37b2328d0a789f0971be02c4be0da265",
+    "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_program_descriptor.cpp": "ff6fc2c4d71525961db18a27117fecf592592eb80b346cf0b764f7b27bd647c5",
+    "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/compute/embedding_backward.cpp": "1fe9d7a210aca93e2d35db149f7a5e88f5e6193a7d76f77ce42526b44cd4521b",
+    "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/dataflow/reader_embedding_backward.cpp": "30ba32167505e6c234d2353b347a6692e6630e20a7d3d84c4b1defc05a74f5c3"
+  },
+  "domains": [
+    {
+      "semantic": "ORIGINAL_NN_EMBEDDING_DENSE_WEIGHT_VJP_V1",
+      "source_dtype": "torch.bfloat16",
+      "semantics": {
+        "padding_idx": null,
+        "scale_grad_by_freq": false,
+        "sparse": false
+      },
+      "geometry_contract": "ORIGINAL_BF16_DENSE_EMBEDDING_PADDED_ROW_INITIALIZER_DOMAIN_V1",
+      "structural_physical_proof": {
+        "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-parametric-proof.json",
+        "sha256": "18432dfa62b00d00c989174a8edef0e33e55a61242679ed357057bbf30ad3bde"
+      }
+    },
+    {
+      "semantic": "ORIGINAL_COMPACT_INPUT_DELTA_EMBEDDING_VJP_V1",
+      "source_dtype": "torch.bfloat16",
+      "semantics": {
+        "padding_idx": null,
+        "scale_grad_by_freq": false,
+        "sparse": false
+      },
+      "geometry_contract": "ORIGINAL_BF16_DENSE_EMBEDDING_PADDED_ROW_INITIALIZER_DOMAIN_V1",
+      "structural_physical_proof": {
+        "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-parametric-proof.json",
+        "sha256": "18432dfa62b00d00c989174a8edef0e33e55a61242679ed357057bbf30ad3bde"
+      }
+    }
+  ],
+  "evidence": {
+    "numerical_source_native": {
+      "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-numerical.json",
+      "sha256": "b59ff1611ca617c71ce943f06a9978693bd4452c5b27e74e59750bd76e565f04",
+      "accepted_scope": "numerical_source_native"
+    },
+    "physical_ownership_padding": {
+      "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-physical.json",
+      "sha256": "096abbe104a39d64caaad441fafae796562efa700db85a6d06fe50cca4e945c5",
+      "accepted_scope": "physical_ownership_padding"
+    },
+    "cold_relocated_host_loader": {
+      "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-host.json",
+      "sha256": "6c5de6310f8c819c4f28a74bf371350513946e6d04ee44ead45c6dc39bdfd076",
+      "accepted_scope": "cold_relocated_host_loader"
+    },
+    "cold_installed_source_native": {
+      "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-installed.json",
+      "sha256": "647020d9c505bc1cfd65710b7194fd3ff0fec05d650d76a5e725f069df64a2da",
+      "accepted_scope": "cold_installed_source_native"
+    }
+  },
+  "automatic_activation_requires_all_final_gates": true,
+  "no_FULL_lifecycle_or_clean_performance_claim": true,
+  "bounded_predecessor_authority_sha256": "9104a1344243461fd35ca11ab7c920abe1e961f92d6df128fd804e55e79352e7",
+  "domain_extension_disclosure": "Width and row count are descriptor parameters, not changed arithmetic. Actual wide outputs14416 plus exact original descriptor/reader/compute proof cover padded-row initialization under original SDK validation/uint32 extents and physical admission. BF16 only."
+}

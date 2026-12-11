@@ -1,0 +1,23 @@
+{
+  "schema": "COMPACT_ROW_DIRECT_MODULE_ACTUAL_CHILD_BINDING_CORRECTION_V2",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW",
+  "original_stage": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/compact-token-row-family-20261112/SEAL.json",
+    "sha256": "904e50cb88ce0782257c7adcc8989594064c7bda5cfabae564e5d1c4ca83aaa7"
+  },
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/compact-token-row-family-20261112/source/tt_finetune/runtime/native_compact_token_row_family.py",
+    "sha256": "ced5d572481d8a52c7dbe4566feededc23555a8b33be601feccff8425adffe6a"
+  },
+  "after": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/compact-token-row-family-20261112/DIRECT_MODULE_v2/source/tt_finetune/runtime/native_compact_token_row_family.py",
+    "sha256": "d8fa7b1273a64f3b6ce4cb0fb27a8d11ebde717d778effe365b0f6b310987b77"
+  },
+  "delta": "PREFIX resolves its unique role.lookup MODULE; direct MODULE resolves itself. Exact class+role uniqueness is mandatory, never positional +1. Output MODULE uniqueness also checked.",
+  "new_numerical_math_precision_or_scope": false,
+  "HOST_controls": "3 passed in1.98s",
+  "log": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/compact-token-row-family-20261112/DIRECT_MODULE_v2/HOST_TESTS.log",
+    "sha256": "7fd1bb6dff2ba437944a3fc4c40b5d30baab30fdd11510d6c7a3905ade59d2fc"
+  }
+}

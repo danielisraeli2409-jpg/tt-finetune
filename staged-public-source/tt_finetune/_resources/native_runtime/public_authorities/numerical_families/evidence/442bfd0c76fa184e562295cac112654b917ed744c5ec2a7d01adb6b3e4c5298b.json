@@ -1,0 +1,34 @@
+{
+  "added_top_level_definitions": [],
+  "additional_parallel_or_frozen_semantic_domains_require_their_SEPARATE_source_authorities": true,
+  "all_other_existing_top_level_definition_ASTs_identical": true,
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-compiled-affine-parent-20261111/before/tt_finetune/runtime/native_owner_families.py",
+    "sha256": "a641884054a69eeb020d414b9699cd23c876403e6aed2f6b413aa5f1983b010f"
+  },
+  "changed_top_level_definitions": [
+    [
+      "FunctionDef",
+      "source_python_owner_descriptors"
+    ],
+    [
+      "FunctionDef",
+      "verify_python_owner_families"
+    ]
+  ],
+  "classification": "A_COLD_METADATA_OBSERVATION_OR_FIXED_ADMISSION_CHECKS",
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/current-source/runtime/native_owner_families.py",
+    "sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d"
+  },
+  "exact_diff": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/metadata-diffs/native_owner_families-a641884054a6.diff",
+    "sha256": "f475389055b5e76221f260f567ad229d32c8f4e9c8d0ac1410602af9ebc4b0a1"
+  },
+  "no_new_math_reference_or_device_execution": true,
+  "numerical_execution_kernel_owner_class_and_historical_MRO_sources_NOT_refreshed": true,
+  "removed_top_level_definitions": [],
+  "schema": "EXPLICIT_COLD_METADATA_ADMISSION_SOURCE_SUCCESSOR_PROPOSAL_V1",
+  "source": "runtime/native_owner_families.py",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED"
+}

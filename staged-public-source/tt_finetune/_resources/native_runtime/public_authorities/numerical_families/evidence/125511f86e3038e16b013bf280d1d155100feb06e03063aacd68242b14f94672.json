@@ -1,0 +1,105 @@
+{
+  "literal_vendor_composite": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/tt_torch/composite_ops.py",
+    "sha256": "0910c2a77d43a07801273864d093f8aa03119720f717f5204977a9a4e1364db3"
+  },
+  "no_vendor_patch_global_ID_reset_or_original_reference_change": true,
+  "only_new_runtime_behavior": "per-owner stable composite builder ID",
+  "original_RMSNorm_mark_inputs_functional_call_mark_outputs_AST_identical": true,
+  "source540": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source540-centered-bounded-loss-mapping-001/SOURCE_540_001.json",
+    "sha256": "e64d99575c7faebe928c433e6edf53e9549cc63525f3567de7fb459cdf9960e8"
+  },
+  "unchanged_numerical_functions": [
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "tensors",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "rebind",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "_check",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "_widen",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "_boundary",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "forward",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "_raw_adjoint",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "backward",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "backward_edges",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "boundary_tensors",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_norm.py",
+      "function": "rebind_leaves",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "__init__",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "forward_for_linear",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "consume_linear_caller",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "bind_affine_caller",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "forward",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "forward_from_affine",
+      "unchanged_except_stable_composite_call": true
+    },
+    {
+      "file": "tt_finetune/runtime/dense_compiled_affine_caller.py",
+      "function": "provenance",
+      "unchanged_except_stable_composite_call": true
+    }
+  ]
+}

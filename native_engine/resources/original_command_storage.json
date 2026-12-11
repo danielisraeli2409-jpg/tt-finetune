@@ -1,0 +1,34 @@
+[
+  {
+    "ordered_blocks_sha256": "63976498cc657c5155eedb6a189f6257e7ef68d33c772117153aa9ad74626590",
+    "runtime_sha256": "e7f9962d0bb0f68e6e3678d7d588bb7c22aa7862ec3c91ba949c602024bb7f94",
+    "original_command_bytes": 1749868544,
+    "banks": 8,
+    "safety_reserve_bytes": 1073741824,
+    "original_command_footprint_authority": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/xglm29-post50-SFPU-clean24-card0-11562/RESULT.json",
+      "sha256": "0dd54e06a2f8ca50a6a66b137cbf5bf414b212918d2ab75613cfb81b4a40c3f7"
+    },
+    "observed_current_fragmentation": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/run-records/BASE-18-FIT-122-CARD1-001/COMMAND_ALLOCATION_DIVERGENCE.json",
+      "sha256": "07bdbeb9eca3cea1cfa998ab88c8c70263eda423f3f9761695145931b9d2c014"
+    }
+  },
+  {
+    "ordered_blocks_sha256": "c7a1557500ce3eee3352b3c7eb9ea6b256e3906c2fd728994ccbbfd4db869502",
+    "runtime_sha256": "6961dcf25750307bc74b2d3b2b7acab5ff77454e4bedb1791b045b2746476391",
+    "module_identities_sha256": "c32deec37481f19200f6de636b7c7a0a414c93301f3c72a2b06c1f6895219ad7",
+    "original_command_bytes": 1313030144,
+    "command_footprint_scope": "MEASURED_FIRST_RESIDENT_COMMAND_ALLOCATION_ONLY",
+    "banks": 8,
+    "safety_reserve_bytes": 1073741824,
+    "original_command_footprint_authority": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/run-records/RBS-07-FIT-051-ORIGINAL-COMPACT-EXPANSION-STAGED-001/ACTUAL_SDK_COMMAND_RESERVATION_AND_ORIGINAL_INTERVAL_PROJECTION.json",
+      "sha256": "715ad85df7bd5687932e4cfbe8d7fe9becf7f511d9357d21e0ec5e9cac081d5d"
+    },
+    "original_base_template": {
+      "path": "/home/danielisraeli/model_zoo/original-engine-50-20261116-001/universal-native-entry-001/private-cache/native/compilations/e3e7ea9e9243442f87da3491fb10ab26/lowered/PROGRAM.json",
+      "sha256": "56834a026338dac986a5f0a2d9e5f0e864c879b2cbd3fef07a2bc6a8023fddb5"
+    }
+  }
+]

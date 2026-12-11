@@ -1,0 +1,65 @@
+{
+  "contract": "CONTIGUOUS_FP32_INTERLEAVED_TILE_INPUT_RANK_COLLAPSE_V1",
+  "ports": [
+    {
+      "global_id": 8,
+      "logical_port": 0,
+      "new_shape": [
+        1,
+        16,
+        4096,
+        128
+      ],
+      "old_shape": [
+        65536,
+        128
+      ],
+      "port": 7
+    },
+    {
+      "global_id": 7,
+      "logical_port": 1,
+      "new_shape": [
+        1,
+        16,
+        4096,
+        128
+      ],
+      "old_shape": [
+        65536,
+        128
+      ],
+      "port": 6
+    },
+    {
+      "global_id": 6,
+      "logical_port": 2,
+      "new_shape": [
+        1,
+        16,
+        4096,
+        128
+      ],
+      "old_shape": [
+        65536,
+        128
+      ],
+      "port": 5
+    },
+    {
+      "global_id": 5,
+      "logical_port": 3,
+      "new_shape": [
+        1,
+        16,
+        4096,
+        128
+      ],
+      "old_shape": [
+        65536,
+        128
+      ],
+      "port": 4
+    }
+  ]
+}

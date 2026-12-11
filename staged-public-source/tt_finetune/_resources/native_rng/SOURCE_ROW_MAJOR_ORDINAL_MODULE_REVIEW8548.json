@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE_ROW_MAJOR_ORDINAL_MODULE_COMPONENT_PASS;TRAINING_INTEGRATION_PENDING",
+  "created_utc": "2026-11-05T21:30:37.124477+00:00",
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/source-ordinal-row-major-card1-8543/RESULT.json",
+    "sha256": "82e3b055137fef7e84b6070e9bdb748dce7c5c089ede460fa12c19f4f3e22a4a"
+  },
+  "execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/source-ordinal-row-major-card1-8543/EXECUTION.json",
+    "sha256": "f3618df3e71a484e0c3e2dd1bf449d3a774024b9f17037606c3ca06ac4aa2de7"
+  },
+  "runtime": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/source-ordinal-row-major-card1-8543/ACTUAL_LOADED_RUNTIME.json",
+    "sha256": "cf544e70f10cd949e29d3e2a3f1f23bb4d47bab3b89e7026cae042c45a5c0a24"
+  },
+  "module_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-source-ordinal-layout-module8539/BUILD.json",
+    "sha256": "5a27f541019e07810db8a7df1408b06061a1a1bbd740b8b4723ec0d4636e97f8"
+  },
+  "source_descriptor_proof": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/SOURCE_ORDINAL_INPUT_LAYOUT_REVIEW8542.json",
+    "sha256": "fa6d3394f58e57dbb9db7f9b8e15158e1729f115c5c218a4a979963e05fa7b57"
+  },
+  "specification": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/SOURCE_LINEAR_ORDINAL_LAYOUT_CASES8542.json",
+    "sha256": "994debc9b83b14ae4277782c6ec218d89e86753b99833bd7b785f37b9d784d6c"
+  },
+  "sites": 64,
+  "epochs": 2,
+  "signed_FP32_words": 41943040,
+  "bytes_compared": 167772160,
+  "source_MT_seed_threshold_and_gain_arithmetic_literal": true,
+  "only_byte_placement_extended": true,
+  "no_training_reference_or_lifecycle_acceptance": true,
+  "full_L1_and_training_peak_acceptance": "PENDING"
+}

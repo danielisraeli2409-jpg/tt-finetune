@@ -1,0 +1,37 @@
+{
+  "actual_dtypes": "BF16_ONLY",
+  "byte_exact_original_source_inventories": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source224-packed-copy-layout-001/SOURCE_224_001.json",
+      "sha256": "88f093399250a3635245e3a04f83a54cc7990714607b24c4bd4ec4ec1758b737"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+      "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+    }
+  ],
+  "current_generator": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_arena_page_copy.py",
+    "sha256": "7496d25e263ede8b8e62b9f9f929914414378c2eef29c7c7b5ea6958255c9911"
+  },
+  "exact_source_stride": "canonical32widepacked or arenaoutputcolumnstride,asactualoriginalbuilder",
+  "fixed_builders": [
+    "build_tt_lang_linear_packed_page_copy",
+    "build_tt_lang_arena_page_copy"
+  ],
+  "full_actual_CPP_CB_NoC_core_config_tensor_tables_and_typed_ports_required": true,
+  "no_model_graphSHA_or_geometry_allowlist": true,
+  "no_new_reference_or_hardware_execution": true,
+  "original_SDK_device_less_compile_is_NOT_numerical_execution_or_independent_reference": true,
+  "original_independent_copy_regression": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/phi-2-source224-packed-copy-tier5-original-001/COPY_REGRESSION_REVIEW_001.json",
+    "sha256": "e2ae83afc327e32aae30b7f26e5ecab65cfa6775149d1a0bfbdd1d200fbcdb40"
+  },
+  "original_reference217_not_rewritten": true,
+  "original_source224_copy_regression_scope": "5evolvinglosses+9600signedparameter/gradient/AdamWrecords; this does not grantnewmodel/lifecycleacceptance",
+  "physical_alias_ownership_capacity_CQ_and_lifecycle_guards_still_required": true,
+  "schema": "ORIGINAL_BF16_CONTIGUOUS_PAGE_COPY_SOURCE_FAMILY_PROOF_V1",
+  "source_physical_capacity_bound": "offset+outputtiles<=actualsourcetiles",
+  "state": "PENDING_MAIN_REVIEW_NOT_ACTIVATED",
+  "symbolic_source_relation": "110workers; page=offset+tile; originaltile.storeandNoCtransfer; noarithmeticchange"
+}

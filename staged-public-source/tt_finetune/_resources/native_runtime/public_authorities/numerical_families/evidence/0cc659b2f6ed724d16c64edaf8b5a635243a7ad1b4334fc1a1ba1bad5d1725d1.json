@@ -1,0 +1,148 @@
+{
+  "PEFT_export_BF16_reload_tensors_exact": true,
+  "PEFT_export_adapter_tensors": 144,
+  "PEFT_reload_compared_records": 1440,
+  "PEFT_reload_is_new_optimizer_NOT_uninterrupted21_22": true,
+  "PEFT_reload_two_step_saved_words_exact": true,
+  "authorities": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-native-001/STRICT_SAVED_WORDS_001.json": "8ff120d9d69f9a1bdf5ec06ad04948fbb8a909055f257d2399fcd5200e67be11",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-evolving20-001/REVIEW_001.json": "acfa0b5ff6615be407816a50e5cc07d4f10abde41d0c23020a605c327dd2569b",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-resume10to20-001/PHYSICAL_OPTIMIZER_REVIEW_001.json": "25feb9f8b86fcaa5bc8168fb5d93f789df81bfb38837a71683347fbd5fa0333f",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-resume10to20-001/REVIEW_001.json": "d43d56678cfd863b21006b66ad4466dbd6b5ea9b7075812e7027d03312e71c01",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-peft-export-001/REVIEW_001.json": "94bcca150c548ddf384dbfa5b920f2bd785b45c9a2742e5b11e8183803c2a3f8",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-peft-reload-native-001/STRICT_PEFT_RELOAD_001.json": "3ba47beb96df0228fa8cced41ee34b2f7abbcd292c54ddf4009e3b3df7187924"
+  },
+  "current_source_pre_post_hashes_verified": true,
+  "deterministic_train10_resume20_exact": true,
+  "final_resumed_PHYSICAL_optimizer_byte_exact": true,
+  "geometry": {
+    "B": 1,
+    "R": 8,
+    "actual_S": 128,
+    "all_linear": true,
+    "alpha": 8,
+    "dtype": "BF16",
+    "ordinary_LoRA": true
+  },
+  "historical_failed_references_NOT_retroactively_accepted": true,
+  "host_regression_tests": 302,
+  "host_result_sha256": "a299b02cfa713f5861189c21daa885600d8b2c8da545d607356bc9503ddf309a",
+  "independent_stock_PyTorch_semantic_accuracy": "UNKNOWN",
+  "model": {
+    "repo": "EleutherAI/gpt-neo-125m",
+    "revision": "21def0189f5705e2521767faed922f1f15e7d7db"
+  },
+  "native_source_seal_sha256": "f0161754aaa1644d6d843acdf5dfb2197070191d32df1f758bb86daaf09218b6",
+  "native_source_sha256": "74aecfa6682dead535d66b784b54ee158cd1a92dfce3a1a9ecf809944bcc706f",
+  "no_TT_or_device": {
+    "Blackhole_fds": [],
+    "TT_modules": []
+  },
+  "no_new_production_math_or_reference_repair": true,
+  "observations": {
+    "native20": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 194.025,
+      "execution_sha256": "563578c8a3cb8b555ee63f3050de61f9cd3e0bd69dc8989e033e9411f1e37647",
+      "minimum_sampled_host_available_gib": 44.74391555786133,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-evolving20-001"
+    },
+    "original20": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 170.021,
+      "execution_sha256": "95fd88813b997d520b21cd29af7c8f3726f9f88d819e4f6ab1d85c0584869a2b",
+      "minimum_sampled_host_available_gib": 45.545833587646484,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-original-evolving20-001"
+    },
+    "reload_native": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 96.012,
+      "execution_sha256": "d7e7bf134c16baaca1f420915e0fee2fd51598517da0e2574dd35e3ea13a9e63",
+      "minimum_sampled_host_available_gib": 44.03147888183594,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-peft-reload-native-001"
+    },
+    "reload_original": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 138.018,
+      "execution_sha256": "b23bd06354fd497a4d6f8b95d14350382a4f2a99d46a3aa82edb1d5a54ce00c2",
+      "minimum_sampled_host_available_gib": 44.59250259399414,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-peft-reload-original-001"
+    },
+    "resume10to20": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 78.01,
+      "execution_sha256": "cdbb320d2e152a21c27da6862c854e42c0cc37473d55cf80aa2b3e2854ac2084",
+      "minimum_sampled_host_available_gib": 44.76114273071289,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-resume10to20-001"
+    },
+    "short_native": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 92.014,
+      "execution_sha256": "ae4a140c60275c0505669a83f45c44f613fc4e7c3fdc029ee7c470f3ada79fdb",
+      "minimum_sampled_host_available_gib": 45.95979690551758,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-native-001"
+    },
+    "short_original": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 136.02,
+      "execution_sha256": "4e7cf3ca6952ac874ae7334d787b71cd57fe16c95b0c13d70c2d766f887c0f04",
+      "minimum_sampled_host_available_gib": 46.05392837524414,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-original-001"
+    },
+    "train10": {
+      "diagnostic_NOT_clean_performance": true,
+      "elapsed_diagnostic_seconds": 76.01,
+      "execution_sha256": "fdf41ca563a6356d894804a68a19de25f6861f938ed75c3333bfea1fe6fdadba",
+      "minimum_sampled_host_available_gib": 44.962398529052734,
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-train10-001"
+    }
+  },
+  "outer_service_FastLanguageModel_TTTrainer_E2E_NOT_separately_rerun": true,
+  "public_worker_lifecycle_accepted_at_this_geometry": true,
+  "reload_checkpoint_reviews": {
+    "native": {
+      "parameters_exact_to_evolving_audit": true,
+      "sha256": "42d62d99a711e1abdeb3e0c0b7dbf6c5b083cb0ce50754b428d76838b8cc2221"
+    },
+    "original": {
+      "parameters_exact_to_evolving_audit": true,
+      "sha256": "7873f9ce7ca387069c3d599bc03d4e0de0440f17ca1988934f1a81125d8539b4"
+    }
+  },
+  "runtime": {
+    "checks": {
+      "compiler": true,
+      "no_preload": true,
+      "plugin": true,
+      "runtime": true
+    },
+    "libraries": {
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_core-2-958816ae.1.so.7.0.1": "fbd3c04d491ed6fdffa12fb5b67c73c41bf822a13cdc4b2a0640775c4de2abe0",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_pthreads-2-f52f299e.1.so.7.0.1": "bbd1c48e871af7161ddb81c2c1b778edc6e0e3332114b47e9066cec303908ed0",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libopen-pal-d97d729e.so.80.0.5": "eec998c4c1f669b586097a0744572311d9a0da5c165caf490a1a150083be8ccc",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libpmix-76f642c5.so.2.13.5": "0a10e171b408a10f2723b5cace13cdeeae00d28345737e1202385156d76bd726",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnn.so": "c505b534cd0434f34ba11d025d929a451a71672fe47f14f87fb915576a91291d",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libatomic.so.1": "fd000171d141e02f138a4f1ea9e289bfeb7d9cfc0c380806d3dc593a3c6fa77f",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libprotobuf.so.32.0.12": "7b55969fb776114e4a117ca251ff7861158939275a7c51578a11bf8d6405284e",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtracy.so.0.13.3": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt-umd.so.0": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_stl.so": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libhwloc-61de41b6.so.15.4.1": "71905d9a8f77938a625c770cc804932371c4367718132ffeec75adc1e1ecef67",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libmpi-6d20d447.so.40.40.7": "6c3086e739d788805ab77a73dc8f66114ac92fe164b47438ee58562b6b25cb79"
+    },
+    "qualified": true
+  },
+  "scope": "Seal affine strict2/exact20/actual resume/PEFT reload proofs at one exact geometry.\n\nNormal unwaived original TT only. Worker lifecycle is not outer-service,\nwhole-family, independent stock semantic or performance acceptance.\n",
+  "script_sha256": "99320cf331e83be821bc890cdac587dcee706e67feae09ae086d0da3c33ad636",
+  "selected_dense_contract": "architecture_safe_compiled_tt_affine_pre_norm_replay",
+  "strict_evolving20_losses_and_state_hashes_exact": true,
+  "strict_two_step_compared_records": 1440,
+  "strict_two_step_saved_words_exact": true,
+  "sustained_compared_hashes": 14400,
+  "whole_family_or_other_geometry_accepted": false
+}

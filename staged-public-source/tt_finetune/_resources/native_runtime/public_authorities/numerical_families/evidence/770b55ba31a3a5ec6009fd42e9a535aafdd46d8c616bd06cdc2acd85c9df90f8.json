@@ -1,0 +1,217 @@
+{
+  "case": "MQA",
+  "microstep": 5,
+  "comparisons": {
+    "output": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "dq": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "dk": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "dv": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "replay": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    }
+  },
+  "source_fallback": {},
+  "native_fallback": {},
+  "source_counters": {
+    "CreateXlaTensor": 59,
+    "DestroyLtcTensor": 50,
+    "DestroyXlaTensor": 50,
+    "ExecuteComputation": 2,
+    "PersistentCacheMiss": 2,
+    "UncachedCompile": 2,
+    "xla::_copy_from": 7,
+    "xla::_propagate_xla_data": 1,
+    "xla::_softmax": 1,
+    "xla::_softmax_backward_data": 1,
+    "xla::_to_copy": 7,
+    "xla::add": 1,
+    "xla::alias": 1,
+    "xla::alias_copy": 1,
+    "xla::bmm": 6,
+    "xla::clone": 2,
+    "xla::div": 2,
+    "xla::empty_strided_symint": 1,
+    "xla::empty_symint": 9,
+    "xla::expand_copy_symint": 6,
+    "xla::fill_": 1,
+    "xla::mul": 2,
+    "xla::permute_copy": 2,
+    "xla::transpose_copy": 4,
+    "xla::view_copy_symint": 8,
+    "xla::view_symint": 4,
+    "xla::where": 2,
+    "CreateCompileHandles": 2,
+    "CreateDataHandles": 9,
+    "MarkStep": 1,
+    "StableHloCompile": 2
+  },
+  "native_counters": {
+    "CachedCompile": 1,
+    "CreateXlaTensor": 64,
+    "DestroyLtcTensor": 44,
+    "DestroyXlaTensor": 44,
+    "ExecuteComputation": 10,
+    "PersistentCacheMiss": 9,
+    "UncachedCompile": 9,
+    "xla::_copy_from": 19,
+    "xla::_propagate_xla_data": 10,
+    "xla::_to_copy": 9,
+    "xla::copy": 10,
+    "xla::empty_symint": 9,
+    "xla::view_copy_symint": 9,
+    "CreateCompileHandles": 9,
+    "CreateDataHandles": 28,
+    "MarkStep": 1,
+    "StableHloCompile": 9
+  },
+  "unchanged_actual_state_pages": {
+    "exact": true,
+    "bit_exact": true,
+    "value_exact": true,
+    "mismatches": 0,
+    "bit_mismatches": 0,
+    "finite": true,
+    "max_abs": 0.0
+  },
+  "owner": {
+    "contract": "original_ordinal_FP32_flattened_MQA_two_axis_v1",
+    "geometry": {
+      "heads": 2,
+      "tokens": 64,
+      "dimension": 32,
+      "probability": 0.15,
+      "divisor": 5.656854249492381,
+      "path": "probability",
+      "ordinal": 1,
+      "batch_size": 2
+    },
+    "original_stochastic_input_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+    "attention_tile": [
+      32,
+      32
+    ],
+    "forward_calls": 1,
+    "backward_calls": 1,
+    "rematerialization_calls": 1,
+    "generation": 1,
+    "checkpoint_live": false,
+    "saved_shapes": [
+      [
+        128,
+        32
+      ]
+    ],
+    "actual_native_owner_ids": [
+      "tt_finetune.experimental.flattened_mqa_two_axis.21616ff99dd0d929763e322a5db8a4744db46bf04e41e6b2967d866248e26698",
+      "tt_finetune.experimental.flattened_mqa_two_axis.3e8db6a8b336cdafcb61cac4970aa339f595f04a1d27b57d8d448b02e00c5ead",
+      "tt_finetune.experimental.flattened_mqa_two_axis.50f99dc467e660c4ecc9a7e3d673041fab343c174fbb2ade90af4b783c5e943b",
+      "tt_finetune.experimental.flattened_mqa_two_axis.ea1b8e56483e2082ff8bbcbfbd8a4139fb98ff579cce324f87c26ed9a73b78b2"
+    ],
+    "failed": false,
+    "compact_attention_context": {
+      "contract": "ORIGINAL_ORDINAL_CAUSAL_WHERE_THEN_COMPACT_ADDITIVE_MASK_V1",
+      "context_shape": [
+        128,
+        32
+      ],
+      "context_bytes": 16384,
+      "additional_CB_bytes": 0,
+      "reader_metadata_array_bytes": 384,
+      "score_probability_scratch_shape": [
+        32,
+        32
+      ],
+      "mask_scratch_shape": [
+        32,
+        32
+      ],
+      "where_predicate": "original_causal",
+      "additive_predicate": "original_causal_AND_key_live_AND_same_segment",
+      "query_live_not_source_mask_predicate": true,
+      "where_VJP_uses_original_causal_only": true,
+      "actual_physical_peak": "UNKNOWN",
+      "numerical_qualification": false,
+      "physical_qualification": false
+    },
+    "compact_input_forward_lease_live": false,
+    "compact_input_exact_completed_object_pinned": false,
+    "boundary_scratch_cache": {
+      "released_cache_entries": 0,
+      "nonempty_completed_boundaries": 0,
+      "released_names": [],
+      "identity_metadata_entries": 8,
+      "serials_and_geometry_survive_release": true,
+      "checkpoint_references_NOT_cleared_or_overwritten": true,
+      "physical_allocator_reuse_or_complete_peak_NOT_proven": true
+    },
+    "workspace": {
+      "contract": "original_ordinal_MQA_linear_state_fixed32_workspace_v1",
+      "attention_tile": [
+        32,
+        32
+      ],
+      "destination_bytes": {
+        "forward": 32768,
+        "rematerialized": 32768,
+        "maximum": 32768,
+        "inverse": 32768,
+        "correction": 32768,
+        "dq": 32768,
+        "dk": 32768,
+        "dv": 32768
+      },
+      "phase_cache_bytes": {
+        "forward": 98304,
+        "rematerialization": 98304,
+        "backward": 131072
+      },
+      "phase_MAX_not_sum_bytes": 131072,
+      "retained_seed_pages_bytes": 32768,
+      "retained_compact_statistics_bytes": 65536,
+      "saved_tensor_count": 7,
+      "compact_input_bytes": 32768,
+      "compact_input_owner": "same_actual_dynamic_input_port_not_a_new_mask_matrix",
+      "score_probability_mask_or_coefficient_matrix_DRAM_bytes": 0,
+      "actual_complete_physical_peak": "UNKNOWN"
+    },
+    "construction_NOT_public_model_or_peak_acceptance": true
+  }
+}

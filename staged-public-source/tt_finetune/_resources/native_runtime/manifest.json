@@ -1,0 +1,3193 @@
+{
+  "acceptance_limits": "Source closure and ABI integration do not confer numerical, physical, lifecycle or performance acceptance on a rebuilt binary.",
+  "command": [
+    "g++",
+    "{native_source}/generic_optional_region_dispatch_5867.cpp",
+    "-DNDEBUG",
+    "-DTT_RUNTIME_ENABLE_TTNN",
+    "-DNTEST",
+    "-DSPDLOG_FMT_EXTERNAL",
+    "-DSPDLOG_HEADER_ONLY",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/runtime/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "{runtime_root}/tt-metal",
+    "-I",
+    "{runtime_root}/tt-metal/ttnn",
+    "-I",
+    "{runtime_root}/tt-metal/ttnn/api",
+    "-I",
+    "{runtime_root}/tt-metal/ttnn/core",
+    "-I",
+    "{runtime_root}/tt-metal/ttnn/cpp",
+    "-I",
+    "{runtime_root}/tt-metal/ttnn/cpp/ttnn",
+    "-I",
+    "{runtime_root}/tt-metal/ttnn/cpp/ttnn/deprecated",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/api",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/hostdevcommon/api",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/third_party/umd",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/third_party/umd/device/api",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/hw/inc",
+    "-I",
+    "{runtime_root}/tt-metal/generated",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public",
+    "{native_source}/deferred_fetch_launch_4318.cpp",
+    "-ldl",
+    "{native_source}/closed_state_workspace_placement12261.cpp",
+    "-DFMT_HEADER_ONLY=1",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/third_party/umd/device/api",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/hostdevcommon/api",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/api",
+    "-std=c++20",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-Wno-unknown-pragmas",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "{native_source}/native_paged_commands_entry13407.cpp",
+    "{runtime_root}/lib64/libTTMLIRRuntime.so",
+    "{runtime_root}/lib64/libtt_metal.so",
+    "-Wl,-rpath,{runtime_library_rpath}",
+    "{runtime_root}/lib64/_ttnncpp.so",
+    "{runtime_root}/lib64/libtt_stl.so",
+    "-Wl,-z,defs",
+    "{native_source}/native_kernel_resource_observer11563.cpp",
+    "-I",
+    "{runtime_root}/tt-metal/tt_metal/impl",
+    "-o",
+    "{output}"
+  ],
+  "current_package_hardware_acceptance": false,
+  "default_selected": false,
+  "files": [
+    {
+      "bytes": 3481,
+      "path": "HOST_private_source_backing8224.h",
+      "root": "native_source",
+      "sha256": "69c15a1c9809c083817b7e1b4ad72a8e8ac4163dda4d5439bc7f1495bbc8a559"
+    },
+    {
+      "bytes": 1646,
+      "path": "HOST_private_zero_backing_2792.h",
+      "root": "native_source",
+      "sha256": "f3d70a0581d51de44a30e9d0c26a37ba22200e6f192b11eef21cf578ec04bc50"
+    },
+    {
+      "bytes": 4054,
+      "path": "bounded_phi_cycle_plan12828.hpp",
+      "root": "native_source",
+      "sha256": "3a7aedd14df3344b1c4da828ac951a544b5c3cea73a52e24529b542d313ac1ef"
+    },
+    {
+      "bytes": 7717,
+      "path": "bounded_phi_cycle_transport12830.hpp",
+      "root": "native_source",
+      "sha256": "c77d7e429bc9605cc89df24ed310108dce142a271124abc29fa51fd233652c36"
+    },
+    {
+      "bytes": 41515,
+      "path": "closed_state_workspace_placement12261.cpp",
+      "root": "native_source",
+      "sha256": "8a3b13fcf75af945afa4ce61c555b59990bb1744925c92a7cadc9c6e80f29c9c"
+    },
+    {
+      "bytes": 8214,
+      "path": "deferred_fetch_launch_4318.cpp",
+      "root": "native_source",
+      "sha256": "7e9c0e2b8de4b62e645111932677459022d7c672aff39dcf89c9ec68b8801f45"
+    },
+    {
+      "bytes": 32023,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/Common/debug_info_generated.h",
+      "root": "native_source",
+      "sha256": "135c28dd32436e4e5b4cdfe2ba6bc0a4a48b63b6df190f877b1cceaa2dbc89a1"
+    },
+    {
+      "bytes": 50750,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/Common/system_desc_bfbs_generated.h",
+      "root": "native_source",
+      "sha256": "92f6a8a87b72abd510d53425c6cd90ab2e8ba161928ee94c8bdd6680f51d9cdb"
+    },
+    {
+      "bytes": 437,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/Common/system_desc_bfbs_hash_generated.h",
+      "root": "native_source",
+      "sha256": "6df3c03a45e7d6c49fc61945825b3d6e5cc47d9d6d92d62c029801f9775429b3"
+    },
+    {
+      "bytes": 11945,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/Common/system_desc_generated.h",
+      "root": "native_source",
+      "sha256": "26e554541ede6e5ef13512f7d5ae3ed35490bf4fabe4a4305a6c5463744dd8f7"
+    },
+    {
+      "bytes": 83807,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/Common/types_generated.h",
+      "root": "native_source",
+      "sha256": "75bb48b162369c7924a567ff9752fccfa3babe19e634ab622e675b98e50374eb"
+    },
+    {
+      "bytes": 1607,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/Common/version_generated.h",
+      "root": "native_source",
+      "sha256": "21f0d6b556e170bf43ee00af7b0c6e546b49ea934043fba55aa0cefabb68f6cc"
+    },
+    {
+      "bytes": 576288,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/binary_bfbs_generated.h",
+      "root": "native_source",
+      "sha256": "33bb759b936c9f12ce8f5d413fa9a99659b79523937f7591d5fd2be11521f778"
+    },
+    {
+      "bytes": 409,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/binary_bfbs_hash_generated.h",
+      "root": "native_source",
+      "sha256": "7dd4242f36e81f661905f1cd60ef397a966ffbb2aadbfb2ec4ca47807775afed"
+    },
+    {
+      "bytes": 13466,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/binary_generated.h",
+      "root": "native_source",
+      "sha256": "5ff28f74b9db2c99b4bb107be1096a2ca34d3271c17a89d9a6d5a0b9e798b5d1"
+    },
+    {
+      "bytes": 211212,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/ccl_generated.h",
+      "root": "native_source",
+      "sha256": "4a696d3595ec37c4dd17ff73a507d82008ee92f1090993508cc562e74f6129db"
+    },
+    {
+      "bytes": 8284,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/configs_generated.h",
+      "root": "native_source",
+      "sha256": "3f2af172bfbe7de5dc795873fad041ce2819b9d83f15fc22a92616d653db2c8a"
+    },
+    {
+      "bytes": 235572,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/conv_generated.h",
+      "root": "native_source",
+      "sha256": "d28e33ad70b88133e435a4c72dc3e5bda6d4e824758f34d57f5c74dcb44849a7"
+    },
+    {
+      "bytes": 8986,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/cpu_generated.h",
+      "root": "native_source",
+      "sha256": "4ee24fd952efeae62ad57d21b9f200f706015cd46fe315399fbc9a5134f2b99b"
+    },
+    {
+      "bytes": 50849,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/creation_generated.h",
+      "root": "native_source",
+      "sha256": "ee607cc1337e0e5d2fd2e1f19011b16b136f99595573627b58853ae5bd5c66c5"
+    },
+    {
+      "bytes": 8066,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/cumprod_generated.h",
+      "root": "native_source",
+      "sha256": "7c134e2b5ae4c5060fdffb8a819630440016a8321d0e416f7363cd2118196b38"
+    },
+    {
+      "bytes": 8003,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/cumsum_generated.h",
+      "root": "native_source",
+      "sha256": "17bbe06be9adc1d089256d9c281100f9c85b7fc411caeb20a1448010dbc1a124"
+    },
+    {
+      "bytes": 125765,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/data_movement_generated.h",
+      "root": "native_source",
+      "sha256": "2d201ff9e8fbb5859853ba5ba2dc9b1cbb14284eaa0b207c795e70d01e39bfc0"
+    },
+    {
+      "bytes": 5668,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/deallocate_generated.h",
+      "root": "native_source",
+      "sha256": "2f1f14fa9194bae8497d8638ee485364ed3b52f3e9c99d6ec7bc6282d2ca97b8"
+    },
+    {
+      "bytes": 36672,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/debug_generated.h",
+      "root": "native_source",
+      "sha256": "d2d4bf64419562ccf59036b3ef86ca0d4afcb223d0edc3a92c1752f20188c9dd"
+    },
+    {
+      "bytes": 205914,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/eltwise_generated.h",
+      "root": "native_source",
+      "sha256": "be3b190dc36d64ff6b3e9b491970d692d10c81c4bdce939d74db3a095c22cefb"
+    },
+    {
+      "bytes": 16653,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/embedding_generated.h",
+      "root": "native_source",
+      "sha256": "e2d33b4a5b7b0bbd6176baffb7300b73b948222fee95c69a3f5568674a1d5196"
+    },
+    {
+      "bytes": 196091,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/generic_op_generated.h",
+      "root": "native_source",
+      "sha256": "056ca2811ce1c136f6ad66ab82bc85b1573f7e59e87ea3033a9c02e2bbd66b0e"
+    },
+    {
+      "bytes": 7976,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/get_device_generated.h",
+      "root": "native_source",
+      "sha256": "1d3ebd70a1e6877c61135c17766ed7cd39649d585fa99a0a5d5c208647d96101"
+    },
+    {
+      "bytes": 22665,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/global_semaphore_generated.h",
+      "root": "native_source",
+      "sha256": "000727f104c07f6e0dfacfabbe7f006797ca9a9ddd206384acc46486c67c634f"
+    },
+    {
+      "bytes": 30776,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/kv_cache_generated.h",
+      "root": "native_source",
+      "sha256": "7dc1d07f111fbac3e49d30f4e08842f12d896e518525cb9cab9bd4120dd9c3c3"
+    },
+    {
+      "bytes": 41358,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/layout_generated.h",
+      "root": "native_source",
+      "sha256": "49189044d2f83c9d8dd5a357daba5d8685c054a6ce4f3a55ec457011cd095494"
+    },
+    {
+      "bytes": 10756,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/load_cached_generated.h",
+      "root": "native_source",
+      "sha256": "c8df89fba595de972fa1d4bb63030359f3eb25037cc6a3cb4f32a0ef6ff949b9"
+    },
+    {
+      "bytes": 109004,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/matmul_generated.h",
+      "root": "native_source",
+      "sha256": "ff327625a899bf3d1150ab34f8aba0160ba0a7a0bb68194e5d23d0dd27569ce8"
+    },
+    {
+      "bytes": 11041,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/mlir_native_generated.h",
+      "root": "native_source",
+      "sha256": "a321ccd1b676462d0e2324caf91d9230521f229e7b38153c2b69a55814caa6f5"
+    },
+    {
+      "bytes": 130353,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/normalization_generated.h",
+      "root": "native_source",
+      "sha256": "2a71ca60d715c48cb087f59f1f19658e32f7d15a3f099d323ab66c723699b3c7"
+    },
+    {
+      "bytes": 89509,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/pool_generated.h",
+      "root": "native_source",
+      "sha256": "3bd76fe6c142aa9cbdee9fbb220b007acc1ad8c4eec436b655b704f042bff83d"
+    },
+    {
+      "bytes": 11021,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/rand_generated.h",
+      "root": "native_source",
+      "sha256": "4deb852e7b833ace30c707c13d57b5d8eb4007020fdd7c3d427501abe339f20f"
+    },
+    {
+      "bytes": 55693,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/reduction_generated.h",
+      "root": "native_source",
+      "sha256": "ba2987384ec7f7c8fc732d4903361488ce30c5d66c6b49b4caaac522d8d8103a"
+    },
+    {
+      "bytes": 12948,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/tensor_serialization_generated.h",
+      "root": "native_source",
+      "sha256": "b4dcd1d1731bfcde9cabef02fad3b84f7c4a1a4d4137423496834006ca0346b9"
+    },
+    {
+      "bytes": 33131,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/trace_generated.h",
+      "root": "native_source",
+      "sha256": "bda242faf72d4a32b9ef0627d4132e47595489869d189a956a31d4fa764ac5e5"
+    },
+    {
+      "bytes": 169754,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/operations/transformer_generated.h",
+      "root": "native_source",
+      "sha256": "0f720eda01dea3e6a2ea2b702e1457e79f5e3ca2d2ba667a034ca2a5e27e01b9"
+    },
+    {
+      "bytes": 278732,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/program_generated.h",
+      "root": "native_source",
+      "sha256": "7d9c5e96fb5dd2a51a729ebdc3d4f715aea4e85d543e916fb4fa38371cd7ee24"
+    },
+    {
+      "bytes": 115296,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include/ttmlir/Target/TTNN/types_generated.h",
+      "root": "native_source",
+      "sha256": "930dd5b59f015c73b2d835ff9c1f16c82a74a310f30156a3ad4a6b8385e1ca0a"
+    },
+    {
+      "bytes": 15756,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/runtime/include/tt/runtime/flatbuffer/types_generated.h",
+      "root": "native_source",
+      "sha256": "4745c2bfbd3ce7df151439016f79316368d62bc51106cb32bf46fdf59dbc4f6e"
+    },
+    {
+      "bytes": 2588,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/allocator.h",
+      "root": "native_source",
+      "sha256": "19b1e7e9439ed7c7fdc61c04c99a14d33fc11295b590b6d0b1557ffcae4e4a59"
+    },
+    {
+      "bytes": 9201,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/array.h",
+      "root": "native_source",
+      "sha256": "7a2111cc9670a5ed62502e5cc89216867e81df952dbfb7b3179c17ed2d5425fd"
+    },
+    {
+      "bytes": 17442,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/base.h",
+      "root": "native_source",
+      "sha256": "9313e01f3c367a900b2dcc9b2ee9f0cb8d7a6f3a35e60a6fc4a05437d42b914f"
+    },
+    {
+      "bytes": 7376,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer.h",
+      "root": "native_source",
+      "sha256": "10c1e7db57f0a291eb48fbfc718a0ff0ee3b7a3f226c38168a361c1d9c32a39c"
+    },
+    {
+      "bytes": 1511,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer_ref.h",
+      "root": "native_source",
+      "sha256": "e846dd9096c4c66b649811e63797770e240b0d2a8d5e7cfdd9be805f956080ba"
+    },
+    {
+      "bytes": 2381,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/default_allocator.h",
+      "root": "native_source",
+      "sha256": "51bd4a216a795323af2cf98811bc2910264081a2eac7e6cc980b25e7d54c47fb"
+    },
+    {
+      "bytes": 3065,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/detached_buffer.h",
+      "root": "native_source",
+      "sha256": "a1f9f14b250fb787dda10357e8b15b4bf972ca346bc57ad04ff1ce870ce59d8f"
+    },
+    {
+      "bytes": 62731,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffer_builder.h",
+      "root": "native_source",
+      "sha256": "8ebd8cd6d32889f957d6bc7c17d1e21c0eb500c00f206a2fa3d28c76dde7993f"
+    },
+    {
+      "bytes": 10998,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffers.h",
+      "root": "native_source",
+      "sha256": "dee86570da5c2a6f1bbf090f7717d3279d8d7a94691ae20626c552673a766b39"
+    },
+    {
+      "bytes": 66713,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flexbuffers.h",
+      "root": "native_source",
+      "sha256": "f06d546f71d57a3f2ab4f4f1f44731d4cbe65d86bbab326443a939b0c785921e"
+    },
+    {
+      "bytes": 19107,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/stl_emulation.h",
+      "root": "native_source",
+      "sha256": "a6a8033b4738e18b1e0fc0fb4a1e18b446d25799b9769e6d20ffe25395051882"
+    },
+    {
+      "bytes": 2198,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/string.h",
+      "root": "native_source",
+      "sha256": "b2ce182c22bae4b85ab9593c0c4969b1ed2eabd606063b5df3198a16ba60b7fe"
+    },
+    {
+      "bytes": 1577,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/struct.h",
+      "root": "native_source",
+      "sha256": "6a799f26e99ca576ef2c9f4b06ce1993eccfe43821025a041224d3c7c2b11bda"
+    },
+    {
+      "bytes": 6756,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/table.h",
+      "root": "native_source",
+      "sha256": "6e08518accda07f5abba53fc86132264a579597b97f02dcfa4b9130188e1c6ee"
+    },
+    {
+      "bytes": 26593,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/util.h",
+      "root": "native_source",
+      "sha256": "208506db1108e0f837b8f9aa6fd8f137f769a3fe446c6e59a7022e347a3f9ece"
+    },
+    {
+      "bytes": 13317,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector.h",
+      "root": "native_source",
+      "sha256": "e04089dbf52bda7c8ff3ac8508b7e27c32c95e60a1617ef424ac8b336ea44543"
+    },
+    {
+      "bytes": 8666,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector_downward.h",
+      "root": "native_source",
+      "sha256": "7bccddc6f48718a9457f71ece5542f90f7f8674134c92e8f5f5261d5333d3f33"
+    },
+    {
+      "bytes": 13494,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/verifier.h",
+      "root": "native_source",
+      "sha256": "9eaf61e1d68f67545b816ef3c92f4ee7d88b582cfeca0f178dd024dab73d4a0e"
+    },
+    {
+      "bytes": 4455,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/bitflags.hpp",
+      "root": "native_source",
+      "sha256": "8f4ef4ccae87257d34913481c44b262eca87bbf40c176e13a8442b6751600f3e"
+    },
+    {
+      "bytes": 6457,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/common.hpp",
+      "root": "native_source",
+      "sha256": "d6be043850ed98276f1232af6b50aaad09993aa0fc892b86026391fbb4811ebe"
+    },
+    {
+      "bytes": 495,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/details/countr_zero.hpp",
+      "root": "native_source",
+      "sha256": "45d2df20af65992b78165461c0a731fd3bee25cba34db39249d1b73286fac510"
+    },
+    {
+      "bytes": 6189,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/details/enchantum_gcc.hpp",
+      "root": "native_source",
+      "sha256": "cdbaf172eadd7f2d3d59c9c33aa6b87d7707e29a400a2fb8520d4807c2ce127b"
+    },
+    {
+      "bytes": 289,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/details/optional.hpp",
+      "root": "native_source",
+      "sha256": "816b5c916cdc214eda1e14d5bfd433a352b692aeabab928b19a54debb28d3c24"
+    },
+    {
+      "bytes": 935,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/details/shared.hpp",
+      "root": "native_source",
+      "sha256": "8f5ba6d8e536a362d71eaca877511687d9bd84cfdbe6753ce028b11aa8838f86"
+    },
+    {
+      "bytes": 280,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/details/string.hpp",
+      "root": "native_source",
+      "sha256": "8f50c6631653dc36c0cba94e692072af9e53553dcdea77932aadcc07aff74d8c"
+    },
+    {
+      "bytes": 305,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/details/string_view.hpp",
+      "root": "native_source",
+      "sha256": "20561c011036a3d6cae63642cd5c70cf03649e5659d66c09ff92666b51e0bc1d"
+    },
+    {
+      "bytes": 5902,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/enchantum.hpp",
+      "root": "native_source",
+      "sha256": "66f81424dde40b0aaec1371953aa728783dd4a501e921460e664c64c177037fa"
+    },
+    {
+      "bytes": 8039,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/entries.hpp",
+      "root": "native_source",
+      "sha256": "f0e797830c1e05f6066fdf1b2b7b829ba72e0215c839e4aecba92cbbe23193d4"
+    },
+    {
+      "bytes": 9259,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/generators.hpp",
+      "root": "native_source",
+      "sha256": "d5fd29711f59cd83ac6ca93a50fefab48649589e4d647cbb06d5e6d146020a6c"
+    },
+    {
+      "bytes": 5845,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/scoped.hpp",
+      "root": "native_source",
+      "sha256": "12c1e4695cf40a9a14145e3a6077b92807a5d146efbab59c8bf37b15a61f8914"
+    },
+    {
+      "bytes": 3708,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include/enchantum/type_name.hpp",
+      "root": "native_source",
+      "sha256": "ab795348fbc1f9842e73455bff507b7552d11c12e9b06cdf621ce5cadca29eec"
+    },
+    {
+      "bytes": 102780,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include/fmt/base.h",
+      "root": "native_source",
+      "sha256": "b0d52ef9d0f7203100eeee451056938e11536894feff6f99a6566497d6f40d4b"
+    },
+    {
+      "bytes": 187,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include/fmt/core.h",
+      "root": "native_source",
+      "sha256": "b2b6692145b11c7c2774db106078c97575a47d18e80c7783c68566475325ebb4"
+    },
+    {
+      "bytes": 80997,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include/fmt/format-inl.h",
+      "root": "native_source",
+      "sha256": "02f79502fc57326bbafec8f07c2b664ac0bcb83cb444ee464359dba83c10c36f"
+    },
+    {
+      "bytes": 157742,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include/fmt/format.h",
+      "root": "native_source",
+      "sha256": "f6515852b0b0375fb05d27d27cd386da4c6aff40a4fb9232413f604c8c49b6d8"
+    },
+    {
+      "bytes": 919975,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json.hpp",
+      "root": "native_source",
+      "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+    },
+    {
+      "bytes": 6340,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json_fwd.hpp",
+      "root": "native_source",
+      "sha256": "5cefbba751baf5243033fd894c70be9b37103d64b3d3a959e4173197d71137b9"
+    },
+    {
+      "bytes": 1714,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/aligned_allocator.hpp",
+      "root": "native_source",
+      "sha256": "879339dd13c08c03c118d04147b88a6e58b1923fd931a098bd075eade311908a"
+    },
+    {
+      "bytes": 6587,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/assert.hpp",
+      "root": "native_source",
+      "sha256": "efed3a0c0a0799ed19ba220fcdf612bdcd0b41f4760fe2e698be34b9a346306d"
+    },
+    {
+      "bytes": 581,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/concepts.hpp",
+      "root": "native_source",
+      "sha256": "a4602483ed6070f28d06846f3e0d355046617979256d0ba98fa67c6700577d03"
+    },
+    {
+      "bytes": 12492,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/fmt.hpp",
+      "root": "native_source",
+      "sha256": "24d16ff934a1253d6cb7eb1ac83acb9431aa6f2bf4b0382685ac15c417929f16"
+    },
+    {
+      "bytes": 1629,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/indestructible.hpp",
+      "root": "native_source",
+      "sha256": "d1d26f64e9037fe8487210d41aff29580e423b647fe1be0c17e8fc644154dd9f"
+    },
+    {
+      "bytes": 51036,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/llvm/llvm_small_vector.hpp",
+      "root": "native_source",
+      "sha256": "889552ea0013fc1f48bde1c7260b2888837bcbfa8d565ca3b934a55f32c8d19a"
+    },
+    {
+      "bytes": 3328,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/optional_reference.hpp",
+      "root": "native_source",
+      "sha256": "aaf20ea473a03e38856feee992d1761e3008d5b2886228a15f543fbe2d2e4bc8"
+    },
+    {
+      "bytes": 1373,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/overloaded.hpp",
+      "root": "native_source",
+      "sha256": "f75e3628a6b99c6d401194bc9edd86fcdad5fdfa33280addcd7445c71b61d695"
+    },
+    {
+      "bytes": 72302,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/reflection.hpp",
+      "root": "native_source",
+      "sha256": "7272d55a83338430bfde1e88c76473576254c3da556f3823dd230e03714be615"
+    },
+    {
+      "bytes": 829,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/small_vector.hpp",
+      "root": "native_source",
+      "sha256": "db4797a93d0b4dd5a1a4c808d7fc94204bfe155a9dd104e202b4e6033b93c26d"
+    },
+    {
+      "bytes": 1145,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/span.hpp",
+      "root": "native_source",
+      "sha256": "4f542f583948a304a088bc486d7d46cfdbc920710d24aa7e5a1758070f51675d"
+    },
+    {
+      "bytes": 4359,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/strong_type.hpp",
+      "root": "native_source",
+      "sha256": "e653972fdc8995eb909addb82f965b2302a1904042109a07585487287cb5fe7d"
+    },
+    {
+      "bytes": 3552,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/type_name.hpp",
+      "root": "native_source",
+      "sha256": "de94f1673b2268a72b524451b2277f7b8f104c9fbcde7a3a4e257ef147489f5c"
+    },
+    {
+      "bytes": 2926,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl/tt_stl/unique_any.hpp",
+      "root": "native_source",
+      "sha256": "f68de53a60069d0836a61958d252edb226f3890dc641dd99a743a60243aeb18f"
+    },
+    {
+      "bytes": 135177,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include/reflect",
+      "root": "native_source",
+      "sha256": "2829994629f9b5ebe9ba2633c0f5901e20d559f76522b651bcec4cc3a511f1ed"
+    },
+    {
+      "bytes": 2050,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/common-inl.h",
+      "root": "native_source",
+      "sha256": "c8c7db736c3fb61ccd84b1f5d5f9c748a1e3dbfe77a986bb820fcfe20da32751"
+    },
+    {
+      "bytes": 13054,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/common.h",
+      "root": "native_source",
+      "sha256": "45e3fee31a080e27cb2d04a55566e2856e8becaf0fb520951bdeb376984dc76b"
+    },
+    {
+      "bytes": 2004,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/backtracer-inl.h",
+      "root": "native_source",
+      "sha256": "30891d3c75154cf278ac30dbce584bfa28dae17c0f93418c363483c7e9dc9431"
+    },
+    {
+      "bytes": 1165,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/backtracer.h",
+      "root": "native_source",
+      "sha256": "e0d6f5f72d5936f0fddf681b590e87ee880a2ea40ed44551b8fdf59e0868a1e5"
+    },
+    {
+      "bytes": 3377,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/circular_q.h",
+      "root": "native_source",
+      "sha256": "0bc4025c81425023f4d58711d6aa6231a55ee606bb1fc88f4fb3e655e807e265"
+    },
+    {
+      "bytes": 603,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/console_globals.h",
+      "root": "native_source",
+      "sha256": "3dced73dc2bc5eacc678eec34af6458f910740c8949fd1bc8449808d1345467a"
+    },
+    {
+      "bytes": 4709,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/file_helper-inl.h",
+      "root": "native_source",
+      "sha256": "80d9f430891e0c28207679e7040516d4519692ad5417175381c7fe22784ad0c5"
+    },
+    {
+      "bytes": 1758,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/file_helper.h",
+      "root": "native_source",
+      "sha256": "b09a9a6543cc5703d0cdb054e15373a1d6619138f5e076a453f5830a1e2258ed"
+    },
+    {
+      "bytes": 4471,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/fmt_helper.h",
+      "root": "native_source",
+      "sha256": "d66b3ec0617a439ca7a4fd661046d5be54beed89c6fae2849d4d46c3f28ef8a9"
+    },
+    {
+      "bytes": 1396,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/log_msg-inl.h",
+      "root": "native_source",
+      "sha256": "83e6c837a4f3094671d6745a835c718c5c0b922288be371a19429093ab856272"
+    },
+    {
+      "bytes": 1204,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/log_msg.h",
+      "root": "native_source",
+      "sha256": "13a78b8cc0a8b71fd6a49633792f98453aeb8844d525d10bc55b22089a120281"
+    },
+    {
+      "bytes": 1668,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/log_msg_buffer-inl.h",
+      "root": "native_source",
+      "sha256": "c4ca45a0401b17de9f57ea65462b44ea159d152d83bdd086ff675ef9e035456f"
+    },
+    {
+      "bytes": 935,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/log_msg_buffer.h",
+      "root": "native_source",
+      "sha256": "0d4b89aa2d47490f3d89d04fbba49cab751e696657f2857899f432a5919b9d26"
+    },
+    {
+      "bytes": 930,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/null_mutex.h",
+      "root": "native_source",
+      "sha256": "1377fde4b54417dca1b3d162d0f18c35f9418e1db91a333949952f1c877127b1"
+    },
+    {
+      "bytes": 18773,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/os-inl.h",
+      "root": "native_source",
+      "sha256": "da2150ee179f4374fffc0ceb64e81a7ba745c37ad2e565cb5024b1c892fd5b12"
+    },
+    {
+      "bytes": 4110,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/os.h",
+      "root": "native_source",
+      "sha256": "e563c3726d234e89d6944c55f84e521205a8460f795820778c2a9b9be17f755c"
+    },
+    {
+      "bytes": 620,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/periodic_worker-inl.h",
+      "root": "native_source",
+      "sha256": "298c84f55ac417e43974d044f5055364b4aa59fec9d2c8d24a001b73f79ae113"
+    },
+    {
+      "bytes": 1813,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/periodic_worker.h",
+      "root": "native_source",
+      "sha256": "5e514551070364a20f35b076b83820a7e577b3b23f66aa254d8bd9ea0b8c7b17"
+    },
+    {
+      "bytes": 8551,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/registry-inl.h",
+      "root": "native_source",
+      "sha256": "dc04b045314a2d998f9436fe626e19adedcc762493728dd0789f011f6b2aa2d5"
+    },
+    {
+      "bytes": 4331,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/registry.h",
+      "root": "native_source",
+      "sha256": "ed45ed0bae8c7c907bb6279ce0ca1ead4a010e57e1d9b0a969372c2b18bb9edc"
+    },
+    {
+      "bytes": 751,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/details/synchronous_factory.h",
+      "root": "native_source",
+      "sha256": "3fcfcc28aa4edc2998e9e00d218362600605b89e0c58ebf2c7267950412e1cdc"
+    },
+    {
+      "bytes": 825,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/fmt/fmt.h",
+      "root": "native_source",
+      "sha256": "dc488c1dc67d55c7b0618018f57e51c2bc84644f9da1412f5dd39506ddbcb0f1"
+    },
+    {
+      "bytes": 463,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/formatter.h",
+      "root": "native_source",
+      "sha256": "213631628274dc6c26fcc9a3bed36a3a9a83edea5e6b9f027baea58ca9c5eff3"
+    },
+    {
+      "bytes": 6725,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/logger-inl.h",
+      "root": "native_source",
+      "sha256": "2b6d6c11dce4bd4cceb4e724c6ffe6a508f3ae9cff8b44438ae92438c3c35470"
+    },
+    {
+      "bytes": 13412,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/logger.h",
+      "root": "native_source",
+      "sha256": "b298ef3f9daea67f946781a6b73eec267b889191d06392b38bc602298f86e8a0"
+    },
+    {
+      "bytes": 1491,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/mdc.h",
+      "root": "native_source",
+      "sha256": "3dd0b301987253e555b731c8710fe964c81509fa1a7e21f6fc4621c002ec59d7"
+    },
+    {
+      "bytes": 46719,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/pattern_formatter-inl.h",
+      "root": "native_source",
+      "sha256": "1752698ce34d6d8dfc6b57d8c6181e3eb285d967ec495d341f7c8a09fa8dc2b6"
+    },
+    {
+      "bytes": 3758,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/pattern_formatter.h",
+      "root": "native_source",
+      "sha256": "33c08b3918f7182df15d6f1bab3f9f93fc271c178c2cb2baba69a30e0ad6ea23"
+    },
+    {
+      "bytes": 5094,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/ansicolor_sink-inl.h",
+      "root": "native_source",
+      "sha256": "a2e41ed90fcfbee9d003baec8b52308c9e69c95a274787128dc26adf3573ae69"
+    },
+    {
+      "bytes": 4029,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/ansicolor_sink.h",
+      "root": "native_source",
+      "sha256": "2062424fed0f02d2b74b3f1ccb54eb807f7212cc5acc0b2b3d2a7fa19f718a47"
+    },
+    {
+      "bytes": 1808,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/base_sink-inl.h",
+      "root": "native_source",
+      "sha256": "b42fc2851ad76919aecea27cabb9487b6c6acd1522fe94751a138da55862d4f3"
+    },
+    {
+      "bytes": 1604,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/base_sink.h",
+      "root": "native_source",
+      "sha256": "a46ed7cb900eb1c257f81122e3d4567e43b8b2f9ae72973b8f41b110763940c9"
+    },
+    {
+      "bytes": 1391,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/basic_file_sink-inl.h",
+      "root": "native_source",
+      "sha256": "6b95b4bbff5b849372b95b1934e276f643b6db70244716d6f26c4d1aa3968ca7"
+    },
+    {
+      "bytes": 2316,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/basic_file_sink.h",
+      "root": "native_source",
+      "sha256": "39e2e1832c76afd5a23a9e3788bb010438489b560f6267246804df54c4455029"
+    },
+    {
+      "bytes": 725,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/sink-inl.h",
+      "root": "native_source",
+      "sha256": "e3efbe6fc7b15fccc046b740b061f0ab5867f8bd7d6cf30ed2180a3cdb04aefb"
+    },
+    {
+      "bytes": 893,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/sink.h",
+      "root": "native_source",
+      "sha256": "7fa4a5c69c42f9eee9d6cd5cc4d525be4beb77299cc88b09b4a01f155f3cc215"
+    },
+    {
+      "bytes": 1435,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/stdout_color_sinks-inl.h",
+      "root": "native_source",
+      "sha256": "187e6472676773eb592cc4dfa9441c3aea64333be395dfc6f2741549e1da9141"
+    },
+    {
+      "bytes": 1792,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/sinks/stdout_color_sinks.h",
+      "root": "native_source",
+      "sha256": "ba7831fa21239e6b52cda2b8d18c457ff1ee5e2afd730988e0b95b874939e21c"
+    },
+    {
+      "bytes": 3118,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/spdlog-inl.h",
+      "root": "native_source",
+      "sha256": "1b9a282607e3dedf806f3e2b9285b6a89e3e6c06284c59f5936ea023f23a19da"
+    },
+    {
+      "bytes": 11771,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/spdlog.h",
+      "root": "native_source",
+      "sha256": "54e35376e5b504df65f219e961c8c94f7cec6d664e0533c50bbf2c60e391e12a"
+    },
+    {
+      "bytes": 6610,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/tweakme.h",
+      "root": "native_source",
+      "sha256": "09e3d0b2d2683999d33ac9487f8dece99c4567a7b8509e16fd713fd5eafa0637"
+    },
+    {
+      "bytes": 417,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include/spdlog/version.h",
+      "root": "native_source",
+      "sha256": "1f78506d0fd2a2f204ca9b2d9c466e8103f28834a6965bc5dc5a247b29114485"
+    },
+    {
+      "bytes": 735,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public/common/TracyApi.h",
+      "root": "native_source",
+      "sha256": "2a6ae36f2a43d2d6e3a008cef26acd76b29bee1175c2c18248684753da72bc04"
+    },
+    {
+      "bytes": 17206,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public/common/TracyColor.hpp",
+      "root": "native_source",
+      "sha256": "a9dc70ed1921fcca3258909d1a941f91bb18f6651c225d40e36ded48324a6640"
+    },
+    {
+      "bytes": 833,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public/common/TracySystem.hpp",
+      "root": "native_source",
+      "sha256": "a00b2e5765bc0ee8560300f25cfa578724f1d9ff809900ccd1da6b9b6cb35594"
+    },
+    {
+      "bytes": 15698,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public/tracy/Tracy.hpp",
+      "root": "native_source",
+      "sha256": "817d3c2a6efed066e16401b44fb6d90bae906053aeb2ec10937a8616a884118e"
+    },
+    {
+      "bytes": 20244,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public/tracy/TracyC.h",
+      "root": "native_source",
+      "sha256": "64849b11830ff7bb0f34311b62d41905b76299d44be0497d789c6fe150d7963f"
+    },
+    {
+      "bytes": 12440,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include/tt-logger/tt-logger.hpp",
+      "root": "native_source",
+      "sha256": "554e188481a92c3d1bd5fb47727c03e283cfb908283180b210cb3ab79d0bd797"
+    },
+    {
+      "bytes": 583,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/include/ttmlir/Target/Common/Target.h",
+      "root": "native_source",
+      "sha256": "d01a2e11f2f33fb1986b9ed8d080422bf344ee504d1e78bcaff3560884119411"
+    },
+    {
+      "bytes": 448,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/include/ttmlir/Target/TTNN/Target.h",
+      "root": "native_source",
+      "sha256": "ed9db683ce933e1d02bca37e815d3816a7083c3505f094aa9eb30f1c5ec0d35f"
+    },
+    {
+      "bytes": 6835,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/detail/common/dylib.h",
+      "root": "native_source",
+      "sha256": "0f2e7554270f2d98d0fcbd6264418cf1b5b3dfce6ebb2e40d9dcec3dc8773576"
+    },
+    {
+      "bytes": 18580,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/detail/common/logger.h",
+      "root": "native_source",
+      "sha256": "cca50d544b35ff7e9f58fa6dfeb8e28dd2ce04ccb45c94999dd463988136f981"
+    },
+    {
+      "bytes": 14434,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/detail/ttnn/ttnn.h",
+      "root": "native_source",
+      "sha256": "7a37d045d3d30c5cd61aa4cf2fdfbf9271e637b7d6f6505293ffa1643ab1908d"
+    },
+    {
+      "bytes": 3213,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/detail/ttnn/types/global_tensor_cache.h",
+      "root": "native_source",
+      "sha256": "7f0dca1bccb6ad3a7917ed562b097ced14600ef4fc5ca7583878d6bbac523ba5"
+    },
+    {
+      "bytes": 11888,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/detail/ttnn/types/types.h",
+      "root": "native_source",
+      "sha256": "b6c132fc9749b18f1448c583be602c9b8e896c2fe9a7f629ddc531bdf6480e48"
+    },
+    {
+      "bytes": 8031,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/detail/ttnn/utils.h",
+      "root": "native_source",
+      "sha256": "088e38a5c9fa1b93b04f61ceca02424732a7bfbbb2a5bad1e5b230644224f967"
+    },
+    {
+      "bytes": 363,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/flatbuffer/flatbuffer.h",
+      "root": "native_source",
+      "sha256": "8fc1ae02f3e4297738a9e998376e66301f9b4a31f740d8bba8068c43143b804f"
+    },
+    {
+      "bytes": 12099,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/runtime.h",
+      "root": "native_source",
+      "sha256": "3a0dbc30e5e7cfc6b998846fa3f144d3785246333fef7bf4ff290d1d20f249f4"
+    },
+    {
+      "bytes": 15051,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/types.h",
+      "root": "native_source",
+      "sha256": "44cb54fccb5a0ed9ab32a977bc99a73c0fa78573e11566fb94f5f6e1c6bacf2d"
+    },
+    {
+      "bytes": 8702,
+      "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include/tt/runtime/utils.h",
+      "root": "native_source",
+      "sha256": "bdd42322101df66d117f066d602cc0961f62513d7c4fed22ea83e484e832848a"
+    },
+    {
+      "bytes": 14702,
+      "path": "explicit_output_bridge_tiled_5266.cpp",
+      "root": "native_source",
+      "sha256": "b3fa6fb1070fcfffabb1585ba727622272114a52f26ae4b12fc24c3839b5b0f5"
+    },
+    {
+      "bytes": 30424,
+      "path": "frozen_embedding_signed_zero_rows12806.hpp",
+      "root": "native_source",
+      "sha256": "07e12fdef032c34f3d4e09a1d23af38eac80a63a6ed9ba4c82513cc7f92eda50"
+    },
+    {
+      "bytes": 12697,
+      "path": "generic_optional_region_dispatch_5867.cpp",
+      "root": "native_source",
+      "sha256": "d8d5b62b786fabdce4562a7b7fac516213563e692ca59b1fd77f84f9263fd296"
+    },
+    {
+      "bytes": 6877,
+      "path": "modular-compiled-training-20261028-001/resident-probability-state-page-module8850/resident_probability_state_page_module.hpp",
+      "root": "native_source",
+      "sha256": "be35d7b96faf047355eb98082788d22a72f455e5e305fbeb9029d3a96fc6cac0"
+    },
+    {
+      "bytes": 606,
+      "path": "modular_HOST_port_ABI_001.h",
+      "root": "native_source",
+      "sha256": "5110b4de8a4abf8452d9b91207fd45f142e530b043602cdac894bffe948afe16"
+    },
+    {
+      "bytes": 2800,
+      "path": "modular_HOST_port_ABI_248.h",
+      "root": "native_source",
+      "sha256": "ef46111f5aebcd5f9032586fec3a4eb26dacd7e2f4c2b6d1d5a726da5c046637"
+    },
+    {
+      "bytes": 1202,
+      "path": "modular_dense_identity_044.h",
+      "root": "native_source",
+      "sha256": "ec2026cfa15b0311c86bd7025df06cf7d06d362531c09bc57c5942fdbc9a894d"
+    },
+    {
+      "bytes": 736,
+      "path": "modular_loss_scalar_ABI_001.h",
+      "root": "native_source",
+      "sha256": "feb37b0e4df9f21813d722e70e0f544363c066d09cb51579d516d21aef9ebe0d"
+    },
+    {
+      "bytes": 2159,
+      "path": "modular_streamed_seed_words_001.h",
+      "root": "native_source",
+      "sha256": "f9840495a4d46725c70031e4e860d41d18975c175be7611131b65ad8e2122727"
+    },
+    {
+      "bytes": 711,
+      "path": "module_clock_geometry_6083.hpp",
+      "root": "native_source",
+      "sha256": "47fc2eadab78b45f86c3c77e827aa2757894b55518b95d5b9978ab5b63db6323"
+    },
+    {
+      "bytes": 11841,
+      "path": "native_allocator_observation.hpp",
+      "root": "native_source",
+      "sha256": "0bb1a6d66fc662a4a3e8221f413c57a0b92de93c13543986bbb9fc80a0320e05"
+    },
+    {
+      "bytes": 4138,
+      "path": "native_binary_images.hpp",
+      "root": "native_source",
+      "sha256": "4728120ef7ce1bdf942b81065381c978fe65dd31a69364ef2b3702135ad84cd4"
+    },
+    {
+      "bytes": 3480,
+      "path": "native_committed_progress.hpp",
+      "root": "native_source",
+      "sha256": "6ebf4dc7d1f3a25fe7b7a7c2f0653cccb1fd4be2ae7cb06d592db875463f1926"
+    },
+    {
+      "bytes": 30662,
+      "path": "native_epoch_counter_owner8544.hpp",
+      "root": "native_source",
+      "sha256": "b543a2e389d7b1d07012282ddda524645d705995b1a20722c6e6c61b02d5d860"
+    },
+    {
+      "bytes": 668,
+      "path": "native_epoch_phi_ownership8545.hpp",
+      "root": "native_source",
+      "sha256": "4f8f5233e2f321262d7488c33a707210fe1b388d8d7d85f78b74d2a6c45269fd"
+    },
+    {
+      "bytes": 4809,
+      "path": "native_first_gradient_audit.hpp",
+      "root": "native_source",
+      "sha256": "f280d56eae10eac39cfcae1d2ac8e525483f71e1279fff91c708c9b44772e038"
+    },
+    {
+      "bytes": 11297,
+      "path": "native_initial_state_audit.hpp",
+      "root": "native_source",
+      "sha256": "afcc5c3f3758ab12c06ed4a0b8f5636ddd5d4b284eb5c52f0bdcf143b9fcb5e6"
+    },
+    {
+      "bytes": 2545,
+      "path": "native_input_host_packing.hpp",
+      "root": "native_source",
+      "sha256": "d5e467eb0544c998fcf2f8902c144757b660cf728944d7f63b656193fc9c764b"
+    },
+    {
+      "bytes": 13604,
+      "path": "native_input_window.hpp",
+      "root": "native_source",
+      "sha256": "777b80d9a6c0e34ef070d9a839529d2e9552b8a58ac5838938586ba158b63886"
+    },
+    {
+      "bytes": 1647,
+      "path": "native_input_window_abi.h",
+      "root": "native_source",
+      "sha256": "d628f3816c796e2b2fc15bd37ed999d1f6bef23ca35d77ca840d6a8ac980de1c"
+    },
+    {
+      "bytes": 12387,
+      "path": "native_input_window_metal.hpp",
+      "root": "native_source",
+      "sha256": "9a45c3a4981af974d4427e9b55f52da6df925330d9a19f865dd22ebbd50fd85a"
+    },
+    {
+      "bytes": 6895,
+      "path": "native_kernel_resource_observer11563.cpp",
+      "root": "native_source",
+      "sha256": "d2c3b57b057d29730382304aea965fcd15e0e8a836a0ddf647e68f46960b6ace"
+    },
+    {
+      "bytes": 8444,
+      "path": "native_loss_observation_ledger.hpp",
+      "root": "native_source",
+      "sha256": "cb7bb0531ec415dcf575c484ff5e73d8971025297a017ca6eb0c92eaeeac7d0b"
+    },
+    {
+      "bytes": 954,
+      "path": "native_original_replay_last_use.hpp",
+      "root": "native_source",
+      "sha256": "95ddd55179f1ba8c6d1a2837497592611060720fbe9ca66b3f462eae71e5ff3b"
+    },
+    {
+      "bytes": 556941,
+      "path": "native_paged_commands_core13407.cpp",
+      "root": "native_source",
+      "sha256": "fae839854c388249478f993542603efc20bc5c5f4a2f5ff6bb400b85e019e2af"
+    },
+    {
+      "bytes": 12411,
+      "path": "native_paged_commands_entry13407.cpp",
+      "root": "native_source",
+      "sha256": "597e970531b5154a414d7947495c0da54032d55939a16e0825f816fd82236e2d"
+    },
+    {
+      "bytes": 426,
+      "path": "native_periodic_streamed_seed.hpp",
+      "root": "native_source",
+      "sha256": "9f093674d28753f0127a4d3266489fa107131f5d2aab60c66cced44d3a34808c"
+    },
+    {
+      "bytes": 1376,
+      "path": "native_previous_occurrence_owner.hpp",
+      "root": "native_source",
+      "sha256": "adbe620e27ecb54f661f5c9340ca1582ee0df09e823727b95a863c81466f021c"
+    },
+    {
+      "bytes": 1136,
+      "path": "native_source_row_index.hpp",
+      "root": "native_source",
+      "sha256": "1f2d1767c4828d539607c6ae246d5f3af7a95607e751318c0ff63cadddadcf2b"
+    },
+    {
+      "bytes": 8468,
+      "path": "native_typed_terminal_state.hpp",
+      "root": "native_source",
+      "sha256": "12dbf2734c5f618f6e68e681516835a978b1334d0222d09d7950def7307e6c82"
+    },
+    {
+      "bytes": 5147,
+      "path": "native_zero_L1_small_component9005.inc",
+      "root": "native_source",
+      "sha256": "b967804bd13ab9008ddca76c65b9bd1464f2e8c72880ced0b22f70dbef4c9976"
+    },
+    {
+      "bytes": 4082,
+      "path": "native_zero_L1_small_guards9005.hpp",
+      "root": "native_source",
+      "sha256": "423e6541b9ae20259826c53436ff59eaafa9347a296477373591cfcee3716a83"
+    },
+    {
+      "bytes": 2852,
+      "path": "owned_phi_host_tests_6333.inc",
+      "root": "native_source",
+      "sha256": "77d64f3951be159bcc541fee731a331a9b08587bcecad1496a8b7a15645fbbcd"
+    },
+    {
+      "bytes": 14282,
+      "path": "owned_workspace_placement12261.hpp",
+      "root": "native_source",
+      "sha256": "608e82e86d8f3b73158b37803bf120c6bba083138ac4f4089718f29d409a7b64"
+    },
+    {
+      "bytes": 8256,
+      "path": "pointwise_output_bridge_v2_5305.cpp",
+      "root": "native_source",
+      "sha256": "55e084b828000617a86c948603a3c33cc19b43e3b9cec250b6ffb909c75c07e7"
+    },
+    {
+      "bytes": 7393,
+      "path": "raw_token_device_module_clock_6083.hpp",
+      "root": "native_source",
+      "sha256": "d9ea574cd2e58f6dae17628d17e83940f83450ecff58ca37abc8f4d4f1f8c535"
+    },
+    {
+      "bytes": 11531,
+      "path": "raw_token_step_boundary_clock_6036.hpp",
+      "root": "native_source",
+      "sha256": "4db2c712f8d5196fd0e19b905571a0fa1c85c38203f7191a1e561672713961e5"
+    },
+    {
+      "bytes": 5930,
+      "path": "raw_token_training_phase_clock_4482.hpp",
+      "root": "native_source",
+      "sha256": "1e20202988711ff803d01c7679e2abf511083aa37506619c5fc7c832277a9a83"
+    },
+    {
+      "bytes": 6904,
+      "path": "resident_source_ordinal_layout_module8537.hpp",
+      "root": "native_source",
+      "sha256": "808d66aba239e7c13b348bdc8975e2a000ca817cb3dd795590fef3136c12f4c0"
+    },
+    {
+      "bytes": 7054,
+      "path": "shared_signed_zero_lookup_component12807.inc",
+      "root": "native_source",
+      "sha256": "e2dcdf798ba40642038b8a258fee4fac4c295a9bd82c80ef1a7da7938539b520"
+    },
+    {
+      "bytes": 1409,
+      "path": "source_BF16_full_physical9623.inc",
+      "root": "native_source",
+      "sha256": "7604cb9cc0c9899cbf05800d4e82a5115cd4ba913761a0a95a229591b7dbae5b"
+    },
+    {
+      "bytes": 6508,
+      "path": "source_counter_component.inc",
+      "root": "native_source",
+      "sha256": "5d3755f3e78f151db0dc4f9264f916e4651c5725394d34b9440de96a9620dcc2"
+    },
+    {
+      "bytes": 1388,
+      "path": "source_fp32_full_physical_7690.inc",
+      "root": "native_source",
+      "sha256": "1ce75d9117fb4b4cf28d3a2663bdd8e81304101be7dd1b1d00e36b8c5ed4ed23"
+    },
+    {
+      "bytes": 37676704,
+      "path": "lib64/_ttnncpp.so",
+      "root": "runtime_root",
+      "sha256": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6"
+    },
+    {
+      "bytes": 4373544,
+      "path": "lib64/libTTMLIRRuntime.so",
+      "root": "runtime_root",
+      "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+    },
+    {
+      "bytes": 25627880,
+      "path": "lib64/libtt_metal.so",
+      "root": "runtime_root",
+      "sha256": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3"
+    },
+    {
+      "bytes": 16496,
+      "path": "lib64/libtt_stl.so",
+      "root": "runtime_root",
+      "sha256": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9"
+    },
+    {
+      "bytes": 2518,
+      "path": "tt-metal/tt_metal/api/tt-metalium/allocator.hpp",
+      "root": "runtime_root",
+      "sha256": "f06a312fb873c0b65dbbd52fbfd3e641be25eae91ccd15c400a1bec1501e5ae0"
+    },
+    {
+      "bytes": 2738,
+      "path": "tt-metal/tt_metal/api/tt-metalium/base_types.hpp",
+      "root": "runtime_root",
+      "sha256": "22ab9678d69a25ec2562380c974f7fad92a49fd403483652cec20be2f6ee7ed3"
+    },
+    {
+      "bytes": 3216,
+      "path": "tt-metal/tt_metal/api/tt-metalium/bfloat16.hpp",
+      "root": "runtime_root",
+      "sha256": "ede2274079060ce736c5d002f8fd9d36ca652c1e477a249713f86c45b7035e31"
+    },
+    {
+      "bytes": 648,
+      "path": "tt-metal/tt_metal/api/tt-metalium/bfloat4.hpp",
+      "root": "runtime_root",
+      "sha256": "4621c456b0bb9d52664ab224304b5b6539944081792d1d6dee0093e31ed20da5"
+    },
+    {
+      "bytes": 649,
+      "path": "tt-metal/tt_metal/api/tt-metalium/bfloat8.hpp",
+      "root": "runtime_root",
+      "sha256": "9710880f08b70be6b280a3b5d9626e80daa6298b6c721629d66d03b49cb891ae"
+    },
+    {
+      "bytes": 14564,
+      "path": "tt-metal/tt_metal/api/tt-metalium/buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "9983eebac7022fe3f05cc05fb117002463ae217f496394b08a8579e1375bd76f"
+    },
+    {
+      "bytes": 4212,
+      "path": "tt-metal/tt_metal/api/tt-metalium/buffer_distribution_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "a302e3d55eb5bd196a8f2843d40f1964637785418d0c4f47f9ad8d7740709ce5"
+    },
+    {
+      "bytes": 4758,
+      "path": "tt-metal/tt_metal/api/tt-metalium/buffer_page_mapping.hpp",
+      "root": "runtime_root",
+      "sha256": "f6c9b3f58f3b5adace10653c8f10e29e6d8d0f047d9d600538f61a6d1780ab7d"
+    },
+    {
+      "bytes": 1332,
+      "path": "tt-metal/tt_metal/api/tt-metalium/buffer_types.hpp",
+      "root": "runtime_root",
+      "sha256": "45b7b47dc543ad00a4ef474960377ff9d61701a57dc4279c971e58693916ae36"
+    },
+    {
+      "bytes": 1098,
+      "path": "tt-metal/tt_metal/api/tt-metalium/circular_buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "d559a150f9ac66f7762342d07df8d34ef112720a5da30c14f5e3ed8e003bda4e"
+    },
+    {
+      "bytes": 6486,
+      "path": "tt-metal/tt_metal/api/tt-metalium/circular_buffer_config.hpp",
+      "root": "runtime_root",
+      "sha256": "613bad9e69ff43dbdb1343333005c60dd59c43ec9de01c03a76bc7c75683ad81"
+    },
+    {
+      "bytes": 1833,
+      "path": "tt-metal/tt_metal/api/tt-metalium/circular_buffer_constants.h",
+      "root": "runtime_root",
+      "sha256": "de3272cd226f55736b90dc763484fccf2f3ba51b185939a4aa546d76fe550f2e"
+    },
+    {
+      "bytes": 2654,
+      "path": "tt-metal/tt_metal/api/tt-metalium/cluster.hpp",
+      "root": "runtime_root",
+      "sha256": "041a4659a6db5cf95107adb9ff919314f59b651dbbe2e91553d18273c18182ff"
+    },
+    {
+      "bytes": 722,
+      "path": "tt-metal/tt_metal/api/tt-metalium/constants.hpp",
+      "root": "runtime_root",
+      "sha256": "1bbd4437b5d9abc4285e58c96fa3731cda5acebc591dd0c7f71ece8c763ddb5c"
+    },
+    {
+      "bytes": 11706,
+      "path": "tt-metal/tt_metal/api/tt-metalium/core_coord.hpp",
+      "root": "runtime_root",
+      "sha256": "6deea1ddb74397fe4dc00382438983fefd51e422b41b3883472e4ed390b8b27c"
+    },
+    {
+      "bytes": 9975,
+      "path": "tt-metal/tt_metal/api/tt-metalium/device.hpp",
+      "root": "runtime_root",
+      "sha256": "bfc3eb58e4d8ecadac3468211b84c3f0fbb86167ab0afb65b7506966c5339b9f"
+    },
+    {
+      "bytes": 339,
+      "path": "tt-metal/tt_metal/api/tt-metalium/device_types.hpp",
+      "root": "runtime_root",
+      "sha256": "96808b432790a0e45f4462679e24ce6f89fcfbf83ddb3e1f72b8a36423283453"
+    },
+    {
+      "bytes": 1499,
+      "path": "tt-metal/tt_metal/api/tt-metalium/dispatch_core_common.hpp",
+      "root": "runtime_root",
+      "sha256": "1566d1fc38c3445010d65ce8527f3b701a88d509a0420e2c93e23fc089dddc31"
+    },
+    {
+      "bytes": 4104,
+      "path": "tt-metal/tt_metal/api/tt-metalium/distributed.hpp",
+      "root": "runtime_root",
+      "sha256": "2f6a9c25a9a82e78a49a2922e80c1416377e422656043fa0fb3a4483b8e5a3f6"
+    },
+    {
+      "bytes": 10425,
+      "path": "tt-metal/tt_metal/api/tt-metalium/distributed_context.hpp",
+      "root": "runtime_root",
+      "sha256": "5f9df9b723595aca1a9afc7299637a8562698c26b640f2cefedc35c05467067f"
+    },
+    {
+      "bytes": 5927,
+      "path": "tt-metal/tt_metal/api/tt-metalium/distributed_host_buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "3f67d71b20162761547abe1b15731a7eb2c4a8828844dfe93dc1a931846a2db5"
+    },
+    {
+      "bytes": 18302,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/fabric/fabric.hpp",
+      "root": "runtime_root",
+      "sha256": "71244ffce8bd92764c7787845231c5d0698a8a7dbd4598f78b32524f0969d28a"
+    },
+    {
+      "bytes": 3009,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/fabric/fabric_edm_types.hpp",
+      "root": "runtime_root",
+      "sha256": "bfd5915030bda77821b24fa55588fd5a2079927e6a3ef15c179a0a733b4cf3ed"
+    },
+    {
+      "bytes": 7056,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/fabric/fabric_types.hpp",
+      "root": "runtime_root",
+      "sha256": "25196742f001a6213836c38f3d4331666c6139052172612db75dc680cbcd55bc"
+    },
+    {
+      "bytes": 11936,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/fabric/mesh_graph.hpp",
+      "root": "runtime_root",
+      "sha256": "76696437bc5f45048eb6bc9ed68f0461ff9a9afc2be6c32c739694e85c9f0c86"
+    },
+    {
+      "bytes": 14072,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/fabric/mesh_graph_descriptor.hpp",
+      "root": "runtime_root",
+      "sha256": "3162e81b9af3adda345f77433620e9d3d2a6e20ce5054837a91aa8cf8dd9c7c1"
+    },
+    {
+      "bytes": 2640,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/fabric/routing_table_generator.hpp",
+      "root": "runtime_root",
+      "sha256": "9308ab6981cb3235f7714a5f70b356576abd84179b2bca959f1b7860bbcc0396"
+    },
+    {
+      "bytes": 1567,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/inspector.hpp",
+      "root": "runtime_root",
+      "sha256": "36279d2ef05ef5401791c66e29222f4ffeaa80836c34e9e0b3365e026dcbc7c0"
+    },
+    {
+      "bytes": 729,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/mesh_program_descriptor.hpp",
+      "root": "runtime_root",
+      "sha256": "ea7cf69c28ae3885685c213f55527801a9b0635f835d050926ef8c54d4c1a12d"
+    },
+    {
+      "bytes": 10333,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/advanced_options.hpp",
+      "root": "runtime_root",
+      "sha256": "9162abe40cffc847ec707db59edf7bae62a6a24beeab0b0473e48fb49475aa48"
+    },
+    {
+      "bytes": 9361,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/compute_hardware_config.hpp",
+      "root": "runtime_root",
+      "sha256": "35b160c0e88a971b35ce299868c05c95529b75a3e5612b9bdffceb41de62baf3"
+    },
+    {
+      "bytes": 5799,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/data_movement_hardware_config.hpp",
+      "root": "runtime_root",
+      "sha256": "7a7fb1615cf0a766cd36508468926c707f4f6487129c8f4d88e4528f29d6bbc7"
+    },
+    {
+      "bytes": 8216,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/dataflow_buffer_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "ce6e4e8a08fdcfaa4f97707465883831f25768f860b20c73bdaea32d04f24101"
+    },
+    {
+      "bytes": 14001,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/kernel_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "ed196701f29c60f5b8f5f4afd5b673d9e29b405164c54386e2f0b1c2f2ea1180"
+    },
+    {
+      "bytes": 2943,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/node_coord.hpp",
+      "root": "runtime_root",
+      "sha256": "1eab6c3a658de6b582d4631d5795da163162889c3eca6d3b1188ba4592e0e5ef"
+    },
+    {
+      "bytes": 7377,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/program.hpp",
+      "root": "runtime_root",
+      "sha256": "5cc34b1fadea1fc1f42a306a990bf5b96b4aff79109870011f1d73a0a815019c"
+    },
+    {
+      "bytes": 8820,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/program_run_args.hpp",
+      "root": "runtime_root",
+      "sha256": "ba6ecf3f85dcc3b80bf6d15a517a4451cf11e27ee3d31fa1d2c588dc9a5e43f1"
+    },
+    {
+      "bytes": 3833,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/program_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "d64d228e55cf46f43b29c9902afae0444d6380c00bf10dd1920f421c94ebd4e7"
+    },
+    {
+      "bytes": 2600,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/scratchpad_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "65e2233e9f3bc85a2708fa043810d41bbec727563de52413daeefa271ee51d66"
+    },
+    {
+      "bytes": 1873,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/semaphore_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "e539fae0280c8c05a4d1d61e1c005a92b4601bacbdf548f91ae1df3ac06a3f2f"
+    },
+    {
+      "bytes": 1823,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/tensor_parameter.hpp",
+      "root": "runtime_root",
+      "sha256": "b14905e42fa678e2b96adae5e97c4f7a73241e3dead44216ab7b47d1048792c3"
+    },
+    {
+      "bytes": 810,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/utility/group.hpp",
+      "root": "runtime_root",
+      "sha256": "3bba529e995c123bd822ff2a0168154c055e56657b5ab1b142d8f8621fb05151"
+    },
+    {
+      "bytes": 11261,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/metal2_host_api/utility/table.hpp",
+      "root": "runtime_root",
+      "sha256": "68b7fca1855be241c958e50b8134300efa2c456faea779ec31c8f871a3812efc"
+    },
+    {
+      "bytes": 8004,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/program_descriptor_patching.hpp",
+      "root": "runtime_root",
+      "sha256": "b18a4d7b24275752d4ccf6e945b6161f2ead11a26b011bbfd950e721dd196850"
+    },
+    {
+      "bytes": 10488,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/sockets/mesh_socket.hpp",
+      "root": "runtime_root",
+      "sha256": "6b4c2dc5b5f2e67466c0f9fb1a5ee7bf536dd603284eb333442b62ba7bfe93b0"
+    },
+    {
+      "bytes": 7879,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/host_tensor.hpp",
+      "root": "runtime_root",
+      "sha256": "c4393295c1d76c4aa56d545cac6b115c695959871762a05d72b3f2ddc38daa87"
+    },
+    {
+      "bytes": 5911,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/impl/tensor_impl.hpp",
+      "root": "runtime_root",
+      "sha256": "0e84a70e908929977c5c0742993da6c09b49ac3281393ab32e15e6b6c64fc1c3"
+    },
+    {
+      "bytes": 6788,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/mesh_tensor.hpp",
+      "root": "runtime_root",
+      "sha256": "ffdc7101869c727edc37e86fefbd3fb017dc14fb5a694ecd81d91650bd2d8c2b"
+    },
+    {
+      "bytes": 1814,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/spec/layout/alignment.hpp",
+      "root": "runtime_root",
+      "sha256": "0ffc1baec5f016b11deafa2a18d1524f94e9a26234a8dde3492f50456540407f"
+    },
+    {
+      "bytes": 331,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/spec/layout/layout.hpp",
+      "root": "runtime_root",
+      "sha256": "0988861979cc7ab78caf29501babcfdaa9205362606377c36ea57e7e5a16f37b"
+    },
+    {
+      "bytes": 4916,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/spec/layout/page_config.hpp",
+      "root": "runtime_root",
+      "sha256": "d666ccef438e388e9cf97062043eaf4ba5ae50d40ed1e6bda037d39584fa4163"
+    },
+    {
+      "bytes": 4684,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/spec/layout/tensor_layout.hpp",
+      "root": "runtime_root",
+      "sha256": "effb1c3f54343c2017a3ae7f41e633ce7bb4daf2c89ead1b4c38a47a2881b76f"
+    },
+    {
+      "bytes": 4493,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/spec/memory_config/memory_config.hpp",
+      "root": "runtime_root",
+      "sha256": "e9ac09280dbfc53cee82ad0e8f228fb94812c6808c57d04dbff8d8c54dba9abb"
+    },
+    {
+      "bytes": 6537,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/spec/tensor_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "03ca06bc9c8a6119f4ded17a621a5b3480e89ea178d44e206d9f12454cc9dc19"
+    },
+    {
+      "bytes": 7146,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/tensor_apis.hpp",
+      "root": "runtime_root",
+      "sha256": "5fae1742ad3952cdf16f9b6f4138ef03940117f9ef74b285d1907e4b5cb5fe1b"
+    },
+    {
+      "bytes": 3086,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/tensor_types.hpp",
+      "root": "runtime_root",
+      "sha256": "e25714dd1daf22cd93fe8a1c386d84492a79a4b0e4bc84a2f72316a75629813b"
+    },
+    {
+      "bytes": 3771,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/topology/distributed_tensor_configs.hpp",
+      "root": "runtime_root",
+      "sha256": "a157e9c60c8bc2d23474441c1c3dca84af6fc103925a0cf73731d1e258c25cac"
+    },
+    {
+      "bytes": 3501,
+      "path": "tt-metal/tt_metal/api/tt-metalium/experimental/tensor/topology/tensor_topology.hpp",
+      "root": "runtime_root",
+      "sha256": "cb2524604d0fb43d6a5eda8a693de96b182bcd2285f3ea03da760fc59245ee36"
+    },
+    {
+      "bytes": 1343,
+      "path": "tt-metal/tt_metal/api/tt-metalium/face_geometry.hpp",
+      "root": "runtime_root",
+      "sha256": "a6f33a8ff1b34b829098a7e9d3b868a24be920f51480abc7a50c411ab4a50aab"
+    },
+    {
+      "bytes": 1213,
+      "path": "tt-metal/tt_metal/api/tt-metalium/float8.hpp",
+      "root": "runtime_root",
+      "sha256": "27cb38b2db949b4e73ac15886c30be0b72059fe23ef49a677809164ba783b6e3"
+    },
+    {
+      "bytes": 7567,
+      "path": "tt-metal/tt_metal/api/tt-metalium/global_circular_buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "603ec6ad38a67bf36b09c519d7142a207d7fb75f33f70d94fa4f40dae8de32c5"
+    },
+    {
+      "bytes": 1805,
+      "path": "tt-metal/tt_metal/api/tt-metalium/global_semaphore.hpp",
+      "root": "runtime_root",
+      "sha256": "7657d5931f16a13622341305bbb880955652a5600dda52f84c18d902936c93b0"
+    },
+    {
+      "bytes": 6438,
+      "path": "tt-metal/tt_metal/api/tt-metalium/graph_tracking.hpp",
+      "root": "runtime_root",
+      "sha256": "3cc78c43642556ae705787b6b635156e36e278c14d735909583f463548a1a6ae"
+    },
+    {
+      "bytes": 2885,
+      "path": "tt-metal/tt_metal/api/tt-metalium/hal.hpp",
+      "root": "runtime_root",
+      "sha256": "f02cb48fab2694ce09a0c3f6fa9b255c3f30eb9cc785755d0bdd89f9a4c9d0a5"
+    },
+    {
+      "bytes": 2127,
+      "path": "tt-metal/tt_metal/api/tt-metalium/hal_types.hpp",
+      "root": "runtime_root",
+      "sha256": "f023fef821fd5ec4b11c92975dcd345f229b3a4659e9b29eceb6df53f62b89f6"
+    },
+    {
+      "bytes": 42897,
+      "path": "tt-metal/tt_metal/api/tt-metalium/host_api.hpp",
+      "root": "runtime_root",
+      "sha256": "b656d3e5c25f9ca4b558292a766211a8e056210de48136123df6fedba9a8c331"
+    },
+    {
+      "bytes": 4206,
+      "path": "tt-metal/tt_metal/api/tt-metalium/host_buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "3c9835a3d6335430100a5ad2ecbaf4eb2069958c08ee03424595cb297db23cd2"
+    },
+    {
+      "bytes": 6975,
+      "path": "tt-metal/tt_metal/api/tt-metalium/kernel_types.hpp",
+      "root": "runtime_root",
+      "sha256": "0ea794a49a88676e7941d8e4f172b5b8d8f2a1d0057efbfe18dafb9f64947945"
+    },
+    {
+      "bytes": 1879,
+      "path": "tt-metal/tt_metal/api/tt-metalium/math.hpp",
+      "root": "runtime_root",
+      "sha256": "cdcac2f9dbd19b26a28724cca7f826c6c9e0c2cd62ff7223223981417dcb3bda"
+    },
+    {
+      "bytes": 9933,
+      "path": "tt-metal/tt_metal/api/tt-metalium/maybe_remote.hpp",
+      "root": "runtime_root",
+      "sha256": "b5bffbbd819183e92a2594f6fe77c7e26a63e40587840bc7cffbfb05c89f4a09"
+    },
+    {
+      "bytes": 1557,
+      "path": "tt-metal/tt_metal/api/tt-metalium/memory_pin.hpp",
+      "root": "runtime_root",
+      "sha256": "6c8cb7cbfb69fc7e1800d5716911131360c971be34f8e0c8c2b0651a2fae73cb"
+    },
+    {
+      "bytes": 4320,
+      "path": "tt-metal/tt_metal/api/tt-metalium/memory_reporter.hpp",
+      "root": "runtime_root",
+      "sha256": "96d7ee403a39968273c15caf5a908194594c1c5939c8f49d1824fd94e6dcdab8"
+    },
+    {
+      "bytes": 9351,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "14f5ceeae09b406f284135ab7878a7a06bd6d9738a22625e859ea7fc4b3406ab"
+    },
+    {
+      "bytes": 8582,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_command_queue.hpp",
+      "root": "runtime_root",
+      "sha256": "4acb5b941dc36f066e9e23514209c42f2601874f1ebb06be396a9a2150b3212e"
+    },
+    {
+      "bytes": 1494,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_config.hpp",
+      "root": "runtime_root",
+      "sha256": "a4073eecae12eb9b07d648104919601efe17ab81f8cd7285d3a2c8c23b2a0884"
+    },
+    {
+      "bytes": 24504,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_coord.hpp",
+      "root": "runtime_root",
+      "sha256": "a5dc9f76a146068ae30f057f1b8f3fc8208734c37d08733a06df83a5b92df216"
+    },
+    {
+      "bytes": 15501,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_device.hpp",
+      "root": "runtime_root",
+      "sha256": "a67a50e3db6e4458ad1cd8d67881a50159d2255f567ca76d45427d0df7d2e57c"
+    },
+    {
+      "bytes": 6850,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_device_view.hpp",
+      "root": "runtime_root",
+      "sha256": "d96e4d7b709a617ff0981869ecdbc98b96c054c765da222b71e4ca99251cad4a"
+    },
+    {
+      "bytes": 956,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_event.hpp",
+      "root": "runtime_root",
+      "sha256": "e44ef5c0e5d17401a915ccf9c2118caa4eee3094bc9fd09124f1e5dafcc1f57a"
+    },
+    {
+      "bytes": 353,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_trace_id.hpp",
+      "root": "runtime_root",
+      "sha256": "1d5d8a514102b87b71d5049cff9f09ecaf8ffd1951662d0b593ad36fb33e1bda"
+    },
+    {
+      "bytes": 2533,
+      "path": "tt-metal/tt_metal/api/tt-metalium/mesh_workload.hpp",
+      "root": "runtime_root",
+      "sha256": "00cfd9f32e7a8dce13ea432748fe7888dac653b96ffb31756bb74ca6b85024bc"
+    },
+    {
+      "bytes": 925,
+      "path": "tt-metal/tt_metal/api/tt-metalium/profiler_optional_metadata.hpp",
+      "root": "runtime_root",
+      "sha256": "5664f867b04543d2bf3ba323858bf14d087886c03ff5d0ab7f82aa072d48bc66"
+    },
+    {
+      "bytes": 548,
+      "path": "tt-metal/tt_metal/api/tt-metalium/profiler_types.hpp",
+      "root": "runtime_root",
+      "sha256": "b4f495b1bda5614ebdd95325021f2cad57209ce406a692ba5dfb2590c1355306"
+    },
+    {
+      "bytes": 2112,
+      "path": "tt-metal/tt_metal/api/tt-metalium/program.hpp",
+      "root": "runtime_root",
+      "sha256": "064843844c923c7f02bcac845e3df2005e1426be6f70c330dbfcc5a105d2dc07"
+    },
+    {
+      "bytes": 7289,
+      "path": "tt-metal/tt_metal/api/tt-metalium/program_cache.hpp",
+      "root": "runtime_root",
+      "sha256": "e721e905b465c885a570c3ebdec3ca79adc724151a255a135c3d1a28772d8f65"
+    },
+    {
+      "bytes": 10949,
+      "path": "tt-metal/tt_metal/api/tt-metalium/program_descriptors.hpp",
+      "root": "runtime_root",
+      "sha256": "8d6a32b3a17ba22001981c8caba87df9b53de4cd71bf08596b04440acfe52a53"
+    },
+    {
+      "bytes": 477,
+      "path": "tt-metal/tt_metal/api/tt-metalium/queue_id.hpp",
+      "root": "runtime_root",
+      "sha256": "3f836d91fac310b897676245650e4e66703914f532d59ae60328822f4bd1f353"
+    },
+    {
+      "bytes": 2374,
+      "path": "tt-metal/tt_metal/api/tt-metalium/runtime_args_data.hpp",
+      "root": "runtime_root",
+      "sha256": "5773c1b810deb62d87142686e95c3724e810ed7a41324329a5e26964c62c280f"
+    },
+    {
+      "bytes": 3638,
+      "path": "tt-metal/tt_metal/api/tt-metalium/shape.hpp",
+      "root": "runtime_root",
+      "sha256": "850143c8a489b38af94b6c962ae3553ce3986b72e125d5d3203374f2ca985fd0"
+    },
+    {
+      "bytes": 2422,
+      "path": "tt-metal/tt_metal/api/tt-metalium/shape2d.hpp",
+      "root": "runtime_root",
+      "sha256": "47162c69326c03b9a6b09b8e6fbc487f61f2386c70b46f9974f06ee8b21b193e"
+    },
+    {
+      "bytes": 2926,
+      "path": "tt-metal/tt_metal/api/tt-metalium/shape_base.hpp",
+      "root": "runtime_root",
+      "sha256": "d97addab51007118424dd0b79cdfea8352e3b1c0cb47d495ec18fb182c11d0a7"
+    },
+    {
+      "bytes": 1066,
+      "path": "tt-metal/tt_metal/api/tt-metalium/sub_device.hpp",
+      "root": "runtime_root",
+      "sha256": "6744818bdd38c6cd7c3fea7485fd3790bfcaa1a15ce666f79277838a02b906b9"
+    },
+    {
+      "bytes": 380,
+      "path": "tt-metal/tt_metal/api/tt-metalium/sub_device_types.hpp",
+      "root": "runtime_root",
+      "sha256": "a9a40da6fd89d8e90e7672352de2cbfe9b6698195eafffcea30291cf0b486597"
+    },
+    {
+      "bytes": 2807,
+      "path": "tt-metal/tt_metal/api/tt-metalium/system_mesh.hpp",
+      "root": "runtime_root",
+      "sha256": "97eeda7c6a4dc19ffd2e887c39985415483046e046d4a9a105661520d278c1e9"
+    },
+    {
+      "bytes": 2297,
+      "path": "tt-metal/tt_metal/api/tt-metalium/tile.hpp",
+      "root": "runtime_root",
+      "sha256": "70960034cdef090fa970e022e58d811102ad521876eab50d1cc90a97412afeca"
+    },
+    {
+      "bytes": 3040,
+      "path": "tt-metal/tt_metal/api/tt-metalium/tilize_utils.hpp",
+      "root": "runtime_root",
+      "sha256": "8858078854ff612d593201ce73f63b810d21649b98cb0c4d82884714cf5a91c7"
+    },
+    {
+      "bytes": 6359,
+      "path": "tt-metal/tt_metal/api/tt-metalium/tt_backend_api_types.hpp",
+      "root": "runtime_root",
+      "sha256": "75b7b60463ee6087c4140229777ccac2565073dbdb8d077b868b0abf034b58ef"
+    },
+    {
+      "bytes": 22958,
+      "path": "tt-metal/tt_metal/api/tt-metalium/tt_metal.hpp",
+      "root": "runtime_root",
+      "sha256": "2b1f25b59c43ae7e05eb793ccb5c9c5e6d705d2350f99c6fda471c45921fd5d8"
+    },
+    {
+      "bytes": 427,
+      "path": "tt-metal/tt_metal/api/tt-metalium/vector_aligned.hpp",
+      "root": "runtime_root",
+      "sha256": "027418d0fe2071ab8f080a18a5c1f6a1c431e73b5ef695a437487ecf92be478a"
+    },
+    {
+      "bytes": 2812,
+      "path": "tt-metal/tt_metal/api/tt-metalium/workload_descriptor.hpp",
+      "root": "runtime_root",
+      "sha256": "d603b926721921c1c2124eaab5dc094000b74794bf82c4b123d54a2890a82072"
+    },
+    {
+      "bytes": 2900,
+      "path": "tt-metal/tt_metal/distributed/mesh_trace.hpp",
+      "root": "runtime_root",
+      "sha256": "9e2b2503246d88ac86dbeba27bff2bb7ec1e3daa7a91e7e42ab2252afb86ff41"
+    },
+    {
+      "bytes": 704,
+      "path": "tt-metal/tt_metal/hostdevcommon/api/hostdevcommon/common_values.hpp",
+      "root": "runtime_root",
+      "sha256": "eeea5d56d168ed4122282849d04c0ddd3608f013b536f68ccf497f061e860f90"
+    },
+    {
+      "bytes": 29519,
+      "path": "tt-metal/tt_metal/hostdevcommon/api/hostdevcommon/fabric_common.h",
+      "root": "runtime_root",
+      "sha256": "cc64af339a66818748e150bc070a0cd73370d02bee0072f6299fa71748a7067f"
+    },
+    {
+      "bytes": 3353,
+      "path": "tt-metal/tt_metal/hostdevcommon/api/hostdevcommon/kernel_structs.h",
+      "root": "runtime_root",
+      "sha256": "5304170b5a119662581585dc9ab8d4099a94efe7219904a2318885d9442a6760"
+    },
+    {
+      "bytes": 2583,
+      "path": "tt-metal/tt_metal/hw/inc/hostdev/fabric_telemetry_msgs.h",
+      "root": "runtime_root",
+      "sha256": "ff83a17ecdbedb9781ba45c5308e61a2aa7d7f210c3901ace7ccac542848d71d"
+    },
+    {
+      "bytes": 1836,
+      "path": "tt-metal/tt_metal/impl/context/context_types.hpp",
+      "root": "runtime_root",
+      "sha256": "078ff2cda0045a1191251a3aa04cbe1faa6cfb9329c3a44cbfc70995962473bd"
+    },
+    {
+      "bytes": 1836,
+      "path": "tt-metal/tt_metal/impl/dispatch/system_memory_cq_interface.hpp",
+      "root": "runtime_root",
+      "sha256": "dec204ce62e1b93f1c0aa7ad25846a3de231a289f74eeb11d6117fd2cea73eef"
+    },
+    {
+      "bytes": 4680,
+      "path": "tt-metal/tt_metal/impl/dispatch/system_memory_manager.hpp",
+      "root": "runtime_root",
+      "sha256": "10db6bdd6397dd09837608eb8489abd4e84e4134a5473d61a322d9033d68fa0f"
+    },
+    {
+      "bytes": 1987,
+      "path": "tt-metal/tt_metal/impl/trace/trace_buffer.hpp",
+      "root": "runtime_root",
+      "sha256": "825dea983c18f0c57298fbe3cd7e97646ca50d8064d3d13338d4c2fbc8851ed0"
+    },
+    {
+      "bytes": 4021,
+      "path": "tt-metal/tt_metal/jit_build/build_cache_telemetry.hpp",
+      "root": "runtime_root",
+      "sha256": "435a0183bd6c1bed081c17d90c9615e93b6dbd8ebb3962ec3013a48c60623d04"
+    },
+    {
+      "bytes": 1708,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/driver_atomics.hpp",
+      "root": "runtime_root",
+      "sha256": "b1d74c365fab797c0f89d61632652766570f3531ffb4c72a7c1927ab31a0fa46"
+    },
+    {
+      "bytes": 1780,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/pcie/tlb_handle.hpp",
+      "root": "runtime_root",
+      "sha256": "b33355475c0653da9598fcaa09878223d7425a302abe3cafbcafaa7a72104f1f"
+    },
+    {
+      "bytes": 5353,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/pcie/tlb_window.hpp",
+      "root": "runtime_root",
+      "sha256": "8658a1f7f6f662e4e46d867d3e3f556d9e4146976fe068de208f5672471ebf5b"
+    },
+    {
+      "bytes": 1771,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/types/arch.hpp",
+      "root": "runtime_root",
+      "sha256": "9c22bb8ad0eb484b460ac4e6a24205115033c15af62133187d14c626cc46a7fe"
+    },
+    {
+      "bytes": 6777,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/types/core_coordinates.hpp",
+      "root": "runtime_root",
+      "sha256": "cdf5b00743330fcd86c6d0df30680df209dd16790f5c46adaa106c2a959f5a9b"
+    },
+    {
+      "bytes": 1139,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/types/noc_id.hpp",
+      "root": "runtime_root",
+      "sha256": "9484f4de20ba18a891be852a264e44bc6d9c0fbcf64c0a73748fc975638bb096"
+    },
+    {
+      "bytes": 1334,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/types/tlb.hpp",
+      "root": "runtime_root",
+      "sha256": "c6b7cf256c276fcaa08820a496fe2442fc8c8b0c5d88a7f9fde4c8a20a26942b"
+    },
+    {
+      "bytes": 2660,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/types/xy_pair.hpp",
+      "root": "runtime_root",
+      "sha256": "80ad8fc434b617c13b2b58a3c5a95b740fc3d87053715177ab9c352324608aba"
+    },
+    {
+      "bytes": 1010,
+      "path": "tt-metal/tt_metal/third_party/umd/device/api/umd/device/utils/common.hpp",
+      "root": "runtime_root",
+      "sha256": "80be8dfcd49fb1ea6ad731c29e92bad7592f1a4b91c78efd15f2a2102c29e9b1"
+    },
+    {
+      "bytes": 19398,
+      "path": "tt-metal/ttnn/api/tools/profiler/op_profiler_serialize.hpp",
+      "root": "runtime_root",
+      "sha256": "dfe4a5584d05f401ca20721c205d6691409886fdb4d8a967ca5397e0fa81046e"
+    },
+    {
+      "bytes": 203,
+      "path": "tt-metal/ttnn/api/ttnn/common/constants.hpp",
+      "root": "runtime_root",
+      "sha256": "a6830e9413e47bed426ecbf27a0db780c96048324b6d443df522355d3b098f8d"
+    },
+    {
+      "bytes": 1532,
+      "path": "tt-metal/ttnn/api/ttnn/common/guard.hpp",
+      "root": "runtime_root",
+      "sha256": "87d3b2cf845db16d103391ab92e7a8f3e6e0cceea376f5b62f1a59ae6e75b3d7"
+    },
+    {
+      "bytes": 419,
+      "path": "tt-metal/ttnn/api/ttnn/common/queue_id.hpp",
+      "root": "runtime_root",
+      "sha256": "16f4acfb118800f037ed3a3a8cc2d8064f618c3f1ae960b03406d368273cfb6f"
+    },
+    {
+      "bytes": 3625,
+      "path": "tt-metal/ttnn/api/ttnn/config.hpp",
+      "root": "runtime_root",
+      "sha256": "ef6697dcc1bedb3691860f3c7e74e0d8548a45f5d815b153a14333472a3cbfa5"
+    },
+    {
+      "bytes": 2459,
+      "path": "tt-metal/ttnn/api/ttnn/core.hpp",
+      "root": "runtime_root",
+      "sha256": "aa6d53e737d2fdfb517d1e971befec3f7ad53978e8fb22244fc42ddefa5ac0b2"
+    },
+    {
+      "bytes": 2183,
+      "path": "tt-metal/ttnn/api/ttnn/device.hpp",
+      "root": "runtime_root",
+      "sha256": "2a8ae0ef5850b4f4b264355772c5e50b9d65a83f400fc8dbb14c7fb566f3f89f"
+    },
+    {
+      "bytes": 25095,
+      "path": "tt-metal/ttnn/api/ttnn/device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "3b844227d46730f67fe3a4d7bc2586463c64958941f43e72a2e775a5c0426862"
+    },
+    {
+      "bytes": 1567,
+      "path": "tt-metal/ttnn/api/ttnn/device_operation_detail.hpp",
+      "root": "runtime_root",
+      "sha256": "ac690a7ba10216bf25ac08259cff44de48e4e506eb7c55a3003a17a9987ba523"
+    },
+    {
+      "bytes": 2265,
+      "path": "tt-metal/ttnn/api/ttnn/distributed/api.hpp",
+      "root": "runtime_root",
+      "sha256": "d602cc61b5840d1497e60200ca09352affb1a8030e680ffe942ed717b169db5b"
+    },
+    {
+      "bytes": 197,
+      "path": "tt-metal/ttnn/api/ttnn/distributed/distributed_configs.hpp",
+      "root": "runtime_root",
+      "sha256": "caa4a08fe6d52ddca7c3cfd27cd090e859e8b2be26b00e2cad33af1f4b064121"
+    },
+    {
+      "bytes": 186,
+      "path": "tt-metal/ttnn/api/ttnn/distributed/tensor_topology.hpp",
+      "root": "runtime_root",
+      "sha256": "ce0305305095f988cae4b9d9ab5b6f5db89670357a507c55f03f9f780c27c80b"
+    },
+    {
+      "bytes": 1516,
+      "path": "tt-metal/ttnn/api/ttnn/distributed/types.hpp",
+      "root": "runtime_root",
+      "sha256": "a4d68aebcbed219fd33a525a2bfcf564568fe45de022cc9de5383b94db46e7f0"
+    },
+    {
+      "bytes": 825,
+      "path": "tt-metal/ttnn/api/ttnn/events.hpp",
+      "root": "runtime_root",
+      "sha256": "52e0a518db241c82d062474f24beceff3bab92ef3a1149c271969761ababeb10"
+    },
+    {
+      "bytes": 1855,
+      "path": "tt-metal/ttnn/api/ttnn/global_semaphore.hpp",
+      "root": "runtime_root",
+      "sha256": "ff09208d6664c9ebe34103ac1d56adce327b78ff5079b4ec6741c6f711372613"
+    },
+    {
+      "bytes": 6702,
+      "path": "tt-metal/ttnn/api/ttnn/graph/graph_processor.hpp",
+      "root": "runtime_root",
+      "sha256": "be14ec04775b6bf3f2bd83ed338854fb54d6b6f9bef24277bbb161ed8999af6b"
+    },
+    {
+      "bytes": 4008,
+      "path": "tt-metal/ttnn/api/ttnn/graph/graph_serialization.hpp",
+      "root": "runtime_root",
+      "sha256": "cc2723dbcddbc778a4bfbdc59ab4970ccd5c3d8ca86472c88ada95ca4b8897df"
+    },
+    {
+      "bytes": 49345,
+      "path": "tt-metal/ttnn/api/ttnn/mesh_device_operation_adapter.hpp",
+      "root": "runtime_root",
+      "sha256": "87ffd98ed3ade2bafa2289dbcf690694f66902caa5ba115a195fec966dfc7ff9"
+    },
+    {
+      "bytes": 6999,
+      "path": "tt-metal/ttnn/api/ttnn/mesh_device_operation_utils.hpp",
+      "root": "runtime_root",
+      "sha256": "0cba6fc217908ccc5e8c9f839b3a57915f03efe2de7ba5116b60153fcab4fdf5"
+    },
+    {
+      "bytes": 1519,
+      "path": "tt-metal/ttnn/api/ttnn/metal_v2_artifacts.hpp",
+      "root": "runtime_root",
+      "sha256": "b5f806a3c97a275707738df6495e6f86cfeb471a6f7873f725129e07dbf04b0a"
+    },
+    {
+      "bytes": 5736,
+      "path": "tt-metal/ttnn/api/ttnn/operation.hpp",
+      "root": "runtime_root",
+      "sha256": "e1fd0b0d2a87c230d0b71de97a6b0ab5a9f3f8ce9f185ca880b2b6bd441ec007"
+    },
+    {
+      "bytes": 8484,
+      "path": "tt-metal/ttnn/api/ttnn/operation_concepts.hpp",
+      "root": "runtime_root",
+      "sha256": "4ba8c42f355c15a61e56be81a1c8f51ba4a2ef1ef218f67b207b1c18354ceafa"
+    },
+    {
+      "bytes": 1639,
+      "path": "tt-metal/ttnn/api/ttnn/reports.hpp",
+      "root": "runtime_root",
+      "sha256": "8d227c3aaf12fee10637956b89df5dc41a2895d11feab1ab911edbb91ccaf938"
+    },
+    {
+      "bytes": 475,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/host_buffer/functions.hpp",
+      "root": "runtime_root",
+      "sha256": "588eaf87b667d8707f1794080df3062352092f22141cd4ad97af68de8564eb1d"
+    },
+    {
+      "bytes": 180,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/layout/layout.hpp",
+      "root": "runtime_root",
+      "sha256": "0f32527b06c4524054696e72dc5af1607e67572c039c777930aae4668fe11134"
+    },
+    {
+      "bytes": 187,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/layout/tensor_layout.hpp",
+      "root": "runtime_root",
+      "sha256": "454f9577b79f309e2341e7132095edae76cb828737691954306c227ca0c0a2f6"
+    },
+    {
+      "bytes": 194,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/memory_config/memory_config.hpp",
+      "root": "runtime_root",
+      "sha256": "bfd905733194b1369dd0956e5a9d3a07485389519c621df79b49e9b8fc390f57"
+    },
+    {
+      "bytes": 1018,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/serialization.hpp",
+      "root": "runtime_root",
+      "sha256": "e8e5ecdb7cba5f14256726cb5f6145fbf16438b651273206602518e03ad2f117"
+    },
+    {
+      "bytes": 416,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/shape/shape.hpp",
+      "root": "runtime_root",
+      "sha256": "73b3d3575fb0d5ec9708e7539df31025429478293586ab945617eba2d827b2a5"
+    },
+    {
+      "bytes": 9620,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/storage.hpp",
+      "root": "runtime_root",
+      "sha256": "f1a1e583b5fe7fe0985d477f0083ebe20fd735438749a9c591caa4fcb8bd2168"
+    },
+    {
+      "bytes": 11960,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/tensor.hpp",
+      "root": "runtime_root",
+      "sha256": "dd117ca974c57a158d7bfd300f2ba233fb239b81905a7edb3eb268f93f036bca"
+    },
+    {
+      "bytes": 950,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/tensor_attributes.hpp",
+      "root": "runtime_root",
+      "sha256": "176f2d79379882517c1963591b2447612411a17558206258b17b26bdf16cc181"
+    },
+    {
+      "bytes": 2034,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/tensor_impl.hpp",
+      "root": "runtime_root",
+      "sha256": "5ccc8184e664738ad7948551fd11f45334735022dfdc00a4abe275c3fa4b76d0"
+    },
+    {
+      "bytes": 3504,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/tensor_ops.hpp",
+      "root": "runtime_root",
+      "sha256": "21e10272b2e66866cd3d1ba632e92787a4558ab117cf9b90fc72520062cb9a9c"
+    },
+    {
+      "bytes": 178,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/tensor_spec.hpp",
+      "root": "runtime_root",
+      "sha256": "6bbf98faaef37b3cf222aac888effcc0fbd377f3d69ecb5c5fb5f02eb7934336"
+    },
+    {
+      "bytes": 3549,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/tensor_utils.hpp",
+      "root": "runtime_root",
+      "sha256": "e3c47857cb507c61bfcb61b65bd8d2155dee18838b9f0a429bc02c605b9f355f"
+    },
+    {
+      "bytes": 941,
+      "path": "tt-metal/ttnn/api/ttnn/tensor/types.hpp",
+      "root": "runtime_root",
+      "sha256": "e203d1da10f0dec923f248b04e6b37f4214076f411d01840c2dcd6e054955664"
+    },
+    {
+      "bytes": 2455,
+      "path": "tt-metal/ttnn/api/ttnn/types.hpp",
+      "root": "runtime_root",
+      "sha256": "a4da38e5b7449128b51ad574fbd68b02a20cc4e19377459b478555eb8be6025a"
+    },
+    {
+      "bytes": 31991,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/ccl_common.hpp",
+      "root": "runtime_root",
+      "sha256": "42e3f5a0a4ead1ee22e6d08b6c503ce9fcc33cd9a86b60a38c059b06770a75d7"
+    },
+    {
+      "bytes": 13574,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/ccl_host_datastructures.hpp",
+      "root": "runtime_root",
+      "sha256": "8ffb294f6a517c8145427f50f3a5e54c0228b8eda348247bf9b0a96c15fdd4ca"
+    },
+    {
+      "bytes": 304,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/ccl_host_types.hpp",
+      "root": "runtime_root",
+      "sha256": "9a67c8b15c81dbe4f53742d2d62738cb6bc6ca240403ecd16f3ffd404abaff27"
+    },
+    {
+      "bytes": 11013,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/ccl_op_fusion.hpp",
+      "root": "runtime_root",
+      "sha256": "e482c910fe3cbefeb9ac3bbd67ed26a4903bbfc26dbfb0d051f193d2984da2da"
+    },
+    {
+      "bytes": 1487,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/common/host/ccl_command_stream_builders.hpp",
+      "root": "runtime_root",
+      "sha256": "9f9cf848bee046a99f4b21db041c43377ea3e98617dbf26cf3c3486fa311a823"
+    },
+    {
+      "bytes": 1545,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/common/types/ccl_types.hpp",
+      "root": "runtime_root",
+      "sha256": "f17720af3febe8854cc0226a7309157416a1dc91f0e8e254a11028af71661eec"
+    },
+    {
+      "bytes": 26994,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/common/uops/ccl_command.hpp",
+      "root": "runtime_root",
+      "sha256": "1320732e59c89f7a81a9f552083c58e22f1811f56a5424e5c39e74b8f8fd7834"
+    },
+    {
+      "bytes": 14072,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/ccl/shared_with_host/hetergeneous_data_structs.hpp",
+      "root": "runtime_root",
+      "sha256": "a02e7615ef05f2732dec051e67667c64b7263a2a890fe3d0537aaa1f171103bb"
+    },
+    {
+      "bytes": 2221,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/compute_throttle_utils.hpp",
+      "root": "runtime_root",
+      "sha256": "bb651558f88f9c5d51b9b3272c11783904a7f4b59c3cad79effe59fcd51886ae"
+    },
+    {
+      "bytes": 1921,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/conv/conv1d/conv1d.hpp",
+      "root": "runtime_root",
+      "sha256": "3ed5504fd1f66d3c471430ff8d1f3c5eea678df43f155e37f959e2a764f2d093"
+    },
+    {
+      "bytes": 3022,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/conv/conv2d/conv2d.hpp",
+      "root": "runtime_root",
+      "sha256": "d16b366e153b52f9240db00fd2eb62380d9351e38958c19eda3e40bab8209cf4"
+    },
+    {
+      "bytes": 4616,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/conv/conv2d/device/conv2d_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "c78af12b10f51fbcf1244ca75bdb61e5e0b4be13ffd898d17785b81107b7d226"
+    },
+    {
+      "bytes": 10744,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/conv/conv2d/device/conv2d_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "66b7c2966a16b2889619e49f630a2690d8cc710035e4ca7b915522fb26b75754"
+    },
+    {
+      "bytes": 1000,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/conv/conv2d/device/conv2d_op_sharded_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "018ca4f3ca0d3ea9136d09d4cbbff3607e3905c5e4ef7b050f775b5b8cbe327b"
+    },
+    {
+      "bytes": 1005,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/conv/conv2d/device/conv2d_op_width_sharded_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "f12dd850b95a47d4fb57653e65006cefa321da6824ca83235aff9f52d3bde893"
+    },
+    {
+      "bytes": 863,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/copy/typecast/typecast.hpp",
+      "root": "runtime_root",
+      "sha256": "6a31689df4e9c089f30def661da991f75b0a7f067298bb15290c1fbf691209a7"
+    },
+    {
+      "bytes": 3991,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/core/compute_kernel/compute_kernel_config.hpp",
+      "root": "runtime_root",
+      "sha256": "066577ee7873a2c838b29c1fb38b4f239b0a82e66e9da767aa3a072b3d99b8fc"
+    },
+    {
+      "bytes": 1517,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/core/core.hpp",
+      "root": "runtime_root",
+      "sha256": "17ea83239340c542835d3cbf8edbebbbc3d307b678d97309b18c6ac216124ca6"
+    },
+    {
+      "bytes": 283,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/core/to_dtype/to_dtype_op.hpp",
+      "root": "runtime_root",
+      "sha256": "d54647fe0d00ccb7ecbc46945cc1281c4f6faa38a78e0901949ec9f11216b9ce"
+    },
+    {
+      "bytes": 767,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/core/to_layout/to_layout_op.hpp",
+      "root": "runtime_root",
+      "sha256": "6fbc582387f5b9525c67a59ae5dd257695195556af64f6f5e32fe49aabfea867"
+    },
+    {
+      "bytes": 866,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/core/to_memory_config/to_memory_config_op.hpp",
+      "root": "runtime_root",
+      "sha256": "28a971ba7f8230ce853f06509fee1d283a19ce6b1c131b4689c104101a82ff35"
+    },
+    {
+      "bytes": 4575,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/creation/creation.hpp",
+      "root": "runtime_root",
+      "sha256": "10d7116c81d42cf904209ba7c6a22579f6978ea5a5e171e43857179042d048bb"
+    },
+    {
+      "bytes": 462,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/clone/clone.hpp",
+      "root": "runtime_root",
+      "sha256": "a24fed70dcf1740a6f372bcda03351fe066291027af668f78dd3f844ce376d2f"
+    },
+    {
+      "bytes": 572,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/concat/concat.hpp",
+      "root": "runtime_root",
+      "sha256": "90192fb9642ba89b5faae1355a31b466fba68e2df15eacd9a39919dbbe9020ee"
+    },
+    {
+      "bytes": 548,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/copy/copy.hpp",
+      "root": "runtime_root",
+      "sha256": "073d8a9bc5112c94d82f4c255b4882f41c40147436870ae06ee0fa7b0ee91865"
+    },
+    {
+      "bytes": 2565,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/copy/device/copy_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "e8c89249e867e90b57fa878ab1550efa9476845b471ff510bfcf73d742410a13"
+    },
+    {
+      "bytes": 452,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/copy/device/copy_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "63e1143aafe43d7f3353534c0b5194bf5af7a1f94743ff18f25146d62b8a3fbc"
+    },
+    {
+      "bytes": 528,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/gather/gather.hpp",
+      "root": "runtime_root",
+      "sha256": "79c2d669b2c676899374c337571486b22d21acab3ac0778bfe40bad830fee12e"
+    },
+    {
+      "bytes": 1749,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/pad/pad.hpp",
+      "root": "runtime_root",
+      "sha256": "c26d6b4e015c2a70b24a87bfe1a3b455a8d5a8fe8c31bfd10fd623a828487c56"
+    },
+    {
+      "bytes": 509,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/permute/permute.hpp",
+      "root": "runtime_root",
+      "sha256": "c38014ecc540e37e87df976b81458c9018fe69c01c9b622b005ceecca50e4426"
+    },
+    {
+      "bytes": 455,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/repeat/repeat.hpp",
+      "root": "runtime_root",
+      "sha256": "18d703fd6d474b4babdba44c1b49cc3406f091a608608cdf80b1cd0c547072db"
+    },
+    {
+      "bytes": 537,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/repeat_interleave/repeat_interleave.hpp",
+      "root": "runtime_root",
+      "sha256": "bbf8d0752877de0e66ed69e0864aec2ae64254f483040d7a18d484ed9d386c28"
+    },
+    {
+      "bytes": 2493,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/reshape_view/reshape.hpp",
+      "root": "runtime_root",
+      "sha256": "f66fd106e958d34c15ab7fb077f722ba743444f0d2f4e81b830e6dffc90cf5e8"
+    },
+    {
+      "bytes": 519,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/reshape_view/reshape_common.hpp",
+      "root": "runtime_root",
+      "sha256": "61e7de2945dcf48002cd032f44204fa5c32bcbcbdfaab02947d044098dade7b0"
+    },
+    {
+      "bytes": 914,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/scatter/scatter.hpp",
+      "root": "runtime_root",
+      "sha256": "55518ae1f0da2373ada86df7120fc77507f385cb4814d970281e28e403a8d1fe"
+    },
+    {
+      "bytes": 593,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/scatter/scatter_enums.hpp",
+      "root": "runtime_root",
+      "sha256": "77d0489a2e82a76ed11ddcfdc7b26f4c16bc145a05baf6d72b43675da2d150b4"
+    },
+    {
+      "bytes": 931,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/sharded/interleaved_to_sharded/interleaved_to_sharded.hpp",
+      "root": "runtime_root",
+      "sha256": "ad531eab1162121b34ef5a0796fe7297b7ea4e4ca5a938948e12687eeb6c6b27"
+    },
+    {
+      "bytes": 391,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/sharded/reshard/reshard.hpp",
+      "root": "runtime_root",
+      "sha256": "6922ba2593b838d35ac5132fd03000c57f7716c092852f1c621df6dc8977ccbf"
+    },
+    {
+      "bytes": 1736,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/sharded/sharded_to_interleaved/device/sharded_to_interleaved_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "fd14139a31817028b2a067749f92822772b201caa1f0e7365118a669b629ddfb"
+    },
+    {
+      "bytes": 537,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/sharded/sharded_to_interleaved/device/sharded_to_interleaved_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "8c90f7f5f5dbcdb3c65e6383b7894d98875eb6e238a8305a505f55c8f6dd18df"
+    },
+    {
+      "bytes": 641,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/sharded/sharded_to_interleaved/device/sharded_to_interleaved_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "0d1f6cc5f9c145cd69b131052f21d308f37c22cdcba4fbe00d197a5a4d843c6c"
+    },
+    {
+      "bytes": 2527,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/slice/slice.hpp",
+      "root": "runtime_root",
+      "sha256": "ce4131426a1ae8520a68cd7478f1e7d0a3138eaef67851f1f280c91c0bbb1959"
+    },
+    {
+      "bytes": 492,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/sort/sort.hpp",
+      "root": "runtime_root",
+      "sha256": "2ce09cd427710d69d6444a0411d2e8f22742a2efdfc0ef915a0b98924c2da651"
+    },
+    {
+      "bytes": 1309,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/tilize_with_val_padding/tilize_with_val_padding.hpp",
+      "root": "runtime_root",
+      "sha256": "fb6367b30e2b94eac26fe2c2768f6527b7d0ffbb5ec8af028b55ddf5613666f7"
+    },
+    {
+      "bytes": 513,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/data_movement/transpose/transpose.hpp",
+      "root": "runtime_root",
+      "sha256": "d3817127de7c3c7cb13d47d2ae3376b5c05eaecfe10ccc8940d24e304d864ada"
+    },
+    {
+      "bytes": 28402,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/binary/binary.hpp",
+      "root": "runtime_root",
+      "sha256": "f6e6abfe3cd7e4c0821627278f456b35fe4ea27a89655761d23c308d88a75d44"
+    },
+    {
+      "bytes": 13401,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/binary/binary_composite.hpp",
+      "root": "runtime_root",
+      "sha256": "78a8d98381084ba37b4763dbc75a98459cefaa6a0b9e3833d4b93386546f64bc"
+    },
+    {
+      "bytes": 807,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/binary/common/binary_op_types.hpp",
+      "root": "runtime_root",
+      "sha256": "730b2dfd0b8579999c9fa03fef722afbaacbbaf980ed44244e125a72925494a2"
+    },
+    {
+      "bytes": 1017,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/complex/complex.hpp",
+      "root": "runtime_root",
+      "sha256": "f628404c9d0175f3852e209ee532d409848a2a3307d959aac359598db3cdb6c7"
+    },
+    {
+      "bytes": 1577,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/quantization/quantization.hpp",
+      "root": "runtime_root",
+      "sha256": "eee2ebd9b1664990c73f8835c5c74ae1a58510d13364f68fb917195d59caf5ac"
+    },
+    {
+      "bytes": 1812,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/ternary/common/ternary_op_types.hpp",
+      "root": "runtime_root",
+      "sha256": "c3d535b31604dd14331a8806464c308532998fe66173c6dc505a630f87662f5c"
+    },
+    {
+      "bytes": 2267,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/ternary/ternary.hpp",
+      "root": "runtime_root",
+      "sha256": "d86dbd23062d67db5a58065ff43a7849d3a4483dc62cc6342a717f6ab4d390bc"
+    },
+    {
+      "bytes": 6848,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/unary/common/unary_op_types.hpp",
+      "root": "runtime_root",
+      "sha256": "011922eedbf7906311a694ce59030bb1b7ba380505b6c707a3a7097c19eb3d18"
+    },
+    {
+      "bytes": 4096,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/unary/common/unary_op_utils.hpp",
+      "root": "runtime_root",
+      "sha256": "56ca254cc85ddebb5642035dc2d77a2aa6c0869f151b101d35fe623e6c4fbc4f"
+    },
+    {
+      "bytes": 18136,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/eltwise/unary/unary.hpp",
+      "root": "runtime_root",
+      "sha256": "284d6732851e60b7f1d629edb86d7c14435fd54e71040047fba411cf41df1fbf"
+    },
+    {
+      "bytes": 1655,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding/device/embedding_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "c1ae9deb1d26eef7d341c457718e144305d4e049f3436d35cd3b8839b0c5618f"
+    },
+    {
+      "bytes": 643,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding/device/embedding_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "0a420b812fc2981a76ab5a19c1e429b9c256c25e5ee6fa3a4e3c6fd33951541e"
+    },
+    {
+      "bytes": 485,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding/device/embeddings_fused_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "2e81891b235c4c990d5bde9fb02e37d88cd4815fc5a5b42e30b685e330c0e8c4"
+    },
+    {
+      "bytes": 482,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding/device/embeddings_rm_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "a07879e68d382554c20f1f390180d18783ed5ed3c3c7055ae7fdf7794f3c6551"
+    },
+    {
+      "bytes": 494,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding/device/embeddings_tilized_indices_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "b01fc39b948b8e3d4890e49a96692032014d8a1e01e2b570846019f5d6fe7e6b"
+    },
+    {
+      "bytes": 712,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding/embedding.hpp",
+      "root": "runtime_root",
+      "sha256": "154f6a8bd1a07feb5fca64f9e4cdc9ec27a2fdbee2a31858ae788f3fbc0681b5"
+    },
+    {
+      "bytes": 2343,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/ccl/moe/selective_reduce_combine/device/selective_reduce_combine_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "cf06e296045c3acb2d26282c85477dc53f24cd4498a6533f9dd63ca8650c35ba"
+    },
+    {
+      "bytes": 2119,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/ccl/moe/selective_reduce_combine/device/selective_reduce_combine_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "58776bcb6598515c83299db409b160d208177d5e40d4f4146437e2b2d68c1cef"
+    },
+    {
+      "bytes": 3938,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/ccl/moe/selective_reduce_combine/device/selective_reduce_combine_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "c8a8c7944988059bf2afd9406b483b0ac32bf6e5a198c3c50ace6e7e8036e050"
+    },
+    {
+      "bytes": 436,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/ccl/moe/selective_reduce_combine/selective_reduce_combine.hpp",
+      "root": "runtime_root",
+      "sha256": "7946eaa21c171303a7a781a899fae7d1de1f5b9d59e5b364c2c2b3260b0a341e"
+    },
+    {
+      "bytes": 1227,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/conv3d/conv3d.hpp",
+      "root": "runtime_root",
+      "sha256": "2383de0a30266bb4115cb790998adb2b66662de0c4b443908b5b3f5bf41d4b81"
+    },
+    {
+      "bytes": 2072,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/conv3d/device/conv3d_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "cc4cd82784b28f5d5e2a6cd5d7af27ddd8a791ae55e3f7d195d80f7f62461a1b"
+    },
+    {
+      "bytes": 3198,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/conv3d/device/conv3d_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "fed93f0d93735d1fe54728406398dc346c30fcdb0b4b11e9c472f3ca5eaebf0a"
+    },
+    {
+      "bytes": 532,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/conv3d/device/conv3d_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "ed4ba631ec6b58dbc7bde969dcadf31b565abaf2cd7ddf94f0452abfe2819e7c"
+    },
+    {
+      "bytes": 1506,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/conv3d/prepare_conv3d_weights.hpp",
+      "root": "runtime_root",
+      "sha256": "1b19cdd7a93f85d77142a483bce3d0b1284558da9cbde08cb0fbb631281a794f"
+    },
+    {
+      "bytes": 2036,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/paged_cache/paged_cache.hpp",
+      "root": "runtime_root",
+      "sha256": "749c792e91de56dc966ed02119381198a2f9e9dfab3206b1c9c73a4390a47e7d"
+    },
+    {
+      "bytes": 1827,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/topk_router_gpt/device/topk_router_gpt_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "c6c102aed4c5e723f344b5a0fd29f1dd11712bfef107b9fda21580e380380e7a"
+    },
+    {
+      "bytes": 640,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/topk_router_gpt/device/topk_router_gpt_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "f2c8502383f4d67c171cdcff847f6a5e405d9452584071da2c4855b1ac7c1766"
+    },
+    {
+      "bytes": 1159,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/topk_router_gpt/device/topk_router_gpt_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "8e4a445255fd32ea881ba274216afabfd38fe76bf8c9e5c86ba9d3fb4322239f"
+    },
+    {
+      "bytes": 169,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/topk_router_gpt/topk_router_gpt.hpp",
+      "root": "runtime_root",
+      "sha256": "c785ed3e2d580ec30b7ac3f51d209a1562d2028e67e630b0b1dec089f23d9d77"
+    },
+    {
+      "bytes": 448,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/transformer/nlp_concat_heads/nlp_concat_heads.hpp",
+      "root": "runtime_root",
+      "sha256": "aaacf6b698fa18605eb995625a14a08b02f738744f3c05ed8ae8118f9bed3b62"
+    },
+    {
+      "bytes": 659,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/transformer/rotary_embedding/rotary_embedding.hpp",
+      "root": "runtime_root",
+      "sha256": "34eebcf1d01785fd995d4dd20ef183e72299ff33b941aebe7f9ec50d27cfdb1b"
+    },
+    {
+      "bytes": 671,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/experimental/transformer/rotary_embedding_llama/rotary_embedding_llama.hpp",
+      "root": "runtime_root",
+      "sha256": "eb1c0bfc6de8b2d76fd07c8efd4e7302c2607eef4f996e5ee8789f066f8c8ad7"
+    },
+    {
+      "bytes": 22871,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/functions.hpp",
+      "root": "runtime_root",
+      "sha256": "c1ff1f40491a5b620b8382aa73ae5c62455feb67dd70ac442668ea030a0f38bf"
+    },
+    {
+      "bytes": 1130,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/generic/generic_op.hpp",
+      "root": "runtime_root",
+      "sha256": "4acca78e60b8f8fba18b9cc21bdbb2b82af0156120276228b24ee8eac74f2904"
+    },
+    {
+      "bytes": 1020,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/kv_cache/kv_cache.hpp",
+      "root": "runtime_root",
+      "sha256": "3f7e693bb8212dce9dd0a1734780f8632a1eaf58285cd4b010e36bb69862491b"
+    },
+    {
+      "bytes": 5800,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/matmul/device/config/matmul_program_config_types.hpp",
+      "root": "runtime_root",
+      "sha256": "fc585913e2100ae7fb1754aff064d7a81233b44f1875fd5c32ce19cb8f59c5b8"
+    },
+    {
+      "bytes": 5582,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/matmul/matmul.hpp",
+      "root": "runtime_root",
+      "sha256": "434e242aa98c3b4414864b58ee08e6eb3c465b267ecba2feffcbb32f33b742ab"
+    },
+    {
+      "bytes": 808,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/batch_norm/batch_norm.hpp",
+      "root": "runtime_root",
+      "sha256": "7c05258a682d0b3b94676dc64e8137c6c9205c3c59b55fd1bf215369f63cc64f"
+    },
+    {
+      "bytes": 2141,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/groupnorm/device/groupnorm_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "05de513fd76ab6b8acf75d69aac1b45e08f700d5f6ecb298f35ecfdfc295f352"
+    },
+    {
+      "bytes": 1139,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/groupnorm/groupnorm.hpp",
+      "root": "runtime_root",
+      "sha256": "0ba7d3f10180751fd42b766e2cf0be9859ec63f6914c88df200889d6eba5dff3"
+    },
+    {
+      "bytes": 990,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/layernorm/device/layernorm_types.hpp",
+      "root": "runtime_root",
+      "sha256": "474da2e66b76d53a02e43f29da60ba633280d91508567ff06088b46edf26df17"
+    },
+    {
+      "bytes": 965,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/layernorm/layernorm.hpp",
+      "root": "runtime_root",
+      "sha256": "8055257d27d4b62e57bb1b467dcbcdc8abbf3c917e9205c27a96e1cdbea79c7e"
+    },
+    {
+      "bytes": 933,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/rmsnorm/rmsnorm.hpp",
+      "root": "runtime_root",
+      "sha256": "922a81fc1f2b6e6c371b4409ef14182d2e4a49e3bcd87a234cc4599bb7fc5b97"
+    },
+    {
+      "bytes": 1830,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/softmax/device/softmax_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "d4b4c5fb3c0b401d3f1cae66d94a0f35266e1b976863eedc16f58114838252ca"
+    },
+    {
+      "bytes": 4550,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/normalization/softmax/softmax.hpp",
+      "root": "runtime_root",
+      "sha256": "dea5c05dbe98e94f571e62bdcae2b7dda7e9d0156f99213d4ae628a3d7e0f577"
+    },
+    {
+      "bytes": 2506,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/pool/generic/generic_pools.hpp",
+      "root": "runtime_root",
+      "sha256": "7cc305c0dcb896f1cd306028d5c83e8251e13ab4f611b3bbac23d2bd5d7f06a6"
+    },
+    {
+      "bytes": 736,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/pool/upsample/upsample.hpp",
+      "root": "runtime_root",
+      "sha256": "8b8bf90e50b38720114517e3f5043ae8defb3084c4f4ff033375bf6fbaea711b"
+    },
+    {
+      "bytes": 627,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/rand/rand.hpp",
+      "root": "runtime_root",
+      "sha256": "9ed0ad24fa69867a6705373d9a74656214e1f787fcddb2c89773286ee0979be3"
+    },
+    {
+      "bytes": 523,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/accumulation/cumprod/cumprod.hpp",
+      "root": "runtime_root",
+      "sha256": "d78ae11fcfc164c3d15a2cfe96866ff2d9bbfa142ba98be06c25c03cabb66d68"
+    },
+    {
+      "bytes": 554,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/accumulation/cumsum/cumsum.hpp",
+      "root": "runtime_root",
+      "sha256": "001bc123cd692013f029485139fbd113a896947269f1d3c351be87de7e9dd121"
+    },
+    {
+      "bytes": 505,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/argmax/argmax.hpp",
+      "root": "runtime_root",
+      "sha256": "4a7875c2a3336520747fc0ce1e507b080d5a659ea67fd507481b959cc1fcf970"
+    },
+    {
+      "bytes": 4142,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/generic/generic_reductions.hpp",
+      "root": "runtime_root",
+      "sha256": "8283ec440924cd72ae713d046efb520c107ec900235db91844067c02dcebe383"
+    },
+    {
+      "bytes": 555,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/prod/prod.hpp",
+      "root": "runtime_root",
+      "sha256": "b62c43fe16d7010850485f2777fc6e94191277a092dbb7590defbf4b009c9e5e"
+    },
+    {
+      "bytes": 3685,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/reduction_common/reduction_common.hpp",
+      "root": "runtime_root",
+      "sha256": "5aa6f13647d1c0e447ca71927af6d724ad2c9eccb51747d5ff895c6e982c075e"
+    },
+    {
+      "bytes": 662,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/sampling/sampling.hpp",
+      "root": "runtime_root",
+      "sha256": "110f070d797623fb3cac5d76e6a78e7c45fd911d1d1261e031aeb3d226d34e4f"
+    },
+    {
+      "bytes": 1358,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/reduction/topk/topk.hpp",
+      "root": "runtime_root",
+      "sha256": "733d9d2a52ab80aa1596883ca95de255fdc6bc1fb491b8058382492baf80617e"
+    },
+    {
+      "bytes": 2634,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/sliding_window/op_slicing/op_slicing.hpp",
+      "root": "runtime_root",
+      "sha256": "7f779d58db939f5042806583aaac03f585d53976ba0a8bcbe7dea3d8f6d90801"
+    },
+    {
+      "bytes": 8086,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/sliding_window/sliding_window.hpp",
+      "root": "runtime_root",
+      "sha256": "53e84456eac341d2c4d6b85fb5cfc1fb5ac8b6baa41a293c35a4d65bde327e63"
+    },
+    {
+      "bytes": 720,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/trace.hpp",
+      "root": "runtime_root",
+      "sha256": "cf795a393437d8cff58bc3be995bbabd08162f2b732d2b89ad0ff8987006679e"
+    },
+    {
+      "bytes": 575,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/concatenate_heads/concatenate_heads.hpp",
+      "root": "runtime_root",
+      "sha256": "afa9b49edac217de4e465b6add568c0eb5de6d214f37340a71bdb1b706b459eb"
+    },
+    {
+      "bytes": 3285,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/sdpa/device/exp_ring_joint_sdpa_device_operation.hpp",
+      "root": "runtime_root",
+      "sha256": "260a43434a3b9991750505a764ee77daf7589a7fe7fa49649c68f2de151892f6"
+    },
+    {
+      "bytes": 4372,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/sdpa/device/exp_ring_joint_sdpa_device_operation_types.hpp",
+      "root": "runtime_root",
+      "sha256": "a62c2114f203db8544e76e349f2513f82b4a0c5cb1bc1c0a7188f8fe1a3762fc"
+    },
+    {
+      "bytes": 2717,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/sdpa/device/exp_ring_joint_sdpa_program_factory.hpp",
+      "root": "runtime_root",
+      "sha256": "43cbdb1d0744c7538b43d6188b68f80ce842e1669321adbcd4ba4608216d541e"
+    },
+    {
+      "bytes": 8693,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/sdpa/sdpa.hpp",
+      "root": "runtime_root",
+      "sha256": "1c2030fef3ed1d0b9970cd4c237e9388e89f90c978b612ad5d1d9ea0d64d7257"
+    },
+    {
+      "bytes": 531,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/sdpa_config.hpp",
+      "root": "runtime_root",
+      "sha256": "5a6875dd4bbb242b511424a057a6a19991d53591a46580e3433322e9f13ee398"
+    },
+    {
+      "bytes": 3936,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/sdpa_decode/sdpa_decode.hpp",
+      "root": "runtime_root",
+      "sha256": "72c548b358b8c394ca5a87cbcfe697e437649a3ce35be22261fa6296976f8ec3"
+    },
+    {
+      "bytes": 1064,
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/transformer/split_query_key_value_and_split_heads/split_query_key_value_and_split_heads.hpp",
+      "root": "runtime_root",
+      "sha256": "b15c0a5b5d82698b766d3a5272d8921537639c03d622b9a69ae73362763ad9d7"
+    },
+    {
+      "bytes": 8767,
+      "path": "native_padded_identity_component.cpp",
+      "root": "native_source",
+      "sha256": "0e2a33abfe7ca502106e61e32c45fe63c3adbe4097fd50db0c7751f5cd84a627"
+    },
+    {
+      "root": "native_source",
+      "path": "native_dram_matmul_cb_selection.hpp",
+      "bytes": 8284,
+      "sha256": "5e0359ed6c406c1356dd332d867b1996a2639419af233bf594ee039df5869d45"
+    },
+    {
+      "root": "runtime_root",
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/matmul/device/config/matmul_program_config.hpp",
+      "bytes": 1289,
+      "sha256": "0b173a53e850eb271add96f759bce90ff17d361bf47d1ac8df771a75008a8586"
+    },
+    {
+      "root": "runtime_root",
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/matmul/device/matmul_device_operation_types.hpp",
+      "bytes": 1693,
+      "sha256": "33ff1e0bb1ec0f9f2c3b6ebd3e82de20c98a514fb705cd5af5d7af661155833f"
+    },
+    {
+      "root": "runtime_root",
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/matmul/device/utilities/matmul_utilities.hpp",
+      "bytes": 15045,
+      "sha256": "6222e56cf6c95c0e46c5246f315bc03a3f55b31223968c3c976385ca2d8f34c1"
+    },
+    {
+      "root": "runtime_root",
+      "path": "tt-metal/ttnn/cpp/ttnn/operations/matmul/shared_with_host/activation_type.hpp",
+      "bytes": 391,
+      "sha256": "3a3f52c120f3c87917e83e14c01191123b19c829aeac57dee26226224422196e"
+    }
+  ],
+  "first_gradient_candidate": {
+    "default_enabled": false,
+    "hardware_accepted": false,
+    "numerical_math_changed": false,
+    "parent_manifest_sha256": "bfe4c26ac41fe4928366161806f78b9a8b3b38c9323bf9573f2f48ba52f2b316",
+    "scope": "actual typed first-preclip snapshots; explicit full diagnostic/control physical costs; terminal-CQ export"
+  },
+  "input_provider_abi": 2,
+  "next_integration_candidate": {
+    "changes": [
+      "Original logical ABI2 provider prepares W frames;retained source/reset/phi/RNG owners refill at completed input IO boundaries",
+      "Reuse qualified SDK HOST encoder plus original creator casting and original prepared TensorSpec;exact prototype physical word guard",
+      "W-slot tokens,reset descriptors,compact ordinal/source tags,micro-loss and phase/module ledgers",
+      "Reuse existing planned paged command IO when selected;report hybrid and bounded input boundaries explicitly"
+    ],
+    "contract": "BOUNDED_SOURCE_TYPED_INPUT_IO_V1",
+    "new_hardware_acceptance": false,
+    "numerical_kernels_modified": false,
+    "parent_manifest_sha256": "dc0335c69082e4fe63ecb429aa54aeedb541dca9ec4cd395c6e6fddb97a88b9f",
+    "remaining": [
+      "real device numerical/physical/runtime qualification",
+      "evolving module input source and runtime numerical/physical qualification",
+      "finite held-out event prestaging is explicitly separate from bounded training inputs"
+    ]
+  },
+  "origin_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-paged-command-runtime13407/BUILD.json",
+    "sha256": "39c72817b9fcf5c8568970c6f741e86ad1072109ad9468b6f9c505fa87a2c65d"
+  },
+  "origin_helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-paged-command-runtime13407/unified_native.so",
+    "sha256": "bb5e6ec32da754a88e7cd4c1be96871c864f1975e7534abde888292a6c3e21ca"
+  },
+  "original_partial_bank_public_state_export": {
+    "allocator_alignment_outside_tensor_not_claimed_as_optimizer_state": true,
+    "hardware_acceptance": false,
+    "numerical_tensor_shape_bytes_and_padding_unchanged": true,
+    "scope": "COMPLETE_TENSOR_TILE_PAGES_WITH_BOUNDED_PARTIAL_FINAL_BANK_GROUP",
+    "source_changes": [
+      {
+        "after": "1678766c30db22ebfe2fe2e62732bb14ae92799db188b61dbaf67452b868fc01",
+        "before": "04612139b6f29049bad2d31f76a079c6c3d711e254ab15b480adcf4bad9ffea9"
+      }
+    ]
+  },
+  "partial_bank_dense_reset_candidate": {
+    "default_selection_changed": false,
+    "enabled_only_by_existing_dense_identity_policy": true,
+    "hardware_acceptance": false,
+    "overlap_checks_cover_full_reserved_bank_alignment": true,
+    "previous_manifest_sha256": "7d947e60accf0ad6ed1ba8a97920091939d9dd211fc3507edecc6d6d3a4fd3fe",
+    "scope": "EXISTING_PREFIX_KERNEL_WRITES_COMPLETE_DENSE_TENSOR_TILE_PAGES_ONLY",
+    "source_changes": [
+      {
+        "after": "b543a2e389d7b1d07012282ddda524645d705995b1a20722c6e6c61b02d5d860",
+        "before": "482ef888e21b0761415621300730b4a4486a5fe3087946131a4c65fb764949d6",
+        "path": "native_epoch_counter_owner8544.hpp"
+      },
+      {
+        "after": "8577f8d8d4d092f1dbd0e611fac6728f951231abb9261d30d57762a47ebc1a78",
+        "before": "ec7cf9db63bda8fad74dff65554921ed83b3b68c3cab77abf671679c643637ed",
+        "path": "native_paged_commands_core13407.cpp"
+      }
+    ]
+  },
+  "passive_allocator_observer_candidate": {
+    "HOST_ledger_control_passed": true,
+    "bounded_fragmentation_and_scoped_capacity_observations": true,
+    "contract": "NATIVE_PASSIVE_ALLOCATOR_EVENT_OBSERVATION_V1",
+    "default_enabled": false,
+    "exact_whole_invocation_peak_established": false,
+    "full_SDK_runtime_build_and_hardware_observation_accepted": false,
+    "generation_token_and_role_lifetime_scoped": true,
+    "no_device_work_or_lifetime_changes": true,
+    "optin": "profile_device_memory / TT_FINETUNE_NATIVE_ALLOCATOR_OBSERVATION=1"
+  },
+  "production_selection": "UNCHANGED;NOT_AUTOMATICALLY_SELECTED",
+  "qualified_pjrt_sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+  "restored_original_bounded_initialization": {
+    "existing_private_L1_CQ_and_physical_capacity_checks_required": true,
+    "new_runtime_hardware_acceptance": false,
+    "no_training_graph_or_numerical_image_change": true,
+    "original_cpp": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native_periodic_padded_core10278.cpp",
+      "sha256": "f01b04bc2949c00193c6d667e4fdd8b4890861e8935a85a894ecde687e3a4008"
+    },
+    "original_planner": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-organized/components/engine/in_progress/canonical_engine_017/source/native_engine/bounded_initialization.py",
+      "sha256": "cfb89fb008225c771f4307f7a1bd93dee91d6fde40f6b47bc792d249e996c6d6"
+    },
+    "original_policy": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen34-qualified-source5-pipeline10300/bounded/BOUNDED_INITIALIZATION_REVIEW.json",
+      "sha256": "dfe7eb7613c3ba9a6b55f7d9aa56b2b5ca6b2a00dedc9956ae2c3e9edecc85d3"
+    }
+  },
+  "restored_original_padded_identity_resets": {
+    "existing_bounded_input_and_expanded_epoch_APIs_preserved": true,
+    "new_binary_acceptance": false,
+    "original_build": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-periodic-padded-runtime10278/BUILD.json",
+      "sha256": "446009f0c30042ebd09a152c3bcc1df607ae1e74badd380ccdc5831a4f40b8b6"
+    },
+    "original_physical_component": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/PERIODIC_PADDED_COMPONENT_REVIEW10285.json",
+      "sha256": "59ebc9dc4dbd40130ef8fd05c21882c5474dcf8addc6e2484353bd7838c58461"
+    },
+    "production_default_flags_unchanged": true
+  },
+  "restored_original_physical_page_observer": {
+    "after_sha256": "04612139b6f29049bad2d31f76a079c6c3d711e254ab15b480adcf4bad9ffea9",
+    "before_sha256": "e5b4d75a98d2beec347a5cb2cd7374a9695f4b77a8cb45c70f6c78ad74ef291e",
+    "contract": "RESTORE_ORIGINAL_BOUNDED_PHYSICAL_PAGE_OBSERVER_9511",
+    "exact_existing_edits_reused": true,
+    "live_installed_prefixes_unchanged": true,
+    "new_runtime_hardware_acceptance": false,
+    "original_accepted_runtime_build": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-physical-state-pages-runtime9511/BUILD.json",
+      "sha256": "95c4b08ab3894ff86e211d01c248186bcb9c2bd0ec6b21428490b12920866814"
+    },
+    "original_source": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native_physical_state_pages_entry9511.cpp",
+      "sha256": "4116a4af3de35f617dc78f2deff5d07a40b978144a35df5a53d6c5bb7362e94e"
+    },
+    "training_kernels_arithmetic_allocation_and_ownership_unchanged": true
+  },
+  "runtime_capabilities": [
+    "original_direct_ordinal_compiler_composition_v1",
+    "original_direct_attention_output_tiles_v1",
+    "bounded_source_input_windows_v1",
+    "ordered_optimizer_update_windows_v1",
+    "source_evolving_module_input_v1",
+    "first_preclip_gradient_observation_v1",
+    "source_static_scalar_counter_qualification_v2",
+    "passive_allocator_event_observation_v1",
+    "same_source_ordinal_replay_targets_v1",
+    "source_initialized_inplace_state_audit_v1",
+    "qualified_kernel_program_variants_v1",
+    "source_verified_aligned_packed_window_transport_v1",
+    "original_padded_identity_resets_v1",
+    "source_literal_ordered_rms_backward_partition_v1",
+    "original_physical_epoch_disjoint_reset_target_reuse_v2",
+    "original_physical_dense_epoch_disjoint_reset_target_reuse_v3",
+    "finite_immutable_row_lookup_v1",
+    "original_typed_compact_prefix_v3",
+    "original_physical_row_major_epoch_reset_targets_v1",
+    "direct_compiled_fixed_geometry_owners_v1",
+    "direct_fixed_phased_input_completion_v1",
+    "direct_original_paged_fixed_owners_v1",
+    "direct_original_frozen_l1_state_transfer_v1",
+    "native_prelaunch_allocation_observation_v1",
+    "direct_compiled_terminal_evaluation_v1",
+    "direct_compiled_periodic_evaluation_v1",
+    "direct_compiled_multiphase_evaluation_v1",
+    "direct_compiled_initial_evaluation_v1",
+    "direct_ordered_optimizer_update_windows_v1",
+    "original_direct_initialized_frozen_lookup_v1",
+    "original_direct_prestaged_frozen_lookup_v1",
+    "DIRECT_ORIGINAL_STATIC_TILE_INITIALIZATION_V1",
+    "original_public_logits_workspace_admission_v1"
+  ],
+  "runtime_provenance_root": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt",
+  "same_source_ordinal_replay_candidate": {
+    "backing_fix_parent_manifest_sha256": "bab7d74087819b9ad3b4dcf2a98d70a3b15d3bdd3279c93ae74916ae81bf77e8",
+    "contract": "SAME_SOURCE_ORDINAL_REPLAY_TARGETS_V1",
+    "numerical_kernels_modified": false,
+    "one_logical_site_and_clock": true,
+    "original_HOST_backing_retired_after_last_proved_creator": true,
+    "parent_manifest_sha256": "88cc9275c2c132c1e0bd81f6504c70622e1937a143fe23d2e7bac17222f101a9",
+    "runtime_build_and_hardware_acceptance": false,
+    "separate_original_private_targets": true
+  },
+  "schema": "tt-finetune-native-runtime-source-v1",
+  "scope": "ISOLATED_SOURCE_TYPED_FP32_TERMINAL_AND_EVALUATION_CANDIDATE;NOT_PRODUCTION_ACCEPTANCE",
+  "source_provenance_root": "/home/danielisraeli/model_zoo/reference-system-20261011",
+  "source_units": [
+    "generic_optional_region_dispatch_5867.cpp",
+    "deferred_fetch_launch_4318.cpp",
+    "closed_state_workspace_placement12261.cpp",
+    "native_paged_commands_entry13407.cpp",
+    "native_kernel_resource_observer11563.cpp"
+  ],
+  "synchronized_warm_forward_completion_candidate": {
+    "current_hardware_acceptance": false,
+    "numerical_kernels_modified": false,
+    "parent_core_sha256": "405555264a971663bffffa0ac98ea38db33aba9756a2bc82463e81dbbb8746b2",
+    "parent_manifest_sha256": "0588e547250a96c1ad0b810694f1932ae09f87a0f5c251918a8c034430b301e1",
+    "scope": "EXACT_WARM_FORWARD_PREPARATION_ONLY"
+  },
+  "trace_replay_allowed": false,
+  "unrestricted_streaming_accepted": false
+}

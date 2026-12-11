@@ -1,0 +1,26 @@
+{
+  "status": "STANDARD_PEFT_EXACT_ADAPTER_RELOAD_PASS",
+  "installed_prefix": "/home/danielisraeli/model_zoo/next-installed-candidate011-20261112",
+  "model": "/home/danielisraeli/model_zoo/qwen-continuation-20260927.EAkvlwzp/hf-cache/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "adapter": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed011-cold-cache-14578/runs/cold/training/peft_adapter/adapter_model.safetensors",
+    "sha256": "dc8f6a7eff7cdece36b7d830694b2f82b1226e314f87ca7f482055f0fbb1c8ff"
+  },
+  "checkpoint": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinary-installed011-cold-cache-14578/runs/cold/training/checkpoints/final_model.pth",
+    "sha256": "736e908392bb40e66545a4fe0383573db8373ef3b5efb32d153256e2ab432f23"
+  },
+  "adapter_tensors": 392,
+  "adapter_bytes_exact": 20185088,
+  "PEFT_default_autocast_adapter_dtype": true,
+  "finite_CPU_inference_logits_shape": [
+    1,
+    4,
+    151936
+  ],
+  "CPU_inference_is_not_a_numerical_training_oracle": true,
+  "device_descriptors": [],
+  "seconds": 0.3141852840053616,
+  "trained_checkpoint_preserved": true,
+  "prior_harness_failure": "Disabling PEFT standard adapter dtype promotion loads FP32 export into BF16 adapter modules; dtype byte-comparison was inappropriate. Default standard reload preserves exported FP32 values/bytes exactly."
+}

@@ -1,0 +1,76 @@
+{
+  "HOST_focused": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/focused-host-001/RESULT.json",
+    "sha256": "459e35346dd7f17f850e18c0f61b33c7984ce73a553e0a1f513d5e7e8cab1cc1"
+  },
+  "HOST_owned": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/owned-host-001/RESULT.json",
+    "sha256": "2927a2b7e22a169a90ff9b3594d63b7748fa6cb9e7925a576d7d4665b0f7e6b5"
+  },
+  "HOST_resource": {
+    "minimum_observed_available_GiB": 15.57064437866211,
+    "peak_GiB": 34.248661041259766,
+    "peak_bytes": 36774219776,
+    "reservation_met": true,
+    "reserved_GiB": 36,
+    "safety_event": null
+  },
+  "actual_DRAM_peak_bytes": 26283900928,
+  "actual_norm_CB_metadata": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/qwen25-7b-r8-b1-s128-strict5-001/ACTUAL_NORM_CB_ACCOUNTING_001.json",
+    "sha256": "50cf9645ab30183c03064c65f314393271a3bd938cd367951982010e0ea81552"
+  },
+  "all22_native_gates": true,
+  "all5_losses_and9800_signed_raw_clipped_adapter_m_v_records_exact": true,
+  "all_other_production_AST_nodes_and_CPP_and_allocations_unchanged": true,
+  "attention": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/qwen25-7b-r8-b1-s128-strict5-001/STREAMED_SPLIT_ROOT_PHYSICAL_REVIEW_001.json",
+    "sha256": "6642b8e8151b40ab8b3a18fe2ef882052dee5a8c25dd1c98e4658b2575003075"
+  },
+  "complete_DRAM": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/qwen25-7b-r8-b1-s128-strict5-001/CURRENT_SOURCE_COMPLETE_DRAM_REVIEW_002.json",
+    "sha256": "67527d670a7da59fa1ddca5f8ef0adab1a290e27e54bef2dd0e004da40a498c3"
+  },
+  "correct_norm_CB_bytes_per_core": 557056,
+  "epilogue": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/qwen25-7b-r8-b1-s128-strict5-001/STREAMED_EPILOGUE_PHYSICAL_REVIEW_001.json",
+    "sha256": "69174227e9a6118955bd6577e537956b279491e38d2e557440738855469a10a2"
+  },
+  "geometry": {
+    "B": 1,
+    "R": 8,
+    "S": 128
+  },
+  "global_L1_NoC_peak": "UNKNOWN",
+  "model": {
+    "repo": "Qwen/Qwen2.5-7B",
+    "revision": "d149729398750b98c0af14eb82c78cfe92750796"
+  },
+  "neither_retained_rows_nor_device_seed_initializer_promoted": true,
+  "no_clean_speed_new_FULL_Original20_or_other_model_geometry_acceptance": true,
+  "observed_L1_pool_bytes": 1395968,
+  "old_underestimate_bytes_per_core": 20480,
+  "original184_reference_unchanged_and_reused": true,
+  "publisher": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/publish_source556_verified_cb_metadata_001.py",
+    "sha256": "cb2b97171fb67ee6e76bdee4c48f6a9bad57c691107b91261de6410ba8988d1d"
+  },
+  "qualified_runtime": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/qwen25-7b-r8-b1-s128-strict5-001/ACTUAL_LOADED_RUNTIME.json",
+    "sha256": "b44c3a6a01cefcddc54ad69610c84f2f1a8d80a421bc7665475c40b0801c5b4e"
+  },
+  "rejected_retained_rows": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/streamed-retained-norm-rows-001/DECISION_001.json",
+    "sha256": "15371ed79f40db59b19e4e7058fff27bc66664dad6c3336cae4da42f1e2b6c4b"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/SOURCE_556_001.json",
+    "sha256": "73ff62515aee38c7821d9d87432c7653e885d545702e113bdc4e6b69b8520858"
+  },
+  "source_sha256": "889e71280cba022b577e359cc139c5a50b3510b944eb0f02349824180b09b95b",
+  "status": "SOURCE556_CB_METADATA_ONLY_HOST_STRICT5_AND_ACTUAL_PHYSICAL_ACCOUNTING_PASS",
+  "strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/qwen25-7b-r8-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "9f2128fc848eb79bb3e5957a6541484fd3e73d24dae0f761bc9a5ee0df0012d2"
+  }
+}

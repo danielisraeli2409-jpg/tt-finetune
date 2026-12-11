@@ -1,0 +1,1464 @@
+{
+  "actual_joined_images": [
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/100276483563366248668500761516502345550",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/108757369708869636088537309758585654730",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/108757369708869636088537309758585654730",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/115741951662355515112210283695076621203",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/115741951662355515112210283695076621203",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/117282781531163789124628856159554893308",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/130169469580760845073482154474540689314",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/130976406079731558037867071672734223210",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/132444540985534081279139081949038490881",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/137550021432211437597984620118039710851",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/151019443822622498203528863720130655524",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/151019443822622498203528863720130655524",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/169133815382428909023709926138535399284",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/170847974152190076000125883869537300121",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/170847974152190076000125883869537300121",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/174869627561511617794461194649563428942",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/175373229334575845405147069020842651138",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/176565321944406916197034524699291875880",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/176565321944406916197034524699291875880",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/181339051813154244741006209234084741844",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/187979993806238990666823731950758620785",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/190822238160350396944270722154817664990",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/190822238160350396944270722154817664990",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/19170121745768166259809409871908225580",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/19170121745768166259809409871908225580",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/194172028950068398038602569113238885182",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/194172028950068398038602569113238885182",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/198053677451760974512089849652022673724",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/198053677451760974512089849652022673724",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/200785182335685433799838223186570130631",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/200785182335685433799838223186570130631",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/201105033990532076994772460425831540300",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/209627596709477786549982792476582907376",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/215085481011452753762711172255461861211",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/215085481011452753762711172255461861211",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/217914970082548100858514245157323220518",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/217914970082548100858514245157323220518",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/21911393377959583334638949064191900890",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/21911393377959583334638949064191900890",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/219904431941489319917512626954020912594",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/219904431941489319917512626954020912594",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/232667877613981163283191650364334618948",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/237752469146914477042788203648160020159",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/237752469146914477042788203648160020159",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/23875197991540818334064038840517632959",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/23875197991540818334064038840517632959",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/248203194657527632553581246110332556452",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/254862540605919886914202030954279732433",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/262299520316889230211726319978402555714",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/262299520316889230211726319978402555714",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/264850547564525421425990375686800532679",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/264850547564525421425990375686800532679",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/268570874986975626487963099695901087335",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/268570874986975626487963099695901087335",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/287488498338154249767011178420115330646",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/287488498338154249767011178420115330646",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/299631435734834747118956815694846106075",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/307799521849171965345416124794661901797",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/307799521849171965345416124794661901797",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/308917398429981077702963217378843535352",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/308917398429981077702963217378843535352",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/31424805246192878921887751616705158355",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/31424805246192878921887751616705158355",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/321437205590290081395230811443010779132",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/321437205590290081395230811443010779132",
+        "sha256": "0e616de8386e7b6bd7b60439301e9600e4651c6d57f744eeca68aee0898aa121"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/322815504847497479388525577291921656008",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/333565873145083504314024611356263418137",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/333565873145083504314024611356263418137",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/34470633686809665357080969228673334741",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/34470633686809665357080969228673334741",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/34725803451672022571082252510558685950",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/34725803451672022571082252510558685950",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/36684058068272695392792727295180416923",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/36684058068272695392792727295180416923",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/37770783183034261158962560407089295102",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/37770783183034261158962560407089295102",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/41433354098857820110000994874549408199",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/41433354098857820110000994874549408199",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/45872099246260750474117155609008676549",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/50585508614450007340698043626501504",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/50585508614450007340698043626501504",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/52781840512058835597953274789039802752",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/52781840512058835597953274789039802752",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/53208496769631044062442789742087375040",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/53208496769631044062442789742087375040",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/59233517034558433670406347597128787804",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/59233517034558433670406347597128787804",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/67449489062928296319895312826385512247",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/74373092573596560705379305139331195564",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/76253441197550480856244555169216335717",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/76253441197550480856244555169216335717",
+        "sha256": "6702061b48be8822de1cf1937ae219a4a2e0be96713eac52a01a336076ed3a86"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/78641999805703918725658924742791198027",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/81835980422079607405944930310684505753",
+        "sha256": "408525cd3d6b3b9b9f7bafc75346c74f2e47a1b5c2bdcb0447b0c51251f89572"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 4,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/82393516112947846718754155765523795513",
+        "sha256": "ef9266edb3c5c21aff405d84efeddb6c87294a4ac614484273afd8d9fd5f1355"
+      },
+      "layout_conversions_in_image": 2
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/91986279662219937384352626307319156588",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    },
+    {
+      "CB_bytes_per_core": 6144,
+      "CPP_sha256": [
+        "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+        "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+        "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+      ],
+      "cores": 110,
+      "generic_programs_in_image": 11,
+      "image": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/xla-cache/91986279662219937384352626307319156588",
+        "sha256": "7b92cd4c592cda5826a6110e7a159787dde47466495f4571b857a4037db0632c"
+      },
+      "layout_conversions_in_image": 8
+    }
+  ],
+  "actual_owner_receipt": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/ACTUAL_FORWARD_SOURCE_RETIREMENT_001.json",
+    "sha256": "6322dea4d28ada4c1f2fc569720c713b8f9e09e2bb506fc3f7420e21b5e0709c"
+  },
+  "existing_widening_program_and_full_layer_retirement_roots_preserved": true,
+  "expected_CPP_sha256": [
+    "1503fed195a165e65c4ce5228aac2333a9a9fc9262702a8559cae54d2ed9147e",
+    "97659cab894b1e0aade180409acf6f361439b5c418ebaee5909885707398dbc0",
+    "d27764b9c0ea71d9af98000e585fd00262ec4a1cd1f323c0bee21e56a6f7a9fa"
+  ],
+  "mathematical_changes": 0,
+  "new_DPS_seeds": 0,
+  "new_native_programs": 0,
+  "no_memory_peak_or_performance_claim": true,
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_source552_forward_layout_001.py",
+    "sha256": "646fb1a936df2f779caf5fc9dcc9ee1310f76a9f82df7d7ee0e6e8a541a79e58"
+  },
+  "source_sha256": "4fb84b33290ba04dd5a03ba1d716f355a327fd0f0275f156e84f94ec783dde53",
+  "status": "ACTUAL_MODEL_ORIGINAL_WIDEN_CPP_CB_JOINED_NORM_GRAPH_PASS"
+}

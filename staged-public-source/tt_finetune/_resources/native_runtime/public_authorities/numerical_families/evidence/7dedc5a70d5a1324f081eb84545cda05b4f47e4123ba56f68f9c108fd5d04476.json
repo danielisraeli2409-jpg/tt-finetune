@@ -1,0 +1,16 @@
+{
+  "assignment_AST_sha256": "7fa8c905b2f2b97cbe2d7199a5550bb41231739a528d369579a1779ccd60d3ce",
+  "current_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/resident_engine.py",
+    "sha256": "43debab4c50403453f9f3c94fc2aacceabbd6f8edd3f02ef0faeaac9bdb98606"
+  },
+  "current_source_semantic_role": "self.denominator_template=_device_seed((32,32)whencompact,dtype=float32,nonce46)",
+  "no_device_or_numeric_sourcechange": true,
+  "original_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/resident_engine.py",
+    "sha256": "38fee39a551bd75faaad3c621e521ca750936b255a0fd0dc1699b0a056932baa"
+  },
+  "schema": "SOURCE555_DENOMINATOR_TEMPLATE_EXACT_ROLE_PROOF_V1",
+  "selected_constructor_assignment_AST_exact": true,
+  "stage_destination_nonce63_derived_from_original_fields_order": true
+}

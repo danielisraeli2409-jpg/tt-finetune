@@ -1,0 +1,231 @@
+{
+  "Source552_same_literal_norm_authority": {
+    "bytes": 7355,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source181-affine-gelu-child-20261111/SOURCE_PROOF.json",
+    "sha256": "0c6ca81ffd0db5b81e98e1937eeaf5189a2f0459dd8aaa5ab253b3499198579a"
+  },
+  "Source560_actual_generated_row_schedule_delta_disclosed": {
+    "bytes": 2194,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/BLOOM_EFFECTIVE_CANDIDATE_SOURCE_IDENTITY_2613.json",
+    "sha256": "387b397079b6c6f2ecb496f4fa14ef9412c8cab3473b10896d0a6260e48b4029"
+  },
+  "actual_Source560_attention_owner_receipt": {
+    "bytes": 326920,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-final-native-card1-2662/ACTUAL_DENSE_ATTENTION_OWNERS_001.json",
+    "sha256": "0b6a066957e0a3af2518aa26d04a292330d8092b2813858c552a7b561dda3d9e"
+  },
+  "actual_independently_compared_Source560_math": [
+    {
+      "independent_Original_reference": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-r8-original5-regenerated-card0-197/QUALIFIED_REFERENCE_REVIEW_001.json",
+        "sha256": "7d0a5bb1cf0a777fb0e25cb1f8326f9a8d22377c267558f87bcd0f448302ed56"
+      },
+      "native": {
+        "bytes": 14022,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom560-final-native-2624/STRICT_5_REVIEW_001.json",
+        "sha256": "524242e274e4246613bb462699039945e12abeb76637d81a1346789db3eee564"
+      },
+      "strict5_all22_and_signed_words": true
+    },
+    {
+      "independent_Original_reference": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-frozen-original5-recovery-card1-2652/QUALIFIED_REFERENCE_REVIEW_001.json",
+        "sha256": "cc012cce48ba83dd7c1d121754fc07bc3e0963e4c4a28f3a2ca21e14299a1ed0"
+      },
+      "native": {
+        "bytes": 14068,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom3b-final-native-card1-2662/STRICT_5_REVIEW_001.json",
+        "sha256": "a541ee006e016f1b018cf72937b99ba65aba31d9c1554df97fe3565c1a50a667"
+      },
+      "strict5_all22_and_signed_words": true
+    }
+  ],
+  "adjacent_input_and_raw_final_caller_not_plain_norm": true,
+  "changed_ordinary_layer_methods_NOT_qualified_by_this_child": [
+    "__init__",
+    "from_model",
+    "_forward",
+    "backward",
+    "_backward_dropout",
+    "rebind"
+  ],
+  "child_scope": "actual plain frozen BF16 decoder norm in observed no-dropout sequential frozen baddbmm profile, same source pair/geometry; separate retirement/caller adjoint/joinFalse",
+  "complete_current_SourceNative_signed_physical_instance_CQ_ownership_and_lifecycle_gates_required": true,
+  "current_physical_peak": "UNKNOWN",
+  "exact_Source560_files": [
+    {
+      "current": {
+        "bytes": 12745,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_norm.py",
+        "sha256": "216577ca8584a2a6ab89f22b2f18e0803682bcb31d47dff95c850a05b0c9f0c7"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 12745,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_affine_norm.py",
+        "sha256": "216577ca8584a2a6ab89f22b2f18e0803682bcb31d47dff95c850a05b0c9f0c7"
+      }
+    },
+    {
+      "current": {
+        "bytes": 2442,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/compiled_rms_norm_composite.py",
+        "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 2442,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/compiled_rms_norm_composite.py",
+        "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+      }
+    },
+    {
+      "current": {
+        "bytes": 6095,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_caller.py",
+        "sha256": "8d780bebc2b1b34c3f9143df7c4305667d30d5fd19a168516d4810be6c26a26c"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 6095,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_affine_caller.py",
+        "sha256": "8d780bebc2b1b34c3f9143df7c4305667d30d5fd19a168516d4810be6c26a26c"
+      }
+    },
+    {
+      "current": {
+        "bytes": 7410,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_fp32_base_projection.py",
+        "sha256": "b74874e3b74cd73f660cc776dbdbd7371f23d6025652100f8b5aacbeb793a93f"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 7410,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_fp32_base_projection.py",
+        "sha256": "b74874e3b74cd73f660cc776dbdbd7371f23d6025652100f8b5aacbeb793a93f"
+      }
+    },
+    {
+      "current": {
+        "bytes": 11664,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frozen_profile.py",
+        "sha256": "d8c18f334d9aa18fb49ae0d799dba697ce72642f3a73c57a62657da6ae48b6c6"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 11664,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frozen_profile.py",
+        "sha256": "d8c18f334d9aa18fb49ae0d799dba697ce72642f3a73c57a62657da6ae48b6c6"
+      }
+    },
+    {
+      "current": {
+        "bytes": 6238,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_baddbmm_layer_attention.py",
+        "sha256": "a591e65f49f0ee012c9c3a6e0f040f5b3763df812fefe38a4a36148c6703bc5b"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 6238,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_baddbmm_layer_attention.py",
+        "sha256": "a591e65f49f0ee012c9c3a6e0f040f5b3763df812fefe38a4a36148c6703bc5b"
+      }
+    },
+    {
+      "current": {
+        "bytes": 6136,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frontend_baddbmm_attention.py",
+        "sha256": "162e301b95787e4ee9e81183985ce8ad22089beec4fccfb064eda8b7aee9845d"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 6136,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frontend_baddbmm_attention.py",
+        "sha256": "162e301b95787e4ee9e81183985ce8ad22089beec4fccfb064eda8b7aee9845d"
+      }
+    },
+    {
+      "current": {
+        "bytes": 12347,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_frozen_score_attention.py",
+        "sha256": "03e965e759d36586fecb99631ca39a5b55c9202a40cb319197ada0bbdebb5eff"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 12347,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_two_axis_frozen_score_attention.py",
+        "sha256": "03e965e759d36586fecb99631ca39a5b55c9202a40cb319197ada0bbdebb5eff"
+      }
+    },
+    {
+      "current": {
+        "bytes": 7429,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_frozen_head.py",
+        "sha256": "20839e2e8cdabae9707ee672659a76d3b641845eff99d524d3a0250060c7dffb"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 7429,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_frozen_head.py",
+        "sha256": "20839e2e8cdabae9707ee672659a76d3b641845eff99d524d3a0250060c7dffb"
+      }
+    },
+    {
+      "current": {
+        "bytes": 9061,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_head_contract.py",
+        "sha256": "64b7fb74867137018034c6a109910ed44259607ae8dcece62f936be49898152f"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 9061,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_compiled_head_contract.py",
+        "sha256": "64b7fb74867137018034c6a109910ed44259607ae8dcece62f936be49898152f"
+      }
+    },
+    {
+      "current": {
+        "bytes": 10990,
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_adjacent_input_affine.py",
+        "sha256": "db2e264467604c0001a2fec484d8391890db3b20aec6a8d669d1653d86af082a"
+      },
+      "full_file_equal": true,
+      "source560": {
+        "bytes": 10990,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/runtime/dense_adjacent_input_affine.py",
+        "sha256": "db2e264467604c0001a2fec484d8391890db3b20aec6a8d669d1653d86af082a"
+      }
+    }
+  ],
+  "exact_plain_norm_call_wrapper_AST": [
+    "DenseOrdinaryLayer._norm_forward",
+    "DenseOrdinaryLayer._norm_backward"
+  ],
+  "historical_Source288_289_FULL_preserved_NOT_relabelled_current": [
+    {
+      "bytes": 6448,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source288-compiled-frozen-power-001/BLOOM560M_FULL_LIFECYCLE_REVIEW_001.json",
+      "sha256": "3011bfeac408052f2bac9631491c90236d22710adbb3c016ab5e0ccb3cd6aca8"
+    },
+    {
+      "bytes": 7117,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source289-compiled-logical-frozen-heads-001/BLOOM3B_FULL_LIFECYCLE_REVIEW_001.json",
+      "sha256": "ae383dc222b4da864d96c708558c45991fff4ba11f756d1d91a6548b44b25180"
+    },
+    {
+      "bytes": 6835,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source289-compiled-logical-frozen-heads-001/BLOOM7B1_FULL_LIFECYCLE_REVIEW_001.json",
+      "sha256": "1af8bc84848d353a753acd76ce33b04203fb93baec9b01e676b040851398a521"
+    }
+  ],
+  "no_attention_GELU_projection_parent_or_AdamW_authority_from_this_norm_child": true,
+  "no_model_name_dispatch_or_new_numerical_oracle": true,
+  "original_Source560_seal": {
+    "bytes": 247948,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/SOURCE_560_001.json",
+    "sha256": "1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab"
+  },
+  "schema": "SOURCE560_FROZEN_SCORE_PLAIN_AFFINE_DECODER_CHILD_PROOF_V1",
+  "source_only_native_input_norm_probe_not_actual_DenseCompiledAffineNorm": true,
+  "state": "PENDING_EXPLICIT_REVIEW_NOT_ACTIVE"
+}

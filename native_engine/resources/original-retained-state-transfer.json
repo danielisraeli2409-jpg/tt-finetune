@@ -1,0 +1,22 @@
+{
+  "schema": "ORIGINAL_RETAINED_STATE_TRANSFER_POLICY_V1",
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/opt90-bounded-optimizer-native24-12276/PROGRAM.json.zst",
+    "sha256": "14e26cf4873952e88b727d38e80f97e390c7c2b19096092905ec41d4a2854533"
+  },
+  "original_physical_result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json",
+    "sha256": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0"
+  },
+  "state_transfer_contract_sha256": "b1eb8ee3a4e2baf508c8fe9da198d721127846ea931dee6eaab9cf5bfbc3a836",
+  "original_eager_setting_present": false,
+  "original_runtime_default_use_eager": false,
+  "original_existing_verifier_result": {
+    "actual_source_transfers": 2,
+    "actual_topological_groups": 2,
+    "required_snapshot_owners": 0,
+    "unused_pool_is_expected_for_acyclic_graph": true,
+    "actual_physical_dependency_schedule_independently_replayed": true
+  },
+  "qualified_runtime_source_manifest_sha256": "e48d4959af2c243840f2626d6da42eb92a2175e02b37222e3079a404f8cd647a"
+}

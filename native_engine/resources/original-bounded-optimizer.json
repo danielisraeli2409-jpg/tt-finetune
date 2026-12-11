@@ -1,0 +1,17 @@
+{
+  "source_image_sha256": "6481296f147efd60829db2a64bc72b1eac1d1ce3f61d20c47dd872938fe79ae4",
+  "authorities": {
+    "original_transform": {
+      "path": "modular-compiled-training-20261028-001/opt90-bounded-optimizer-native24-12276/REVIEW.json",
+      "sha256": "2559118e2e78ebcf54be6e0620c63dee4cb50ccdeaaa46e264b6b6aaacb3b559"
+    },
+    "device_result": {
+      "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json",
+      "sha256": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0"
+    },
+    "exact_terminal_owners": {
+      "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/ALL_PHYSICAL_TERMINAL_OWNERS_REVIEW.json",
+      "sha256": "14d94abf1e732ca5b0f54c9ba38b2ff7ea2d25595a0212417d4f99fca0080765"
+    }
+  }
+}

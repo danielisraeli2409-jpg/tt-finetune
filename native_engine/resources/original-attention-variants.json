@@ -1,0 +1,134 @@
+{
+  "geometry": {
+    "B": 1,
+    "R": 128,
+    "S": 4096
+  },
+  "chains": [
+    {
+      "name": "score_exponential_lifetimes",
+      "root_image_sha256": "24a25e1ce46a5fad79dfd96311ea70cccc9a4262f18624a23e07a5dff4d385f2",
+      "stages": [
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/qwen25-causal-suffix-plan-4774/CAUSAL_SUFFIX_REVIEW.json",
+            "sha256": "e607cc7db141b0044d4ddab4cf2ea6e898246c363e5af95f79126929868a75d1"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "external_graph_changes"
+          ],
+          "source_sha256": "24a25e1ce46a5fad79dfd96311ea70cccc9a4262f18624a23e07a5dff4d385f2",
+          "next_sha256": "1eb7186eb2bb468053e314fe3818f4781cddef1d3708c66c952a75cfbd752ef1"
+        },
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/coordinated-statistics-training-5110/0/REVIEW.json",
+            "sha256": "e59f22ad4283d3a6cfebc01475c8b7153f3d7affd133e1f905b13c3fea19c09c"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "external_graph_changes"
+          ],
+          "source_sha256": "1eb7186eb2bb468053e314fe3818f4781cddef1d3708c66c952a75cfbd752ef1",
+          "next_sha256": "f30eed592fc422243328003c6837d8aadc632209d819bf5727aa9a7fe3a956d4"
+        },
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/coordinated-statistics-transport-training-5128/0/REVIEW.json",
+            "sha256": "32aeb8e711db17cd45d53c29bed008e65ff72dfec06635f713bca9190be2553a"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "external_graph_changes"
+          ],
+          "source_sha256": "f30eed592fc422243328003c6837d8aadc632209d819bf5727aa9a7fe3a956d4",
+          "next_sha256": "50293ff4eb4906cfd4b01696bd5b29648e7ecd17d602b6fb6ed923045b4c1f8d"
+        },
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/score-exponential-lifetime-training-5203/0/REVIEW.json",
+            "sha256": "e7928d68807a5a014021e11f6f85ee2b362960e8b95fdf54df128e9a282fd798"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "external_graph_changes"
+          ],
+          "source_sha256": "50293ff4eb4906cfd4b01696bd5b29648e7ecd17d602b6fb6ed923045b4c1f8d",
+          "next_sha256": "3f572f801f8c3458ca2d3fbfd246a11b4f140cee44bdd1c215852bec42707832"
+        }
+      ]
+    },
+    {
+      "name": "streamed_bound_scan",
+      "root_image_sha256": "5ecc6fc40e4132cb8b5dff352cae8ec78b8c05b045b174338861a4524ec1afd0",
+      "stages": [
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/qwen25-raw-token-two-key-plan-4493/QUERY_PACKET_REVIEW.json",
+            "sha256": "1c70caf2a02a2d014fc5811491cdd9861de113ca019e800d6b8cc236d66da26b"
+          },
+          "fields": [
+            "changes",
+            0,
+            "old",
+            "new"
+          ],
+          "source_sha256": "5ecc6fc40e4132cb8b5dff352cae8ec78b8c05b045b174338861a4524ec1afd0",
+          "next_sha256": "c713afb393d77888d59ab15935f547dab2075fade39235251256cc24a4dd3079"
+        },
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/qwen25-guarded-KV-prefix-plan-4808/GUARDED_KV_REVIEW.json",
+            "sha256": "7561c942b9075ce783cc9da7025fb381db2217983cdc0370a1b06cf3c9a0425a"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "external_graph_changes"
+          ],
+          "source_sha256": "c713afb393d77888d59ab15935f547dab2075fade39235251256cc24a4dd3079",
+          "next_sha256": "4a65a325726f37d0e594132d80c969937830a8a6066f6da2d0dbf2cbc5211183"
+        },
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/qwen25-column-KV-plan-4994/COLUMN_KV_REVIEW.json",
+            "sha256": "8760eac3370597bc0b95c7294a785bbc017a4a4fb3a555be271336dbc8c54ac9"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "graph_changes"
+          ],
+          "source_sha256": "4a65a325726f37d0e594132d80c969937830a8a6066f6da2d0dbf2cbc5211183",
+          "next_sha256": "f0c49682f6b3f0769dc5efd2198e17bc7f8893b4deb66c5000166f991b5fb41c"
+        },
+        {
+          "review": {
+            "path": "modular-compiled-training-20261028-001/fixed-selective-retention-5025/0/BOUND_SCAN_REVIEW.json",
+            "sha256": "247fc2a030723f94a72a4c350ac47714293746d4fe41632aead84422839356f3"
+          },
+          "fields": [
+            "original",
+            "candidate",
+            "graph_changes"
+          ],
+          "source_sha256": "f0c49682f6b3f0769dc5efd2198e17bc7f8893b4deb66c5000166f991b5fb41c",
+          "next_sha256": "52d6cf5ad0419e876acda01f3c8ca24be74859870240437129fcfbb5fe8d3d2e"
+        }
+      ]
+    }
+  ],
+  "device_terminal": {
+    "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json",
+    "sha256": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0"
+  },
+  "final_archive": {
+    "path": "modular-compiled-training-20261028-001/opt90-bounded-optimizer-native24-12276/RESULT.json",
+    "sha256": "faaf6dc4aedded08654fbfd847f5bea60f03a984b2780eb6094b55a1bc511f45"
+  }
+}

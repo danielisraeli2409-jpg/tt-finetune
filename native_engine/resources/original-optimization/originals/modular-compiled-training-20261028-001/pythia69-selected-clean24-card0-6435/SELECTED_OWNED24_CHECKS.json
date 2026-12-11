@@ -1,0 +1,26 @@
+{
+  "all24_loss_bytes_exact": true,
+  "final_per_step_gradient_and_complete_allocator_peak_acceptance": "SEPARATE_PENDING",
+  "full_physical_terminal_state": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia69-selected-clean24-card0-6435/OWNED_STEP_WORDS.bin.FULL_PACKED_STATE.json",
+    "sha256": "11f74e016c8cb7fcaf6a888da133591c4e49abc8b9b83301eed18532ac347e63"
+  },
+  "no_HOST_coordination_between20_measured_updates": true,
+  "normalization_input_phase_guards_preserved": true,
+  "not_new_public_FULL_or_production_default": true,
+  "phi_preallocation": {
+    "actual_reserved_bytes": 805306368,
+    "actual_reserved_owner_count": 2,
+    "additional_unplanned_owners": 0,
+    "all_preallocated_owners_created_before_workspace_and_trace": true,
+    "enabled": true,
+    "safety_reserve_unchanged": true,
+    "used_preallocated_owners": 2
+  },
+  "physical_phi_temporary_owners": 2,
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/pythia69-selected-clean24-card0-6435/RESULT.json",
+    "sha256": "4ecf2cd574b58287fc29e6ee494455847ce3b023b4b824b4695d086658cda0af"
+  },
+  "status": "ALL24_LOSSES_AND_COMPLETE_PHYSICAL_TERMINAL_STATE_EXACT;MATCHED_CLEAN_TIMING_PASS"
+}

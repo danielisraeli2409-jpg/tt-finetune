@@ -1,0 +1,439 @@
+{
+  "asset_sha256": "550304c067b198abe20020810f0f39d330f74ab28c92a21441cc1aa71eef4b0b",
+  "changes": [
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-addr2line",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "8ce45ba0965a33c4734a701984ed86ab6566c3f954781d4c9abc4d5e204d1e14",
+      "soname": null,
+      "upstream_sha256": "00a2ccec91dac80619869966990fbf31ee3e97465e8c639876e5cabe475e0286"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-ar",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "c13433ac0d021fba02311e05390ccdb62b937a4bdf5d2a88d851a82f737b834c",
+      "soname": null,
+      "upstream_sha256": "a1410a41b5c534b051c0ee793254a39d0e236d83fcf585fb692a977e481df44c"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-as",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "0ddad016893798084f006cf2002c7f3aa69e4afb71915f143b54f13a408a529d",
+      "soname": null,
+      "upstream_sha256": "9b9ca5da50918d8c991563f3e37f75f74cc404f06abf8d35a6c2fdbea8931c62"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-c++filt",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "d050db9a1b1cb0d670cfb30158c5a05b2e5fbd3a5feb8cae3c5731468013b7fa",
+      "soname": null,
+      "upstream_sha256": "5342107861998e35ce40c9df5e4b4038a8d8afd44842b70e84744b944b01294c"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-gdb",
+      "replacements": {
+        "libexpat.so.1": "libexpat-ttf-0adc00f36f8ba6e9d432.so.1",
+        "libgmp.so.10": "libgmp-ttf-35b5c4469c59122781b0.so.10",
+        "liblzma.so.5": "liblzma-ttf-sfpi-26b37d25f7ca2a2d348d.so.5",
+        "libmpfr.so.6": "libmpfr-ttf-a46b50a8878c5da0ddfb.so.6",
+        "libncursesw.so.6": "libncursesw-ttf-sfpi-b552c698f9f5c7ff8a6f.so.6",
+        "libtinfo.so.6": "libtinfo-ttf-sfpi-e6089d7bb95eee5b545f.so.6",
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "4f00bb70230f0485d9c7dd24ea8bf0318b7b6b2580c6e04ca55dafbb4b3b6187",
+      "soname": null,
+      "upstream_sha256": "a71914eb9491186a4d960ffc34e7dfccb227126dd11afe3cdd7b0ff7ee6ed75d"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-gprof",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "193dddfbcc4e2e5a8d743bd5569885bdd6304b6dbdcf59d5423feeade8af2a06",
+      "soname": null,
+      "upstream_sha256": "bbb5d3e1d8723a8b0db92304d4d4be1d9071638f589f3bdf5623c9cf1d83cc1d"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-ld",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "bd7f4a22405a8f8dba16d24d82f9948b347aa0c1b36adf5025adbf74617ab4f2",
+      "soname": null,
+      "upstream_sha256": "8de258129ca79c3b83391b589a14802faad6c62e6901a7cee4ff44f1c74ce6e9"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-ld.bfd",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "bd7f4a22405a8f8dba16d24d82f9948b347aa0c1b36adf5025adbf74617ab4f2",
+      "soname": null,
+      "upstream_sha256": "8de258129ca79c3b83391b589a14802faad6c62e6901a7cee4ff44f1c74ce6e9"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-lto-dump",
+      "replacements": {
+        "libgmp.so.10": "libgmp-ttf-35b5c4469c59122781b0.so.10",
+        "libmpc.so.3": "libmpc-ttf-6a66f2254a5d4b7fe44d.so.3",
+        "libmpfr.so.6": "libmpfr-ttf-a46b50a8878c5da0ddfb.so.6"
+      },
+      "sha256": "a5792439e180e153b845ce423716296788980cd01835335c5dddeaad22fc1f7c",
+      "soname": null,
+      "upstream_sha256": "0ebab6a5779481d34113cc109277396dca2a5816056511c3370420e631757aab"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-nm",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "fa237c02f221d70f6e919c96ae73cbf132e43832ee6f74273c325039e5035cb1",
+      "soname": null,
+      "upstream_sha256": "182bcaf54e48caad7063b4028197ed79ede5951da00aaffe5e3b904ecccda48d"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-objcopy",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "e30ce46ce8690ed066e69748b7d650d60c3e6746a2ff3b2107ba4eccbd677184",
+      "soname": null,
+      "upstream_sha256": "a64a4c3f66cf63b8c6de1d5b4074be43dbc5b46defdbc28fce8ccebbbbcf987e"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-objdump",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "b2b892e4cba974bf5547284013d173c9826358be1ee92967ec59d375dd31ced2",
+      "soname": null,
+      "upstream_sha256": "321531c2a15d67390d33a26f84f04688f3ba6230cc7ebd6eabb278fa4add5025"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-ranlib",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "58cdd3a9e089509a5ebd1db9e6c04c982c823a60ecde9ad62dd7155969ec94dc",
+      "soname": null,
+      "upstream_sha256": "f74c791e3ef003ecb2aec40cf862425cddd5a4cc775d6de8c546b863a1fa7935"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-readelf",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "f9444bef0d3756aaff5fb8849417b12b28718e19eed86d38739d50691815dc27",
+      "soname": null,
+      "upstream_sha256": "001550b575cbf21a720ee74c20397fd9d9ff6437ab197f2e5f4b793100c2724e"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-run",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "83585a80bb6f1aae0117cb2721e4c29d5a070e7623eb0c6e61a65fd4b577f5f6",
+      "soname": null,
+      "upstream_sha256": "3c3fee4c4ca7dac8b7af9a5ffe19733362bab70f1f706aad9df59004bf4dc3be"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-size",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "b1bcfa396f6f1b2894c02e31ca9feaa6ed98359e324c41b5a28c95015abbcaaa",
+      "soname": null,
+      "upstream_sha256": "1a1885ff51bcec76513c4f04600c6b8fc9cfa603a92875a2431d86adb98d8028"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-strings",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "3476ca7b93d504c57e62272339a25e56ff9cb550c62d0e706f584becfd82fad9",
+      "soname": null,
+      "upstream_sha256": "f2350cd9890a972927f948c9328a124a596538792ea21d62ac391e0464b46ac4"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/bin/riscv-tt-elf-strip",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "cf5409f19d89ed151444138bfa96373971251892179d5c5cacf5534902860beb",
+      "soname": null,
+      "upstream_sha256": "0da01e9cf268823e48f5cb0003c3387c5081ea071a5448ca757ed301a6d110d4"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/lib/bfd-plugins/libdep.so",
+      "replacements": {},
+      "sha256": "b7e527093ff19fde778bfaa1b7d77adefc45a1c3899204b27c1877242f24be42",
+      "soname": "libdep-ttf-sfpi-9f854ecf510ca82f4a22.so",
+      "upstream_sha256": "9f854ecf510ca82f4a221dd5072ef7e241b3d9a0da42b8f93d9782f02815c0a7"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/libexec/gcc/riscv-tt-elf/15.1.0/cc1",
+      "replacements": {
+        "libgmp.so.10": "libgmp-ttf-35b5c4469c59122781b0.so.10",
+        "libmpc.so.3": "libmpc-ttf-6a66f2254a5d4b7fe44d.so.3",
+        "libmpfr.so.6": "libmpfr-ttf-a46b50a8878c5da0ddfb.so.6"
+      },
+      "sha256": "82fe79d194d4b9a368b5d22f4cf636230d1dfd24fe48f663914a58be260d8ae3",
+      "soname": null,
+      "upstream_sha256": "2a29f109d9b779ab904727799c48d0715dc74c0db0d3893850902362c3e299c5"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/libexec/gcc/riscv-tt-elf/15.1.0/cc1plus",
+      "replacements": {
+        "libgmp.so.10": "libgmp-ttf-35b5c4469c59122781b0.so.10",
+        "libmpc.so.3": "libmpc-ttf-6a66f2254a5d4b7fe44d.so.3",
+        "libmpfr.so.6": "libmpfr-ttf-a46b50a8878c5da0ddfb.so.6"
+      },
+      "sha256": "8167a56d318fcea5ea3ddc4172a0012b14884c01b1329d3d75af6027885f2563",
+      "soname": null,
+      "upstream_sha256": "212fe4e589ab8cdf8f4375d8a130c37ff6bfc69829fcbdb4b8db9538e7307ebe"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/libexec/gcc/riscv-tt-elf/15.1.0/liblto_plugin.so",
+      "replacements": {},
+      "sha256": "2ff5ecdd1620acfe9fb58dd5752b0c5a18e156891dd393be7b3dc8870b39433d",
+      "soname": "liblto_plugin-ttf-sfpi-d0ec6ce016e929589489.so",
+      "upstream_sha256": "d0ec6ce016e92958948910ec489d625a84d25ea58774006fa190b882294080f8"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/libexec/gcc/riscv-tt-elf/15.1.0/lto1",
+      "replacements": {
+        "libgmp.so.10": "libgmp-ttf-35b5c4469c59122781b0.so.10",
+        "libmpc.so.3": "libmpc-ttf-6a66f2254a5d4b7fe44d.so.3",
+        "libmpfr.so.6": "libmpfr-ttf-a46b50a8878c5da0ddfb.so.6"
+      },
+      "sha256": "be8909734147e38e86efb748ed7aeeddc376d6f7d3f14da9b494135b9af3fa51",
+      "soname": null,
+      "upstream_sha256": "cdfdc4f7b193043fb35e0db6eb9cc0a136ee24c92593ec153287e6ee39dee997"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/ar",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "46830db0573f6102cf045bb50cc2cfc4f1c5e86a961b90e68a20e5e932e99be3",
+      "soname": null,
+      "upstream_sha256": "a1410a41b5c534b051c0ee793254a39d0e236d83fcf585fb692a977e481df44c"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/as",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "4342a2af88a907d33c423d7282429a01bbc9d67becf5735b8dd3158b4f89a502",
+      "soname": null,
+      "upstream_sha256": "9b9ca5da50918d8c991563f3e37f75f74cc404f06abf8d35a6c2fdbea8931c62"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/ld",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "3c1cfd2c937742f8ab43b6e17c2814b1d9f0c60423af825073d2a7a8b1617826",
+      "soname": null,
+      "upstream_sha256": "8de258129ca79c3b83391b589a14802faad6c62e6901a7cee4ff44f1c74ce6e9"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/ld.bfd",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "3c1cfd2c937742f8ab43b6e17c2814b1d9f0c60423af825073d2a7a8b1617826",
+      "soname": null,
+      "upstream_sha256": "8de258129ca79c3b83391b589a14802faad6c62e6901a7cee4ff44f1c74ce6e9"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/nm",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "72b8cc47d1fd1fc6b156024a60bde5a759094b0c8fe0c63d7c383e2c29b76713",
+      "soname": null,
+      "upstream_sha256": "182bcaf54e48caad7063b4028197ed79ede5951da00aaffe5e3b904ecccda48d"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/objcopy",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "d626d51fdcb9e041313f7f019959e67815aecf32b19db8345b3759ab40513fc8",
+      "soname": null,
+      "upstream_sha256": "a64a4c3f66cf63b8c6de1d5b4074be43dbc5b46defdbc28fce8ccebbbbcf987e"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/objdump",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "aed631be2d59f7a2d675e5501e07d5bf73ec589e287dad6ca6e66a3f02d0028f",
+      "soname": null,
+      "upstream_sha256": "321531c2a15d67390d33a26f84f04688f3ba6230cc7ebd6eabb278fa4add5025"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/ranlib",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "5052b7618f2767bdf8782cabe7adf1a6fea8a122407e8c24ca22ec7704e06060",
+      "soname": null,
+      "upstream_sha256": "f74c791e3ef003ecb2aec40cf862425cddd5a4cc775d6de8c546b863a1fa7935"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/readelf",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "62a26eea01ad2da02d775af4b866c2bca56a9c0f7c8019a5989a78058fa7320b",
+      "soname": null,
+      "upstream_sha256": "001550b575cbf21a720ee74c20397fd9d9ff6437ab197f2e5f4b793100c2724e"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/compiler/riscv-tt-elf/bin/strip",
+      "replacements": {
+        "libzstd.so.1": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1"
+      },
+      "sha256": "e230b3cf24862a326d930e6fdbe608cf0ee6a70d6c3cec47981fef79d3ff2cad",
+      "soname": null,
+      "upstream_sha256": "0da01e9cf268823e48f5cb0003c3387c5081ea071a5448ca757ed301a6d110d4"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/host-libs/liblzma.so.5",
+      "replacements": {},
+      "sha256": "fd5e8f98bc9b0c024eeb1d114f8180c4710e4f94694058776b97749ba1297e58",
+      "soname": "liblzma-ttf-sfpi-26b37d25f7ca2a2d348d.so.5",
+      "upstream_sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/host-libs/libncursesw.so.6",
+      "replacements": {
+        "libtinfo.so.6": "libtinfo-ttf-sfpi-e6089d7bb95eee5b545f.so.6"
+      },
+      "sha256": "764559c5728da856e3f4e1c90d6bd53d0e34099a79f8ee93bae7e640ed744c41",
+      "soname": "libncursesw-ttf-sfpi-b552c698f9f5c7ff8a6f.so.6",
+      "upstream_sha256": "b552c698f9f5c7ff8a6f7c11d8595a0d3e6dc3eaf483843895ec76f418080dfb"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/host-libs/libtinfo.so.6",
+      "replacements": {},
+      "sha256": "8ebd8f57e7dbe8ced4baaed8373e3c0c555b97ace8815d3b7793056fa8f80fb4",
+      "soname": "libtinfo-ttf-sfpi-e6089d7bb95eee5b545f.so.6",
+      "upstream_sha256": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306"
+    },
+    {
+      "executable_sections_exact": true,
+      "init_offsets_exact": true,
+      "path": "toolchains/sfpi-7.71/host-libs/libzstd.so.1",
+      "replacements": {},
+      "sha256": "f7858c44a0d0ad3eaa311e10cb5408269a2d5af273fc80628b1dd4df20572694",
+      "soname": "libzstd-ttf-sfpi-0a2128bc10841fb29e76.so.1",
+      "upstream_sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+    }
+  ],
+  "compiler_checks": {
+    "debian": {
+      "compiler_sha256": "ec405b8fb5396e2063025e735d5c57708fccb5b0bf65e26b9d235cdd01f83cfa",
+      "target_text_sha256": [
+        "2cc1d7a5aa6fb6f7552e88b4c3d59ab42258ae7445fd05e389ff2e4618b93568",
+        "2cc1d7a5aa6fb6f7552e88b4c3d59ab42258ae7445fd05e389ff2e4618b93568"
+      ],
+      "version": "riscv-tt-elf-g++ (tenstorrent/sfpi:7.71.0[862]) 15.1.0"
+    },
+    "old": {
+      "compiler_sha256": "19ad92c775f0ef863cb2dcff0ed42eaf9a009e6bab4de8ef26c2f26790cfbe47",
+      "target_text_sha256": [
+        "2cc1d7a5aa6fb6f7552e88b4c3d59ab42258ae7445fd05e389ff2e4618b93568",
+        "2cc1d7a5aa6fb6f7552e88b4c3d59ab42258ae7445fd05e389ff2e4618b93568"
+      ],
+      "version": "riscv-tt-elf-g++ (tenstorrent/sfpi:7.71.0[862]) 15.1.0"
+    }
+  },
+  "full_numerical_qualification": false,
+  "host_elf_count": 53,
+  "same_four_source_revisions": true,
+  "schema": "TTF_SFPI_OFFICIAL_DEBIAN_SUBSTITUTION_V1",
+  "target_text_exact_for_two_probes": true
+}

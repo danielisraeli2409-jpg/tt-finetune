@@ -1,0 +1,113 @@
+{
+  "actual_complete_L1_peak": "UNKNOWN;CB descriptors exclude code,firmware,and other reservations",
+  "actual_enqueue_counter": "NOT_MEASURED_BY_THIS_HOST_INSPECTION",
+  "cases": [
+    {
+      "all_six_signed_word_outputs_exact": true,
+      "compiled": {
+        "actual_compiled_CB_descriptor_bytes_per_core": 274432,
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/xla-cache/63778207893096726452088160092778588269",
+          "sha256": "f89d06a6f017adbe7032ceadef3aae73758b5ca4cc0383dbac8867500b321906"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.ttnn",
+          "sha256": "3add5822ba86b70d8c0a5807292223684776f8a0eb41d285a2961b2d2b0b725a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.json",
+          "sha256": "dc81dd838442d31828674e895e1beb1490683bc00e1f2b4d9bfa8918fb1860c8"
+        },
+        "one_compiled_GenericOp_ProgramDescriptor": true,
+        "three_RISC_kernel_mains_each_containing_both_noinline_phases": true
+      },
+      "geometry": {
+        "B": 1,
+        "D": 64,
+        "H": 4,
+        "Q": 128,
+        "S": 160,
+        "start": 32
+      }
+    },
+    {
+      "all_six_signed_word_outputs_exact": true,
+      "compiled": {
+        "actual_compiled_CB_descriptor_bytes_per_core": 389120,
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/xla-cache/162752958427086365109325515439359476960",
+          "sha256": "b6b2c5b0b796e4a06449ded558a947958ddbd489530b76aeba360587422f0621"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.ttnn",
+          "sha256": "af50130df1e6ffeca5dfe9c2709371641f8b9ca6318e9e8513b46a84aab86bc0"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.json",
+          "sha256": "abab49f5e90be2c6cacdb79f8860c2228e638c1af98e3b04ac7c307eb67039ab"
+        },
+        "one_compiled_GenericOp_ProgramDescriptor": true,
+        "three_RISC_kernel_mains_each_containing_both_noinline_phases": true
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "Q": 128,
+        "S": 4096,
+        "start": 2048
+      }
+    },
+    {
+      "all_six_signed_word_outputs_exact": true,
+      "compiled": {
+        "actual_compiled_CB_descriptor_bytes_per_core": 389120,
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/xla-cache/9768828572817110490519088510021254209",
+          "sha256": "df2c286832dc910f2de6ea559858f74fcfef5c311639656dcd14d40ff5759aaa"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.ttnn",
+          "sha256": "d76a65113f15ad66f5493cea560fed4a823dd4136d67585fb0b0f142cc3beb06"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.json",
+          "sha256": "f65f5ffbedab0b002f222afc415d498bef4c1d5037300fc995f5be650a14efed"
+        },
+        "one_compiled_GenericOp_ProgramDescriptor": true,
+        "three_RISC_kernel_mains_each_containing_both_noinline_phases": true
+      },
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 32,
+        "Q": 128,
+        "S": 4096,
+        "start": 2048
+      }
+    }
+  ],
+  "component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/RESULT.json",
+    "sha256": "d6205c165dc21521ce09b35b3b29afa4a51edfbb15ea49dc9d62e4b540c42250"
+  },
+  "contract": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/CONTRACT.json",
+    "sha256": "e22f4102887a9abaec010fe62eee909a322dd19f4b0b03b7829fca2044ddb439"
+  },
+  "execution": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/EXECUTION.json",
+    "sha256": "db42578158a58e30b48b8184a6be12cad527f8c6121a0d1140f0e89f31925972"
+  },
+  "extractor": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so",
+    "sha256": "00d142d2d3cb37a448c17243e915832074c5276de6650f032f948ed495c2e871"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_resident_cached_regions_3165.py",
+    "sha256": "c40e8af2aef760989b738139a931cd5c96ff4bb9d78a8a1b7ed35dbfff1cf384"
+  },
+  "status": "ACTUAL_CACHED_ONE_PROGRAM_RESIDENT_STRUCTURE_AND_COMPONENT_WORDS_PASS",
+  "whole_step_autonomy": false,
+  "whole_step_speedup": "NOT_MEASURED;component timings include startup"
+}

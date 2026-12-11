@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "B": 1,
+      "CB_bytes_per_core": 434176,
+      "D": 64,
+      "H": 4,
+      "S": 256,
+      "code_reserve_bytes": 131072,
+      "literal_gradient_and_pointwise_helpers": true,
+      "no_external_or_sequence_sized_scratch": true,
+      "original_per_key_query_order": true,
+      "physical_workers": 32,
+      "qualified_K_phases": {
+        "dk": 1,
+        "dp": 1,
+        "dv": 1,
+        "qk": 1
+      },
+      "query_tokens": 128,
+      "score_tiles_per_core": 4,
+      "unchanged_precision_and_scalar_words": true,
+      "unique_complete_output_coverage": true
+    },
+    {
+      "B": 1,
+      "CB_bytes_per_core": 671744,
+      "D": 128,
+      "H": 4,
+      "S": 384,
+      "code_reserve_bytes": 131072,
+      "literal_gradient_and_pointwise_helpers": true,
+      "no_external_or_sequence_sized_scratch": true,
+      "original_per_key_query_order": true,
+      "physical_workers": 48,
+      "qualified_K_phases": {
+        "dk": 1,
+        "dp": 1,
+        "dv": 1,
+        "qk": 1
+      },
+      "query_tokens": 128,
+      "score_tiles_per_core": 4,
+      "unchanged_precision_and_scalar_words": true,
+      "unique_complete_output_coverage": true
+    },
+    {
+      "B": 2,
+      "CB_bytes_per_core": 352256,
+      "D": 64,
+      "H": 3,
+      "S": 96,
+      "code_reserve_bytes": 131072,
+      "literal_gradient_and_pointwise_helpers": true,
+      "no_external_or_sequence_sized_scratch": true,
+      "original_per_key_query_order": true,
+      "physical_workers": 18,
+      "qualified_K_phases": {
+        "dk": 1,
+        "dp": 2,
+        "dv": 1,
+        "qk": 2
+      },
+      "query_tokens": 32,
+      "score_tiles_per_core": 2,
+      "unchanged_precision_and_scalar_words": true,
+      "unique_complete_output_coverage": true
+    },
+    {
+      "B": 1,
+      "CB_bytes_per_core": 671744,
+      "D": 128,
+      "H": 16,
+      "S": 4096,
+      "code_reserve_bytes": 131072,
+      "literal_gradient_and_pointwise_helpers": true,
+      "no_external_or_sequence_sized_scratch": true,
+      "original_per_key_query_order": true,
+      "physical_workers": 110,
+      "qualified_K_phases": {
+        "dk": 2,
+        "dp": 2,
+        "dv": 2,
+        "qk": 2
+      },
+      "query_tokens": 128,
+      "score_tiles_per_core": 4,
+      "unchanged_precision_and_scalar_words": true,
+      "unique_complete_output_coverage": true
+    },
+    {
+      "B": 1,
+      "CB_bytes_per_core": 671744,
+      "D": 128,
+      "H": 32,
+      "S": 4096,
+      "code_reserve_bytes": 131072,
+      "literal_gradient_and_pointwise_helpers": true,
+      "no_external_or_sequence_sized_scratch": true,
+      "original_per_key_query_order": true,
+      "physical_workers": 110,
+      "qualified_K_phases": {
+        "dk": 2,
+        "dp": 2,
+        "dv": 2,
+        "qk": 2
+      },
+      "query_tokens": 128,
+      "score_tiles_per_core": 4,
+      "unchanged_precision_and_scalar_words": true,
+      "unique_complete_output_coverage": true
+    }
+  ],
+  "no_hardware_or_model_accuracy_or_performance_acceptance": true,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/check_two_key_query_packet_4092.py",
+    "sha256": "6f9dff4a518bedb56d366f25ac7a1616edab58f86eb674f5eaf8588e9f930aaf"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/resident_two_key_query_packet_4091.py",
+    "sha256": "e2d6d296c0fc3affcc091140f7cf119dea94257dabf174375497fb2466ad13b6"
+  },
+  "status": "HOST_TWO_AXIS_PACKET_GEOMETRY_AND_LITERAL_HELPERS_PASS;DEVICE_PENDING"
+}

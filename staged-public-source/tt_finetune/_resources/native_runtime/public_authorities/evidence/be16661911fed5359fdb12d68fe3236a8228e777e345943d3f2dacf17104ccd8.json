@@ -1,0 +1,250 @@
+{
+  "status": "completed",
+  "execution": {
+    "actual_executor": "native_device_owned",
+    "fallback": null,
+    "binding": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/BINDING.json",
+    "runtime": {
+      "bytes": 3209704,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-runtime-build-14399/cache/native/runtimes/d9edb73e64ea92cce88aa371d3e8b9ae374244b8e2318d779c563c56ce16eb86/unified_native.so",
+      "sha256": "8a91749dfbdce70558b4435e8fb3e305858ffc0a4833933db938c34124f36095"
+    },
+    "program": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/native/PROGRAM.json",
+      "sha256": "1fde114cc694c2e2c7f293a014fc9085091b66632b66f718abdb38cdd12e4787",
+      "template": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/PROGRAM.json",
+        "sha256": "2c0a39fa63fd61e6f2dafd4c1a092416e37625a9d85c63d123d411581ca19351"
+      },
+      "steps": 5,
+      "qualification_only_observations": {},
+      "numerical_instruction_or_initializer_or_state_binding_changes": false
+    },
+    "numerical_acceptance": "INTEGRATION_CANDIDATE",
+    "complete_step_one_launch": true,
+    "HOST_submissions": 1,
+    "HOST_numerical_submissions_during_device_execution": 0,
+    "HOST_checkpoint_IO_callbacks": 0,
+    "HOST_ready_publications": 2,
+    "autonomy_scope": "DEVICE_OWNED_BETWEEN_EXPLICIT_INPUT_AND_CHECKPOINT_IO_BOUNDARIES",
+    "no_interstep_HOST_decisions": false,
+    "all_evolving_updates_complete": true,
+    "selected_adapter": null,
+    "HOST_submissions_scope": "NUMERICAL_REGION_SUBMISSIONS_PLUS_CHECKPOINT_CALLBACKS_PLUS_POST_INITIAL_INPUT_READY_PUBLICATIONS",
+    "HOST_input_IO_windows": 2,
+    "HOST_input_IO_callbacks": 1,
+    "HOST_input_IO_boundaries_after_initial_launch": 1,
+    "invocation_launch_scope": "DEVICE_OWNED_WINDOWS_WITH_EXPLICIT_COMPLETED_INPUT_IO",
+    "input_transport": "BOUNDED_SOURCE_TYPED_INPUT_IO_V1",
+    "unrestricted_streaming": false,
+    "whole_invocation_device_owned_without_HOST_IO": false,
+    "device_owned_between_explicit_input_IO": true,
+    "input_IO_is_not_numerical_operation_dispatch": true
+  },
+  "train_losses": [
+    5.53125,
+    5.53125,
+    5.5625,
+    5.53125,
+    5.53125
+  ],
+  "optimizer_state_saved": true,
+  "optimizer_step": 5,
+  "invocation_steps": 5,
+  "prepared_data_state": {
+    "schema": "tt-native-prepared-data-v1",
+    "data_plan": "discarded-compile-probe:a6c12c77da420c8cb603ecf26296d03f943b055a0185cc0dade03442f1b591d1",
+    "input_contract": "a00ab22c41535674564ce01346d1d4846785d42a308cb95d76204e0da2c393a8",
+    "cursor": {
+      "epoch": 0,
+      "batch_cursor": 5
+    },
+    "completed_optimizer_updates": 5,
+    "completed_microbatches": 5
+  },
+  "physical_state": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/native/execution/NATIVE_STEP_WORDS.bin.TERMINAL_STATE.bin",
+    "sha256": "95a6fe7e7d1f8c325f07ee9c660a5b04fa86dcbb5a1857c5cc5217d6c5b6925c",
+    "receipt": {
+      "all_physical_words_finite": true,
+      "bytes": 442368,
+      "contract": "COMPLETE_TILED_BF16_OPTIMIZER_STATE_V1",
+      "data_type_enum": 2,
+      "includes_internal_rank_parameter_and_moment_padding": true,
+      "independent_numerical_acceptance": false,
+      "itemsize": 2,
+      "layout": "TILE32_FACE16_BF16_WORDS",
+      "observed_after_real_terminal_CQ_completion": true,
+      "physical_page_bytes": 2048,
+      "shape": [
+        6912,
+        32
+      ],
+      "state_label": 2897,
+      "steps": 5
+    }
+  },
+  "device_closed": true,
+  "checkpoint": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/native/checkpoints/final_model.pth",
+  "native_runtime_report": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/native/execution/native_program_metrics.json",
+  "total_job_seconds": 10.491501271993911,
+  "new_FULL_or_STRICT5_acceptance": false,
+  "clean_performance_acceptance": false,
+  "initial_training_state": {
+    "status": "COMPLETED_ACTUAL_INITIAL_DEVICE_PHYSICAL_STATE",
+    "actual_initial_owner_proof": {
+      "contract": "EXACT_RAW_WORD_MERGE_ORIGINAL_STATE_INPUT_V1",
+      "future_output_alias_credit": false,
+      "kernel_source_sha256": "075ff66c767cdb55226464bdb2f6db2230b910cf552e8ae9e8a56cbc41d98779",
+      "original_initialized_owner": 44,
+      "original_state_input_port": 2,
+      "producer_call": 315,
+      "retained_conversion_owners": [
+        851,
+        61
+      ],
+      "source_state_layout": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-norm-local-native5-14355/capture/STATE_LAYOUT.json",
+        "sha256": "62c565c8909c04115f5be30ad133df22f5fcd5132997f29b6f4527fa755ae660"
+      }
+    },
+    "physical_state": {
+      "contract": "SOURCE_COMPLETED_INITIAL_OPTIMIZER_WORDS_V1",
+      "initial_optimizer_step": 0,
+      "initial_micro_step": 0,
+      "invocation_generation": 0,
+      "lanes": [
+        {
+          "lane": 0,
+          "tensor_key": "optimizer_state",
+          "dtype": "torch.bfloat16",
+          "shape": [
+            6912,
+            32
+          ],
+          "physical_bytes": 442368,
+          "raw_sha256": "3a22adb19de310eedcf93c8e2f8cdf1eff9f2775566812d10141a8bd680161bc",
+          "source_packed_word_sha256": "5b02800858d746af11d2570f5b230eb428c375f6034e9e261f187e47ab00d15d",
+          "plane_sha256": {
+            "parameter": "2786c062a865bc6b6d52d80faa960d8cb9444d3d417c6241695b7412cbcd8f9d",
+            "first_moment": "8123c216413f82bbaa0339c27a43d9822c2a043e20662b27c97874429b996e9a",
+            "second_moment": "8123c216413f82bbaa0339c27a43d9822c2a043e20662b27c97874429b996e9a"
+          }
+        }
+      ],
+      "maximum_read_chunk_bytes": 8388608,
+      "full_state_tensor_materialized": false,
+      "independent_numerical_acceptance": false
+    },
+    "trainable": null,
+    "device_initial_state_exact": null,
+    "digest_scope": "ALL_PHYSICAL_PARAMETER_FIRST_MOMENT_SECOND_MOMENT_WORDS_INCLUDING_PADDING",
+    "independent_numerical_acceptance": false
+  },
+  "final_training_state": {
+    "status": "COMPLETED_ACTUAL_NATIVE_STATE",
+    "trainable": {
+      "sha256": "0c190eee02a2c77c50ce7a72b91b1d0dbdccd971f28bfeb5600dd4b64bcfd89f",
+      "tensor_count": 10,
+      "elements": 16640
+    },
+    "trainable_finiteness": {
+      "finite": true,
+      "tensor_count": 10,
+      "nonfinite_tensor_count": 0,
+      "nonfinite_tensor_names": []
+    },
+    "optimizer_physical": {
+      "sha256": "8f065eebf8cfcf40661ebd78e330f1c7b0003b1a4f87fc065416866222c14d20",
+      "tensor_count": 1,
+      "elements": 221184
+    },
+    "optimizer_physical_finiteness": {
+      "finite": true,
+      "tensor_count": 1,
+      "nonfinite_tensor_count": 0,
+      "nonfinite_tensor_names": []
+    },
+    "physical_word_export": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-norm-native5-14408/native/execution/NATIVE_STEP_WORDS.bin.TERMINAL_STATE.bin",
+      "sha256": "95a6fe7e7d1f8c325f07ee9c660a5b04fa86dcbb5a1857c5cc5217d6c5b6925c",
+      "receipt": {
+        "all_physical_words_finite": true,
+        "bytes": 442368,
+        "contract": "COMPLETE_TILED_BF16_OPTIMIZER_STATE_V1",
+        "data_type_enum": 2,
+        "includes_internal_rank_parameter_and_moment_padding": true,
+        "independent_numerical_acceptance": false,
+        "itemsize": 2,
+        "layout": "TILE32_FACE16_BF16_WORDS",
+        "observed_after_real_terminal_CQ_completion": true,
+        "physical_page_bytes": 2048,
+        "shape": [
+          6912,
+          32
+        ],
+        "state_label": 2897,
+        "steps": 5
+      }
+    },
+    "checkpoint_sha256": "ca98a21e335f410b31a7ed43a669e0e8a9659a2f99c18f204de6263c9d8b1b62",
+    "optimizer_digest_scope": "ALL_PHYSICAL_PARAMETER_FIRST_MOMENT_SECOND_MOMENT_WORDS_INCLUDING_PADDING",
+    "independent_numerical_or_lifecycle_acceptance": false
+  },
+  "gradient_audit": {
+    "status": "COMPLETED_ACTUAL_NATIVE_FIRST_PRECLIP_PHYSICAL_GRADIENTS",
+    "contract": "NATIVE_FIRST_PRECLIP_PHYSICAL_GRADIENT_WORDS_V1",
+    "previous_optimizer_step": 0,
+    "pending_optimizer_step": 1,
+    "completed_micro_step": 1,
+    "lanes": [
+      {
+        "lane": 0,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2304,
+          32
+        ],
+        "physical_bytes": 147456,
+        "raw_sha256": "44f0f515552454caad47196a140ccc48e54e7664f978712054db284943889f1d",
+        "source_packed_word_sha256": "d5f7f17372b6212ea8f629d4f0663b69bced83d575b9a61d5659897203caa270",
+        "physical_word_counts": {
+          "physical_words": 73728,
+          "nonfinite_words": 0,
+          "magnitude_nonzero_words": 9472,
+          "positive_zero_words": 64256,
+          "negative_zero_words": 0
+        },
+        "finite": true,
+        "physical_any_nonzero": true
+      }
+    ],
+    "finite": true,
+    "physical_any_nonzero": true,
+    "scope": "ALL_PHYSICAL_PACKED_RAW_GRADIENT_WORDS_INCLUDING_PADDING;NOT_A_LOGICAL_NONZERO_CLASSIFIER",
+    "maximum_read_chunk_bytes": 8388608,
+    "full_gradient_HOST_tensor_materialized": false,
+    "additional_snapshot_DRAM_bytes": 147456,
+    "additional_control_DRAM_bytes": 98304,
+    "additional_total_diagnostic_DRAM_bytes": 245760,
+    "no_HOST_interstep_numerical_coordination_added": true,
+    "source_preparation_probe_is_NOT_current_Native_observation": true,
+    "independent_numerical_acceptance": false,
+    "per_step_full_gradient_dumps_are_NOT_requested_or_required": true
+  },
+  "audit_training_state_scope": "COMPLETED_INITIAL_FIRST_PRECLIP_GRADIENT_AND_FINAL_PHYSICAL_EXPORT_AUDIT",
+  "step_seconds": [
+    0.006733818518518518,
+    0.006784914814814814,
+    0.006824137777777778,
+    0.0068194933333333325,
+    0.006821225185185185
+  ],
+  "step_timing_scope": "DEVICE_FULL_STEP_BOUNDARY_ENVELOPES;DIAGNOSTIC_MARKERS_INCLUDED",
+  "useful_tokens": 640,
+  "physical_tokens": 640,
+  "supervised_targets": 635,
+  "diagnostic_mean_step_ms": 11.5732264,
+  "diagnostic_useful_tokens_per_second": 11060.010024516587,
+  "diagnostic_physical_tokens_per_second": 11060.010024516587
+}

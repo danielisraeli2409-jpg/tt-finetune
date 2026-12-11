@@ -1,0 +1,74 @@
+{
+  "FP32_probability": {
+    "actual_qualified_SDK_dependency_identity_still_required": true,
+    "current_sha256": "f56ef40b0ae569adbb3708c8cba75677a2c67a6c4ee5aaa378231a05f3ae1b5c",
+    "entire_module_AST_exact_after_ONLY_non_numerical_SDK_dependency_path_relocation": true,
+    "original_source_operand_dtype_scalars_CPP_programs_CB_order_and_math_unchanged": true,
+    "source": "kernels/tt_lang_two_axis_fp32_probability.py",
+    "source555_sha256": "6975f1809ed2df2473be1a4d540d6de62e7e3ac59bcec22026eb55ea35380bbf"
+  },
+  "actual_14510_fields": {
+    "clipping": "disabled_raw_passthrough",
+    "optimizer": "PackedUpdateEngine",
+    "original_late_mutable_source_context_NOT_recorded": true,
+    "owner": "StreamedTwoAxisCompiledAttention"
+  },
+  "actual_used_two_axis_and_dependencies_exact_source555": [
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "a848d15801ae30e5ed979d6b757888fbcd0727ad9e18fd638289e934382d6fbb",
+      "source": "runtime/streamed_two_axis_compiled_attention.py"
+    },
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "710982c8906f5788f98c59139b33de30b7c7f32522efc467747c57e06083db63",
+      "source": "kernels/tt_lang_streamed_attention_backward_sequence.py"
+    },
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "e9c57a628b29315293056543227404542e5043a4d78a7266eabd8aa5d03c8e70",
+      "source": "kernels/tt_lang_bounded_gqa_reduce.py"
+    },
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "9455eef37ae87250e9bc81a151473fa64a3654b56b6bc3100b57b246889627a2",
+      "source": "kernels/tt_lang_separate_key_adjoint.py"
+    },
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c",
+      "source": "kernels/tt_lang_two_axis_output_schedule.py"
+    },
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "d69e61b339d199600cf7f7208eda37c62fc5f73dfb3b83356977bd219757a840",
+      "source": "kernels/tt_lang_compiled_dense.py"
+    },
+    {
+      "BYTE_EXACT_SOURCE555": true,
+      "sha256": "5638ca7179a55ccbf29509d24f78929db0a48be06275d05a96af5c0bdc68140c",
+      "source": "runtime/rmsnorm_contract.py"
+    }
+  ],
+  "independent_source553_output_row_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source553-streamed-output-rows-001/INTEGRATION_001.json",
+      "sha256": "0062e49f3eb85287174f3af2c0ddda7f0eb2cf47a16c323e90e290ccd1435792"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/streamed-split-root-output-rows-001/qwen3-06b-r32-b1-s128-strict5-002/STRICT_5_REVIEW_001.json",
+      "sha256": "ab1ce3df292c52088e18ca79fa69f59bcccffa279c7a38ef7f63f331b13e76ff"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/streamed-split-root-output-rows-001/PAIRED_STREAMED_OUTPUT_ROWS_FIXED_HOST_TIMING_REVIEW_001.json",
+      "sha256": "6db9aff282fcb816d1c9fc1e15c066c111eb49348cd63bf25af7829d4ed1aaf9"
+    }
+  ],
+  "prior_parent_replay_RMS_edge_source_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/default-streamed-source-continuity-v1/SOURCE_PROOF.json",
+    "sha256": "715a1640ee4991003e1152e486845d208d3731222b7808cb9479eecf8a147935"
+  },
+  "schema": "SOURCE555_DEFAULT_PARENT_AND_TWO_AXIS_CONTINUITY_V2",
+  "source555_qualified_OriginalTT_attention_kernel_shared_disclosure": true,
+  "whole_program_or_Native_or_lifecycle_acceptance_NOT_granted": true
+}

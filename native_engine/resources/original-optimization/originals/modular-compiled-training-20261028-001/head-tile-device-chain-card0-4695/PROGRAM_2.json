@@ -1,0 +1,129 @@
+{
+  "geometry": {
+    "B": 1,
+    "D": 128,
+    "H": 16,
+    "S": 4096,
+    "direction": "split",
+    "kind": "Float32"
+  },
+  "program": {
+    "cb_configs": [
+      {
+        "block_count": 4,
+        "buffer_index": 0,
+        "data_format": "Float32",
+        "num_tiles": 1,
+        "page_size": 4096,
+        "total_size": 16384
+      }
+    ],
+    "core_range": {
+      "end": [
+        10,
+        9
+      ],
+      "start": [
+        0,
+        0
+      ]
+    },
+    "format_version": 2,
+    "kernels": [
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "cpp_source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=4096u,tiles=8192u;\n    const auto input=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.reserve_back(1);noc_async_read(input.get_noc_addr(tile),ready.get_write_ptr(),page_bytes);\n        noc_async_read_barrier();ready.push_back(1);\n    }\n}\n",
+        "kernel_config": {
+          "type": "ReaderKernelConfig"
+        },
+        "tensor_indices": [
+          0
+        ],
+        "thread_type": "noc"
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "cpp_source": "#include <cstdint>\nvoid kernel_main(){return;}\n",
+        "kernel_config": {
+          "dst_full_sync_en": false,
+          "fp32_dest_acc_en": true,
+          "math_approx_mode": false,
+          "math_fidelity": "HiFi4",
+          "packer_l1_acc": false,
+          "type": "ComputeKernelConfig",
+          "unpack_to_dest_modes": [
+            "Default"
+          ]
+        },
+        "tensor_indices": [],
+        "thread_type": "compute"
+      },
+      {
+        "core_range": {
+          "end": [
+            10,
+            9
+          ],
+          "start": [
+            0,
+            0
+          ]
+        },
+        "cpp_source": "#include \"api/dataflow/dataflow_api.h\"\n#include \"api/compile_time_args.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/tensor/noc_traits.h\"\n#include <cstdint>\nvoid kernel_main() {\n    constexpr uint32_t page_bytes=4096u,tiles=8192u,heads=16u,st=128u,dt=4u;\n    const auto output=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,1>(),0>(),get_common_arg_val<uint32_t>(0),page_bytes);\n    CircularBuffer ready(0);const uint32_t worker=get_absolute_logical_y()*11u+get_absolute_logical_x();\n    for(uint32_t tile=worker;tile<tiles;tile+=110u) {\n        ready.wait_front(1);const uint32_t source=ready.get_read_ptr(),d=tile%dt;\n        const uint32_t h=(tile/dt)%heads,q=(tile/(dt*heads))%st,b=tile/(dt*heads*st);\n        const uint32_t target=((b*heads+h)*st+q)*dt+d;\n        noc_async_write(source,output.get_noc_addr(target),page_bytes);\n        // Real completion, not an empty-credit or assumed program boundary.\n        noc_async_write_barrier();ready.pop_front(1);\n    }\n}\n",
+        "kernel_config": {
+          "type": "WriterKernelConfig"
+        },
+        "tensor_indices": [
+          1
+        ],
+        "thread_type": "noc"
+      }
+    ],
+    "num_pipe_sync_semaphores": 0,
+    "num_tensors": 2
+  },
+  "proof": {
+    "B": 1,
+    "CB_bytes_per_core": 16384,
+    "D": 128,
+    "H": 16,
+    "S": 4096,
+    "contract": "ALIGNED_HEAD_SPLIT_MERGE_WHOLE_TILE_PERMUTATION_V1",
+    "destination_page_writes": 8192,
+    "direction": "split",
+    "input_shape": [
+      4096,
+      2048
+    ],
+    "intermediate_tensor_or_private_DRAM_map": false,
+    "kind": "Float32",
+    "numerical_compute": false,
+    "output_shape": [
+      65536,
+      128
+    ],
+    "raw_word_transport": true,
+    "source_page_reads": 8192,
+    "total_read_bytes": 33554432,
+    "total_write_bytes": 33554432,
+    "whole_step_accuracy_memory_and_performance_acceptance": false
+  }
+}

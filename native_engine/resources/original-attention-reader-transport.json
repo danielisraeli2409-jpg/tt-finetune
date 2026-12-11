@@ -1,0 +1,46 @@
+{
+  "terminal": {
+    "path": "case03-zero-page-main-plan-card1-13250/RESULT.json",
+    "sha256": "a4ecf417637352d88b6e3a000bbc2b2fb3f0b89bf32a1ee68c77cb080d8ce2ac"
+  },
+  "typed_BF16_owners": {
+    "path": "morning-case03-BF16-source-modules12702/RESULT.json",
+    "sha256": "e6411364741e9d3c2e03a54d5d9f26e7aa57a12ed9d1cd965b66fc6de87e2910"
+  },
+  "source_images": [
+    "b91a86eae2280bc061d4463f782d88f5335448ce389dedd3f656e758e41487d7",
+    "59468ea3fbc429b629656309671e45384e2ce766ed6c2a87730f36826faced91",
+    "892900495a8e489589f82158b80b59d8677a0a3917941964cb5ebfa42466150c",
+    "d591983c7a3c488628f78ccaf1502c63d9688e776cf6f5901b7238846c87d25e"
+  ],
+  "selected_images": [
+    "e11ee182b100a2cf7d906f5425e69aec15d9cfe111f4cb2cd3e7de57f4bd4ac4",
+    "43dd13e215f8679126b2893fe68a80176cb2910ef1b4009dc89e66282fc0643d",
+    "1bf46c80036ff524df64a91d551454a1da05ac09efcc00094be3a0bceddd4dba",
+    "a771228d7a87fd05ab17d9bbd2f38695295404bdd4f650093ed273566f2f5344"
+  ],
+  "source_runtime_bodies": {
+    "b91a86eae2280bc061d4463f782d88f5335448ce389dedd3f656e758e41487d7": "715b9ca6aa47c330c6cfad5a283cf1eb3518b84bb97e52647cc418d013ee8ece",
+    "59468ea3fbc429b629656309671e45384e2ce766ed6c2a87730f36826faced91": "8cfe8a2e37ff7cf213a8e97cd3fd28cb169b646c0ee65ca7f98b8989070e1bd8",
+    "892900495a8e489589f82158b80b59d8677a0a3917941964cb5ebfa42466150c": "93a7157690fbc88922fbb1f9dcd246539668615c5e96b99ff699e7ee82b3d722",
+    "d591983c7a3c488628f78ccaf1502c63d9688e776cf6f5901b7238846c87d25e": "82aa308252c39cc548537496074c0daffce24547bbdfd70476611c01b9660b9c"
+  },
+  "stages": [
+    {
+      "path": "case03-cached-attention-transport12859/LOCAL_KEY_CACHE_PROOF.json",
+      "sha256": "1a21457abdc203e62de97dccdcc6daafc97ef473c14287e116dd33920c389168"
+    },
+    {
+      "path": "case03-backward-reader-reuse12871/READER_REUSE_PROOF.json",
+      "sha256": "6315956f6e043b7dad20c62137e3b564c171e8909932c4d87c8ce7129a5f004b"
+    },
+    {
+      "path": "case03-compact-bias-cache12875/COMPACT_BIAS_CACHE_PROOF.json",
+      "sha256": "b03a0b128a7f953c84f1058c18f51015076eabaefa0fcdaf1863d0c900859cd9"
+    },
+    {
+      "path": "bloom-new90-attention-q-dy-braced13036/READER_TRANSPORT_PROOF.json",
+      "sha256": "44f7e75bb31ff3f25051e08373cb658d24ec5def506fb06feda579f5f8b4128c"
+    }
+  ]
+}

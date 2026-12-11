@@ -1,0 +1,66 @@
+{
+  "schema": "ORIGINAL_NATIVE_PRIVATE_INPUT_NORMALIZATION_RESOURCES_V1",
+  "files": {
+    "prefix-linker": {
+      "bytes": 249648,
+      "sha256": "5ddcc8295f4e67bf4246412c1d0c83651f72f40391bbff553c0bb7ef28709af8",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalized-prefix-003/prefix-linker"
+    },
+    "flatc": {
+      "bytes": 4200024,
+      "sha256": "f60930f69abfc8aedbe57ed3842cd12efff1fab32c338f2276d43870f70f87a3",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-build-001/flatc"
+    },
+    "schema.bfbs": {
+      "bytes": 108352,
+      "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs"
+    },
+    "prefix-linker.cpp": {
+      "bytes": 12059,
+      "sha256": "b32f370750f592528d7c254c00bfc6ff923ada3a1651917e6a11426321a431ad",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_normalized_prefix_linker_002.cpp"
+    },
+    "raw_copy.h": {
+      "bytes": 5613,
+      "sha256": "5fd099ba148a96673415dc7c348ab54bcc7399b7f107802c2392ec722df90737",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_copy_003.h"
+    },
+    "template.json": {
+      "bytes": 22897,
+      "sha256": "539bfc7ec8c97862e400bbb11f9e1fcd69d0f7d58fda2758d4782ce0b60d8aad",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-artifacts-001/activation-normalize.json"
+    },
+    "body.json": {
+      "bytes": 1235,
+      "sha256": "534391b1cf925c92c466d8c16370a0fc074de76fc6ddd30b52f8310f8be08189",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-artifacts-001/UNCHANGED_NUMERICAL_BODY_001.json"
+    },
+    "qualification.json": {
+      "bytes": 3444,
+      "sha256": "ef9de8419eb051801b35ec728c7bb3c682efcf472756bf961548d44ae98b5e91",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ISOLATION_NORMALIZATION_CONTRACT_REVIEW_001.json"
+    },
+    "word-map.bin": {
+      "bytes": 131072,
+      "sha256": "b44c41edac24c39b0eb2897559e41280318429aaa1a99fa5727b20ae9e39ca68",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalizing-copy-card0-001/ORIGINAL_LAYOUT_WORD_MAP.bin"
+    },
+    "component-qualification.json": {
+      "bytes": 1839,
+      "sha256": "7cf959c6620bf06b508efb22d188070aafcb25b4e3b218cb5aeb7595431b1c60",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalized-linked-component-card0-001/RESULT.json"
+    },
+    "port-relinker": {
+      "bytes": 182912,
+      "sha256": "380476365a04fe9f644b1dfd20b2ed55dab30651e3b7d2e7874c3749931396d3",
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tiled-port-variant-002/port-relinker"
+    }
+  },
+  "qualified_sdk_runtime_sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+  "runtime_schema_hash": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d",
+  "reader_writer_owner_sha256": "b6bae36910bbac526e46a4900feda73baa8549c5af305ad1a8d39640d1c79871",
+  "writer_sha256": "c03603a0895b5c6f30a08f33b894d5c13537ca654b2d2780a20cff2e240fc876",
+  "no_model_name_selection": true,
+  "original_algorithm_or_numerical_kernel_changes": false
+}

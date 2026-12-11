@@ -1,0 +1,209 @@
+{
+  "schema": "ORIGINAL_SIGNED_DECODER_RETENTION_COMPONENTS_V1",
+  "contracts": {
+    "producer": {
+      "identity": "ad8e107e1f3abb3334869b19d2c25154309f5b374e8cb54caf87cd86a789a848",
+      "inputs": 64,
+      "outputs": 44,
+      "operations": 217
+    },
+    "consumer": {
+      "identity": "f932daa85e0feb53b1018fdbb735695c103d0720d6427ba232a0213b701c6ea7",
+      "inputs": 64,
+      "outputs": 44,
+      "operations": 438
+    }
+  },
+  "writer_signatures": {
+    "856bcc15b1e7ddbe91c49a23cd2d2f3ccc7d83c59f8064d76db93b85873462a1": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        4
+      ],
+      "unused_ports": [
+        2,
+        3
+      ]
+    },
+    "cccbb8a180c71b1665310b1b11f26b08f9c2507aca1ada0cf810a653344471d6": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        4
+      ],
+      "unused_ports": [
+        2,
+        3
+      ]
+    },
+    "ddd200a6c0054635bd2cc3e4343a25e311e6c5fdac4615a00df0deec4a9c4c79": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "e4d297a7eb21617759f8dacabfe7628eb02331c87cd040f8542f2fa02b91773a": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "e7a23d8c3665eb46bc3f74ec1117a2ba4ed838e32b3392d3547481c718894c00": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "386e323a8b3486eeeefcd80b3f895c9b3b89b99f1448a34ae0a03d8affb14dea": {
+      "reads": [
+        0
+      ],
+      "writes": [
+        1
+      ],
+      "unused_ports": []
+    },
+    "2341aeaf17e88422f4ef52c5ca8765de60d844f1df32dc640099f428d53959af": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "f9e60deacb6d91455e26d2a7927383495cde4a66a9198bdd2b7f23ebb1b0ee59": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "b9f5fca44301af1acbb0db9b21770ddf465f267bb4b5905d3669453bfcad1d7a": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        4
+      ],
+      "unused_ports": [
+        2,
+        3
+      ]
+    },
+    "34e850ce9a96ed7dd1c86005ba303b2ff0081972f8f1d83967c6dad9fe6438d8": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        4
+      ],
+      "unused_ports": [
+        2,
+        3
+      ]
+    },
+    "0f6d2323e410e86ad6ce4d14973bb2c146a2f962b5b21e82dc8ef80bb4601cca": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "ba8fcb1d809a6dd1901f6b23d3a3bd06ee1deca351782691bfbf47a0f4546e6d": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "ea7f2652a016ea8298276664f8644611e8ac088bdb3a0ab1907acf37343590f2": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    },
+    "663a32673795107ec15a085e03e8281433bd875fcbd69af40504ede2c6e91b2e": {
+      "reads": [
+        0,
+        1
+      ],
+      "writes": [
+        2
+      ],
+      "unused_ports": []
+    }
+  },
+  "literal_cuts": {
+    "retain_attention": 52,
+    "retain_full_prefix": 76
+  },
+  "local_cost_means_ms": {
+    "recompute": 32.19118516460905,
+    "retain_attention": 20.691328261316873,
+    "retain_full_prefix": 10.257658752436647
+  },
+  "cost_scope": "Measured original component envelopes for the exact compiled interfaces. Not a complete-step estimate.",
+  "compiled_interface": {
+    "geometry": {
+      "B": 1,
+      "R": 128,
+      "S": 4096
+    },
+    "descriptor": {
+      "hidden_size": 2048,
+      "intermediate_size": 11008,
+      "attention_heads": 16,
+      "kv_heads": 2,
+      "head_dimension": 128,
+      "dtype": "bfloat16",
+      "norm_kind": "rms_norm",
+      "qkv_projection_layout": "separate",
+      "block_norm_placement": "sequential_pre_norm",
+      "mlp_kind": "swiglu",
+      "mlp_activation": "silu",
+      "gate_up_layout": "separate",
+      "biases": {
+        "key": true,
+        "mlp_input": false,
+        "mlp_output": false,
+        "output": false,
+        "query": true,
+        "value": true
+      }
+    }
+  }
+}

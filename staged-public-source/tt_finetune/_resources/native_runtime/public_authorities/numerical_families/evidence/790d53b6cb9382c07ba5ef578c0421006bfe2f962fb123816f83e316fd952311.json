@@ -1,0 +1,60 @@
+{
+  "compiler_scope": "same independently loader/ownership-qualified COW0167 and compiler75d6, unmodified norm arithmetic; separate repair authority remains required",
+  "composed_joint_VJP": "OriginalTT unmodified tuple-output (LayerNorm(x),x) joint autograd14418; no separate completed dx+residual addition",
+  "current_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_trainable_layer_norm.py",
+    "sha256": "84619d427ba5e21cb02c212d4cc2232e5daa2eef9f3a857d6235ce78b6560aa7"
+  },
+  "full_model_FP32_NOT_granted": true,
+  "geometry_relation": "original one-hidden-axis positive shape; affine width equals final input dimension; original positive finite epsilon; same high-level F.layer_norm and same target-specific original autograd",
+  "independent_evidence": [
+    {
+      "AST_exact": true,
+      "candidate_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-complete-source-creators-source-14393/source/tt_finetune/runtime/dense_trainable_layer_norm.py",
+        "sha256": "526d80879f683933fc6056b554c341c1fe1d8e13bdec17ddf8aaeeea4d5c5dc5"
+      },
+      "original_report": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-mixed-norm-cow-component-14405/FP32_NORM_COMPONENT.json",
+        "sha256": "be499991774a7d5704450216b2f1516385e7c5fb0405c62be6186ce3d868a5bf"
+      },
+      "status": "DIRECT_ORIGINAL_TT_COW_FP32_NORM_VS_SOURCE_OWNER_TWO_UPDATE_COMPONENT_PASS",
+      "unchanged_current_methods": [
+        "_input",
+        "forward",
+        "backward",
+        "take_gradients"
+      ]
+    },
+    {
+      "AST_exact": true,
+      "candidate_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-source-norm-control-14417/source/tt_finetune/runtime/dense_trainable_layer_norm.py",
+        "sha256": "03f38244b07f4b01cd2fef2a32217ff6a35e1d0f65ae66c53552a5f89b500b1d"
+      },
+      "original_report": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-source-norm-component-14418/JOINT_SOURCE_NORM_COMPONENT.json",
+        "sha256": "bd7d41cab676ddaa46f848f8e7f9d4089ce1daacf627c81a4e699294b5c6029b"
+      },
+      "status": "DIRECT_ORIGINAL_TT_JOINT_SOURCE_NORM_VJP_TWO_UPDATE_COMPONENT_PASS",
+      "unchanged_current_methods": [
+        "_input",
+        "forward",
+        "backward",
+        "backward_with_residual",
+        "take_gradients"
+      ]
+    }
+  ],
+  "lifecycle": "same-generation affine/input version and completed-buffer ownership remain separate mandatory guards",
+  "limitations": [
+    "No new independent full-model/lifecycle claim.",
+    "Old14150 failure unchanged.",
+    "Exact peak memory UNKNOWN.",
+    "Final Source/native fullstate/loss and installed ordinary cold/cache acceptance remain mandatory."
+  ],
+  "schema": "ORIGINAL_HIGHLEVEL_SOURCE_NORM_COMPOSITION_PROOF_V1",
+  "source_BF16_owned_literal_statistics_variant_NOT_reclassified": true,
+  "state": "PENDING_REVIEW_NOT_ACTIVE",
+  "trainability_relation": "source VJP target subset changes only named requested gradients; source/high-level operations and original parameter precision are preserved"
+}

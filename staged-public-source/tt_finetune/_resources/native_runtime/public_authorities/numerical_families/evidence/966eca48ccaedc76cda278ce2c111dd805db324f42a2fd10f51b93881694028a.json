@@ -1,0 +1,1452 @@
+{
+  "schema": "MAIN_CURRENT_COHERENT_PROPOSAL_SOURCE_SUCCESSORS_V1",
+  "status": "PROPOSED_SOURCE_SEALS_EXPLICIT_REVIEW_REQUIRED_NOT_ACTIVATION",
+  "source_fingerprint": "d70434f1b70e762c7e47cf8c300f250c4b09286996b0132aba8e8b26f996df15",
+  "changes": [
+    {
+      "rule_id": "original_source_ia3_bf16_linear_fp32_scale_composition_v1-densesinglepathprojection",
+      "source": "runtime/dense_projection.py",
+      "before_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+      "after_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/IA3_SOURCE_FAMILY_v16/PROPOSED_RULES.json",
+        "sha256": "8fa8d06ca92f8a2f59afdaab4b77c1802874c6aaf1ed4e2ce2ac9922173f4fa6"
+      }
+    },
+    {
+      "rule_id": "original_source_ia3_bf16_linear_fp32_scale_composition_v1-projectionexpressionowner",
+      "source": "runtime/dense_projection.py",
+      "before_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+      "after_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/IA3_SOURCE_FAMILY_v16/PROPOSED_RULES.json",
+        "sha256": "8fa8d06ca92f8a2f59afdaab4b77c1802874c6aaf1ed4e2ce2ac9922173f4fa6"
+      }
+    },
+    {
+      "rule_id": "original_source_frozen_bf16_linear_projection_composition_v1-densesinglepathprojection",
+      "source": "runtime/dense_projection.py",
+      "before_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+      "after_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/IA3_SOURCE_FAMILY_v16/PROPOSED_RULES.json",
+        "sha256": "8fa8d06ca92f8a2f59afdaab4b77c1802874c6aaf1ed4e2ce2ac9922173f4fa6"
+      }
+    },
+    {
+      "rule_id": "original_source_frozen_bf16_linear_projection_composition_v1-projectionexpressionowner",
+      "source": "runtime/dense_projection.py",
+      "before_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+      "after_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/IA3_SOURCE_FAMILY_v16/PROPOSED_RULES.json",
+        "sha256": "8fa8d06ca92f8a2f59afdaab4b77c1802874c6aaf1ed4e2ce2ac9922173f4fa6"
+      }
+    },
+    {
+      "rule_id": "unscaled-source-leaf:DenseBatchedUnscaledRMSNorm",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/80fe983e6fd1a3e99b91.json",
+        "sha256": "23f06b8d8000967035df62ca3db63f931b4a8db7aa56fe78f7a264475e5b1ba3"
+      }
+    },
+    {
+      "rule_id": "unscaled-source-leaf:DenseBatchedUnscaledRMSAttention",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/80fe983e6fd1a3e99b91.json",
+        "sha256": "23f06b8d8000967035df62ca3db63f931b4a8db7aa56fe78f7a264475e5b1ba3"
+      }
+    },
+    {
+      "rule_id": "unscaled-source-leaf:DenseSourceMathGQAAttention",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/80fe983e6fd1a3e99b91.json",
+        "sha256": "23f06b8d8000967035df62ca3db63f931b4a8db7aa56fe78f7a264475e5b1ba3"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-separate-silu-actual-wrapper",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/7687e96e3df6e42fa48a.json",
+        "sha256": "40f099cb3f409f2636882a11a2329b162c31ec594b044756ec68fe82788f6d75"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-separate-silu-actual-wrapper",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "b164549ed2664202cafbc072e52a6d8c1d705a902799c614bb5d5516197d3179",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/7687e96e3df6e42fa48a.json",
+        "sha256": "40f099cb3f409f2636882a11a2329b162c31ec594b044756ec68fe82788f6d75"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-separate-silu-actual-wrapper",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/7687e96e3df6e42fa48a.json",
+        "sha256": "40f099cb3f409f2636882a11a2329b162c31ec594b044756ec68fe82788f6d75"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-separate-silu-actual-wrapper",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/7687e96e3df6e42fa48a.json",
+        "sha256": "40f099cb3f409f2636882a11a2329b162c31ec594b044756ec68fe82788f6d75"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-bf16-no-drop-projection-child",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+        "sha256": "8642c3f85dac9f6830d68a7434c1ea13e268f535c60c6240b0d3c407dc421859"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-bf16-no-drop-projection-child",
+      "source": "runtime/dense_projection.py",
+      "before_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+      "after_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+        "sha256": "8642c3f85dac9f6830d68a7434c1ea13e268f535c60c6240b0d3c407dc421859"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-bf16-no-drop-projection-child",
+      "source": "runtime/native_dense_projection_family.py",
+      "before_sha256": "ff24cdb95870c84dcaf1ae32a12dc2e00cf8ef009fbbea5d46835c6ad90d6373",
+      "after_sha256": "70843601482b31bcf541ed94bb8eecfaaf998e4e0dc88e040cd09b07586361b2",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+        "sha256": "8642c3f85dac9f6830d68a7434c1ea13e268f535c60c6240b0d3c407dc421859"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-bf16-no-drop-projection-child",
+      "kind": "EXPLICIT_CURRENT_CLASS_AND_MRO_SUCCESSOR",
+      "before": {
+        "module": "tt_finetune.runtime.dense_projection",
+        "qualname": "DenseProjectionOwner",
+        "source": "runtime/dense_projection.py",
+        "source_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+        "class_source_sha256": "4d6211ab3618bfecbf3e73edac86dc0c3f2aede9d812fe4cbd7cf6668e0e4e3a",
+        "implementation_mro": [
+          {
+            "class_source_sha256": "4d6211ab3618bfecbf3e73edac86dc0c3f2aede9d812fe4cbd7cf6668e0e4e3a",
+            "module": "tt_finetune.runtime.dense_projection",
+            "qualname": "DenseProjectionOwner",
+            "source": "runtime/dense_projection.py",
+            "source_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de"
+          }
+        ]
+      },
+      "after": {
+        "module": "tt_finetune.runtime.dense_projection",
+        "qualname": "DenseProjectionOwner",
+        "source": "runtime/dense_projection.py",
+        "source_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+        "class_source_sha256": "80c095f2e99154db339e61f3e866b513c79e75b2d361db0464e097cea066e87c",
+        "implementation_mro": [
+          {
+            "module": "tt_finetune.runtime.dense_projection",
+            "qualname": "DenseProjectionOwner",
+            "source": "runtime/dense_projection.py",
+            "source_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+            "class_source_sha256": "80c095f2e99154db339e61f3e866b513c79e75b2d361db0464e097cea066e87c"
+          }
+        ]
+      },
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+        "sha256": "8642c3f85dac9f6830d68a7434c1ea13e268f535c60c6240b0d3c407dc421859"
+      }
+    },
+    {
+      "rule_id": "actual-source552-compiled-affine-norm-typed-child",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "b164549ed2664202cafbc072e52a6d8c1d705a902799c614bb5d5516197d3179",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/72500ffe0f11768430a0.json",
+        "sha256": "559f3a9adb7157bd3ff5ad8f4f3a0c08efab72373454f50ad64f920bec430be8"
+      }
+    },
+    {
+      "rule_id": "actual-source552-compiled-affine-norm-typed-child",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/72500ffe0f11768430a0.json",
+        "sha256": "559f3a9adb7157bd3ff5ad8f4f3a0c08efab72373454f50ad64f920bec430be8"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE547_PARALLEL_COMPLETED_AFFINE_NORM_CHILD_V1",
+      "source": "runtime/dense_compiled_parallel_replay.py",
+      "before_sha256": "ff30e4dd3a393eae206e7e61f79e31a224016ad8a31e2271d415598c94c8baa8",
+      "after_sha256": "0b2bbd2b11617af72ecb012b676e4f5314086f71eeb6290fe34927b2ad1b6d23",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/current-501adf208ede4b33a183.json",
+        "sha256": "3c2a36e2e34e698f61de8daea34f56eafd648086dfbb32eee78d83fb0e589234"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE547_PARALLEL_COMPLETED_AFFINE_NORM_CHILD_V1",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/current-501adf208ede4b33a183.json",
+        "sha256": "3c2a36e2e34e698f61de8daea34f56eafd648086dfbb32eee78d83fb0e589234"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseTrainingEngine",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:BucketedDenseTrainingEngine",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseLayerChain",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseOrdinaryLayer",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseOrdinaryLayer",
+      "kind": "EXPLICIT_CURRENT_CLASS_AND_MRO_SUCCESSOR",
+      "before": {
+        "module": "tt_finetune.runtime.dense_ordinary_layer",
+        "qualname": "DenseOrdinaryLayer",
+        "source": "runtime/dense_ordinary_layer.py",
+        "source_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+        "class_source_sha256": "4bcfa8e9ac456c21e46818d7d79861fe8d21b5c8d9f76f57a8fee97ce0d89e3e",
+        "implementation_mro": [
+          {
+            "class_source_sha256": "4bcfa8e9ac456c21e46818d7d79861fe8d21b5c8d9f76f57a8fee97ce0d89e3e",
+            "module": "tt_finetune.runtime.dense_ordinary_layer",
+            "qualname": "DenseOrdinaryLayer",
+            "source": "runtime/dense_ordinary_layer.py",
+            "source_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+          }
+        ]
+      },
+      "after": {
+        "module": "tt_finetune.runtime.dense_ordinary_layer",
+        "qualname": "DenseOrdinaryLayer",
+        "source": "runtime/dense_ordinary_layer.py",
+        "source_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+        "class_source_sha256": "6fd8dbf139db98b7d678fc23ab05b233e57fa117ada01027f7cb24808053ae90",
+        "implementation_mro": [
+          {
+            "module": "tt_finetune.runtime.dense_ordinary_layer",
+            "qualname": "DenseOrdinaryLayer",
+            "source": "runtime/dense_ordinary_layer.py",
+            "source_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+            "class_source_sha256": "6fd8dbf139db98b7d678fc23ab05b233e57fa117ada01027f7cb24808053ae90"
+          }
+        ]
+      },
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseCausalDeviceEdges",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseBucketedCausalDeviceEdges",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ordinary-unscaled-rms-parent:DenseNativeNormDeviceEdges",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/3a953fb8336af8139dbb.json",
+        "sha256": "55be8655a4b58894daf422a8f97ca57d43294ce6d60b88459d3d5212c3c88650"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE232_PARALLEL_AFFINE_DENSE_PARENT_V1.DenseTrainingEngine",
+      "source": "runtime/native_compiled_affine_parent_family.py",
+      "before_sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97",
+      "after_sha256": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/GROUP_CONSUMER_v5/PROPOSED_RULES.json",
+        "sha256": "68ce33207e6bbe0fb1452ed4e68ddf07d0bdeb55e9af626232d7c626c60ada01"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE232_PARALLEL_AFFINE_DENSE_PARENT_V1.BucketedDenseTrainingEngine",
+      "source": "runtime/native_compiled_affine_parent_family.py",
+      "before_sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97",
+      "after_sha256": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/GROUP_CONSUMER_v5/PROPOSED_RULES.json",
+        "sha256": "68ce33207e6bbe0fb1452ed4e68ddf07d0bdeb55e9af626232d7c626c60ada01"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE232_PARALLEL_AFFINE_DENSE_PARENT_V1.DenseLayerChain",
+      "source": "runtime/native_compiled_affine_parent_family.py",
+      "before_sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97",
+      "after_sha256": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/GROUP_CONSUMER_v5/PROPOSED_RULES.json",
+        "sha256": "68ce33207e6bbe0fb1452ed4e68ddf07d0bdeb55e9af626232d7c626c60ada01"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE232_PARALLEL_AFFINE_DENSE_PARENT_V1.DenseOrdinaryLayer",
+      "source": "runtime/native_compiled_affine_parent_family.py",
+      "before_sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97",
+      "after_sha256": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/GROUP_CONSUMER_v5/PROPOSED_RULES.json",
+        "sha256": "68ce33207e6bbe0fb1452ed4e68ddf07d0bdeb55e9af626232d7c626c60ada01"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE232_PARALLEL_AFFINE_DENSE_PARENT_V1.DenseCompiledParallelReplay",
+      "source": "runtime/native_compiled_affine_parent_family.py",
+      "before_sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97",
+      "after_sha256": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/GROUP_CONSUMER_v5/PROPOSED_RULES.json",
+        "sha256": "68ce33207e6bbe0fb1452ed4e68ddf07d0bdeb55e9af626232d7c626c60ada01"
+      }
+    },
+    {
+      "rule_id": "original-source560-frozen-score-decoder-plain-affine-norm",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/frozen-current-owner-hook.json",
+        "sha256": "153c847c401acfc6e646227e164a4b5eef0e2d97bdc39f2de4b29e071821adb8"
+      }
+    },
+    {
+      "rule_id": "original-source560-frozen-score-decoder-plain-affine-norm",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/frozen-current-owner-hook.json",
+        "sha256": "153c847c401acfc6e646227e164a4b5eef0e2d97bdc39f2de4b29e071821adb8"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-source555-fixed-rms-swiglu-residual-children",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/SOURCE555_FIXED_CHILDREN_v1/PROPOSED_RULES.json",
+        "sha256": "10df9b5a3e6c31091ed3c86eb6e78aa23a690c7243cbc0a14811b9dcfc97cdf1"
+      }
+    },
+    {
+      "rule_id": "unscaled-source-gqa-four-phase-actual-program",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/1c1bc4222e6dc1f183ad.json",
+        "sha256": "cfb5d1576363fe038dbf087a0a242d45570d1eaa21fa70dd5dea8a818f0f07bf"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-swiglu-residual-actual-tables",
+      "source": "runtime/dense_ordinary_layer.py",
+      "before_sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae",
+      "after_sha256": "d7a69c7649d1183a4eaa57f4b9932aa68f8a840194fa74774b3a9b468a4e25fd",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/6905dddd31f6437c0109.json",
+        "sha256": "66ca01244f9aed05420fe82344c100aaf93dc7318c38a9ce03aa8186a474145f"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-swiglu-residual-actual-tables",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "b164549ed2664202cafbc072e52a6d8c1d705a902799c614bb5d5516197d3179",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/6905dddd31f6437c0109.json",
+        "sha256": "66ca01244f9aed05420fe82344c100aaf93dc7318c38a9ce03aa8186a474145f"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-swiglu-residual-actual-tables",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/6905dddd31f6437c0109.json",
+        "sha256": "66ca01244f9aed05420fe82344c100aaf93dc7318c38a9ce03aa8186a474145f"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-swiglu-residual-actual-tables",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/6905dddd31f6437c0109.json",
+        "sha256": "66ca01244f9aed05420fe82344c100aaf93dc7318c38a9ce03aa8186a474145f"
+      }
+    },
+    {
+      "rule_id": "original-source555-typed-no-drop-projection-sequences",
+      "source": "runtime/dense_projection.py",
+      "before_sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de",
+      "after_sha256": "53c55adebf5b131dd28fc6d37e091c392102b8d7f4df130806ecc4ac91463144",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+        "sha256": "8642c3f85dac9f6830d68a7434c1ea13e268f535c60c6240b0d3c407dc421859"
+      }
+    },
+    {
+      "rule_id": "original-source555-typed-no-drop-projection-sequences",
+      "source": "runtime/native_dense_projection_family.py",
+      "before_sha256": "ff24cdb95870c84dcaf1ae32a12dc2e00cf8ef009fbbea5d46835c6ad90d6373",
+      "after_sha256": "70843601482b31bcf541ed94bb8eecfaaf998e4e0dc88e040cd09b07586361b2",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/DENSE_PROJECTION_SPLIT_SECTIONS.json",
+        "sha256": "8642c3f85dac9f6830d68a7434c1ea13e268f535c60c6240b0d3c407dc421859"
+      }
+    },
+    {
+      "rule_id": "original-bf16-contiguous-packed-and-arena-page-copy",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/PACKED_COPY_FAMILY_v1/PROPOSED_RULES.json",
+        "sha256": "8811265e37502d3da38498a6cd02d5a6aa72e74282513321265a65409a968dbd"
+      }
+    },
+    {
+      "rule_id": "original-bf16-contiguous-packed-and-arena-page-copy",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/PACKED_COPY_FAMILY_v1/PROPOSED_RULES.json",
+        "sha256": "8811265e37502d3da38498a6cd02d5a6aa72e74282513321265a65409a968dbd"
+      }
+    },
+    {
+      "rule_id": "original-source555-cold-fp32-denominator-workspace-template",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/FP32_WORKSPACE_TEMPLATE_TRANSFORM_v1/PROPOSED_RULES_FINAL.json",
+        "sha256": "e3dc137cec1bb9f803120f97462b641ab4705a86658376e8f7f915718482c7e8"
+      }
+    },
+    {
+      "rule_id": "original-source555-cold-fp32-denominator-workspace-template",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/FP32_WORKSPACE_TEMPLATE_TRANSFORM_v1/PROPOSED_RULES_FINAL.json",
+        "sha256": "e3dc137cec1bb9f803120f97462b641ab4705a86658376e8f7f915718482c7e8"
+      }
+    },
+    {
+      "rule_id": "original-source555-cold-fp32-denominator-workspace-template",
+      "source": "runtime/native_workspace_template_family.py",
+      "before_sha256": "5b97dcd9d3a90e7cc373760a13f828e94bd0dd456ab42fbb47b6dc44048735db",
+      "after_sha256": "3c7b773243e542ce4069b81d04fdfb221979b2a67eeae40e43b3069fb9384cb7",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/FP32_WORKSPACE_TEMPLATE_TRANSFORM_v1/PROPOSED_RULES_FINAL.json",
+        "sha256": "e3dc137cec1bb9f803120f97462b641ab4705a86658376e8f7f915718482c7e8"
+      }
+    },
+    {
+      "rule_id": "actual-source181-compiled-gelu-typed-function-child",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "b164549ed2664202cafbc072e52a6d8c1d705a902799c614bb5d5516197d3179",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/c274457d89304c9c9cfb.json",
+        "sha256": "ba864526f1ce4a1ebd86edc6c6825e820407b055ed230d6785ff105757d8f0ac"
+      }
+    },
+    {
+      "rule_id": "actual-source181-compiled-gelu-typed-function-child",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/c274457d89304c9c9cfb.json",
+        "sha256": "ba864526f1ce4a1ebd86edc6c6825e820407b055ed230d6785ff105757d8f0ac"
+      }
+    },
+    {
+      "rule_id": "ORIGINAL_SOURCE552_NATIVE_LOOP_AFFINE_ATTENTION_PROGRAM_V1",
+      "source": "runtime/native_compiled_affine_parent_family.py",
+      "before_sha256": "575a07e6793f1d3f0e8608197ebaeb2b3bea69a750f1fdabc7565f1637827d97",
+      "after_sha256": "b19df8c1238e893436ddf4c7c1cdd2cbb2277e4f15bfa111fc40ac787b3dec02",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/successor-proposals/current-b8a18066657cfcc1d864.json",
+        "sha256": "a30e6c1ebef66b25f8efedb86a248a2901708f314205d3ad97ea3a5dd38aab0c"
+      }
+    },
+    {
+      "rule_id": "original-source555-streamed-split-root-attention-child-tables",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/SOURCE555_STREAMED_ATTENTION_v1/PROPOSED_RULES_FINAL.json",
+        "sha256": "75232031ba99121108c60e8f156cb9abc40586194e8f19b27ff76f1eeb28d27b"
+      }
+    },
+    {
+      "rule_id": "original-source555-streamed-split-root-attention-child-tables",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/SOURCE555_STREAMED_ATTENTION_v1/PROPOSED_RULES_FINAL.json",
+        "sha256": "75232031ba99121108c60e8f156cb9abc40586194e8f19b27ff76f1eeb28d27b"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "2346cfad8972fd3d795cb7a0e68168743610601308497ff1d0337eb74d58a273",
+      "after_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_owner_families.py",
+      "before_sha256": "266943f1397bfe287acfae05bd0ca21b6d2a3adb5d5f3f413819369237b0b3c8",
+      "after_sha256": "7c0a263339e84036104475289fa3a639906cf71acabee94424d65cd7794f007d",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_source555_children_family.py",
+      "before_sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a",
+      "after_sha256": "e1d63d14e4e3a91847ba140a45b7445c13d18b76fede7a67ebaa64174cc68c3a",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_source555_projection_family.py",
+      "before_sha256": "e8a4b42a6ce01eafe335c2158ae5dc80fe05d196048bbfaaf11091a8a6083be7",
+      "after_sha256": "666e5ebaf9095334610d29289b34888bdf115eb09dea364c6eeb133c1ae89012",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+        "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+      }
+    }
+  ],
+  "actual_core_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/FINAL_CORE_SOURCE_CONTINUITY_v2/SOURCE_PROOF.json",
+    "sha256": "639f1dddf7b5e348717d95762035860b0a77d737c04bedb8cdac3bdc75b68947"
+  },
+  "reviewed_scope_findings": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/MAIN_SCOPED_FAMILY_REVIEW_FINDINGS.json",
+    "sha256": "935ac4c2513e0bdb9c570e805edebe23301d57f28938c4d3cd9863d8813afe6c"
+  },
+  "successor_inputs": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-b1-nonunit-affine-20261111/GROUP_CONSUMER_v5/PROPOSED_RULES.json",
+      "sha256": "68ce33207e6bbe0fb1452ed4e68ddf07d0bdeb55e9af626232d7c626c60ada01"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-profile-family-20261111/SUBMITTED_HEAD_v2/PROPOSED_RULES_v2.json",
+      "sha256": "be509f1bbc6164081ef78156d6cbd77d9442ad9ebcc506b4a93bcf7bf209bde5"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source552-helper-chain-20261111/COMPLETE_v9/PROPOSED_RULES.json",
+      "sha256": "98e80ef6db5b30fd0e683ecae23844ec272f29cbe08d92a1bdf70aa61d7921b2"
+    }
+  ],
+  "numerical_gate_or_original_reference_changed": false,
+  "current_descriptor_is_NOT_original_capture_descriptor": true,
+  "final_independent_numerical_physical_installed_and_lifecycle_gates_still_required": true
+}

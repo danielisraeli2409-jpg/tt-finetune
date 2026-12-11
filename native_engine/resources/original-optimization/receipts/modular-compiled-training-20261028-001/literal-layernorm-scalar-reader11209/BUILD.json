@@ -1,0 +1,45 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/literal_numeric_attributes_layernorm11208.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/literal_numeric_attributes"
+  ],
+  "exit_code": 0,
+  "seconds": 4.29031139899962,
+  "parent_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/BUILD.json",
+    "sha256": "ad33114c972a320fb12b82a48ba2f4b6da8ebd193712e4396400c07a97f164df"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/literal_numeric_attributes_layernorm11208.cpp",
+    "sha256": "87ae4849b7b4b2254d4ead6ef0d27d3009dc378d9fc3084106065900cddbd17f"
+  },
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/literal_numeric_attributes",
+    "sha256": "231b4469bd1698881f49bf26520b6a53f6eb0e9d5b48c6542e486d4715c49b99"
+  },
+  "scope": "HOST_ONLY_RAW_LAYER_NORM_EPSILON_BITS;NO_DEVICE_OR_NUMERICAL_PROGRAM_CHANGE"
+}

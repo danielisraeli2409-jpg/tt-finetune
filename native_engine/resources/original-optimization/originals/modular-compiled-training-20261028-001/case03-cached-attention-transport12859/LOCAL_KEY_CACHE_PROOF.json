@@ -1,0 +1,80 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/morning-case03-bounded-physical-phi12841/RESULT.json",
+    "sha256": "635756dc12043ab60bc39c24651ec148067764beb076bd7eec6e125aaf992b9e"
+  },
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/morning-case03-bounded-physical-phi12841/PROGRAM.json",
+    "sha256": "c1e36ac32bfd30fda7d30482c533939708336f4de73c182d55d6a8bccbe22025"
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/PROGRAM.json",
+    "sha256": "b1d84e7e2e4cfbb0511a9693995ede47caf95b809a31db53aebcd80806067798"
+  },
+  "changes": [
+    {
+      "original": {
+        "image": {
+          "binary_id": 49,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-49-23.ttnn",
+          "sha256": "b91a86eae2280bc061d4463f782d88f5335448ce389dedd3f656e758e41487d7"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-b91a86eae2280bc061d4463f782d88f5335448ce389dedd3f656e758e41487d7.json",
+          "sha256": "4acb620b031dd9c108f0acbd659a5fe3b640a773f31333a248d12f411aa1fa8a"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 49,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/module-49.ttnn",
+          "sha256": "383f7551ac173a73cfe60acffbe500c08f0f7269e9d153fb30ef96e3ea99eb19"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/module-49.json",
+          "sha256": "8db24e84f85e7af9aa261f1793cd43a0311f47ebcb8a7a07c6a596697cb533f6"
+        }
+      },
+      "sequence_tiles": 64,
+      "dimension_tiles": 3,
+      "batch_heads": 64,
+      "cache_bytes_per_core": 1060864,
+      "original_CB_bytes_per_core": 135168,
+      "reader_edits": [
+        {
+          "before": "    CircularBuffer q(0),k(1),mask(5),v(14),ready(20);",
+          "after": "    CircularBuffer q(0),k(1),mask(5),v(14),ready(20);CircularBuffer exact_key_cache(21);"
+        },
+        {
+          "before": "        const uint32_t group=job/st,qi=job%st;",
+          "after": "        const uint32_t group=job/st,qi=job%st;\n        constexpr uint32_t cached_pages=st*dt+st+3;\n        exact_key_cache.reserve_back(cached_pages);\n        for(uint32_t cached=0;cached<st*dt;++cached)\n            noc.async_read(key,CoreLocalMem<uint32_t>(exact_key_cache.get_write_ptr()+cached*4096u),4096,{.page_id=group*st*dt+cached},{});\n        for(uint32_t cached=0;cached<st;++cached)\n            noc.async_read(frozen_bias,CoreLocalMem<uint32_t>(exact_key_cache.get_write_ptr()+(st*dt+cached)*4096u),4096,{.page_id=group*st+cached},{});\n        noc.async_read_barrier();\n        for(uint32_t cached=0;cached<st;++cached){\n            volatile tt_l1_ptr uint32_t* data=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(exact_key_cache.get_write_ptr()+(st*dt+cached)*4096u);\n            uint32_t keys[32];\n            for(uint32_t j=0;j<32;++j)keys[j]=data[(j/16)*512+(j%16)*16];\n            for(uint32_t i=0;i<1024;++i){\n                const uint32_t col=((i/256)%2)*16+i%16;data[i]=keys[col];\n            }\n        }\n        volatile tt_l1_ptr uint32_t* templates=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(exact_key_cache.get_write_ptr()+(st*dt+st)*4096u);\n        for(uint32_t i=0;i<1024;++i){\n            const uint32_t face=i/256;\n            const uint32_t row=(face/2)*16+(i%256)/16;\n            const uint32_t col=(face%2)*16+i%16;\n            templates[i]=0u;templates[1024+i]=0xff7f0000u;\n            templates[2048+i]=(col<=row)?0u:0xff7f0000u;\n        }\n        exact_key_cache.push_back(cached_pages);exact_key_cache.wait_front(cached_pages);"
+        },
+        {
+          "before": "noc.async_read(key,target,4096,{.page_id=(group*st+ki)*dt+d},{});",
+          "after": "noc_async_read(get_noc_addr(exact_key_cache.get_read_ptr()+(ki*dt+d)*4096u),target.get_address(),4096);"
+        },
+        {
+          "before": "                mask.reserve_back(1);\n                noc.async_read(frozen_bias,CoreLocalMem<uint32_t>(mask.get_write_ptr()),4096,\n                    {.page_id=group*st+ki},{});\n                noc.async_read_barrier();\n                {\n                    volatile tt_l1_ptr uint32_t* data=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mask.get_write_ptr());\n                    uint32_t keys[32];\n                    for(uint32_t j=0;j<32;++j)keys[j]=data[(j/16)*512+(j%16)*16];\n                    for(uint32_t i=0;i<1024;++i){\n                        const uint32_t col=((i/256)%2)*16+i%16;data[i]=keys[col];\n                    }\n                }\n                mask.push_back(1);\n                mask.reserve_back(1);\n                volatile tt_l1_ptr uint32_t* bits=reinterpret_cast<volatile tt_l1_ptr uint32_t*>(mask.get_write_ptr());\n                for (uint32_t i=0;i<1024;++i) {\n                    const uint32_t face=i/256;\n                    const uint32_t row=qi*32+(face/2)*16+(i%256)/16;\n                    const uint32_t col=ki*32+(face%2)*16+i%16;\n                    const bool permitted=(!causal || col<=row) && (!window || col+window>row);\n                    bits[i]=permitted?0u:0xff7f0000u;\n                }\n                mask.push_back(1);\n",
+          "after": "                mask.reserve_back(1);\n                noc_async_read(get_noc_addr(exact_key_cache.get_read_ptr()+(st*dt+ki)*4096u),mask.get_write_ptr(),4096);\n                noc.async_read_barrier();mask.push_back(1);\n                mask.reserve_back(1);\n                const uint32_t template_id=(!causal||ki<qi)?0u:((ki>qi)?1u:2u);\n                noc_async_read(get_noc_addr(exact_key_cache.get_read_ptr()+(st*dt+st+template_id)*4096u),mask.get_write_ptr(),4096);\n                noc.async_read_barrier();mask.push_back(1);\n"
+        }
+      ],
+      "compute_arithmetic_source_verbatim": true,
+      "public_tensor_ports_and_all_reduction_orders_unchanged": true,
+      "all_physical_causal_and_noncausal_mask_words_HOST_exact": true
+    }
+  ],
+  "tool_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/local-key-cache-image-tool12853/BUILD.json",
+    "sha256": "0caa03eaeb901b1f7c874fa353c1ee7e5f7835b9bd4b123b3589677e829160b5"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_cached_attention_transport12859.py",
+    "sha256": "4b936eac772ead8adfa02586fccdd95d496691cb2e64b333a0be541ef457cfe9"
+  },
+  "no_model_name_dispatch": true,
+  "only_transport_and_private_linear_input_storage_changed": true,
+  "no_score_matrix_or_query_times_sequence_workspace": true,
+  "no_FP_arithmetic_or_reduction_or_dtype_change": true,
+  "inverse_original_program_exact": true,
+  "actual_L1_and_full_step_performance_acceptance": "PENDING"
+}

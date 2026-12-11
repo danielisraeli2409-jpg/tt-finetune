@@ -1,0 +1,66 @@
+{
+  "schema": "ORIGINAL_SOURCE_STOCHASTIC_CLOCK_CONTRACTS_V1",
+  "description": "Original compiled Source clock contracts; applicability is determined by unchanged actual-consumer probes, never checkpoint names.",
+  "single_phase": {
+    "schedule": {
+      "markers_before_forward": 1,
+      "markers_per_microstep": 5,
+      "root_seed": 101
+    },
+    "original_contract_sha256": "4c7ed29006d133a1252b28c4bd50c3942ae2836791490093a78ee11835c161eb"
+  },
+  "input_decoder": {
+    "schedule": {
+      "markers_per_microstep": 7,
+      "phases": [
+        {
+          "identity": "input",
+          "markers_before": 2
+        },
+        {
+          "identity": "decoder",
+          "markers_before": 3
+        }
+      ],
+      "root_seed": 101
+    },
+    "original_contract_sha256": "7faa650bdf0e0e7bd4e4a770cc9dca3064437d2741c231d85426cfcfbcff6c69"
+  },
+  "compiler_rng_kind": "three_fry",
+  "scope": "EXISTING_ORIGINAL_NUMERICAL_CONTRACTS;NOT_MODEL_APPROVAL_OR_NEW_QUALIFICATION",
+  "compact_scaled_input_decoder": {
+    "schedule": {
+      "markers_per_microstep": 7,
+      "phases": [
+        {
+          "identity": "input",
+          "markers_before": 2
+        },
+        {
+          "identity": "decoder",
+          "markers_before": 3
+        }
+      ],
+      "regimes": [
+        {
+          "markers_per_microstep": 6,
+          "phases": [
+            {
+              "identity": "input",
+              "markers_before": 2,
+              "reservations_before": 0
+            },
+            {
+              "identity": "decoder",
+              "markers_before": 2,
+              "reservations_before": 1
+            }
+          ],
+          "start_microstep": 8
+        }
+      ],
+      "root_seed": 101
+    },
+    "original_contract_sha256": "7f66d3c71eedf4ee513634cf562748f2bb593b5f9e67d9e985181faa90d4b3de"
+  }
+}

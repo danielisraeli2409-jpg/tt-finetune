@@ -1,0 +1,53 @@
+{
+  "actual_branch_requirement": "actual decoder active_lora_roles contains every original projection role; no tensor values read",
+  "checks": [
+    {
+      "all_active_branch_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/streamed_layer.py",
+        "sha256": "19f86b331b8f8dd4e693090a738f6bb03a734d655eb991c6f50e734e0cb4eeb6"
+      },
+      "method": "StreamedLayerForward._projection",
+      "normalization": "specialize original all(active roles) guard; canonical active_roles aliases; remove only redundant actual adapter_active=True argument",
+      "source555": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/streamed_layer.py",
+        "sha256": "300f84ac7f1b67fd2b2d8e888ac446aaee0dc3dc1c958e647f98252c961790cf"
+      }
+    },
+    {
+      "active_projection_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/streamed_layer_backward.py",
+        "sha256": "bdccf5854def4f8c9af297d420f8bdc868c590b2db954d875a3e3a7984a403fb"
+      },
+      "method": "StreamedLayerBackward._projection",
+      "separate_new_inactive_LoRA_base_only_branch_NOT_inferred_qualified": true,
+      "source555": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/streamed_layer_backward.py",
+        "sha256": "2b240a71f8fa3d6b3bdf83d1cc689fa3a18672a6a8555b30335d84edb4ae8f67"
+      }
+    },
+    {
+      "all_active_numerical_body_AST_exact": true,
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/interleaved_matmul_contract.py",
+        "sha256": "2d88ae1e3f733b5783377c0de459a75d7b211396dd44716b7a4bfc6ab8e2ce30"
+      },
+      "default_interleaved_matmul_k_phase_AST_exact": true,
+      "method": "shared_lhs_projection_widths",
+      "parameterized_nonunit_scale_unchanged_from_original": true,
+      "separate_partial_target_group_branch_requires_its_own_relation": true,
+      "source555": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/interleaved_matmul_contract.py",
+        "sha256": "0a37cabe5a6487c181476d573355e463d7895da13138b36bbde878c39a66c57a"
+      }
+    }
+  ],
+  "independent_source_reference_preserved": true,
+  "kernel_sources_already_byte_exact_to_source555": true,
+  "no_Source_reference_SDK_resolver_or_hardware_execution": true,
+  "pending": "actual14502 raw call flags/ports and full selected replay/attention/edges/clip/optimizer joins",
+  "schema": "ORIGINAL_DEFAULT_STREAMED_PROJECTION_SOURCE_CONTINUITY_V1",
+  "status": "SOURCE_AST_PROOF_PASS_NOT_AUTHORITY_PROMOTION",
+  "whole_model_Source_native_acceptance_NOT_inferred": true
+}

@@ -1,0 +1,497 @@
+{
+  "CPU_scalar_arithmetic_or_training_reference": false,
+  "DRAM_allocator_phase_samples_bytes": [
+    0,
+    4063232
+  ],
+  "all_HOST_backings_retained_until_close": true,
+  "compared_Float32_signed_words": 47104,
+  "component_only_NOT_training_STRICT5_or_lifecycle_or_performance": true,
+  "device_closed": true,
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/modular_runtime_training_program_018.so",
+    "sha256": "c7ffc741a0db35ff117ef20c289afb07ab48bcd2509113007992287a203b938b"
+  },
+  "model_training_run": false,
+  "module": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/dynamic-native-scalar-module-001/DYNAMIC_SCALAR_MODULE_001.json",
+    "sha256": "107481972d82c6175569964d8a60bda1d75ea79bedafc25f66b65f775086433a"
+  },
+  "negative_wrong_counter_detected": true,
+  "numerical_images_modified": false,
+  "physical_device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "physical_peak": "UNKNOWN;phase views only",
+  "records": [
+    {
+      "candidate_counter": 1,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 4096,
+          "port": 0,
+          "reference_offset": 0
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 12288,
+          "port": 1,
+          "reference_offset": 8192
+        }
+      ],
+      "reference_binary_id": 11,
+      "step": 2
+    },
+    {
+      "candidate_counter": 2,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 20480,
+          "port": 0,
+          "reference_offset": 16384
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 28672,
+          "port": 1,
+          "reference_offset": 24576
+        }
+      ],
+      "reference_binary_id": 13,
+      "step": 3
+    },
+    {
+      "candidate_counter": 3,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 36864,
+          "port": 0,
+          "reference_offset": 32768
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 45056,
+          "port": 1,
+          "reference_offset": 40960
+        }
+      ],
+      "reference_binary_id": 15,
+      "step": 4
+    },
+    {
+      "candidate_counter": 4,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 53248,
+          "port": 0,
+          "reference_offset": 49152
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 61440,
+          "port": 1,
+          "reference_offset": 57344
+        }
+      ],
+      "reference_binary_id": 17,
+      "step": 5
+    },
+    {
+      "candidate_counter": 5,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 69632,
+          "port": 0,
+          "reference_offset": 65536
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 77824,
+          "port": 1,
+          "reference_offset": 73728
+        }
+      ],
+      "reference_binary_id": 19,
+      "step": 6
+    },
+    {
+      "candidate_counter": 6,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 86016,
+          "port": 0,
+          "reference_offset": 81920
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 94208,
+          "port": 1,
+          "reference_offset": 90112
+        }
+      ],
+      "reference_binary_id": 21,
+      "step": 7
+    },
+    {
+      "candidate_counter": 7,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 102400,
+          "port": 0,
+          "reference_offset": 98304
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 110592,
+          "port": 1,
+          "reference_offset": 106496
+        }
+      ],
+      "reference_binary_id": 23,
+      "step": 8
+    },
+    {
+      "candidate_counter": 8,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 118784,
+          "port": 0,
+          "reference_offset": 114688
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 126976,
+          "port": 1,
+          "reference_offset": 122880
+        }
+      ],
+      "reference_binary_id": 25,
+      "step": 9
+    },
+    {
+      "candidate_counter": 9,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 135168,
+          "port": 0,
+          "reference_offset": 131072
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 143360,
+          "port": 1,
+          "reference_offset": 139264
+        }
+      ],
+      "reference_binary_id": 27,
+      "step": 10
+    },
+    {
+      "candidate_counter": 10,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 151552,
+          "port": 0,
+          "reference_offset": 147456
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 159744,
+          "port": 1,
+          "reference_offset": 155648
+        }
+      ],
+      "reference_binary_id": 29,
+      "step": 11
+    },
+    {
+      "candidate_counter": 11,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 167936,
+          "port": 0,
+          "reference_offset": 163840
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 176128,
+          "port": 1,
+          "reference_offset": 172032
+        }
+      ],
+      "reference_binary_id": 31,
+      "step": 12
+    },
+    {
+      "candidate_counter": 12,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 184320,
+          "port": 0,
+          "reference_offset": 180224
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 192512,
+          "port": 1,
+          "reference_offset": 188416
+        }
+      ],
+      "reference_binary_id": 33,
+      "step": 13
+    },
+    {
+      "candidate_counter": 13,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 200704,
+          "port": 0,
+          "reference_offset": 196608
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 208896,
+          "port": 1,
+          "reference_offset": 204800
+        }
+      ],
+      "reference_binary_id": 35,
+      "step": 14
+    },
+    {
+      "candidate_counter": 14,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 217088,
+          "port": 0,
+          "reference_offset": 212992
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 225280,
+          "port": 1,
+          "reference_offset": 221184
+        }
+      ],
+      "reference_binary_id": 37,
+      "step": 15
+    },
+    {
+      "candidate_counter": 15,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 233472,
+          "port": 0,
+          "reference_offset": 229376
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 241664,
+          "port": 1,
+          "reference_offset": 237568
+        }
+      ],
+      "reference_binary_id": 39,
+      "step": 16
+    },
+    {
+      "candidate_counter": 16,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 249856,
+          "port": 0,
+          "reference_offset": 245760
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 258048,
+          "port": 1,
+          "reference_offset": 253952
+        }
+      ],
+      "reference_binary_id": 41,
+      "step": 17
+    },
+    {
+      "candidate_counter": 17,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 266240,
+          "port": 0,
+          "reference_offset": 262144
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 274432,
+          "port": 1,
+          "reference_offset": 270336
+        }
+      ],
+      "reference_binary_id": 43,
+      "step": 18
+    },
+    {
+      "candidate_counter": 18,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 282624,
+          "port": 0,
+          "reference_offset": 278528
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 290816,
+          "port": 1,
+          "reference_offset": 286720
+        }
+      ],
+      "reference_binary_id": 45,
+      "step": 19
+    },
+    {
+      "candidate_counter": 19,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 299008,
+          "port": 0,
+          "reference_offset": 294912
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 307200,
+          "port": 1,
+          "reference_offset": 303104
+        }
+      ],
+      "reference_binary_id": 47,
+      "step": 20
+    },
+    {
+      "candidate_counter": 20,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 315392,
+          "port": 0,
+          "reference_offset": 311296
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 323584,
+          "port": 1,
+          "reference_offset": 319488
+        }
+      ],
+      "reference_binary_id": 49,
+      "step": 21
+    },
+    {
+      "candidate_counter": 21,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 331776,
+          "port": 0,
+          "reference_offset": 327680
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 339968,
+          "port": 1,
+          "reference_offset": 335872
+        }
+      ],
+      "reference_binary_id": 51,
+      "step": 22
+    },
+    {
+      "candidate_counter": 22,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 348160,
+          "port": 0,
+          "reference_offset": 344064
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 356352,
+          "port": 1,
+          "reference_offset": 352256
+        }
+      ],
+      "reference_binary_id": 53,
+      "step": 23
+    },
+    {
+      "candidate_counter": 23,
+      "exact": true,
+      "records": [
+        {
+          "bytes": 4096,
+          "candidate_offset": 364544,
+          "port": 0,
+          "reference_offset": 360448
+        },
+        {
+          "bytes": 4096,
+          "candidate_offset": 372736,
+          "port": 1,
+          "reference_offset": 368640
+        }
+      ],
+      "reference_binary_id": 55,
+      "step": 24
+    }
+  ],
+  "saved_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/SCALAR_WORDS.bin",
+    "sha256": "ff10b5e576af0d44544d317c6a31275ad01359e17476010a1cfda915ea125c62"
+  },
+  "separate_reference_and_candidate_Binary_private_caches": true,
+  "source_sha256": "982afa51856087864f6d3ddb45e30cb1ad64fd425552c6cda274a0920c6ff5b6",
+  "status": "UNCHANGED_NATIVE_SINGLE_SCALAR_MODULE_MATCHES_23_ORIGINAL_VARIANTS",
+  "trace_replay": false
+}

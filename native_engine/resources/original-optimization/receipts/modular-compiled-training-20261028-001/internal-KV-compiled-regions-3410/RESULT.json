@@ -1,0 +1,1751 @@
+{
+  "cases": [
+    {
+      "KVheads": 2,
+      "cache_proof": {
+        "KVheads": 2,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          56,
+          57,
+          58
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 8388608,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 16,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 8,
+        "new_CB_bytes_per_core": 475136,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 389120,
+        "padded_private_cache_bytes_per_core": 81920,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "statistics_correction",
+        "transport_replacements": 4,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/RESULT.json",
+        "sha256": "085f739a53ca788dfe023de82493935dd7bfc14a4bca7ad280ec6c25e597cead"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/EXECUTION.json",
+        "sha256": "a2a43cc8b8bf9283d245537154dd45668eab383b9b3b0f4c68f46bc7c7b5a3b0"
+      },
+      "flat": {
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/xla-cache/139999737931243688360077187680766453694",
+          "sha256": "137cd7f9c4a7845929a6baba007f8a90d495894660b9d5584de5670c935a66ed"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-flat.ttnn",
+          "sha256": "3baf294c37b5c9bd8e91e193a2b7899b023befe04e68fe1cbc6e9f297849001a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-flat.json",
+          "sha256": "bb3071a56171715d4859fe2fc724579e9a335169a7f77ce7a990e609fe5bb747"
+        }
+      },
+      "full_ports": {
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.ttnn",
+          "sha256": "24a25e1ce46a5fad79dfd96311ea70cccc9a4262f18624a23e07a5dff4d385f2"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.json",
+          "sha256": "0d90df7e3f3f414d899bc0b8162f93137ef862ec135ed0ed56562b10a39b5b30"
+        },
+        "ports": {
+          "internal_directory": {
+            "device": {
+              "global_id": 0
+            },
+            "dtype": "Float32",
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  32,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  32,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 9
+            },
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "logical_descriptors": [
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                32
+              ],
+              "shard_status": "Unsharded"
+            }
+          ],
+          "logical_inputs": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "logical_outputs": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "proof": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-bridge-proof.json",
+          "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+        }
+      },
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "role": "statistics_correction",
+      "source_contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/CONTRACT.json",
+        "sha256": "fd938d65da6bcae8787595dd0da06d9f251829141f78c529234ab0738e105ff3"
+      }
+    },
+    {
+      "KVheads": 2,
+      "cache_proof": {
+        "KVheads": 2,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          32,
+          33,
+          34
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 8388608,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 16,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 8,
+        "new_CB_bytes_per_core": 327680,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 241664,
+        "padded_private_cache_bytes_per_core": 81920,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "dq",
+        "transport_replacements": 3,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/RESULT.json",
+        "sha256": "085f739a53ca788dfe023de82493935dd7bfc14a4bca7ad280ec6c25e597cead"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/EXECUTION.json",
+        "sha256": "a2a43cc8b8bf9283d245537154dd45668eab383b9b3b0f4c68f46bc7c7b5a3b0"
+      },
+      "flat": {
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/xla-cache/17773072769740606099112589025429136335",
+          "sha256": "801421641c35da19cd005a5e1dfe9e9e91409cc8ab4b32c61203f761eb0898f9"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-flat.ttnn",
+          "sha256": "659574df9beb7cbcaf73c58f7c6afe9e7bbead681df403595fab81beba1b5e0e"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-flat.json",
+          "sha256": "2fa8c241af953a938d2f99aa1f7d17faa0ea30cf85cd3ce659a57babc9ca2bad"
+        }
+      },
+      "full_ports": {
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.ttnn",
+          "sha256": "d1477ab8b7cf8f58699e1b1eadb1d21ac4c37925077580713d8fa17ddbd71abf"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.json",
+          "sha256": "e47e83a8c620707e3f4c8a70f6d72c8f7c77ed7b899923c21b0d34be76a051b3"
+        },
+        "ports": {
+          "internal_directory": {
+            "device": {
+              "global_id": 0
+            },
+            "dtype": "Float32",
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  32,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  32,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 9
+            },
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "logical_descriptors": [
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                16,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                65536,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                65536,
+                128
+              ],
+              "shard_status": "Unsharded"
+            }
+          ],
+          "logical_inputs": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "logical_outputs": [
+            0
+          ]
+        },
+        "proof": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-bridge-proof.json",
+          "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+        }
+      },
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 16,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "role": "dq",
+      "source_contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card0-3405/CONTRACT.json",
+        "sha256": "fd938d65da6bcae8787595dd0da06d9f251829141f78c529234ab0738e105ff3"
+      }
+    },
+    {
+      "KVheads": 8,
+      "cache_proof": {
+        "KVheads": 8,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          56,
+          57,
+          58
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 33554432,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 32,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 4,
+        "new_CB_bytes_per_core": 704512,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 389120,
+        "padded_private_cache_bytes_per_core": 311296,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "statistics_correction",
+        "transport_replacements": 4,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/RESULT.json",
+        "sha256": "14c38559cf41270c9e17957d71e40a52884dc8a5b79a59b6b3fa65eb3c15edd4"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/EXECUTION.json",
+        "sha256": "b688c2b0d25de03d432937658d1e08f8088429fd520019b6aea18d6f73363f3a"
+      },
+      "flat": {
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/xla-cache/159069708646464898091829491885456482425",
+          "sha256": "843bdc0e4e063ffd2094eef600db395555161eb5db4144ba90c4a7d7777b7aa9"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-flat.ttnn",
+          "sha256": "ead44c91aaf9a41d99491cdcf0c6ccd299239532194917764a0e0582bfaff90a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-flat.json",
+          "sha256": "2b0efeb82df92eebf9d4666c51e76f6cc745e9bac8ff54eb863cd907f58b556a"
+        }
+      },
+      "full_ports": {
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.ttnn",
+          "sha256": "8e69b696d5246f279b01f4f788c39707a5009a998d80af088a2e9836be031c17"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.json",
+          "sha256": "9be80696512bdd65b244b19689da815aa2f2fae33e0c87bf2d9c1158e8081b15"
+        },
+        "ports": {
+          "internal_directory": {
+            "device": {
+              "global_id": 0
+            },
+            "dtype": "Float32",
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  32,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  32,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 9
+            },
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "logical_descriptors": [
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                32
+              ],
+              "shard_status": "Unsharded"
+            }
+          ],
+          "logical_inputs": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "logical_outputs": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "proof": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-bridge-proof.json",
+          "sha256": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a"
+        }
+      },
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "role": "statistics_correction",
+      "source_contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/CONTRACT.json",
+        "sha256": "9377a55ad1546f91636ddc0d54b6e2a7b873a2e10cbf51797f42b2b3ad997d65"
+      }
+    },
+    {
+      "KVheads": 8,
+      "cache_proof": {
+        "KVheads": 8,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          32,
+          33,
+          34
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 33554432,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 32,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 4,
+        "new_CB_bytes_per_core": 557056,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 241664,
+        "padded_private_cache_bytes_per_core": 311296,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "dq",
+        "transport_replacements": 3,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "component": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/RESULT.json",
+        "sha256": "14c38559cf41270c9e17957d71e40a52884dc8a5b79a59b6b3fa65eb3c15edd4"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/EXECUTION.json",
+        "sha256": "b688c2b0d25de03d432937658d1e08f8088429fd520019b6aea18d6f73363f3a"
+      },
+      "flat": {
+        "cache": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/xla-cache/59082824411663903652640042881437932679",
+          "sha256": "b3a387b1db6003570139003888b49bb8d5ccb2c1537ba65a760a1906cf967187"
+        },
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-flat.ttnn",
+          "sha256": "d9fe78d38c82643a21857a434594efedff7a162ff14f830726f0f00b42bf759e"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-flat.json",
+          "sha256": "a16a35a533973c4cde37405a90206d903107a0f09da64dabc01232c1c7a27518"
+        }
+      },
+      "full_ports": {
+        "image": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.ttnn",
+          "sha256": "f54b1e1ea63ae223bbc11d2f651f7fdc15c4cca51c842c2e757f9677b3358991"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.json",
+          "sha256": "acaf963b368b4a7d0b70780eb11abb8cd9d59ef1a2dc47103904cfffa8849f0a"
+        },
+        "ports": {
+          "internal_directory": {
+            "device": {
+              "global_id": 0
+            },
+            "dtype": "Float32",
+            "layout": "Tile",
+            "memcfg": {
+              "buffer_type": "DRAM",
+              "tensor_memory_layout": "Interleaved"
+            },
+            "out": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "Float32",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  32,
+                  32
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  32,
+                  32
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 9
+            },
+            "shape": [
+              32,
+              32
+            ]
+          },
+          "logical_descriptors": [
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                1,
+                32,
+                4096,
+                128
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                32
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                32
+              ],
+              "shard_status": "Unsharded"
+            },
+            {
+              "layout": {
+                "memory_desc": {
+                  "data_type": "Float32",
+                  "memory_config": {
+                    "buffer_type": "DRAM",
+                    "tensor_memory_layout": "Interleaved"
+                  },
+                  "storage_type": "Device",
+                  "tile_shape": {
+                    "x": 32,
+                    "y": 32
+                  }
+                },
+                "oob_val": "Undef"
+              },
+              "local_shape": [
+                131072,
+                128
+              ],
+              "mesh_shape": [
+                1,
+                1
+              ],
+              "shape": [
+                131072,
+                128
+              ],
+              "shard_status": "Unsharded"
+            }
+          ],
+          "logical_inputs": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          "logical_outputs": [
+            0
+          ]
+        },
+        "proof": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-bridge-proof.json",
+          "sha256": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a"
+        }
+      },
+      "geometry": {
+        "batch_size": 1,
+        "causal": true,
+        "dimension": 128,
+        "heads": 32,
+        "mask_fill": -Infinity,
+        "query_start": 0,
+        "query_tokens": 4096,
+        "reference_query_tokens": 128,
+        "score_scale": 0.08838834764831845,
+        "tokens": 4096,
+        "window": null
+      },
+      "role": "dq",
+      "source_contract": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-component-card1-3406/CONTRACT.json",
+        "sha256": "9377a55ad1546f91636ddc0d54b6e2a7b873a2e10cbf51797f42b2b3ad997d65"
+      }
+    }
+  ],
+  "no_model_speedup_or_full_state_or_physical_peak_acceptance": true,
+  "port_tool": {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+      "-I",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+      "-I",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_internal_tile_ports_3408.cpp",
+      "-o",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-tile-port-tool-3409/rewrite_internal_tile_ports"
+    ],
+    "header": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+      "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+    },
+    "helper": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-tile-port-tool-3409/rewrite_internal_tile_ports",
+      "sha256": "2b6a4a0d04ab21743639b97b65910d12d73525190a5a46d7c2c0fda8ce834b61"
+    },
+    "producer": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/export_internal_KV_3410.py",
+      "sha256": "a718bf843024b68406a571018d7a5db598aa67500b2383200d002c8a9e6a8042"
+    },
+    "raw_clone": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_raw_vector_override_3102.h",
+      "sha256": "cb62f06fc72129566a5e9fc6b0a453ffbd8658b8a655e5bb4b2e8685c8457ef4"
+    },
+    "schema": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+      "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+    },
+    "source": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_internal_tile_ports_3408.cpp",
+      "sha256": "b92ab13d27101abd86be26a93744f0de060807b0e5639f08ba9d92d6d543bab6"
+    },
+    "status": "HOST_INTERNAL_WORKSPACE_TILE_BRIDGE_BUILD_PASS"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/export_internal_KV_3410.py",
+    "sha256": "a718bf843024b68406a571018d7a5db598aa67500b2383200d002c8a9e6a8042"
+  },
+  "status": "ACTUAL_EXACT_INTERNAL_DISTRIBUTED_KV_REGIONS_EXPORTED"
+}

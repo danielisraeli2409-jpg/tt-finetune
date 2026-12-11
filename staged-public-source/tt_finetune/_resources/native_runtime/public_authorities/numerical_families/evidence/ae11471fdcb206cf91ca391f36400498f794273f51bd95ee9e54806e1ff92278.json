@@ -1,0 +1,1350 @@
+{
+  "all24_batch_identities_exact": true,
+  "all24_losses_exact": true,
+  "baseline": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source551-001/gptneo125-r32-b1-s512-clean-001/train/checkpoints/final_model.pth",
+    "sha256": "57937f03bac11c2295ab1078eda1d195319a616cc92bcb5630e0eb711564db79"
+  },
+  "candidate": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-clean-001/train/checkpoints/final_model.pth",
+    "sha256": "4dc84dceedc84386d2d164c8aad9e1cac098e33122ebe9c545218075428c1f3f"
+  },
+  "non_tensor_metadata_differences": [
+    {
+      "left": "'2026-10-28T06:06:54.998489'",
+      "path": "checkpoint/timestamp",
+      "right": "'2026-10-28T07:33:39.495850'"
+    },
+    {
+      "left": "'aaf8a8b782dff9f1ca179a0a'",
+      "path": "checkpoint/optimizer_state_dict/physical_plan_fingerprint",
+      "right": "'d01bb2a333e2a522b894e8ec'"
+    }
+  ],
+  "not_Original_STRICT20_FULL_resume_or_reload_acceptance": true,
+  "optimizer_moments_verified_only_if_listed_in_saved_tensor_rows": true,
+  "raw_clipped_gradients_at_steps6_through24": "NOT_CAPTURED",
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_source552_gptneo_native24_001.py",
+    "sha256": "f01827ed616d3a8518fbf0c8d8c489a6388074687ef521c4db8bec9b6397bc16"
+  },
+  "saved_checkpoint_tensor_bytes": 42467328,
+  "saved_checkpoint_tensor_count": 145,
+  "saved_checkpoint_top_level_keys": [
+    "step",
+    "epoch",
+    "model_state_dict",
+    "metrics",
+    "timestamp",
+    "optimizer_state_dict"
+  ],
+  "saved_tensor_rows": [
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.0.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.1.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.2.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.3.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.4.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.5.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.6.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.7.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.8.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.9.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.10.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.k_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.k_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.v_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.v_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.q_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.q_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.out_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.attn.attention.out_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.mlp.c_fc.lora_A.default.weight",
+      "shape": [
+        32,
+        768
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.mlp.c_fc.lora_B.default.weight",
+      "shape": [
+        3072,
+        32
+      ]
+    },
+    {
+      "bytes": 196608,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.mlp.c_proj.lora_A.default.weight",
+      "shape": [
+        32,
+        3072
+      ]
+    },
+    {
+      "bytes": 49152,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/model_state_dict/base_model.model.transformer.h.11.mlp.c_proj.lora_B.default.weight",
+      "shape": [
+        768,
+        32
+      ]
+    },
+    {
+      "bytes": 31850496,
+      "dtype": "torch.bfloat16",
+      "path": "checkpoint/optimizer_state_dict/optimizer_state",
+      "shape": [
+        497664,
+        32
+      ]
+    }
+  ],
+  "status": "NATIVE24_LOSS_DATA_AND_SAVED_TENSOR_WORDS_EXACT",
+  "steps": 24
+}

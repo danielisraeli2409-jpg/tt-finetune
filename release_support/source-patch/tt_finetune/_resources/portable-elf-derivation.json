@@ -1,0 +1,321 @@
+{
+  "automatic_activation": false,
+  "derived_bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+  "historical_elf_report_scope": "PREDECESSOR_BUNDLE; all non-SFPI ELF bytes unchanged",
+  "host_load_sha256": "e9c100dc178390bf0952ec8fde94358303ccfc7157e60d2db2e51488a25ad63c",
+  "numerical_or_physical_acceptance": false,
+  "original_bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+  "original_runtime_manifest_sha256": "f6089324e7655dac7aa4a873bbf4d1966225ae6669d0ef7a313b5876b3b20794",
+  "plan_sha256": "b1689b0f7344b8511606f002c731ef57361dd27faca488c14bd473046bb821a0",
+  "report_sha256": "9bbb4e096a0f9ef1ba6ae5dd2b5f9e2bf0828668db3f08086c631f2b88172a2a",
+  "rows": {
+    "engine/native_engine/resources/original-optimization/originals/modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so": {
+      "after": "6afb4c2e6fa7cb4014d6c41c658ce989952bdeaffd17e56399ae4cbd8a0d3a28",
+      "before": "00d142d2d3cb37a448c17243e915832074c5276de6650f032f948ed495c2e871"
+    },
+    "engine/tt_finetune/_resources/native_prebuilt/metadata.so": {
+      "after": "2a958578186338b9a5773ab0db4da18f460205ffbcf7519b4f64dd38f2b6e1c1",
+      "before": "b8e3ec77b11ed3cbcff36d0c9f0adcdb8866cea632271422bd2dfafe1214895c"
+    },
+    "engine/tt_finetune/_resources/native_prebuilt/unified_native.so": {
+      "after": "3f9b2deb8df50390230a128062b3661043aee69ccb32f3b9660503b8778dffcf",
+      "before": "285407cf47d64d3685db7ac9f2607d573ae84a6044d4343966480aefb5b6549f"
+    },
+    "engine/tt_finetune/_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/libbn_statistics_cow_effects.so": {
+      "after": "2d259709b52449c11c20c24788b2564b501edc7887538a5baa5b9e263550e774",
+      "before": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a"
+    },
+    "engine/tt_finetune/_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/embedding_bw_repair.so": {
+      "after": "c8996a9625f576e571b6a7d3dad541cb66ce2dd2aafdb96617c7f6a250f1ab83",
+      "before": "37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31"
+    },
+    "sdk/compat/host/libexpat.so.1": {
+      "after": "6c4aaac50067e7537a0548a9f732ca2c62b8dbb992928096255c90d1245c5df5",
+      "before": "6bdc76c89ac6c39e0592f6597bc47413449ebedf9b66d05398b1e0855ab6f0ee",
+      "bytes": 197241
+    },
+    "sdk/compat/host/libgmp.so.10": {
+      "after": "f27538b0c1e918804fd7f968cca25ee3d3eb5f54d7247d1a551f24d1c4d6524e",
+      "before": "0ccdfb6d6f5c039465f6d002cf7e4c072d48ac6a2cffc8dd6c748dec31592804",
+      "bytes": 554521
+    },
+    "sdk/compat/host/libmpc.so.3": {
+      "after": "fd4fcf14f9378e03df9f7d540ac789e7289ef774410064cd50c066107309696b",
+      "before": "91d2b2b0b794028c733431e01acc227ff39ee289384fdf22869c8b42ad3aaa3b",
+      "bytes": 157481
+    },
+    "sdk/compat/host/libmpfr.so.6": {
+      "after": "d6427485307ab0c9f6b39e6d55fcc42abd4a7b817c4ba067b75c9a2bdbb7c2a5",
+      "before": "2156351fa3dedd04a7381c6ac7a8a26efa2d6fb08b80f8a2d644ccdd653710ae",
+      "bytes": 813561
+    },
+    "sdk/compat/host/libnuma.so.1": {
+      "after": "cc08e5e6b691389129aa3a73d27cbe05686338e1566703effbbc4b00e83de76c",
+      "before": "02d7582c5d391e460e56aa67a414360e3183b968206645b9123f9dc7bff5d009",
+      "bytes": 58937
+    },
+    "sdk/compat/host/libz.so.1": {
+      "after": "100e747e5efb324b36967481e0863b1e299d40ebe265b3f789d08520b113cf9a",
+      "before": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+      "bytes": 119153
+    },
+    "sdk/site-packages/_XLAC.cpython-312-x86_64-linux-gnu.so": {
+      "after": "f4b7a7bec941b3ae99861b0fb6885d7afe094c63c7dd60abd644f6cceb7bc5c6",
+      "before": "b2081a2e9d38c7adc0bf15cd703df231c60f1320c647c289793aa2cdb4bf4715",
+      "bytes": 539830729
+    },
+    "sdk/site-packages/_XLAC_cuda_functions.cpython-312-x86_64-linux-gnu.so": {
+      "after": "cef727399a04daea1cdcf124a1bb1f89688a208d474b2baa184765d94e067a6c",
+      "before": "7b4461f7c4b39e548d8b490337a220be94b1643a1021101e1be83bf248527f36",
+      "bytes": 178897
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libevent_core-2-958816ae.1.so.7.0.1": {
+      "after": "fd6a7586c1dd977a4b084b98282915addc0fd4e516f9c999bf4302411955accb",
+      "before": "fbd3c04d491ed6fdffa12fb5b67c73c41bf822a13cdc4b2a0640775c4de2abe0",
+      "bytes": 282777
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libevent_pthreads-2-f52f299e.1.so.7.0.1": {
+      "after": "85e6227902851536cb68bde2e128e2b14f5b72590a18156d1de4ec0c227c3e00",
+      "before": "bbd1c48e871af7161ddb81c2c1b778edc6e0e3332114b47e9066cec303908ed0",
+      "bytes": 27009
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libhwloc-61de41b6.so.15.4.1": {
+      "after": "011d1dc55d69283d93963b147035f87e420ebb630c8442059ca0ebee28f0e88a",
+      "before": "71905d9a8f77938a625c770cc804932371c4367718132ffeec75adc1e1ecef67",
+      "bytes": 384945
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libmpi-6d20d447.so.40.40.7": {
+      "after": "aa771b886e370d887e74f097f8284584f4a7b3bb9fc559b66017a369492a3f6b",
+      "before": "6c3086e739d788805ab77a73dc8f66114ac92fe164b47438ee58562b6b25cb79",
+      "bytes": 4029585
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libnuma-9d148503.so.1.0.0": {
+      "after": "3df058ea1e8dcf1eb8e957c206ab22d0e3959c616cc06a2de1447387634f0131",
+      "before": "542e577c413147cba3ad128d318113d29bea3cce90abe1b0b40a102d48e439e3",
+      "bytes": 78425
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libopen-pal-d97d729e.so.80.0.5": {
+      "after": "403c656ffe8d911f756af070c60c2ad79c035dbdf6f1c88a4154ced85decfbef",
+      "before": "eec998c4c1f669b586097a0744572311d9a0da5c165caf490a1a150083be8ccc",
+      "bytes": 1368937
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libpmix-76f642c5.so.2.13.5": {
+      "after": "89178d779cd2caec7fbb898525a7b5c35818cf9fdd06c86b28a9c065580d2307",
+      "before": "0a10e171b408a10f2723b5cace13cdeeae00d28345737e1202385156d76bd726",
+      "bytes": 2623313
+    },
+    "sdk/site-packages/pjrt_plugin_tt.libs/libprotobuf-60449118.so.25.0.0": {
+      "after": "ac5eed5f36490fda575c8ee8aa19e637e2b4f086c6a9a6bc082f18d0482d119c",
+      "before": "a920354186b66aefca59a5ad128dbbc8c0000dee9fb468932332dec0a4ed3db2",
+      "bytes": 5313849
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/_ttnn.so": {
+      "after": "6314f1f865e015a7d073fe17368d9ad991d6e7c4f4be552a10399d76c0fca467",
+      "before": "c505b534cd0434f34ba11d025d929a451a71672fe47f14f87fb915576a91291d",
+      "bytes": 11504561
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so": {
+      "after": "021d8bf49b2a02d9672ac75ad7cf7512c9b85585792aefc86910e7d6620f1118",
+      "before": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+      "bytes": 42788329
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": {
+      "after": "7af604107e0d0de7784ac72b2ceb10946f87aa5b0a9db5c11d7bdff18302ae5e",
+      "before": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+      "bytes": 393977217
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": {
+      "after": "0ad5a3d0dd38fbb7b3672e63f940373bbccbd4e9056ff27f67048dd8b99e3d4d",
+      "before": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+      "bytes": 5063985
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libatomic.so.1": {
+      "after": "651e89dc3ef3296a20ad304484eb78ff33f354f28322404a6b6b5aa37e4fcdd4",
+      "before": "fd000171d141e02f138a4f1ea9e289bfeb7d9cfc0c380806d3dc593a3c6fa77f",
+      "bytes": 37993
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libfmt.so.11": {
+      "after": "615d968aee0e51f840a607c9f63d89862a2375b1e74d478d1339b7991222e9f5",
+      "before": "a78e014f380fa8b5a737a34c517ffeb6716fc8826774c957458415134652f8c0",
+      "bytes": 212209
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libprotobuf.so.32.0.12": {
+      "after": "f6b3d75e6a8a34f5d62dbb764ac1d47a6bff0f034331cf1d01b7c8dc58ea753e",
+      "before": "7b55969fb776114e4a117ca251ff7861158939275a7c51578a11bf8d6405284e",
+      "bytes": 4149497
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtracy.so": {
+      "after": "aced54aec420d4b70e4098bc39835877e84056d5ed66954f2723042836c8b5a9",
+      "before": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "bytes": 511553
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtracy.so.0.13.3": {
+      "after": "51d5ac5a7978efad9d2e76c8936def61c00fc0d68ab3af55e5e8b29ccaecdb99",
+      "before": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "bytes": 511553
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtt-alchemist-lib.so": {
+      "after": "72d1bcf74741c597dc9a0792257306535365e9b9f0f3e52fc3e03a5837e0d64a",
+      "before": "dfd459ceb4e83bfbcf525e3b825681d8a1d58530ad6e85399b352f4640622a5e",
+      "bytes": 117129
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtt-alchemist-python-runner.so": {
+      "after": "98f64f06d9d73e7d14b997a3d62cbf1d17ec271e809f12a66bb6a55be5ac7143",
+      "before": "15c4e0d818b822c0b396cac7a8cc3600b95195a52f2d7decc0ae8a2dbd790aaa",
+      "bytes": 118921
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtt-umd.so.0": {
+      "after": "a29ce5bb60a560b04b59f24839f1e15611170b35f389ad392506efd62710f386",
+      "before": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "bytes": 6980281
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtt-umd.so.0.75.0": {
+      "after": "58a330db66b6dcc27c66154fe3ff207b2a014564fa6479d16ed5d42faf45b153",
+      "before": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "bytes": 6980281
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtt_metal.so": {
+      "after": "38cff9556b25dc9b0c1391aaa0d9fce8955e015f153af4c0108d60c1b83baae7",
+      "before": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+      "bytes": 32316817
+    },
+    "sdk/site-packages/pjrt_plugin_tt/lib64/libtt_stl.so": {
+      "after": "e8766bd197da1c3b1c08dcf46969360ddc2d51f2b67b4638cdc32065b0db062c",
+      "before": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9",
+      "bytes": 25753
+    },
+    "sdk/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": {
+      "after": "5ec683a8b80eb801f43e56fe047adba0e6d997f6a5c01236bd8b1f8b57c4382e",
+      "before": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "bytes": 1805801
+    },
+    "sdk/site-packages/pjrt_plugin_tt/tt-metal/ttnn/ttnn/_ttnn.so": {
+      "after": "35d6ce4b7ec13c0a68bd7a9844af60e1b9b10b9242ec19c70016b0b63921f249",
+      "before": "fe8053ef682716d7d1c46400f3ca0f4f88593ff59da61a41e34ba785ca38ddb3",
+      "bytes": 11504417
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlir.cpython-312-x86_64-linux-gnu.so": {
+      "after": "443636ec97dbdc7d1ba1c27a478e82532b9c1ab4cae6478bb6eea1cb2f1c4b71",
+      "before": "519a8c6d51aa35158c6c8fc1e33e95ad1f42ac294a9185ad151a46952b8b42a6",
+      "bytes": 350233
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirAsyncPasses.cpython-312-x86_64-linux-gnu.so": {
+      "after": "1d9b00a0f4dd4672d63b0b4c7ce3fabab332be41c441ab2bd1d389e4f5c84ce9",
+      "before": "652814084630fc65c5b5d7da1592dbd56275ef7ff2a0b838d3d27182977d3ef2",
+      "bytes": 19345
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsAMDGPU.cpython-312-x86_64-linux-gnu.so": {
+      "after": "61ae4e4753089ca594651991fe4a5bed6beeb10319ad9b096377bd97474529c9",
+      "before": "a7d693b509c29ac6b55df5c424bae04549860de602d49e1fe82ecf8e605db7b5",
+      "bytes": 54905
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsGPU.cpython-312-x86_64-linux-gnu.so": {
+      "after": "357cb42f5d06cec4ec96bd33310e7c5e6432be3b3d7cfd1c0ff4dff0f913fa56",
+      "before": "21164270288fbd961fabe13be4bb40e1d35969a8f770d08003fc219fb49bf1eb",
+      "bytes": 73553
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsIRDL.cpython-312-x86_64-linux-gnu.so": {
+      "after": "75492eb1c5bce9903b5b3676fd6c45e9f7275c9bd55b13e22cc350b3aced0b31",
+      "before": "94e836ad7ab13a8a28c06db58185d7becb09c1e5e1ca3a9d10925020d20626e8",
+      "bytes": 28241
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsLLVM.cpython-312-x86_64-linux-gnu.so": {
+      "after": "7f057960f5ebaee7efbc50b6feb223da960b0cb778dc79d67ba67aa59335579d",
+      "before": "a7038180a8a16d0855b0caffff5fe3ad4d55e0e4fe23540bc6011f4d5326878a",
+      "bytes": 115137
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsLinalg.cpython-312-x86_64-linux-gnu.so": {
+      "after": "75d6968b4459ac8bd5e45bda70c2eb909a169a95fbe0badbf7db6fccee76400b",
+      "before": "7750b54beca492d5eff0202dc9548a64c75b62a0062126ba006789aa6c40b79e",
+      "bytes": 51657
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsNVGPU.cpython-312-x86_64-linux-gnu.so": {
+      "after": "1cdcce88761422709642e2d425ceb6d8a13e3e632105580bca64667d54b45b93",
+      "before": "a21d34ebde8f642dc2d98c3a03d7743c944f519687a9d51664ca03a12ff24c91",
+      "bytes": 46553
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsPDL.cpython-312-x86_64-linux-gnu.so": {
+      "after": "607eb2e5f46537f80a2c83b81d289ba8a5e2b81d6e6e67230f0a2f849c7b3f6c",
+      "before": "907c7cee02ccd3b2ea309646b8eaffa3e819113958cd950afc6977bd229ddf66",
+      "bytes": 75793
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsQuant.cpython-312-x86_64-linux-gnu.so": {
+      "after": "23434de0f4db834fddec597e9fd46acd664c645162c1250703fae57b3c2e8bc9",
+      "before": "5d0b5d8ce2b6a1ca03e495898a0a3d521f4acc75c6cdeff293efa3e08a4a882f",
+      "bytes": 121065
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsSMT.cpython-312-x86_64-linux-gnu.so": {
+      "after": "ed9e4b4aad11e5119969cd507bc894cc3d50286c8e63fea1571be8c086541396",
+      "before": "2e5490e6f8242430c7fae4935c42c1796b1d54aa36a494a1a4aba6652e95e56e",
+      "bytes": 64289
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsSparseTensor.cpython-312-x86_64-linux-gnu.so": {
+      "after": "a3722cf3b973eb0fbe7beb9d012a20477f652ca045a07e71f4b51b066876aefa",
+      "before": "144b7a1e3d91297a0643e3f7623a5ff243e4716ba1daaf3b671c8278351ef234",
+      "bytes": 64441
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirDialectsTransform.cpython-312-x86_64-linux-gnu.so": {
+      "after": "1eaaf491ccd1b881de7ec5587ed3ac1f0d698e45a8424e12c6b62c48722d145b",
+      "before": "eafdda4507dca53c0955b6fe057ad7338964cb2fd0080ee40ca10765f48257f0",
+      "bytes": 430105
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirExecutionEngine.cpython-312-x86_64-linux-gnu.so": {
+      "after": "b1a8bd6abcaace026c325bffaa33f475d664605b5de7caa2fba23349f8a67366",
+      "before": "a48e044800b9c7229e48fb1bb525e523633714c4fb5a8f4c6cf9090d9e75648e",
+      "bytes": 46081
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirGPUPasses.cpython-312-x86_64-linux-gnu.so": {
+      "after": "728f916d5a8a283711be84b463b9db53c2490157a56dac3c4838bcdb245e1995",
+      "before": "ec12578a3041e5521a2cbc5dd32ea8c4afe5a66ca39f69d39e25f2165b12a6fb",
+      "bytes": 19345
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirLinalgPasses.cpython-312-x86_64-linux-gnu.so": {
+      "after": "441aca1c7eba002c6ae3a3655e9b1f9527190281d800afc7e0a5883597b6162a",
+      "before": "30eca87c6142c62be33bc9b8dc01c8e4a76d5185242271518dd7b47ff20dadbd",
+      "bytes": 19345
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirSparseTensorPasses.cpython-312-x86_64-linux-gnu.so": {
+      "after": "4e680cbee2276162c4b39c1877b0279fcfa11650f6de18dc566868ac517defdb",
+      "before": "42f154db86474bc7dc2bdd28b0b7a849e53f77e122d1ec7da72dab19f6275413",
+      "bytes": 19361
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_mlirTransformInterpreter.cpython-312-x86_64-linux-gnu.so": {
+      "after": "8f552a4053141f28f19186b321ebd378664db0dc54cb4a4f1b516c94de371679",
+      "before": "8010e08b5c24978e55572bc9884cdae1fd651c1575431116dbef4fce12f59df2",
+      "bytes": 42473
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_ttlang.cpython-312-x86_64-linux-gnu.so": {
+      "after": "4df4517936738886bd22d8ac6466312051d2121afc8326563bf0799e006320f0",
+      "before": "295c2990286c444b27ba82267a946da336c8600852abce98ca35c5d503a43ec2",
+      "bytes": 56145
+    },
+    "sdk/site-packages/ttl/_mlir_libs/_ttmlir.cpython-312-x86_64-linux-gnu.so": {
+      "after": "e245d176f36deebc1da56c080e29a7c2c832d167ac1ccfb3633fbe2f6aa9a052",
+      "before": "4189a73f8b8ac091924798e3c64d916c3b3223c85ebb3500e1235cc422bcb3b9",
+      "bytes": 222729
+    },
+    "sdk/site-packages/ttl/_mlir_libs/libMLIRPythonSupport-ttl.so": {
+      "after": "e16b35c8ec719ab5377a517ab3f218c7927e8aad671e30eeaafe182abb8bd031",
+      "before": "3fc3e9519b9bb5b2be2d2461faceefc1471875dbe366a06828727dd9f0d17dba",
+      "bytes": 2650321
+    },
+    "sdk/site-packages/ttl/_mlir_libs/libTTLangPythonCAPI.so": {
+      "after": "91d6176aac7e218b51adbbb738606f9a97aea4a602ea2e1a15caf521f134b30d",
+      "before": "58a8233b45c35748ac6cdc79bbb19aaa6cc1f7a8a986f5c3bf3bf52096e1e2c4",
+      "bytes": 314854233
+    },
+    "sdk/site-packages/ttl/_mlir_libs/libnanobind-ttl.so": {
+      "after": "f62ff5bf0aa053ca40a18205d1b9792c87babb2db7a9a201ea338543fc936a5b",
+      "before": "f0131c39fd29a998fa2ee047e07520e81e706c348882b02f8ecf97fbfb281e06",
+      "bytes": 199601
+    }
+  },
+  "runtime_wheel_receipt_sha256": "3b59b6c89ba17a7f2900da8282eef5c36bdacb1c4f55df1aae6b2ccdeff6c314",
+  "schema": "TTF_EXPLICIT_PORTABLE_ELF_DERIVATION_V1",
+  "sfpi_substitution": {
+    "predecessor_bundle_id": "1e8fb878444f9853424d6cb5737e544956e93fe2bc7b51e328a07dd0fec4ae5f",
+    "predecessor_derivation_sha256": "312f65ef806a03ef5b1a16f9e1cc7631a3277bf1302eb01177ef9575bf9eea41",
+    "receipt_path": "_resources/sfpi-substitution.json",
+    "receipt_sha256": "a932f1be679754414c44ce44f40446bbc41560b48745b34aec0330fa126804a4"
+  }
+}

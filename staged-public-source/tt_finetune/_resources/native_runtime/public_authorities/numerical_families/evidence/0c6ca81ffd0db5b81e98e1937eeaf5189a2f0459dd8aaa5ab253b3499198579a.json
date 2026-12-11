@@ -1,0 +1,140 @@
+{
+  "GELU_current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_replay.py",
+    "sha256": "6bb858c6b4664605f7127f7389ce28302cac4c05b8971e3b538db79fae174131"
+  },
+  "GELU_old": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/dense_compiled_affine_replay.py",
+    "sha256": "c75a946c82b5221116249b94ad7d21ddc3c2d468ce01b9a8b4328afa1f9393b2"
+  },
+  "distinct_analytic_LayerNorm_scope": [
+    {
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_layer_norm.py",
+        "sha256": "12069ef74f4ea5fa0830a36bdfcadca10ef10239e951b113191affb2e5f5de80"
+      },
+      "full_AST_exact_Source181": true,
+      "functions": [
+        "frozen_layer_norm_forward",
+        "frozen_layer_norm_backward"
+      ],
+      "historical": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/dense_layer_norm.py",
+        "sha256": "12069ef74f4ea5fa0830a36bdfcadca10ef10239e951b113191affb2e5f5de80"
+      },
+      "path": "runtime/dense_layer_norm.py",
+      "source_presence_NOT_exercised_original_TT_literal_authority": true
+    },
+    {
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/integration/stable_layer_norm.py",
+        "sha256": "be02a6898c8a1fc2c48a606ced14b9a2b6432732996f3cb0ce48560fd5d549e4"
+      },
+      "full_AST_exact_Source181": true,
+      "functions": [
+        "forward",
+        "backward"
+      ],
+      "historical": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/integration/stable_layer_norm.py",
+        "sha256": "060ad9cf72b19f40a14654e74be0f6e1b1afb18c8e914797121390ef3d29dc0d"
+      },
+      "path": "integration/stable_layer_norm.py",
+      "source_presence_NOT_exercised_original_TT_literal_authority": true
+    }
+  ],
+  "entire_current_numerical_files_exact_Source552": [
+    {
+      "entire_file_exact_actual_Source552": true,
+      "path": "runtime/dense_compiled_affine_norm.py",
+      "sha256": "216577ca8584a2a6ab89f22b2f18e0803682bcb31d47dff95c850a05b0c9f0c7"
+    },
+    {
+      "entire_file_exact_actual_Source552": true,
+      "path": "runtime/dense_compiled_affine_replay.py",
+      "sha256": "6bb858c6b4664605f7127f7389ce28302cac4c05b8971e3b538db79fae174131"
+    },
+    {
+      "entire_file_exact_actual_Source552": true,
+      "path": "runtime/compiled_rms_norm_composite.py",
+      "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+    },
+    {
+      "entire_file_exact_actual_Source552": true,
+      "path": "kernels/tt_lang_bf16_widen.py",
+      "sha256": "1f7d8f7fb97f64dc774118329b5de1ee2a86a5eadf22c7ed81b4fdf19ddfc62f"
+    },
+    {
+      "entire_file_exact_actual_Source552": true,
+      "path": "kernels/cpp/bf16_widen_reader.cpp",
+      "sha256": "065868bfaddfcc5b1f80d61714ed0ba21bf570064c7de7f2d5af558267624030"
+    },
+    {
+      "entire_file_exact_actual_Source552": true,
+      "path": "kernels/cpp/bf16_widen_writer.cpp",
+      "sha256": "91ffa6b09e2cf149c40e5ca71054c5b20b8a3cf6196b867c082be1e4b815881e"
+    }
+  ],
+  "full_SourceNative_signed_physical_padding_CQ_capacity_lifecycle_parent_and_installed_gates_still_required": true,
+  "geometry": "Actual B,S,N,H,I and frozen source/bound affine epsilon; N=B*S; original 2D guards and1xNxH statistics preserved, no normalization across B or S",
+  "independent_numerical_and_actual_layout_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+      "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "98c37b118f9c8c1186f32902d1ad1236da75d89a9448654a1918eb9acf04ce1a"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/JOINED_GRADIENT_MODEL_LAYOUT_REVIEW_001.json",
+      "sha256": "1ae0742288d0f6cdf89b5742bd039a089b161012379417b208ff75662964e912"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/FORWARD_WIDEN_MODEL_LAYOUT_REVIEW_001.json",
+      "sha256": "eecb97493310459b41a0a53a88c13d99e342c1853f8428f360e808a35ead4e98"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/ACTUAL_FORWARD_SOURCE_RETIREMENT_001.json",
+      "sha256": "6322dea4d28ada4c1f2fc569720c713b8f9e09e2bb506fc3f7420e21b5e0709c"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/GPTNEO125_NATIVE24_BASE551_REGRESSION_001.json",
+      "sha256": "ae11471fdcb206cf91ca391f36400498f794273f51bd95ee9e54806e1ff92278"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-native-001/STRICT_SAVED_WORDS_001.json",
+      "sha256": "8ff120d9d69f9a1bdf5ec06ad04948fbb8a909055f257d2399fcd5200e67be11"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-native-evolving20-001/REVIEW_001.json",
+      "sha256": "acfa0b5ff6615be407816a50e5cc07d4f10abde41d0c23020a605c327dd2569b"
+    }
+  ],
+  "no_analytic_LayerNorm_numerical_inheritance_from_compiled_norm": true,
+  "no_new_model_reference_numerical_algorithm_kernel_or_hardware_run": true,
+  "no_ordinary_erf_or_tanh_GELU_or_staged_gelu_new_alias": true,
+  "old_strict5_new_method_SDK_byte_authority_not_whole_family_acceptance": true,
+  "original_SDK_composite_bytes": {
+    "tt_torch/composite_ops.py": "0910c2a77d43a07801273864d093f8aa03119720f717f5204977a9a4e1364db3"
+  },
+  "original_Source181_compiled_GELU_full_AST_functions": [
+    "bf16_literal",
+    "compiled_gelu_forward",
+    "compiled_gelu_backward"
+  ],
+  "original_source_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/SOURCE_552_001.json",
+    "sha256": "36d4e673fd90afd049fb20bab731a2cf914ded500002fe9cc2199570fb3b02a4"
+  },
+  "retirement_domain": "Explicit separate/deferred forward and separate/joined flat weighted gradient policies retained; no completed-source borrow/unsafe retirement. Actual caller/final/input use remains distinct.",
+  "schema": "EXERCISED_SOURCE181_541_552_COMPILED_AFFINE_GELU_CHILD_PROOF_V1",
+  "source541_stable_marker_same_arithmetic": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source541-stable-owner-composite-001/SOURCE_AST_EQUIVALENCE_001.json",
+    "sha256": "125511f86e3038e16b013bf280d1d155100feb06e03063aacd68242b14f94672"
+  },
+  "source552_lifetime_arithmetic_scope": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/ARITHMETIC_SCOPE_REVIEW_001.json",
+    "sha256": "0de65432de8eff95013784f35d1c14d898b37e042ac12f06c0ca2bdc06233bf2"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "SOURCE14546_B1_PARALLEL_NONUNIT_SOURCE_GROUP_PROOF_V1",
+  "old_unity_source_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-compiled-parallel-affine-20261111/PARENT_v3/SOURCE_PROOF.json",
+    "sha256": "17feffdeade41d2cec775637264b8f60cf3e396088ecfc188832c995dfa7b975"
+  },
+  "actual_OriginalTT_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-B1-nonunit-parallel-component-14546/COMPARISON.json",
+    "sha256": "0410880984e870d92a71918573660ce99e26c354271f39ed1bfa7fb56d8dd507"
+  },
+  "actual_request": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-B1-nonunit-parallel-component-14546/REQUEST.json",
+    "sha256": "949ec671089fc006ec4c28ec03db210f4af334bc435fe600380cbcd51d2208fd"
+  },
+  "actual_process": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-B1-nonunit-parallel-component-14546/supervision.json",
+    "sha256": "73a416376180ee162e9f765282b18ac1ceb99ac228d2677710c0a5a7afb5d1e8"
+  },
+  "original_source_geometry": "actual PEFT Linear BSH=(1,128,width); common upstream from actual O+down add; frozen BF16 W/bias and nonzero BF16 AB",
+  "compared": "all FW/dX/dA/dB signed words, exact current roots/input uploads,two evolving generations,ranks8/73,scale2,no fallback",
+  "ordinary_per_role_source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_projection.py",
+    "sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de"
+  },
+  "reduction_relation": {
+    "actual_source_B_S_required": true,
+    "same_LHS_fusion_minimum_candidates": 3,
+    "nonunity_BF16_scaled_upstream_distinct_from_original_dy": true,
+    "maximum_shared_candidates_per_upstream": 2,
+    "no_speculative_reference_input_columns": true,
+    "symbolic_width_and_rank_proof": "Existing literal projection factories and actual source reference widths/k-phase relations remain mandatory; no geometry allowlist",
+    "per_role_scale_placement": "unscaled base dX + BF16-scaled rank dX; source-first A gradient"
+  },
+  "replay_numeric_AST_exact_except_predicate_symbol_and_errorstring": true,
+  "combined_O_down_unity_AST_unchanged": true,
+  "changed_runtime_files_only_select_existing_owner": true,
+  "actual_instance_Source_Native_fullstate_RNG_clocks_physical_ownership_capacity_completion_still_mandatory": true,
+  "physical_peak": "UNKNOWN",
+  "Source511_B2_failures": "PRESERVED_UNWAIVED",
+  "pending_distinct_groups": [
+    "one O/down BF16-unity and one nonunity",
+    "Python nonunity rounded to BF16 unity",
+    "O/down unity but only other projection nonunity",
+    "B2 nonunity physical acceptance",
+    "DoRA/fullmodule/stochastic/shared-affine variants"
+  ],
+  "no_new_hardware_run_by_agent": true,
+  "no_activation": true
+}

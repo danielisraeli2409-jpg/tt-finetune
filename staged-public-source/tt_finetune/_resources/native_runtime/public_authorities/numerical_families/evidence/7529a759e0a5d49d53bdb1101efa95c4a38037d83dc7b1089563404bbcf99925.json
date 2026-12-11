@@ -1,0 +1,22 @@
+{
+  "additional_math_or_lifecycle_authorities_must_be_reviewed_per_actual_selected_domain": true,
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-baddbmm-closure-20261111/before/tt_finetune/runtime/native_compiled_affine_child_family.py",
+    "sha256": "667682bc83e85f4fbfea0089bb4a835f057d16d114121676f5a54a69f6dd7171"
+  },
+  "classification_A": "Cold metadata/fixed relation checker only; no training/kernel/owner arithmetic source edited",
+  "classification_C_scope": "New distinct Source560 frozen-baddbmm norm child relation; original Source552/547 branches stay separate; standalone plain analytic LN is not granted",
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/current-source/runtime/native_compiled_affine_child_family.py",
+    "sha256": "578f7e89e84f8bbe43a0f08af671a4c0e3b7cb8949ba7ed69583e6c7e6af632c"
+  },
+  "exact_diff": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/metadata-diffs/native_compiled_affine_child_family-667682bc83e8.diff",
+    "sha256": "17b2f2a26b69ba7f70ad3ac0130ce9ec3d1d60ba77f4d8541a6e7d28e49d711c"
+  },
+  "new_semantic_profile_acceptance_NOT_inferred_from_metadata_only_change": true,
+  "no_Source_or_device_or_reference_execution": true,
+  "schema": "CURRENT_TYPED_CHECKER_SCOPE_SUCCESSOR_REVIEW_V1",
+  "source": "runtime/native_compiled_affine_child_family.py",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED"
+}

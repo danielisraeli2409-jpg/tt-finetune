@@ -1,0 +1,66 @@
+{
+  "schema": "QUALIFIED_NATIVE_SDK_REPAIR_AUTHORITY_V1",
+  "kind": "compiler_statistics_local",
+  "acceptance": "ACCEPTED_FOR_DECLARED_SEMANTIC_DOMAIN",
+  "numerical_contract": "DISCLOSED_COW_FP32_CALLER_ORIGINAL_SOURCE_NORM_AND_JOINT_IDENTITY_VJP_V1",
+  "registry_presence_is_qualification": false,
+  "old_14150_dX_failure_waived": false,
+  "old_14150_failure": "Historical raw-XLA highlevel compiler mutable-statistic contract is FAILED; never overwritten or reused as matching dX",
+  "independent_source_authority_disclosure": "Unchanged original torch callable/autograd under explicit ownership-only SDK/compiler repair; literal14278 comparison separately preserved for norm",
+  "repair_dso_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+  "SDK_SHA256": {
+    "compiler": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "domains": [
+    {
+      "semantic": "ORIGINAL_HIGHLEVEL_NN_LAYERNORM_PRIVATE_STATISTICS_V1",
+      "source_dtype": "torch.float32",
+      "affine_dtype": "torch.bfloat16",
+      "geometry_contract": "SOURCE_TYPED_LAYERNORM_PRIVATE_STATISTICS_COW_DOMAIN_V1",
+      "structural_physical_proof": {
+        "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-structural-proof.json",
+        "sha256": "9c46594b2468e6bfc4d8208e24b73abca8c4bd0d3ecbd9aba8fe219bcd858ff8"
+      }
+    },
+    {
+      "semantic": "ORIGINAL_HIGHLEVEL_NN_LAYERNORM_PRIVATE_STATISTICS_V1",
+      "source_dtype": "torch.float32",
+      "affine_dtype": "torch.float32",
+      "geometry_contract": "SOURCE_TYPED_LAYERNORM_PRIVATE_STATISTICS_COW_DOMAIN_V1",
+      "structural_physical_proof": {
+        "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-structural-proof.json",
+        "sha256": "9c46594b2468e6bfc4d8208e24b73abca8c4bd0d3ecbd9aba8fe219bcd858ff8"
+      }
+    }
+  ],
+  "evidence": {
+    "original_source_precision_math": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-numerical.json",
+      "sha256": "29d14fc68b59e31dac2ecaf03bc3a956e5e98e653fad7c06c7fd15fecd8b3b2e",
+      "accepted_scope": "original_source_precision_math"
+    },
+    "physical_ownership_padding": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-physical.json",
+      "sha256": "7c34a538c168e9ca259a9dc7e258cc85887c8496539185d566eb2f3ebb8fa401",
+      "accepted_scope": "physical_ownership_padding"
+    },
+    "cold_relocated_host_loader": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-host.json",
+      "sha256": "b44ea682ca5460fd54dbb74e5e5e544c0448d03fe611ea2df72af18dbf29dc8c",
+      "accepted_scope": "cold_relocated_host_loader"
+    },
+    "cold_installed_loader_abi": {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-installed-loader.json",
+      "sha256": "d9113a7ff8407f97efa223d80fd76b2d1955660feb15b217849ee8e070f8c22b",
+      "accepted_scope": "cold_installed_loader_abi"
+    }
+  },
+  "automatic_activation_requires_all_final_gates": true,
+  "no_FULL_lifecycle_or_clean_performance_claim": true,
+  "qualification_layer": "SDK_COMPILER_OWNERSHIP_REPAIR_ONLY",
+  "Native_full_model_acceptance": false,
+  "new_FP32_composed_cold_acceptance": false,
+  "Native_mathematical_owner_gate_is_separate": true,
+  "preserves_accepted_BF16_authority_sha256": "e818dc8ca71bd1d35bbbe5aeab467de1eee3b974d5f2c357132006a21572aef0",
+  "scope_disclosure": "Automatic SOURCE repair materialization is authorized; Native mathematical-owner, full-model lifecycle and new FP32 installed-composed qualification are independently pending. Original14150failure remains unwaived; original BF16 authority unchanged."
+}

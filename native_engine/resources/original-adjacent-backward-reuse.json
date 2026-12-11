@@ -1,0 +1,109 @@
+{
+  "contract": "ADJACENT_EXACT_BACKWARD_VALUE_REUSE_V1",
+  "geometry": {
+    "R": 128,
+    "B": 1,
+    "S": 4096
+  },
+  "raw_images": {
+    "producer": "57e656b0edac2ec66a20ced1963458ca0edf82b63667b8fb156a991f66263344",
+    "consumer": "3a21606cca7e8801df3c376586e52dec45e55043e24313a59a82aaab39fca38a"
+  },
+  "signed_direct_interfaces": {
+    "producer": {
+      "inputs": 59,
+      "outputs": 4,
+      "operations": 370,
+      "identity": "db46b0128d6c76f71c60299245d3099938ac7e31868f16bc30bd81b2fa89c8ec"
+    },
+    "consumer": {
+      "inputs": 91,
+      "outputs": 45,
+      "operations": 494,
+      "identity": "28f16bb4e2f653cb1fa53a288ffcd53ca1db2ddbf5c3e088b935e98d98998bb5"
+    }
+  },
+  "transported_producer_image": "279c6ce3c29a98c1890b0991e793587777c556d7ce1785a73688510b0d01690c",
+  "linked_images": {
+    "consumer": "178c2f86e7b5f580e9d9c303f3804aa31331e665cc23e56c078a5909f75ff913",
+    "producer": "9645c4cc01602fe274ae3aab7e70421884bc5a520e0dcd543cebbe2bba4b8bea"
+  },
+  "typed_outputs": 25,
+  "typed_imports": 28,
+  "removed_numeric_operations": {
+    "ConcatOp": 2,
+    "EltwiseBinaryOp": 6,
+    "FullOp": 7,
+    "GenericOp": 13,
+    "MatmulOp": 15,
+    "PermuteOp": 6,
+    "SliceOp": 65,
+    "ToLayoutOp": 2
+  },
+  "library_dependencies": [
+    {
+      "path": "backward_shared_values_4710.py",
+      "sha256": "020106a52e83034427286af5f5ac0755ff511e468f0c7724fca2a3ffdca41444"
+    },
+    {
+      "path": "backward_shared_concat_4725.py",
+      "sha256": "9d7157f4ad321302e0e43f6f549b8e56fc450d517983ed9c210a7e2042664b0f"
+    },
+    {
+      "path": "check_backward_concat_4726.py",
+      "sha256": "28828aa733f8d2e228638a70d9a8bee80de4933a20b2e80b47303edcb916f48d"
+    },
+    {
+      "path": "decoder_retention_effects_4068.py",
+      "sha256": "844b52d4a1a324377761d113e94b09f312d97934b9e1009dd113466d81519977"
+    },
+    {
+      "path": "prepare_generic_packed_window_701.py",
+      "sha256": "273a4913f4d2420d07ad661f6d9c26d42fa846ce8a1f6a9520064d513b92ae1a"
+    },
+    {
+      "path": "compile_variant_completion_liveness_685.py",
+      "sha256": "9f3eb4541305d4b8c1412f44a7111ee43294f3b65d0284fea9587fe19207cc97"
+    },
+    {
+      "path": "prepare_decoder_retention_4073.py",
+      "sha256": "ce5d07413038326896243d6c1a04d73ab5b94651bba57e7a29999e3cfa227594"
+    },
+    {
+      "path": "prepare_backward_concat_training_4730.py",
+      "sha256": "a25c4f124b97ca0072fe58c7b30345591f91233e083e74cf14c1c4eb8967a90b"
+    },
+    {
+      "path": "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/swiglu_backward_exact_compute.cpp",
+      "sha256": "ffbde72fdbb7637caac96f6316493b7ba21f243b8486a4fff4548eefa6451eef"
+    },
+    {
+      "path": "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/rmsnorm_backward_reader.cpp",
+      "sha256": "c6cd8c0165804164a7b3f1bb158bf292d174c34d618e3d80f1f7ff8e27b367ee"
+    },
+    {
+      "path": "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/rmsnorm_backward_writer.cpp",
+      "sha256": "94154d3ee9f47caa7f3cc49f428f2f1970cf2f53f71e19904826d3c5fed1a02e"
+    }
+  ],
+  "linker_build": {
+    "path": "modular-compiled-training-20261028-001/backward-concat-linker-4728/BUILD.json",
+    "sha256": "2b9abc7330a08e7bf236e4948a5ee98108ab193873a5ca0678d06b85ade64b67"
+  },
+  "original_device_diagnostic": {
+    "path": "modular-compiled-training-20261028-001/BACKWARD_SHARED_VALUES_FRONTIER_4740.json",
+    "sha256": "a08c978e6dd9a66f951b5b7bb094a0b3787d4bf3e68d77497325b33bc3a2e64e"
+  },
+  "transported_metadata_order": {
+    "path": "modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B179-op366.metadata.json",
+    "sha256": "3c69f767a9eaf8858547f55fc2bbc7abc5023a91df1300892910cf18d9d3ced9"
+  },
+  "effect_census": {
+    "path": "modular-compiled-training-20261028-001/DECODER_PREFIX_RETENTION_CENSUS_4060.json",
+    "sha256": "0d134a6ceb9f90b8289e2f148a29c1bb84bf0e9caab8dba3ffac7ebfed0595fd"
+  },
+  "effect_contracts": {
+    "path": "modular-compiled-training-20261028-001/DECODER_PREFIX_WRITE_CONTRACTS_4063.json",
+    "sha256": "c97ab0e45001f6a3704b76f2e48191acb1d3ae3e0dd2ce31fd8ceb472de76b5b"
+  }
+}

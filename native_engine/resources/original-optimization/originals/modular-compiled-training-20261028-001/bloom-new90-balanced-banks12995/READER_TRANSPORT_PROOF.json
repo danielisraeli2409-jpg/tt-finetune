@@ -1,0 +1,2078 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-compact-bias-cache12875/RESULT.json",
+    "sha256": "1e936209bb0b593ffd0f4e77d61e36ab4f922e44aba018015486b96a746e7ab5"
+  },
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-compact-bias-cache12875/PROGRAM.json",
+    "sha256": "67a7df870eb22b56e8fc18c655963b093257c3136d7ec350ae4fe65589326472"
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/PROGRAM.json",
+    "sha256": "38ff4c9fd9b7291bc8874aab0d9c67c6bcde9a9046336290cebe191af7f8e8d2"
+  },
+  "changes": [
+    {
+      "original": {
+        "image": {
+          "binary_id": 317,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-317-157.ttnn",
+          "sha256": "5c65d851d5e80033c750e3af303abcc0f5df418b200fbc61e9f14a35ec0e883d"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-5c65d851d5e80033c750e3af303abcc0f5df418b200fbc61e9f14a35ec0e883d.json",
+          "sha256": "ed5f64c27f360d5ed7e3979b812d556da23a993173adc828b4b86a4e76167764"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 317,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-317.ttnn",
+          "sha256": "672fb1b56c146ef39df18e5f5985a4f778990eb547fd95267aa3dae5d5c0e2cc"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-317.json",
+          "sha256": "8db34db4dd3537119e8b05b13d09a88d6018db229665e656549bbe6ca5650b7f"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-317/before.cpp",
+        "sha256": "6229caa63668e96b2c18d886ef88c1e48dac0b672160102e712578380c30685c"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-317/after.cpp",
+        "sha256": "4270a84e0653840a99c089057b286dec7a59e7f5c7381de217481c7ed8fd7c85"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          128,
+          256
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 321,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-321-159.ttnn",
+          "sha256": "d34d3b14d2801fddb07af061ff585601071914a7badbc989043acf782a97b43b"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-d34d3b14d2801fddb07af061ff585601071914a7badbc989043acf782a97b43b.json",
+          "sha256": "a04ad0f5a290bd0f4e39a01b73eec274abb88c50af89c9a49e37f251d6c56c4c"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 321,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-321.ttnn",
+          "sha256": "fe29b774f12d78104fa64a7d412b39526b7a76cdc06cac3bc8bb286f882ef57b"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-321.json",
+          "sha256": "0de59d773636615dce7e10927f1195130155649d533dc8421b8f4c2d4be242db"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-321/before.cpp",
+        "sha256": "c77baa8fec56b91352b2adf0cebf741fe0f7afbed555918bb2bdc5860c69ce51"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-321/after.cpp",
+        "sha256": "e502615181e65c983904d37ff7c6bf280708ab8eb792ae63010f6f4c22964e8f"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          256,
+          384
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 325,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-325-161.ttnn",
+          "sha256": "b0186ad4c1484c42ac032faecb31e048bdcc98e9fc4e84d045a524113051c8d7"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-b0186ad4c1484c42ac032faecb31e048bdcc98e9fc4e84d045a524113051c8d7.json",
+          "sha256": "09d9b2d5480ebbf4b1f9dc1c248f23964d3b479d38d0856863eee7fd81456ac3"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 325,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-325.ttnn",
+          "sha256": "1049b69db4e28d6d0599aaf17b17fe7258d11d6fb9abbf72670cccabde24eea5"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-325.json",
+          "sha256": "a0d4bc9b0ba080503d7b0896b60a7f28e09be5a839b9e50a04610c14b36ac271"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-325/before.cpp",
+        "sha256": "f8231401992571c8fc1bc347c761847102165e54859004ed49f1331708f51ba9"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-325/after.cpp",
+        "sha256": "06e0ed2ceb3e88a0d47b3c48b7acb74c52454b41e1b1d1982e30e7d25ce39a3e"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          384,
+          512
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 329,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-329-163.ttnn",
+          "sha256": "714d69a545d21a27a8f2653583396c9f7e2e0cef22364ebf0a0659f485aafa02"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-714d69a545d21a27a8f2653583396c9f7e2e0cef22364ebf0a0659f485aafa02.json",
+          "sha256": "92aa863771716cc6e757c11c612cb6b9e7587d66293d63884ceb3528263764aa"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 329,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-329.ttnn",
+          "sha256": "8b2994f21b683387fa5a8cb59e48c685ee4cddf59a250ceedd6bd7cb9341cc8d"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-329.json",
+          "sha256": "69c60fb0a81d3cabed12ca10bbc122dd4c20a597fa680a5cd2a0e7cc62733ff1"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-329/before.cpp",
+        "sha256": "6349b2521a59d8d7f088e5bbc42157ca94587ca3f89ef81070aacb295b6ee476"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-329/after.cpp",
+        "sha256": "208dc8e10066bacb310b5dd7b86f3f7fd04d8fcd51c5f1177dff061c83f73bf0"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          512,
+          640
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 333,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-333-165.ttnn",
+          "sha256": "f475dc4a3512bd022d30d8d091853f7a4a0ebbf02b9e4ede2890b0167062998d"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-f475dc4a3512bd022d30d8d091853f7a4a0ebbf02b9e4ede2890b0167062998d.json",
+          "sha256": "b881292ca0579c5b2163f8a5278061b2cfeb0bcd32ddb5331cf7b4f768cf4219"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 333,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-333.ttnn",
+          "sha256": "41b1dc0a9333bd8025fa290a9dc7d86b65f7ed416b864dccab9bff6bd30d3ff0"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-333.json",
+          "sha256": "62676f893970149a5cc7da088892cc2b80fd0d6401ab1d2278c1ac4775509870"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-333/before.cpp",
+        "sha256": "7c8689994ef458b78c15fd4bc6f14efc596884cf27decc6d3593b1f5a9b20d7a"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-333/after.cpp",
+        "sha256": "d0d308aee373f64884a4f396578ba38f2616a49d8b29f77d235c03fe9b89a5d6"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          640,
+          768
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 337,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-337-167.ttnn",
+          "sha256": "26291ecb93413324b4118edd705c8e7a9952485b7af7bb57baf9feb963ff3f5f"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-26291ecb93413324b4118edd705c8e7a9952485b7af7bb57baf9feb963ff3f5f.json",
+          "sha256": "6014c720536c6edc0ab2e1d4e83352ee4f75642802e748f6ac29efa5dea1f5c3"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 337,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-337.ttnn",
+          "sha256": "0665ece144ea4ed34758b5ca0643f6ca1498490524f8f4fac352cf0c090f8494"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-337.json",
+          "sha256": "7b28f9c10d78c06e08f1072d710a760bf7f3e8b4af7ea3a90a08ac2b3fc88ccf"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-337/before.cpp",
+        "sha256": "61922c42fdae755793e770d316cb63022a449a87e900388542237b3a3bdfaaeb"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-337/after.cpp",
+        "sha256": "94a5ed1d2f8dad55fca5d284f3bb6bd02d67285ce04570b3cfdf4b33e68cfbff"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          768,
+          896
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 341,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-341-169.ttnn",
+          "sha256": "a6329deb0e8f38b3fe68bf323c7ce7d34d6ba4551a7303324190cd8ee43aa3e8"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-a6329deb0e8f38b3fe68bf323c7ce7d34d6ba4551a7303324190cd8ee43aa3e8.json",
+          "sha256": "0e820196b83562b4ae458f7375e069b5af409667fa62f33d5cda037f23e640be"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 341,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-341.ttnn",
+          "sha256": "7774f2a779d7622653c4398bde187241832802adb916837c2a67a1fc3d5b0987"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-341.json",
+          "sha256": "5c953f59844a064aaa28d7eb120a6344fe5c815b6c68dbf8d80f371007bdfe2d"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-341/before.cpp",
+        "sha256": "848b2e0e5ef463698cb0378fec520789f6f9fd70c5931b393de182ec9a14dd70"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-341/after.cpp",
+        "sha256": "8d97a80a276ffb24aa565fffc47bef9df78c0cf7f51b74ec5950c841fdac09d9"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          896,
+          1024
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 345,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-345-171.ttnn",
+          "sha256": "f34e757cf7c36a69f30669b29da309603c0841b7a99cff883edf89cc3d7d580a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-f34e757cf7c36a69f30669b29da309603c0841b7a99cff883edf89cc3d7d580a.json",
+          "sha256": "8014d8a1d7f60dbc39b1d06b3de888cf9a5265ba6a3e753ab258ca7c1f235f2a"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 345,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-345.ttnn",
+          "sha256": "de2a4bcb1082ba802be237553bf6a5a95d07097a13b12a2a47558bb5fcc4d872"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-345.json",
+          "sha256": "1d6b089c071cf02be2ad1b2b9f5e2ebf4cc544ad4327326dcdd0149e0ff27ee9"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-345/before.cpp",
+        "sha256": "19b448cabbc0b2de5f341ebcd82810056d64ba66807fbf1071332887f9aca5bf"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-345/after.cpp",
+        "sha256": "f0ad8d777b06b9c96848fead22f805a884a53328f0ff178380f7c7dccabe3a2a"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1024,
+          1152
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 349,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-349-173.ttnn",
+          "sha256": "1923d632915ce730ec8b526a924e8163e6496a0f78be19207f2f2f0d87ed9f6f"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-1923d632915ce730ec8b526a924e8163e6496a0f78be19207f2f2f0d87ed9f6f.json",
+          "sha256": "7ed37c8d313b492173541d4233597b4d127e9368de02f4b33ddc5bb18ed1873f"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 349,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-349.ttnn",
+          "sha256": "a45e3017dd768e9b153a6e76397fd571bcd37761f69e793bda339736b17eb3a7"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-349.json",
+          "sha256": "58baa53b5236c93937acd13e9e8367c9fa35bd825544908ea40ccca00b90aa59"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-349/before.cpp",
+        "sha256": "5e98ac0c6644bc8ae0509f5c28db7d0d7554072aadc1baec120c736898f936df"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-349/after.cpp",
+        "sha256": "75b9b74cfc43441df2dc0b906c7f46fe261d4c4eab3ef21101a9892ccc63e6fd"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1152,
+          1280
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 353,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-353-175.ttnn",
+          "sha256": "1d726bd39d4cfcf7c2b7ca312bcb22479964262d508a36f1dbc527d32fd781c8"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-1d726bd39d4cfcf7c2b7ca312bcb22479964262d508a36f1dbc527d32fd781c8.json",
+          "sha256": "1e7d28fcf5bd3cc967d55fbd6db745643a4e3e001828b9d303cbc1c7b1f4061d"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 353,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-353.ttnn",
+          "sha256": "1f1f3f96a60eb93fccdafec71d8a02057b13a56ac1ff390c3139b57666e1aec8"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-353.json",
+          "sha256": "86d4e4091d3f48992d925798928d6e859379bcb3feb9612d15455dccdfdff269"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-353/before.cpp",
+        "sha256": "fbf9b16d64e55ad23a64a490b88fdd2b960157cd64bc23ca32e41acb1a027b03"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-353/after.cpp",
+        "sha256": "70be50689352cc4416d2b636a88b8bb6645c2a5e143499150e51e5df25dc5a6d"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1280,
+          1408
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 357,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-357-177.ttnn",
+          "sha256": "b8185cb6e7840f02242277be37c8ccbedb6e70c32a80fe9ec3aba6ebb0faae94"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-b8185cb6e7840f02242277be37c8ccbedb6e70c32a80fe9ec3aba6ebb0faae94.json",
+          "sha256": "2d9cad245a1e4f83de1c6cb9283847f7e05a2c6b20b40e96a1110842e60e7e0c"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 357,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-357.ttnn",
+          "sha256": "bdf99e989c4b99ad61e623a0c988211596e29c58a55566e1e525aa0ca1331d6e"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-357.json",
+          "sha256": "ba69fbaafdfe99d509c165a24e1acdd0aafcdf1fd085b94ecadcf1d995d77ea4"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-357/before.cpp",
+        "sha256": "e6481e9ccd70f13fb3f5d326e810ec4d53eab1ee3844d4746ccf8570735c4b6d"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-357/after.cpp",
+        "sha256": "2d2344f938255b3b59c49a67f469db06bb4ef0b17904d701013e690afff7307f"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1408,
+          1536
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 361,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-361-179.ttnn",
+          "sha256": "0fc0040aba937b387a8d30adf3efdb774a0758acf6d00bbf0939a8e87c1e33fd"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-0fc0040aba937b387a8d30adf3efdb774a0758acf6d00bbf0939a8e87c1e33fd.json",
+          "sha256": "cb4f0261c0e63c975909a9ef4a04b54db9f244943c1a9cf47644dd0559c09c87"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 361,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-361.ttnn",
+          "sha256": "ed1f478a4e02e747b052a007bebb7e42cff5c6f369652574a2d80925c59f97a1"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-361.json",
+          "sha256": "aa0648c19dd5ba66229c6e32d11b80f1b71abb3a0ce1ea0bb3ce8c8a6f01fb07"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-361/before.cpp",
+        "sha256": "3df8baf4d08dbc04e06a193debf9f042b401ee75094f6038c0267fa6f7f68097"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-361/after.cpp",
+        "sha256": "7d8dceb196546de3a94527ce776b653e0891aecbd14a06913bab5fc74a39f8b5"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1536,
+          1664
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 365,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-365-181.ttnn",
+          "sha256": "6bb9a859dd8146a679393f59cecac42af7d7f202fd07dfa0c43fac8f6bb63a46"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-6bb9a859dd8146a679393f59cecac42af7d7f202fd07dfa0c43fac8f6bb63a46.json",
+          "sha256": "c6957668f9050c5cc1c074c5a6a6c66205a66728d5741122abc547b32f9344e2"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 365,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-365.ttnn",
+          "sha256": "e8678f4df6b2882f95c51ea7dea3f0ea6549d562930d05bc1a587995823183be"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-365.json",
+          "sha256": "3263e216ff3678cf3003f886f4f689ac2af1deb2d5a2a769e1aed09b98fe6ca3"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-365/before.cpp",
+        "sha256": "07c439158975d7a087cac9e8c69f9723d0f5bfd28f843e444aa681fc48215e44"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-365/after.cpp",
+        "sha256": "3c4f7ae26faacbdce72092e359380257a84f3da5dd331590061f8aae41112513"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1664,
+          1792
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 369,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-369-183.ttnn",
+          "sha256": "9cd80a0a92e3f0fe206a08b16ae6c61a154a7d555baf57db360a34b27ae401d3"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-9cd80a0a92e3f0fe206a08b16ae6c61a154a7d555baf57db360a34b27ae401d3.json",
+          "sha256": "7eb7d5e496ace2edc45858a27090292b9f7b5408683635d69c5ec536fb7d9f1c"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 369,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-369.ttnn",
+          "sha256": "65196606347932f45c1e5ac2cc2a86d489c1d7277cb73a895adf3e8430ff97ab"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-369.json",
+          "sha256": "64c1427aedaa199a4fcf2352f3a6d506a8bd9896a8d0f3e060ad4ed508180d21"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-369/before.cpp",
+        "sha256": "d46836bed3750c577d4f771cccbddc75fcc6c1afa9739751381690b697c1e4d1"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-369/after.cpp",
+        "sha256": "06895133ece9db3dc9ad64d1177b1f26a3adbc49ffcea01fd5f76fd78dfda5d9"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1792,
+          1920
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 373,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-373-185.ttnn",
+          "sha256": "63be0db4dd07944bd1e0a86064986f960fe0a29484144fde0cff012cdc73144b"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-63be0db4dd07944bd1e0a86064986f960fe0a29484144fde0cff012cdc73144b.json",
+          "sha256": "6472229224f605c9ed609553e812c47510bd0fdbea92c969b36aedb4f86c01aa"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 373,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-373.ttnn",
+          "sha256": "14f44d96b5408c8f75d5fec28268beefa8355fb137141a930996e2707876a07a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-373.json",
+          "sha256": "a6e6833c99d822c75bc55e2a365d651d6e114809db51da9c81d6cd186862ff20"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-373/before.cpp",
+        "sha256": "a7bee0c7ca1db04b8538d00c1c1581b61ef26c90d4f2331cbd4020e060a45ee1"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-373/after.cpp",
+        "sha256": "963714a9dcc7a238d4ee8674281a393ff24c7751eabe7f0b18096ee5e40bd5ef"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          1920,
+          2048
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 956480,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1958871040,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 377,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-377-187.ttnn",
+          "sha256": "e9a94516a328f752424655aa56f13e65198e4eb3084f1ff085cd85c0f98140c7"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-e9a94516a328f752424655aa56f13e65198e4eb3084f1ff085cd85c0f98140c7.json",
+          "sha256": "af9cb648b58a189f9e8b3c6f2d083d197be5ced4830dceafc57b3599e014edf2"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 377,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-377.ttnn",
+          "sha256": "9aee2a9b1e74624fb46b143ea47327db3248cb12efe0d90f5f742d95f6c54fbd"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-377.json",
+          "sha256": "3581aaee36e6670ecb2a867e0e4c388d108fe223e340cdba69b40b089ac91a67"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-377/before.cpp",
+        "sha256": "8d852db1ec5e759a32dd3b3ed7a81e721ab179cff3547322e3486691c7fa3210"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-377/after.cpp",
+        "sha256": "77300556da19b5bcdfb072c83ab85ad8b8080fae5596f0e857e6edc588886aff"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2048,
+          2176
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 381,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-381-189.ttnn",
+          "sha256": "de07bb305822628b8307967193dd2a6255ba11fbf9f0f51e094b98b3d8ea44ad"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-de07bb305822628b8307967193dd2a6255ba11fbf9f0f51e094b98b3d8ea44ad.json",
+          "sha256": "05d401421853fa59e0a757fc643e8d13670d469f492d6664cb16615303afd74d"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 381,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-381.ttnn",
+          "sha256": "f2021d6f663cdbdc99f68fab41574922606de561c4a3dfabc718b46b983d8d11"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-381.json",
+          "sha256": "e96a4aca210babc4533fbb01d720ac6ca3c3aff356bc8b12ffbae2c8c53d8eb6"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-381/before.cpp",
+        "sha256": "790fcdaa5143f98c758d1f5fe8db055cab65061315dee29654eb4c067ce69f9b"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-381/after.cpp",
+        "sha256": "284cc6f99b3abf3b2086afefa0b7e06a4b577ec5a3c2dcf88c500f45f7995436"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2176,
+          2304
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 385,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-385-191.ttnn",
+          "sha256": "653549216a55d79e68ce6876e436ac53abe87dce850ddb3085f94c10de25eb22"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-653549216a55d79e68ce6876e436ac53abe87dce850ddb3085f94c10de25eb22.json",
+          "sha256": "5391da5b5907adbedb907656c7b1b620c8921e6e033377972b2aa00c7f8c546b"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 385,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-385.ttnn",
+          "sha256": "87c3bed2f122fffea9cc856e79919c88a6cdb03eff6141594bec906afec1a647"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-385.json",
+          "sha256": "2d63898977f92cb13aac1bdf290db301efb9ffa80a54bb43f650e9b529cc1b92"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-385/before.cpp",
+        "sha256": "4b1711f711e1388dc1ca23fbc149b1123f1446dd9ccdfacb667ace42ad791ed7"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-385/after.cpp",
+        "sha256": "a914a72beca5ba34f7bffdc7da0a524a1aec13742af28afbb75581d65169abab"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2304,
+          2432
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 389,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-389-193.ttnn",
+          "sha256": "085718e9ac9229e26046e8059c92fa531c75f279563a4be858c14401feab88fa"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-085718e9ac9229e26046e8059c92fa531c75f279563a4be858c14401feab88fa.json",
+          "sha256": "1850aebfea82e5cfd0031f9beb429e48682646e81665e49bec5b18d1e51ebfdf"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 389,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-389.ttnn",
+          "sha256": "6ac725ce53540d410d535b84bb43f0b96527ab95ca271ae345eed222ab51a9b6"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-389.json",
+          "sha256": "fb45a48509d394a67d2b1d1456bb5e9530e1d69b3968ff7e70dff4d16164763f"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-389/before.cpp",
+        "sha256": "d51967c5b227375d4bc982bf48a71b739900627bbd738fcd3a70ddd67b3d9a15"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-389/after.cpp",
+        "sha256": "9a4c99063f120a12c1d5572bc84cd71c0d72cc8a0174b78fedc85aaa552fee56"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2432,
+          2560
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 393,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-393-195.ttnn",
+          "sha256": "5009f4d908a7d0d52c522f62adb7273275b0ec7c93c204499674c60426ac62cd"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-5009f4d908a7d0d52c522f62adb7273275b0ec7c93c204499674c60426ac62cd.json",
+          "sha256": "4bac95e06f62d67c44571012c756b83c04e908e5d8e6e3ccc58c8c34d54dbba2"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 393,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-393.ttnn",
+          "sha256": "6f05993cb1d1c9ed9494cf053d00e201c4e187c02a6b50aae4651befaaaf57c0"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-393.json",
+          "sha256": "7844d766dff9bacd02ebe49a1e883dae2a7e5c412ceb971c80752ccb4dc64ca8"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-393/before.cpp",
+        "sha256": "98d5b96b73405d9d5e947ddb1c31a29d3b7b24ccc518cf49d0df9fea8bb4c133"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-393/after.cpp",
+        "sha256": "0b4a7c387aa0fa646e9c2449a048f543360368e73077f7ab10b5a7a360cbc371"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2560,
+          2688
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 397,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-397-197.ttnn",
+          "sha256": "fc2928e46b1aa69edaf2164604be1e6b19e586ebb9dc5fcc64990d37d2aed4c9"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-fc2928e46b1aa69edaf2164604be1e6b19e586ebb9dc5fcc64990d37d2aed4c9.json",
+          "sha256": "283884baf9b9adec444f6f480b70a496403b02756375f408077d84feeb61a49b"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 397,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-397.ttnn",
+          "sha256": "20c5cfe1c05e463a72ced51409c40073259bf9e66c6da4cc4ee4431a458294b9"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-397.json",
+          "sha256": "fbebc858fd7151f1c2ad54fe45b6315c9dd74e92f54830851d6c095e7f07ae09"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-397/before.cpp",
+        "sha256": "d4c41290f0edd511f349d6e4ed00a371f32c5c3b13b47bf9de74538f1ea47d44"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-397/after.cpp",
+        "sha256": "5f14057d69f4ff61145248730726474857440ed1a23d2c694264c7f908286760"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2688,
+          2816
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 401,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-401-199.ttnn",
+          "sha256": "39a790ab6f2a6b4ca5faa0155ee88f9a699ac3db98f18c931bc4b0dcda9b202c"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-39a790ab6f2a6b4ca5faa0155ee88f9a699ac3db98f18c931bc4b0dcda9b202c.json",
+          "sha256": "d6242d591f31fbed2f5495f15d4002726cfa20f936c9a2bb440829c078f83ee7"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 401,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-401.ttnn",
+          "sha256": "8a5feb85e512b77727c937afd5061a1f2ccfb5d0084a6020d65c1e0c09095eb3"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-401.json",
+          "sha256": "a69dbaea9f985a2fc2c6d842c21fa93ee37d39b85c3778a61215bc9f1e62f106"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-401/before.cpp",
+        "sha256": "7b1bcc276ec4a5816d22c1bf5f78967a5567d70df5798307ecba7f727ca381d7"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-401/after.cpp",
+        "sha256": "d52dd41e89146892070b63b2e4ad4aabe56c362aa7e48ceb1fdf20bd790c3661"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2816,
+          2944
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 405,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-405-201.ttnn",
+          "sha256": "93846fd1e7f1b752c3fc935e7ce9efc1984957c794bb15898c5fc3453646c85a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-93846fd1e7f1b752c3fc935e7ce9efc1984957c794bb15898c5fc3453646c85a.json",
+          "sha256": "b15c8b2a503f92c0d9999873b932f29a3ab43bb22ede9e7726ada6c6b90b90ed"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 405,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-405.ttnn",
+          "sha256": "56138a89456cdd11839c421f587b7d9a80e79941ce68bd980c38a7d50928e2d8"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-405.json",
+          "sha256": "7859db04c0b577adb9195392e6ac033814f84ad76348190cd79d7e003f00bfc2"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-405/before.cpp",
+        "sha256": "d4794672bde2168983a2d4d9ae070e4e0301875249b0d8849201878b253a19eb"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-405/after.cpp",
+        "sha256": "255368a387712370bd7db0744dacb572f7a3a4419c9fcda65c9043221a8362b9"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          2944,
+          3072
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 409,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-409-203.ttnn",
+          "sha256": "d6e23c6dae3f1d67ad64c31ee3c960645f10242a6c0b7477430f00713cb40d2a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-d6e23c6dae3f1d67ad64c31ee3c960645f10242a6c0b7477430f00713cb40d2a.json",
+          "sha256": "31b0c6a86db25a729fe4080902273b418b965513ac80304c858fac0076beec98"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 409,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-409.ttnn",
+          "sha256": "076a4cde7c8df30fdd5a840ca810e1624b36f1c66422baea7e877a26415c10f6"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-409.json",
+          "sha256": "22b32b5b18a8025305c52448b8b4fc954829514f6b61a6c31c6f1bdff8516055"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-409/before.cpp",
+        "sha256": "0edf561584cb0189c9a592812705d29c22d490b0056c95a7d04fcd50138fb8e0"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-409/after.cpp",
+        "sha256": "2948195dc7b97bf1ffb9589b93bb07c20f90ba4c0d470748dd7de11c789ea2bf"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3072,
+          3200
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 413,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-413-205.ttnn",
+          "sha256": "e1442bf94fe85e70be145d44ad203593f9102e54989bbd79241c764b5fa9b44b"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-e1442bf94fe85e70be145d44ad203593f9102e54989bbd79241c764b5fa9b44b.json",
+          "sha256": "44945c878ab44c5a0ba767b3341acbb5f495a5d962fa19b74d6391a21fb0a413"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 413,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-413.ttnn",
+          "sha256": "fb8e061a6fe469d149950a97c69503ead70f4387e44699a11b1aea738be30755"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-413.json",
+          "sha256": "c5f0814496e6fb2b170cf0049f023a69a171a5d88a7c661ac52ea7b473c7ef36"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-413/before.cpp",
+        "sha256": "3cce5eb4fe42c9488b7516dbe6720f930f55b0712999215a14f540f1d8075652"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-413/after.cpp",
+        "sha256": "d74c1cadf22472ff5db1f2be2b62d404a2ec628b0acf2cc9e8f1da29b538db1e"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3200,
+          3328
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 417,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-417-207.ttnn",
+          "sha256": "80d50d6b5d8991bb7f6e5eb43237cfa21e61a1ffd52ac6279c3654571d03f7fa"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-80d50d6b5d8991bb7f6e5eb43237cfa21e61a1ffd52ac6279c3654571d03f7fa.json",
+          "sha256": "f34301dbad7864c93b9c68be744198838aa58227c0954250051968e52e3b9123"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 417,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-417.ttnn",
+          "sha256": "d4af0a032e5b7f2d489257be3af5acfbfe22d27b2765ae3006bf49e38a153ec3"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-417.json",
+          "sha256": "ef8ab2d51d56c93b4444f055905839c75e63144636e7dcf6b0af51ce9f207a50"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-417/before.cpp",
+        "sha256": "fd7ba3662bc2870f98a66990bb28ea3551bee0f05816425fba955feb1472329e"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-417/after.cpp",
+        "sha256": "e3d8846e5d8a32a450495053441b11aed72df6fb3e167406f834ad0c2298e5c3"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3328,
+          3456
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 421,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-421-209.ttnn",
+          "sha256": "3e5d8fecb7868bacf66220827c42bde4ad32652aeb39a29fb0d80f9569f735e4"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-3e5d8fecb7868bacf66220827c42bde4ad32652aeb39a29fb0d80f9569f735e4.json",
+          "sha256": "5d0bbecdcc559c7e645415911d7d3f8fc92a927ce87601b82578706571f8b13b"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 421,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-421.ttnn",
+          "sha256": "acfc3b0307f57fa15a5beed92fa2e00209a6be3ae553dd16bc8a8cd3fc1c17bc"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-421.json",
+          "sha256": "27623d8db22d09d8b119548c401773e004e89635dd712cc66493c403a76eeeeb"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-421/before.cpp",
+        "sha256": "961d55d6a0819ba11ab659e7634d279c4c5cbff821fd118106a6f3886d832fdf"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-421/after.cpp",
+        "sha256": "46b08ef254690d90d4bf66042315c27b2e56b2c61f072fcd860f64c507c0143d"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3456,
+          3584
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 425,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-425-211.ttnn",
+          "sha256": "cd59d32c9ac173b137d44591b4babc930365397b0f58dca4ac1624b6c4a54515"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-cd59d32c9ac173b137d44591b4babc930365397b0f58dca4ac1624b6c4a54515.json",
+          "sha256": "5b438e1101d10bf98a1127cd54b812ebc26c89066391cf09cebf7485b8a47bff"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 425,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-425.ttnn",
+          "sha256": "33665a80fce6a7cf9931a4f7bc4264144e7d1e363b4cf075c28e0e9e6891010b"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-425.json",
+          "sha256": "174c81aaf67ee078296896c2e717f9f1e70a74a129928e2b350e737e42bc0202"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-425/before.cpp",
+        "sha256": "2929f9030ef7916863c458867beb07023843af5ab1b040bb27625086022cbf38"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-425/after.cpp",
+        "sha256": "332a50d5bbe2735c23f9a4ff18ab18df61a261f8f5d28bd9a9d84d2eb9915875"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3584,
+          3712
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 429,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-429-213.ttnn",
+          "sha256": "9561a58bf1b9e9c0dbf37ea1a62e79a9fbc7b93d058e8e0ae6acf8c277a1a415"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-9561a58bf1b9e9c0dbf37ea1a62e79a9fbc7b93d058e8e0ae6acf8c277a1a415.json",
+          "sha256": "9a7c64203a5ec2b28fa95116cda4539a53a413053590cafbe98037b4138e1b9f"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 429,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-429.ttnn",
+          "sha256": "2790708bd779ab02396798d6fd26403f19aed6932467b9a21f9b43360641406d"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-429.json",
+          "sha256": "34c7f2626f8b092f194e8f17463511cb35baea5c969fa70589d49444b66758f4"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-429/before.cpp",
+        "sha256": "face56822466eeb7b6f0cc0d62033a5ebbcd02246232ce7f8b20ce32cdbdae18"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-429/after.cpp",
+        "sha256": "dc12cb808467366429091dbdd1b3504b7ee1499883dd975411f10b9ceaf5a367"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3712,
+          3840
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 433,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-433-215.ttnn",
+          "sha256": "5e314cebfa205875ca66bb69166bf83eb77fec9ca1f87749b584c9e62928c201"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-5e314cebfa205875ca66bb69166bf83eb77fec9ca1f87749b584c9e62928c201.json",
+          "sha256": "7b4b2ea2fa30d0a14401e89d95d69e68cfd594884fdaafa225ded1dceee886c0"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 433,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-433.ttnn",
+          "sha256": "4b472242bb199e8b65f838822c01af195b3bca7fbedc8aa9125227b361c7f697"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-433.json",
+          "sha256": "4c8114211584a48bfa8f178e7f778939fc00a6382832d05c5b119348548b79e0"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-433/before.cpp",
+        "sha256": "a9faa82482becad58822e426d1de4c2530c2930f594ba71ae96c078712795c11"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-433/after.cpp",
+        "sha256": "4e3da2ed5f32ec740540282a16aaf898c7d112e7726e933726a8cfe5d9587805"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3840,
+          3968
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 948640,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1942814720,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 437,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-437-217.ttnn",
+          "sha256": "8daa17f68a2d374833f360d277c4b8f4a53e87d395af5379f5fc33f0964b0f5a"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-8daa17f68a2d374833f360d277c4b8f4a53e87d395af5379f5fc33f0964b0f5a.json",
+          "sha256": "bb9339e826247e9165f24d80e55102a2aacc57af124df17881ab1afd0ece1483"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 437,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-437.ttnn",
+          "sha256": "2856f48ffac2518fcf29a9fae4b20a2d1fb0c09d12cdb2554e1028a7084f7396"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/module-437.json",
+          "sha256": "bb5ddea7e9cb55b5c4af84fd9df1f4c571bc5de93ae806754d2f0de2d465b8ea"
+        }
+      },
+      "reader_before": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-437/before.cpp",
+        "sha256": "8a9c0e0e8e3248e40acf1de72a69f9a675a4420bae8d4b07315be204ab41a6f5"
+      },
+      "reader_after": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/source-437/after.cpp",
+        "sha256": "8857c6d2e5f755625bc6724e108b324ab97bdbd3db37d4b6c9993ac235798466"
+      },
+      "geometry_proof": {
+        "sequence": 2048,
+        "output_rows": 4096,
+        "vocabulary": 250880,
+        "columns": 7840,
+        "pages": 1003520,
+        "per_core": 9123,
+        "source_interval": [
+          3968,
+          4094
+        ],
+        "mode": "UNCHANGED_PREVIOUS_PAGE",
+        "proven_fast_pages": 964320,
+        "total_physical_output_bytes": 2055208960,
+        "zero_physical_output_bytes": 0,
+        "unchanged_previous_copy_bytes": 1974927360,
+        "all_original_transfer_pages_keep_original_code": true,
+        "original_signed_positive_zero_padding_preserved": true,
+        "HOST_actual_geometry_predicate_proof": true,
+        "DEVICE_execution": "NOT_RUN",
+        "actual_address_equality_required": true,
+        "different_addresses_keep_original_code": true,
+        "no_new_alias_or_readonly_credit": true,
+        "original_owner_and_completion_schedule_unchanged": true,
+        "actual_descriptor_workers": 110,
+        "actual_descriptor_grid_width": 11,
+        "physical_source_pages": 31360,
+        "original_blocked_schedule_on_possible_source_overlap": true,
+        "actual_accessor_banks_and_page_alignment_used": true,
+        "bank_count_source": "QUALIFIED_HARDWARE_NUM_DRAM_BANKS",
+        "cyclic_pages_exactly_once": true,
+        "no_reduction_or_FP_order_change": true
+      },
+      "all_compute_writer_CB_layout_ports_and_scalar_fields_unchanged": true
+    }
+  ],
+  "tool_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-reader-tool12935/BUILD.json",
+    "sha256": "98374a37554ab7ecd6ccc8857d0976c966cc4fd6e5bd5e1229a0635e7aa2ec34"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_balanced_scatter_banks12993.py",
+    "sha256": "c44b2e190f3f05bf9ae2fd31cd17de00302a51bc77b89ce0993428e78d01a605"
+  },
+  "transformer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/balanced_identity_scatter_banks12992.py",
+    "sha256": "f004eeab1757520f723a9ee4e15b25794a940336301f48d23cd1c6c5a1484ce8"
+  },
+  "inverse_original_program_exact": true,
+  "no_model_name_dispatch": true,
+  "no_new_allocation_or_FP_math_or_reduction_change": true,
+  "actual_speed_and_model_accuracy": "PENDING"
+}

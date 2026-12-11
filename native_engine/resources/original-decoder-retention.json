@@ -1,0 +1,51 @@
+{
+  "geometry": {
+    "B": 1,
+    "R": 128,
+    "S": 4096
+  },
+  "measured_cost_problem_sha256": "40528dc69cd438c42c125623c45029de978b453edf7997885cda93cf546914c5",
+  "measured_placement_problem_sha256": "c133081ba7524b7bb23224b4e597310d43e3c878822881d95f6bd8b76afed855",
+  "authorities": {
+    "full": {
+      "path": "modular-compiled-training-20261028-001/current-full-retention-proof-5054/0/RESULT.json",
+      "sha256": "13ff6297889d4f95d4adddb372cd3c90c7060be39c5c6814bde336c3aa0ddae6"
+    },
+    "partial": {
+      "path": "modular-compiled-training-20261028-001/fixed-selective-retention-5025/0/REVIEW.json",
+      "sha256": "0e2df86ad40903e38d76f787b2ec4218af5bec7bf02e8951df8e17d4a5f4da66"
+    },
+    "first_policy": {
+      "path": "modular-compiled-training-20261028-001/global-memory-dataflow-5071/0/POLICY.json",
+      "sha256": "08bb7b3ce21a6443f1527b492b4b5f59ca9a85f71f486c6c57951bb37ac0f139"
+    },
+    "high_end": {
+      "path": "modular-compiled-training-20261028-001/high-end-retention-5370/0/REVIEW.json",
+      "sha256": "e39f8f3fe7314ac48b85f6485e41a113b6894499a8c9c10721eecfe111ef87e3"
+    },
+    "terminal": {
+      "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json",
+      "sha256": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0"
+    },
+    "writers": {
+      "path": "modular-compiled-training-20261028-001/DECODER_PREFIX_WRITE_CONTRACTS_4063.json",
+      "sha256": "c97ab0e45001f6a3704b76f2e48191acb1d3ae3e0dd2ce31fd8ceb472de76b5b"
+    },
+    "writer_census": {
+      "path": "modular-compiled-training-20261028-001/DECODER_PREFIX_RETENTION_CENSUS_4060.json",
+      "sha256": "0d134a6ceb9f90b8289e2f148a29c1bb84bf0e9caab8dba3ffac7ebfed0595fd"
+    },
+    "head_transport": {
+      "path": "modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/HEAD_TILE_TRANSPORT_REVIEW.json",
+      "sha256": "e563e42df764a775153897f71b2d4b67b090bcca3108b169c7ed3edb2de675f9"
+    },
+    "module-99.json": {
+      "path": "modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/module-99.json",
+      "sha256": "be2e5503fed4357fd9f809982d54cd1acd7437221da812861a015560b71890d4"
+    },
+    "B99-op46.metadata.json": {
+      "path": "modular-compiled-training-20261028-001/qwen3-tiled-reshape-candidate-3830/B99-op46.metadata.json",
+      "sha256": "fdb0410ed6e6c8345654a202a329e36cd92ae9a63c8a4beb5ac650a2c29408a6"
+    }
+  }
+}

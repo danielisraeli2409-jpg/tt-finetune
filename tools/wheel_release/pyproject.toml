@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.46.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-finetune"
+version = "0.2.2"
+description = "LoRA and PEFT training on Tenstorrent Blackhole"
+readme = "tt_finetune/README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.11.0+cpu",
+  "transformers==4.57.1",
+  "peft==0.19.1",
+  "tokenizers==0.22.2",
+  "safetensors==0.8.0",
+  "datasets==5.0.0",
+  "accelerate==1.14.0",
+  "jax==0.7.1",
+  "jaxlib==0.7.1",
+  "nanobind==2.10.2",
+  "networkx==3.6.1",
+  "absl-py==2.3.1",
+  "graphviz==0.21",
+  "seaborn==0.13.2",
+  "click==8.3.1",
+  "pandas==3.0.0",
+  "websockets==16.0",
+  "pydantic==2.13.4",
+  "greenlet==3.5.4",
+  "ml_dtypes==0.5.4",
+  "numpy==2.5.1",
+  "PyYAML==6.0.3",
+  "loguru==0.7.3",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2", "build==1.4.0"]
+data = ["ijson>=3.3,<4", "datasets==5.0.0"]
+columnar = ["pyarrow>=18,<24"]
+templates = ["Jinja2>=3.1.6,<4", "transformers==4.57.1"]
+documents = ["pypdf>=5,<7", "python-docx>=1.1,<2", "openpyxl>=3.1,<4"]
+recipes = ["PyYAML==6.0.3"]
+synthetic = ["jsonschema>=4.23,<5"]
+polars = ["polars>=1,<2"]
+
+[project.scripts]
+tt-finetune = "tt_finetune.cli:main"
+tt-train = "tt_finetune.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["tt_finetune*", "blackhole_training*", "blacksmith*"]
+exclude = ["tt_finetune.tests*", "blacksmith.*.tests*", "blacksmith.tests*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+tt_finetune = ["README.md", "docs/*.md", "text_data/*.json", "text_data/*.txt", "_runtime/**/*", "_resources/**/*", "_resident_bundles/**/*", "kernels/cpp/*.cpp", "kernels/cpp/*.hpp"]
+blacksmith = ["**/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+{
+  "actual_source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "no_accuracy_or_lifecycle_acceptance": true,
+  "observed": {
+    "elapsed_seconds": 14.007,
+    "exit_code": 0,
+    "host_telemetry": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/host_telemetry.jsonl",
+    "host_telemetry_sha256": "ef8a6050e909dbb7d1f975531b89c41d75ebdc4b2f1173300852150e9be15955",
+    "log": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/stage.log",
+    "log_sha256": "cfde5f70d150c71c2eda1db48ff9b92172dc2e59dc52097647c15c6d4f924a57",
+    "safety_event": null,
+    "stopped_pids": []
+  },
+  "source_runtime_inputs_unchanged": true
+}

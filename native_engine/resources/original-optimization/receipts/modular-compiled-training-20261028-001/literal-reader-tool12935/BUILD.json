@@ -1,0 +1,63 @@
+{
+  "exit_code": 0,
+  "seconds": 4.0751370820071315,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_literal_reader12935.cpp",
+    "sha256": "9dd8c4a179c9ed84b138bfdd46aab7f98ca47d3a8c5bf487bf2a8be20cc142b1"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_literal_reader12935.cpp",
+    "sha256": "9dd8c4a179c9ed84b138bfdd46aab7f98ca47d3a8c5bf487bf2a8be20cc142b1"
+  },
+  "raw_clone": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_vector_override12853.h",
+    "sha256": "3041f82d3371aab1a0967067d5a435c1df7d56fc1fd8bf75172d0fee73ac1b49"
+  },
+  "qualified_parent_raw_clone": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_string_override_736.h",
+    "sha256": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3"
+  },
+  "qualified_schema": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "schema": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+    "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+  },
+  "parent_tool": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/score-port-tool12861/BUILD.json",
+    "sha256": "0dc5b7b7bb5290c9e6c199c19b12e502093094abd09691f430db37f9591b2aad"
+  },
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_literal_reader12935.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-reader-tool12935/rewrite_literal_reader"
+  ],
+  "only_exact_source_string_replaced_no_descriptor_mutation": true,
+  "HOST_available_before_GiB": 31.46465301513672,
+  "HOST_declared_extra_GiB": 4,
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-reader-tool12935/rewrite_literal_reader",
+    "sha256": "855705216661edc6175d7ab580f699326078f107a6093eadcd558d39e9e6f2c5"
+  }
+}

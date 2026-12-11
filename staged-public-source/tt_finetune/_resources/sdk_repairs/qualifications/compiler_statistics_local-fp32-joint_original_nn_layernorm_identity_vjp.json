@@ -1,0 +1,186 @@
+{
+  "CPU_training_oracle": false,
+  "Native_or_FULL_lifecycle_or_model_acceptance": false,
+  "compiler_scope": {
+    "Native_or_independent_numerical_or_physical_acceptance": false,
+    "affected_statistics_observed": true,
+    "capability": {
+      "compiler_sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+      "document_sha256": "b2abbb86bcb2748d29e0a5c0cf1e831a54211a52c7d2531f90d631683d1fe457",
+      "host_proof_sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a",
+      "loader_mode": "TORCH_XLA_THEN_LOCAL_COMPILER_GROUP_THEN_TTL_THEN_PJRT_V1",
+      "loader_proof_sha256": "eaa1475e77ba12639bdca73debbed85e4b93e9129c9f6b520d74f41a8992c381",
+      "numerical_accepted": false,
+      "pass_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+      "physical_accepted": false,
+      "public_or_lifecycle_accepted": false,
+      "schema": "EXPERIMENTAL_SOURCE_COMPILER_PRIVATE_STATISTICS_V4",
+      "scope": "HOST_CONVERSION_AND_CSE_ONLY",
+      "source_callable_unchanged": true,
+      "source_dtype_or_arithmetic_changed": false
+    },
+    "private_effect_queries_after": 136,
+    "private_effect_queries_before": 0,
+    "request": {
+      "compiler": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so",
+        "sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+      },
+      "host_proof": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/host_proof.original.json",
+        "sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a"
+      },
+      "loader_mode": "TORCH_XLA_THEN_LOCAL_COMPILER_GROUP_THEN_TTL_THEN_PJRT_V1",
+      "loader_proof": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/loader_proof.original.json",
+        "sha256": "eaa1475e77ba12639bdca73debbed85e4b93e9129c9f6b520d74f41a8992c381"
+      },
+      "manifest": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-norm-cow-control-14402/repair-cache/b2abbb86bcb2748d29e0a5c0cf1e831a54211a52c7d2531f90d631683d1fe457.json",
+        "sha256": "b2abbb86bcb2748d29e0a5c0cf1e831a54211a52c7d2531f90d631683d1fe457"
+      },
+      "numerical_accepted": false,
+      "physical_accepted": false,
+      "repair": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/libbn_statistics_cow_effects.so",
+        "sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a"
+      },
+      "schema": "EXPLICIT_LOCAL_SOURCE_COMPILER_STATISTICS_REQUEST_V1",
+      "source_numerical_callable_unchanged": true
+    },
+    "schema": "SOURCE_LOCAL_COMPILER_STATISTICS_PREPARATION_V1",
+    "source_callable_or_precision_changed": false
+  },
+  "fallback": {},
+  "old_14150_oracles_overwritten": false,
+  "profiles": {
+    "fp32_input_bf16_affine": {
+      "affine_dtype": "torch.bfloat16",
+      "all_four_records_signed_exact": true,
+      "complete_physical_state_and_padding_exact": true,
+      "evolving_updates": 2,
+      "input_shape": [
+        1,
+        128,
+        128
+      ],
+      "owner": {
+        "affine_dtypes": {
+          "bias": "torch.bfloat16",
+          "weight": "torch.bfloat16"
+        },
+        "backward_owner": "original_TT_highlevel_LayerNorm_input_bias_VJP_in_cold_preparation",
+        "checkpoint": "original_source_and_current_affine_aliases_with_generation_and_version_guards",
+        "compiler_statistics_ownership": {
+          "compiler_sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+          "document_sha256": "b2abbb86bcb2748d29e0a5c0cf1e831a54211a52c7d2531f90d631683d1fe457",
+          "host_proof_sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a",
+          "loader_mode": "TORCH_XLA_THEN_LOCAL_COMPILER_GROUP_THEN_TTL_THEN_PJRT_V1",
+          "loader_proof_sha256": "eaa1475e77ba12639bdca73debbed85e4b93e9129c9f6b520d74f41a8992c381",
+          "numerical_accepted": false,
+          "pass_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+          "physical_accepted": false,
+          "public_or_lifecycle_accepted": false,
+          "schema": "EXPERIMENTAL_SOURCE_COMPILER_PRIVATE_STATISTICS_V4",
+          "scope": "HOST_CONVERSION_AND_CSE_ONLY",
+          "source_callable_unchanged": true,
+          "source_dtype_or_arithmetic_changed": false
+        },
+        "completed_backwards": 2,
+        "contract": "actual_source_TT_trainable_LayerNorm_same_generation_remat_v1",
+        "epsilon": 1e-05,
+        "forward_owner": "original_highlevel_F.layer_norm",
+        "frozen_only_explicitly_selected": false,
+        "full_model_or_lifecycle_accepted": false,
+        "gamma_owner": "original_TT_highlevel_LayerNorm_actual_affine_VJP_in_cold_preparation",
+        "input_dtype": "torch.float32",
+        "input_shape": [
+          1,
+          128,
+          128
+        ],
+        "numerical_accepted": false,
+        "owned_normalization_identity": false,
+        "parameter_names": [
+          "norm.weight",
+          "norm.bias"
+        ],
+        "physical_accepted": false,
+        "private_statistics": null,
+        "rematerialization": "one_deterministic_norm_forward_per_backward; no_saved_opaque_graph",
+        "rematerializations": 2,
+        "steady_Native_HOST_autograd_allowed": false,
+        "trainable_affine": [
+          "weight",
+          "bias"
+        ]
+      },
+      "source_dtype": "torch.float32"
+    },
+    "fp32_input_fp32_affine": {
+      "affine_dtype": "torch.float32",
+      "all_four_records_signed_exact": true,
+      "complete_physical_state_and_padding_exact": true,
+      "evolving_updates": 2,
+      "input_shape": [
+        1,
+        128,
+        128
+      ],
+      "owner": {
+        "affine_dtypes": {
+          "bias": "torch.float32",
+          "weight": "torch.float32"
+        },
+        "backward_owner": "original_TT_highlevel_LayerNorm_input_bias_VJP_in_cold_preparation",
+        "checkpoint": "original_source_and_current_affine_aliases_with_generation_and_version_guards",
+        "compiler_statistics_ownership": {
+          "compiler_sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+          "document_sha256": "b2abbb86bcb2748d29e0a5c0cf1e831a54211a52c7d2531f90d631683d1fe457",
+          "host_proof_sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a",
+          "loader_mode": "TORCH_XLA_THEN_LOCAL_COMPILER_GROUP_THEN_TTL_THEN_PJRT_V1",
+          "loader_proof_sha256": "eaa1475e77ba12639bdca73debbed85e4b93e9129c9f6b520d74f41a8992c381",
+          "numerical_accepted": false,
+          "pass_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+          "physical_accepted": false,
+          "public_or_lifecycle_accepted": false,
+          "schema": "EXPERIMENTAL_SOURCE_COMPILER_PRIVATE_STATISTICS_V4",
+          "scope": "HOST_CONVERSION_AND_CSE_ONLY",
+          "source_callable_unchanged": true,
+          "source_dtype_or_arithmetic_changed": false
+        },
+        "completed_backwards": 2,
+        "contract": "actual_source_TT_trainable_LayerNorm_same_generation_remat_v1",
+        "epsilon": 1e-05,
+        "forward_owner": "original_highlevel_F.layer_norm",
+        "frozen_only_explicitly_selected": false,
+        "full_model_or_lifecycle_accepted": false,
+        "gamma_owner": "original_TT_highlevel_LayerNorm_actual_affine_VJP_in_cold_preparation",
+        "input_dtype": "torch.float32",
+        "input_shape": [
+          1,
+          128,
+          128
+        ],
+        "numerical_accepted": false,
+        "owned_normalization_identity": false,
+        "parameter_names": [
+          "norm.weight",
+          "norm.bias"
+        ],
+        "physical_accepted": false,
+        "private_statistics": null,
+        "rematerialization": "one_deterministic_norm_forward_per_backward; no_saved_opaque_graph",
+        "rematerializations": 2,
+        "steady_Native_HOST_autograd_allowed": false,
+        "trainable_affine": [
+          "weight",
+          "bias"
+        ]
+      },
+      "source_dtype": "torch.float32"
+    }
+  },
+  "source_oracle": "UNCHANGED_NN_LAYERNORM_AND_IDENTITY_TUPLE_OUTPUT_ACTUAL_JOINT_AUTOGRAD_WITH_DISCLOSED_COW",
+  "status": "DIRECT_ORIGINAL_TT_JOINT_SOURCE_NORM_VJP_TWO_UPDATE_COMPONENT_PASS"
+}

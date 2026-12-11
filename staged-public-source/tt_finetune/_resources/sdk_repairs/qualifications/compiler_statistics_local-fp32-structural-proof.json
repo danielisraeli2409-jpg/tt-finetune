@@ -1,0 +1,33 @@
+{
+  "schema": "ORIGINAL_COMPILER_TYPED_STATISTICS_COPY_EFFECTS_DOMAIN_PROOF_V1",
+  "geometry_contract": "SOURCE_TYPED_LAYERNORM_PRIVATE_STATISTICS_COW_DOMAIN_V1",
+  "repair_dso_sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a",
+  "compiler_sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+  "same_original_BN_builder_and_all_arithmetic_attributes": true,
+  "private_copies_use_exact_original_encoded_operand_types": true,
+  "no_shape_dtype_model_or_affine_selection_in_repair": true,
+  "actual_converter_effect_interface_and_CSE_ownership_pass": true,
+  "actual_FP32_caller_BF16_and_FP32_affine_source_components_pass": true,
+  "original_SDK_TensorSpec_and_physical_guards_required": true,
+  "Native_full_model_qualification_claimed": false,
+  "new_FP32_composed_cold_qualification_claimed": false,
+  "source_cpp": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/TTMLIR_BATCHNORM_COW_v1/TOOLCHAIN/ownership_effects_v2/batch_norm_builder_cow_effects.cpp",
+    "sha256": "d19313b5dad4cc7754ba024c6f1936015964e5603b1da4cc7059c5271c0b3bf0"
+  },
+  "host_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/host_proof.original.json",
+    "sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a"
+  },
+  "source_component_evidence": [
+    {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-isolated_original_nn_layernorm.json",
+      "sha256": "3add465fe1624e1cde3ba1a559b23ed8ab398a0d68673c1e488fad4066899598"
+    },
+    {
+      "path": "_resources/sdk_repairs/qualifications/compiler_statistics_local-fp32-joint_original_nn_layernorm_identity_vjp.json",
+      "sha256": "ed91a1a5de533ddce7997d1edd09bae9f6e45119927f44ef942aec8ff8ca2636"
+    }
+  ],
+  "interpretation": "Only private-stat copy ownership is shape/affine-independent. Source math signed words are measured14405/14418 at[1,128,128]; new Native profiles, other arithmetic and installed composed workflows are NOT accepted by this repair authority."
+}

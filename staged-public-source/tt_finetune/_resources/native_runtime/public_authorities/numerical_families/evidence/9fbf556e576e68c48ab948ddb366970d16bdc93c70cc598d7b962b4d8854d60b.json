@@ -1,0 +1,261 @@
+{
+  "CPU_environment": {
+    "Blackhole_fds": [],
+    "TT_modules": []
+  },
+  "Original_references_unmodified": true,
+  "compile_only_exact_graph_hash_cache_binding": true,
+  "compile_only_serialized_program_bytes_identical_to_executed_probe": true,
+  "failed_setup001_cache_directory_missing_preserved": true,
+  "full_graph_resource_effects_for_UNTESTED_geometries_NOT_ruled_out": true,
+  "no_inferred_sequence_threshold_or_model_name_selection": true,
+  "no_new_training_reference": true,
+  "numerical_or_lifecycle_acceptance": false,
+  "observations": [
+    {
+      "cases": [
+        {
+          "actual_caller": {
+            "caller_dtype": "bf16",
+            "head_and_affine_chain": [
+              {
+                "SSA": "%12",
+                "args": [
+                  "%11",
+                  "%arg0"
+                ],
+                "line": "%12 = \"ttnn.matmul\"(%11, %arg0) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, transpose_a = false, transpose_b = true}> : (tensor<128x1024xbf16, #ttnn_layout13>, tensor<250880x1024xbf16, #ttnn_layout5>) -> tensor<128x250880xbf16, #ttnn_layout14> loc(#loc13)",
+                "op": "ttnn.matmul"
+              },
+              {
+                "SSA": "%11",
+                "args": [
+                  "%10"
+                ],
+                "line": "%11 = \"ttnn.typecast\"(%10) : (tensor<128x1024xf32, #ttnn_layout12>) -> tensor<128x1024xbf16, #ttnn_layout13> loc(#loc12)",
+                "op": "ttnn.typecast"
+              },
+              {
+                "SSA": "%10",
+                "args": [
+                  "%9",
+                  "%0"
+                ],
+                "line": "%10 = \"ttnn.add\"(%9, %0) : (tensor<128x1024xf32, #ttnn_layout12>, tensor<1x1024xf32, #ttnn_layout1>) -> tensor<128x1024xf32, #ttnn_layout12> loc(#loc11)",
+                "op": "ttnn.add"
+              }
+            ]
+          },
+          "graph_cache_key": null,
+          "matches_both_known_Original_programs": true,
+          "probe": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/head-geometry-probe-001/programs-128/164929984443609259048799640898268123117.ttnn.mlir",
+            "sha256": "16365a8c9ee469bd17ff4969042f24df889b31cb8b148f9f5cd8048275a3c50a"
+          },
+          "qualified_Original_programs": [
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source284-compiled-frozen-frontend-001/full-forward-word-join-001/109890302868574759947673186269416194251.ttnn.mlir",
+              "sha256": "d4a458d8b82d256d560c5d9994aa87259025b84332f6162a4a54dbc76c4b3c76"
+            },
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source284-compiled-frozen-frontend-001/full-forward-word-join-001/316582565652524087451351704311985722850.ttnn.mlir",
+              "sha256": "859301291b5b7b9035fcb532bf8d8e11476e029ea98633bb86d02dc3777af1c6"
+            }
+          ],
+          "rows": 128
+        },
+        {
+          "actual_caller": {
+            "caller_dtype": "f32",
+            "head_and_affine_chain": [
+              {
+                "SSA": "%11",
+                "args": [
+                  "%10",
+                  "%arg0"
+                ],
+                "line": "%11 = \"ttnn.matmul\"(%10, %arg0) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, transpose_a = false, transpose_b = true}> : (tensor<512x1024xf32, #ttnn_layout12>, tensor<250880x1024xbf16, #ttnn_layout5>) -> tensor<512x250880xbf16, #ttnn_layout14> loc(#loc12)",
+                "op": "ttnn.matmul"
+              },
+              {
+                "SSA": "%10",
+                "args": [
+                  "%9",
+                  "%0"
+                ],
+                "line": "%10 = \"ttnn.add\"(%9, %0) : (tensor<512x1024xf32, #ttnn_layout12>, tensor<1x1024xf32, #ttnn_layout1>) -> tensor<512x1024xf32, #ttnn_layout12> loc(#loc11)",
+                "op": "ttnn.add"
+              }
+            ]
+          },
+          "graph_cache_key": null,
+          "matches_both_known_Original_programs": true,
+          "probe": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/head-geometry-probe-001/programs-512/171338822771151507849875083844836321713.ttnn.mlir",
+            "sha256": "70aecc823175f5b3241a2778a86075a1f10f6a9dfac2aa3a3ab6cd5eeed380d2"
+          },
+          "qualified_Original_programs": [
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source320-compact-frozen-memory-001/observer-effect-review-002/original-160306212655323186135545304440125879566.ttnn.mlir",
+              "sha256": "e3cc3d4cf597d7acfb15ebdec30dde23681679d09e992414b610934b3d56ba04"
+            },
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source320-compact-frozen-memory-001/observer-effect-review-002/original-252022770115063455602749813900796808653.ttnn.mlir",
+              "sha256": "ad51a3a2efece93fc14bf661c67a9e17a4bb47ce7071f0d465fcf2ff8aa9242d"
+            }
+          ],
+          "rows": 512
+        }
+      ],
+      "diagnostic_seconds": 18.003,
+      "receipts": {
+        "ACTUAL_LOADED_RUNTIME.json": "8b14797b17707caaa0c19ac1436784fa9f9b453c970e5181d1c440ce5b925808",
+        "CONTRACT.json": "1a7628e6f458410b362ed04df88830b5170918fbbb3d6cc5e246517901419fc6",
+        "EXECUTION.json": "a32f1aed5e771aa536b188dac2ed2fddeca4fdf435aa099f6c177185783171a2",
+        "RESULT.json": "3122de9ffde90c589a156678c36de26541e6266bf87d8b76df5944a65199278e",
+        "stage.log": "e53b444ce6434c52e3bed017a45198cccb9af5f9dabef7bab9f58fe84d301b7e"
+      },
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/head-geometry-probe-001",
+      "terminal": {
+        "ExecMainStatus": "0",
+        "InvocationID": "c4ff528eedec41d1a28796506aaf94d1",
+        "MainPID": "0",
+        "SubState": "exited"
+      },
+      "unit": "tt-finetune-head-geometry-probe-source321-v1-20261020.service"
+    },
+    {
+      "cases": [
+        {
+          "actual_caller": {
+            "caller_dtype": "bf16",
+            "head_and_affine_chain": [
+              {
+                "SSA": "%12",
+                "args": [
+                  "%11",
+                  "%arg0"
+                ],
+                "line": "%12 = \"ttnn.matmul\"(%11, %arg0) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, transpose_a = false, transpose_b = true}> : (tensor<128x1024xbf16, #ttnn_layout13>, tensor<250880x1024xbf16, #ttnn_layout5>) -> tensor<128x250880xbf16, #ttnn_layout14> loc(#loc13)",
+                "op": "ttnn.matmul"
+              },
+              {
+                "SSA": "%11",
+                "args": [
+                  "%10"
+                ],
+                "line": "%11 = \"ttnn.typecast\"(%10) : (tensor<128x1024xf32, #ttnn_layout12>) -> tensor<128x1024xbf16, #ttnn_layout13> loc(#loc12)",
+                "op": "ttnn.typecast"
+              },
+              {
+                "SSA": "%10",
+                "args": [
+                  "%9",
+                  "%0"
+                ],
+                "line": "%10 = \"ttnn.add\"(%9, %0) : (tensor<128x1024xf32, #ttnn_layout12>, tensor<1x1024xf32, #ttnn_layout1>) -> tensor<128x1024xf32, #ttnn_layout12> loc(#loc11)",
+                "op": "ttnn.add"
+              }
+            ]
+          },
+          "graph_cache_key": {
+            "graph_hash_hex": "ea74eaec1be9bae17cf8fabfdeb9c922",
+            "integer_big": "311646422239592619622498244361807579426",
+            "integer_little": "46241173419096435539105597362407109866",
+            "new_cache_files": [
+              "46241173419096435539105597362407109866"
+            ]
+          },
+          "matches_both_known_Original_programs": true,
+          "probe": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/head-compile-only-probe-002/programs-128/46241173419096435539105597362407109866.ttnn.mlir",
+            "sha256": "16365a8c9ee469bd17ff4969042f24df889b31cb8b148f9f5cd8048275a3c50a"
+          },
+          "qualified_Original_programs": [
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source284-compiled-frozen-frontend-001/full-forward-word-join-001/109890302868574759947673186269416194251.ttnn.mlir",
+              "sha256": "d4a458d8b82d256d560c5d9994aa87259025b84332f6162a4a54dbc76c4b3c76"
+            },
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source284-compiled-frozen-frontend-001/full-forward-word-join-001/316582565652524087451351704311985722850.ttnn.mlir",
+              "sha256": "859301291b5b7b9035fcb532bf8d8e11476e029ea98633bb86d02dc3777af1c6"
+            }
+          ],
+          "rows": 128
+        },
+        {
+          "actual_caller": {
+            "caller_dtype": "f32",
+            "head_and_affine_chain": [
+              {
+                "SSA": "%11",
+                "args": [
+                  "%10",
+                  "%arg0"
+                ],
+                "line": "%11 = \"ttnn.matmul\"(%10, %arg0) <{compute_config = #ttnn.device_compute_kernel_config<math_fidelity = hifi4, fp32_dest_acc_en = true>, transpose_a = false, transpose_b = true}> : (tensor<512x1024xf32, #ttnn_layout12>, tensor<250880x1024xbf16, #ttnn_layout5>) -> tensor<512x250880xbf16, #ttnn_layout14> loc(#loc12)",
+                "op": "ttnn.matmul"
+              },
+              {
+                "SSA": "%10",
+                "args": [
+                  "%9",
+                  "%0"
+                ],
+                "line": "%10 = \"ttnn.add\"(%9, %0) : (tensor<512x1024xf32, #ttnn_layout12>, tensor<1x1024xf32, #ttnn_layout1>) -> tensor<512x1024xf32, #ttnn_layout12> loc(#loc11)",
+                "op": "ttnn.add"
+              }
+            ]
+          },
+          "graph_cache_key": {
+            "graph_hash_hex": "d67a8d2c94a5440c9787b2f5cb9627d9",
+            "integer_big": "285091114666510086852252202726342404057",
+            "integer_little": "288648033183606797351801446860397050582",
+            "new_cache_files": [
+              "288648033183606797351801446860397050582"
+            ]
+          },
+          "matches_both_known_Original_programs": true,
+          "probe": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/head-compile-only-probe-002/programs-512/288648033183606797351801446860397050582.ttnn.mlir",
+            "sha256": "70aecc823175f5b3241a2778a86075a1f10f6a9dfac2aa3a3ab6cd5eeed380d2"
+          },
+          "qualified_Original_programs": [
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source320-compact-frozen-memory-001/observer-effect-review-002/original-160306212655323186135545304440125879566.ttnn.mlir",
+              "sha256": "e3cc3d4cf597d7acfb15ebdec30dde23681679d09e992414b610934b3d56ba04"
+            },
+            {
+              "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source320-compact-frozen-memory-001/observer-effect-review-002/original-252022770115063455602749813900796808653.ttnn.mlir",
+              "sha256": "ad51a3a2efece93fc14bf661c67a9e17a4bb47ce7071f0d465fcf2ff8aa9242d"
+            }
+          ],
+          "rows": 512
+        }
+      ],
+      "diagnostic_seconds": 16.002,
+      "receipts": {
+        "ACTUAL_LOADED_RUNTIME.json": "8b14797b17707caaa0c19ac1436784fa9f9b453c970e5181d1c440ce5b925808",
+        "CONTRACT.json": "58300561de0e9ca467c54384640b16035e6eb5cd5a138eed2037b14db3e283b0",
+        "EXECUTION.json": "888a54029478ba892518ed2c306e5819a490b894bc161726d9d0a65a11318fc4",
+        "RESULT.json": "45be1a236e10af7ecbabd6aeddba809721d5ea836e38ef5b146eb33d4eae867d",
+        "stage.log": "665724b408dc57325bea4d2fa9e3f643ea72885c69ebb9d748443ca2d61e9ce5"
+      },
+      "stage": "/home/danielisraeli/model_zoo/reference-system-20261011/source321-unrounded-frozen-head-001/head-compile-only-probe-002",
+      "terminal": {
+        "ExecMainStatus": "0",
+        "InvocationID": "f7a6959441984f189eb20dc54d0f3a3c",
+        "MainPID": "0",
+        "SubState": "exited"
+      },
+      "unit": "tt-finetune-head-compile-only-source321-v2-20261020.service"
+    }
+  ],
+  "physical_peak": "UNKNOWN",
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_source321_head_geometry_probe_001.py",
+    "sha256": "472eea11a0b4fbcf34b670af2e46fae127eb59b71fe336e2ca0e01124557dc19"
+  },
+  "source_sha256": "8162527f350603e58efd8cfb2b31d4aa9d2b18bff2fa3d459b8ac07919474bcf",
+  "status": "SMALL_COMPILER_PROBES_REPRODUCE_BOTH_KNOWN_HEAD_CALLER_CONTRACTS"
+}

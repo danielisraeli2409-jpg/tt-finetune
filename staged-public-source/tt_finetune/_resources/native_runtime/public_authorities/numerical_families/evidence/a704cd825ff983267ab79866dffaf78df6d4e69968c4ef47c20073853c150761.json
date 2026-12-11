@@ -1,0 +1,27 @@
+{
+  "active_FX_math_has_changed_and_requires_separate_14522_authority": true,
+  "actual_source_step_disabled_branch_does_not_enter_new_FX_frontend": true,
+  "current_frontend": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_frontend_fx.py",
+    "sha256": "af6b2ea3a46c0dee3619d17a941b7223ac3b060fad4187188f4f33958f3027a0"
+  },
+  "disabled_prefix_AST_sha256": "368a13ac427e73ca57c3ed30dd6ba13b9102fe13c85e86a881ba3a58afbbd1a2",
+  "existing_independent_evidence_preserved": true,
+  "historical_14519_failure_unwaived": true,
+  "no_new_reference_or_device_execution": true,
+  "not_a_metadata_only_change_or_unrestricted_frontend_repin": true,
+  "original_frontend": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-source-exact-fx-lerp-20261111/before/tt_finetune/runtime/native_frontend_fx.py",
+    "sha256": "c682e7cf1974ff47082c31657439ab647d0bfb62162f56409f23b91380a7a6f3"
+  },
+  "original_scheduled_math": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/scheduled_adamw_math.py",
+    "sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0"
+  },
+  "schema": "EXPLICIT_SOURCE_FX_FALSE_SPECIALIZED_CONTINUITY_PROPOSAL_V1",
+  "selector_required": {
+    "actual_TT_frontend_FX_requested": false
+  },
+  "source_step_disabled_branch_including_original_numerical_call_AST_exact": true,
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED"
+}

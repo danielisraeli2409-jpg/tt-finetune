@@ -1,0 +1,27 @@
+{
+  "B1_explicitFalse_unity_bias_centered_continuity_and_newB2_scope": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/SOURCE_PROOF_SUCCESSOR.json",
+    "sha256": "0fc21b5cc5c6db10b1eb430bce9515f45b356b6d3e7f90aa89b364f9953a4337"
+  },
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-final-coherent-wheels-20261111/build-008-installed-cache-correction/source-snapshot/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "b5e5540a60d123bbc5c1c8e243dfe49bbeda7255960ab4e7c0f5babed0ae50d4"
+  },
+  "class_changed_method": "DenseOrdinaryLayer.__init__",
+  "class_descriptor_successor_is_NEW_current_source_variant_NOT_historical_record_rewrite": true,
+  "classification_B": "Unchanged selected attention/norm/VJP/lifecycle methods; B1/unity/explicitFalse branch continuity",
+  "classification_C": "B2nonunity shared-LHS reference width is REAL new source context; independent14527/33/34/35 supplies projection-only evidence",
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/current-source/runtime/dense_ordinary_layer.py",
+    "sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+  },
+  "every_other_layer_method_whole_AST_exact": true,
+  "independent_four_components_and_original_words": {
+    "bytes": 66771,
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-batched-shared-lhs-context-20261111/QUALIFIED_SOURCE_SUCCESSOR_v1/POST_ONLY_COMPONENT_REVIEW.json",
+    "sha256": "b31e6252ab010d2c782ff36868f99a001cb6fd9852219952e551cdc067f33df7"
+  },
+  "schema": "CURRENT_QUALIFIED_CONSTRUCTOR_SOURCE_SUCCESSOR_REVIEW_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED",
+  "whole_Dense_parent_Native_physical_RNG_fullstate_lifecycle_and_installed_acceptance_NOT_created": true
+}

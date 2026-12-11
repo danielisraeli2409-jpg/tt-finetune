@@ -1,0 +1,5 @@
+Chat-template strings derived from unsloth/chat_templates.py.
+Copyright 2023-present Daniel Han-Chen & the Unsloth team.
+Licensed under Apache-2.0; see UNSLOTH_LICENSE.txt.
+Source and exact upstream content hashes are recorded in templates.json.
+Only text rendering is exposed here; multimodal content is rejected.

@@ -1,0 +1,680 @@
+{
+  "architecture": "x86_64",
+  "creator_sources": {
+    "decoder_retained_ports": {
+      "compiler_flags": [
+        "-std=c++20",
+        "-O2"
+      ],
+      "headers": [
+        {
+          "bytes": 2588,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/allocator.h",
+          "sha256": "19b1e7e9439ed7c7fdc61c04c99a14d33fc11295b590b6d0b1557ffcae4e4a59"
+        },
+        {
+          "bytes": 9201,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/array.h",
+          "sha256": "7a2111cc9670a5ed62502e5cc89216867e81df952dbfb7b3179c17ed2d5425fd"
+        },
+        {
+          "bytes": 17442,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/base.h",
+          "sha256": "9313e01f3c367a900b2dcc9b2ee9f0cb8d7a6f3a35e60a6fc4a05437d42b914f"
+        },
+        {
+          "bytes": 7376,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer.h",
+          "sha256": "10c1e7db57f0a291eb48fbfc718a0ff0ee3b7a3f226c38168a361c1d9c32a39c"
+        },
+        {
+          "bytes": 1511,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer_ref.h",
+          "sha256": "e846dd9096c4c66b649811e63797770e240b0d2a8d5e7cfdd9be805f956080ba"
+        },
+        {
+          "bytes": 2381,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/default_allocator.h",
+          "sha256": "51bd4a216a795323af2cf98811bc2910264081a2eac7e6cc980b25e7d54c47fb"
+        },
+        {
+          "bytes": 3065,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/detached_buffer.h",
+          "sha256": "a1f9f14b250fb787dda10357e8b15b4bf972ca346bc57ad04ff1ce870ce59d8f"
+        },
+        {
+          "bytes": 62731,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffer_builder.h",
+          "sha256": "8ebd8cd6d32889f957d6bc7c17d1e21c0eb500c00f206a2fa3d28c76dde7993f"
+        },
+        {
+          "bytes": 10998,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffers.h",
+          "sha256": "dee86570da5c2a6f1bbf090f7717d3279d8d7a94691ae20626c552673a766b39"
+        },
+        {
+          "bytes": 66713,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flexbuffers.h",
+          "sha256": "f06d546f71d57a3f2ab4f4f1f44731d4cbe65d86bbab326443a939b0c785921e"
+        },
+        {
+          "bytes": 19107,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/stl_emulation.h",
+          "sha256": "a6a8033b4738e18b1e0fc0fb4a1e18b446d25799b9769e6d20ffe25395051882"
+        },
+        {
+          "bytes": 2198,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/string.h",
+          "sha256": "b2ce182c22bae4b85ab9593c0c4969b1ed2eabd606063b5df3198a16ba60b7fe"
+        },
+        {
+          "bytes": 1577,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/struct.h",
+          "sha256": "6a799f26e99ca576ef2c9f4b06ce1993eccfe43821025a041224d3c7c2b11bda"
+        },
+        {
+          "bytes": 6756,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/table.h",
+          "sha256": "6e08518accda07f5abba53fc86132264a579597b97f02dcfa4b9130188e1c6ee"
+        },
+        {
+          "bytes": 26593,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/util.h",
+          "sha256": "208506db1108e0f837b8f9aa6fd8f137f769a3fe446c6e59a7022e347a3f9ece"
+        },
+        {
+          "bytes": 13317,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector.h",
+          "sha256": "e04089dbf52bda7c8ff3ac8508b7e27c32c95e60a1617ef424ac8b336ea44543"
+        },
+        {
+          "bytes": 8666,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector_downward.h",
+          "sha256": "7bccddc6f48718a9457f71ece5542f90f7f8674134c92e8f5f5261d5333d3f33"
+        },
+        {
+          "bytes": 13494,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/verifier.h",
+          "sha256": "9eaf61e1d68f67545b816ef3c92f4ee7d88b582cfeca0f178dd024dab73d4a0e"
+        },
+        {
+          "bytes": 919975,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json.hpp",
+          "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+        },
+        {
+          "bytes": 6340,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json_fwd.hpp",
+          "sha256": "5cefbba751baf5243033fd894c70be9b37103d64b3d3a959e4173197d71137b9"
+        }
+      ],
+      "linked_SDK_runtime_or_numerical_libraries": false,
+      "original_capture_metadata_PROVENANCE_unchanged": true,
+      "provenance_sha256": "eec62bcd806ac3073404768be45cd81e0da25935f1c5508ab39dc1e92d66b2b1",
+      "schema": "PACKAGED_HOST_ORIGINAL_RETENTION_TOOL_V1",
+      "sources": {
+        "decoder_retained_ports.cpp": {
+          "sha256": "f9ab7ac5fd0e86dadaa1f961b26a5ec36afc832333394feaa34c583b4199aa63"
+        },
+        "qualified_schema_ordered_002.h": {
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      }
+    },
+    "literal_numeric_attributes": {
+      "compiler_flags": [
+        "-std=c++20",
+        "-O2"
+      ],
+      "headers": [
+        {
+          "bytes": 2588,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/allocator.h",
+          "sha256": "19b1e7e9439ed7c7fdc61c04c99a14d33fc11295b590b6d0b1557ffcae4e4a59"
+        },
+        {
+          "bytes": 9201,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/array.h",
+          "sha256": "7a2111cc9670a5ed62502e5cc89216867e81df952dbfb7b3179c17ed2d5425fd"
+        },
+        {
+          "bytes": 17442,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/base.h",
+          "sha256": "9313e01f3c367a900b2dcc9b2ee9f0cb8d7a6f3a35e60a6fc4a05437d42b914f"
+        },
+        {
+          "bytes": 7376,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer.h",
+          "sha256": "10c1e7db57f0a291eb48fbfc718a0ff0ee3b7a3f226c38168a361c1d9c32a39c"
+        },
+        {
+          "bytes": 1511,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer_ref.h",
+          "sha256": "e846dd9096c4c66b649811e63797770e240b0d2a8d5e7cfdd9be805f956080ba"
+        },
+        {
+          "bytes": 2381,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/default_allocator.h",
+          "sha256": "51bd4a216a795323af2cf98811bc2910264081a2eac7e6cc980b25e7d54c47fb"
+        },
+        {
+          "bytes": 3065,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/detached_buffer.h",
+          "sha256": "a1f9f14b250fb787dda10357e8b15b4bf972ca346bc57ad04ff1ce870ce59d8f"
+        },
+        {
+          "bytes": 62731,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffer_builder.h",
+          "sha256": "8ebd8cd6d32889f957d6bc7c17d1e21c0eb500c00f206a2fa3d28c76dde7993f"
+        },
+        {
+          "bytes": 10998,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffers.h",
+          "sha256": "dee86570da5c2a6f1bbf090f7717d3279d8d7a94691ae20626c552673a766b39"
+        },
+        {
+          "bytes": 66713,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flexbuffers.h",
+          "sha256": "f06d546f71d57a3f2ab4f4f1f44731d4cbe65d86bbab326443a939b0c785921e"
+        },
+        {
+          "bytes": 19107,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/stl_emulation.h",
+          "sha256": "a6a8033b4738e18b1e0fc0fb4a1e18b446d25799b9769e6d20ffe25395051882"
+        },
+        {
+          "bytes": 2198,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/string.h",
+          "sha256": "b2ce182c22bae4b85ab9593c0c4969b1ed2eabd606063b5df3198a16ba60b7fe"
+        },
+        {
+          "bytes": 1577,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/struct.h",
+          "sha256": "6a799f26e99ca576ef2c9f4b06ce1993eccfe43821025a041224d3c7c2b11bda"
+        },
+        {
+          "bytes": 6756,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/table.h",
+          "sha256": "6e08518accda07f5abba53fc86132264a579597b97f02dcfa4b9130188e1c6ee"
+        },
+        {
+          "bytes": 26593,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/util.h",
+          "sha256": "208506db1108e0f837b8f9aa6fd8f137f769a3fe446c6e59a7022e347a3f9ece"
+        },
+        {
+          "bytes": 13317,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector.h",
+          "sha256": "e04089dbf52bda7c8ff3ac8508b7e27c32c95e60a1617ef424ac8b336ea44543"
+        },
+        {
+          "bytes": 8666,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector_downward.h",
+          "sha256": "7bccddc6f48718a9457f71ece5542f90f7f8674134c92e8f5f5261d5333d3f33"
+        },
+        {
+          "bytes": 13494,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/verifier.h",
+          "sha256": "9eaf61e1d68f67545b816ef3c92f4ee7d88b582cfeca0f178dd024dab73d4a0e"
+        },
+        {
+          "bytes": 919975,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json.hpp",
+          "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+        },
+        {
+          "bytes": 6340,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json_fwd.hpp",
+          "sha256": "5cefbba751baf5243033fd894c70be9b37103d64b3d3a959e4173197d71137b9"
+        }
+      ],
+      "linked_SDK_runtime_or_numerical_libraries": false,
+      "original_capture_metadata_PROVENANCE_unchanged": true,
+      "provenance_sha256": "eec62bcd806ac3073404768be45cd81e0da25935f1c5508ab39dc1e92d66b2b1",
+      "schema": "PACKAGED_HOST_ORIGINAL_RETENTION_TOOL_V1",
+      "sources": {
+        "literal_numeric_attributes.cpp": {
+          "sha256": "6d1dac10f8e4412b14088fe27c8652b1f52219d5243a3e3df28a77d3e81e671f"
+        },
+        "qualified_schema_ordered_002.h": {
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      }
+    },
+    "source-creator-ports": {
+      "compiler_flags": [
+        "-std=c++20",
+        "-O1"
+      ],
+      "headers": [
+        {
+          "bytes": 2588,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/allocator.h",
+          "sha256": "19b1e7e9439ed7c7fdc61c04c99a14d33fc11295b590b6d0b1557ffcae4e4a59"
+        },
+        {
+          "bytes": 9201,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/array.h",
+          "sha256": "7a2111cc9670a5ed62502e5cc89216867e81df952dbfb7b3179c17ed2d5425fd"
+        },
+        {
+          "bytes": 17442,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/base.h",
+          "sha256": "9313e01f3c367a900b2dcc9b2ee9f0cb8d7a6f3a35e60a6fc4a05437d42b914f"
+        },
+        {
+          "bytes": 7376,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer.h",
+          "sha256": "10c1e7db57f0a291eb48fbfc718a0ff0ee3b7a3f226c38168a361c1d9c32a39c"
+        },
+        {
+          "bytes": 1511,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/buffer_ref.h",
+          "sha256": "e846dd9096c4c66b649811e63797770e240b0d2a8d5e7cfdd9be805f956080ba"
+        },
+        {
+          "bytes": 2381,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/default_allocator.h",
+          "sha256": "51bd4a216a795323af2cf98811bc2910264081a2eac7e6cc980b25e7d54c47fb"
+        },
+        {
+          "bytes": 3065,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/detached_buffer.h",
+          "sha256": "a1f9f14b250fb787dda10357e8b15b4bf972ca346bc57ad04ff1ce870ce59d8f"
+        },
+        {
+          "bytes": 62731,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffer_builder.h",
+          "sha256": "8ebd8cd6d32889f957d6bc7c17d1e21c0eb500c00f206a2fa3d28c76dde7993f"
+        },
+        {
+          "bytes": 10998,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flatbuffers.h",
+          "sha256": "dee86570da5c2a6f1bbf090f7717d3279d8d7a94691ae20626c552673a766b39"
+        },
+        {
+          "bytes": 66713,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/flexbuffers.h",
+          "sha256": "f06d546f71d57a3f2ab4f4f1f44731d4cbe65d86bbab326443a939b0c785921e"
+        },
+        {
+          "bytes": 19107,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/stl_emulation.h",
+          "sha256": "a6a8033b4738e18b1e0fc0fb4a1e18b446d25799b9769e6d20ffe25395051882"
+        },
+        {
+          "bytes": 2198,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/string.h",
+          "sha256": "b2ce182c22bae4b85ab9593c0c4969b1ed2eabd606063b5df3198a16ba60b7fe"
+        },
+        {
+          "bytes": 1577,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/struct.h",
+          "sha256": "6a799f26e99ca576ef2c9f4b06ce1993eccfe43821025a041224d3c7c2b11bda"
+        },
+        {
+          "bytes": 6756,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/table.h",
+          "sha256": "6e08518accda07f5abba53fc86132264a579597b97f02dcfa4b9130188e1c6ee"
+        },
+        {
+          "bytes": 26593,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/util.h",
+          "sha256": "208506db1108e0f837b8f9aa6fd8f137f769a3fe446c6e59a7022e347a3f9ece"
+        },
+        {
+          "bytes": 13317,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector.h",
+          "sha256": "e04089dbf52bda7c8ff3ac8508b7e27c32c95e60a1617ef424ac8b336ea44543"
+        },
+        {
+          "bytes": 8666,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/vector_downward.h",
+          "sha256": "7bccddc6f48718a9457f71ece5542f90f7f8674134c92e8f5f5261d5333d3f33"
+        },
+        {
+          "bytes": 13494,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include/flatbuffers/verifier.h",
+          "sha256": "9eaf61e1d68f67545b816ef3c92f4ee7d88b582cfeca0f178dd024dab73d4a0e"
+        },
+        {
+          "bytes": 919975,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json.hpp",
+          "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+        },
+        {
+          "bytes": 6340,
+          "path": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include/nlohmann/json_fwd.hpp",
+          "sha256": "5cefbba751baf5243033fd894c70be9b37103d64b3d3a959e4173197d71137b9"
+        }
+      ],
+      "linked_SDK_runtime_or_numerical_libraries": false,
+      "original_capture_metadata_PROVENANCE_unchanged": true,
+      "provenance_sha256": "92b4a135ed7a489a3c3a8ee98d1dc9a64d5777967c1a0657de162da4448a378c",
+      "schema": "PACKAGED_HOST_SOURCE_CREATOR_LINKER_V1",
+      "sources": {
+        "qualified_schema_ordered_002.h": {
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        "source_creator_ports.cpp": {
+          "sha256": "852fa199e2036bb81068b07cb99014a97b2e6d96392f8ba6b0c9c1d354c10697"
+        }
+      }
+    }
+  },
+  "files": {
+    "decoder_retained_ports": {
+      "bytes": 387304,
+      "sha256": "f59b332639a9a26cd9b2930b4f91dcf3fd829c501f4ed4a6e5dfc8474779d335"
+    },
+    "literal_numeric_attributes": {
+      "bytes": 240496,
+      "sha256": "2e0dc383bfbf861d1618352d3b32ee305fad00cbce59350a87fa8d0c14303b50"
+    },
+    "metadata.so": {
+      "bytes": 45817,
+      "sha256": "2a958578186338b9a5773ab0db4da18f460205ffbcf7519b4f64dd38f2b6e1c1"
+    },
+    "source-creator-ports": {
+      "bytes": 375496,
+      "sha256": "ebff031f4754dfacad74ae8418d01a98aa6b04097eba7b1e5015eebc79382080"
+    },
+    "unified_native.so": {
+      "bytes": 4343649,
+      "sha256": "3f9b2deb8df50390230a128062b3661043aee69ccb32f3b9660503b8778dffcf"
+    }
+  },
+  "historical_prebuilt_manifest_sha256": "22061709e0147385a4d50210a40fe165224baa19002108d91ed55f132ebeff9e",
+  "metadata_sources": {
+    "provenance_sha256": "83e9fe3027808736396fe29fa1ea4787e90d7040cb648dde6f5b2fa2f6c67ebb",
+    "source_sha256": "f222b4e7c6299a904d1407b7da1e85f73831f13201f4e8451dde072237d78aa4"
+  },
+  "minimum_glibc": "2.39",
+  "portable_derivation": {
+    "derived_bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+    "numerical_or_physical_acceptance": false,
+    "original_bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+    "sha256": "dfe4b71d12b4b7e44f2792a83e9e87fead6ab7eaa8896eaac2a9f36078183a89"
+  },
+  "runtime_build": {
+    "compiler": {
+      "path": "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/bin/g++",
+      "sha256": "41fa583d4d105de4a6e32837974ba1019379dc5c99c93d7ae5325adeb1f35150"
+    },
+    "packaged_host_build": true,
+    "portable_derivation": {
+      "derived_bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+      "numerical_or_physical_acceptance": false,
+      "original_bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+      "sha256": "dfe4b71d12b4b7e44f2792a83e9e87fead6ab7eaa8896eaac2a9f36078183a89"
+    },
+    "reviewed_build_recipe_sha256": "444ceca9720fdab5e4151a3747515697acaffbec02ea112dd0d51fd52c9364e3",
+    "source_manifest_sha256": "f6089324e7655dac7aa4a873bbf4d1966225ae6669d0ef7a313b5876b3b20794"
+  },
+  "runtime_recipe": {
+    "actual_command": [
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/bin/g++",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/generic_optional_region_dispatch_5867.cpp",
+      "-DNDEBUG",
+      "-DTT_RUNTIME_ENABLE_TTNN",
+      "-DNTEST",
+      "-DSPDLOG_FMT_EXTERNAL",
+      "-DSPDLOG_HEADER_ONLY",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/runtime/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/ttnn",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/ttnn/api",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/ttnn/core",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/ttnn/cpp",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/deprecated",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/api",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/hostdevcommon/api",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/third_party/umd",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/third_party/umd/device/api",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/hw/inc",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/generated",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/deferred_fetch_launch_4318.cpp",
+      "-ldl",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/closed_state_workspace_placement12261.cpp",
+      "-DFMT_HEADER_ONLY=1",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/third_party/umd/device/api",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/hostdevcommon/api",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/api",
+      "-std=c++20",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-Wno-unknown-pragmas",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/native_paged_commands_entry13407.cpp",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64/libtt_metal.so",
+      "-Wl,-rpath,$ORIGIN",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64/libtt_stl.so",
+      "-Wl,-z,defs",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source/native_kernel_resource_observer11563.cpp",
+      "-I",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/impl",
+      "-o",
+      "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/retry.A1oEUb/native-build-cache/native/runtimes/.build-1zoovrxv/unified_native.so"
+    ],
+    "actual_command_sha256": "e4a3cec22e1890fcaaeb6c8119567192a307d1c6b41d8699c9d358c49abb864b",
+    "contract": "TT_NATIVE_LOCAL_HOST_BUILD_RECIPE_RECEIPT_V1",
+    "historical_build_paths_are_provenance_only": true,
+    "new_numerical_or_physical_acceptance": false,
+    "normalized_recipe": {
+      "HOST_compiler_sha256": "41fa583d4d105de4a6e32837974ba1019379dc5c99c93d7ae5325adeb1f35150",
+      "command_template": [
+        "{qualified_HOST_compiler}",
+        "{native_source}/generic_optional_region_dispatch_5867.cpp",
+        "-DNDEBUG",
+        "-DTT_RUNTIME_ENABLE_TTNN",
+        "-DNTEST",
+        "-DSPDLOG_FMT_EXTERNAL",
+        "-DSPDLOG_HEADER_ONLY",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/runtime/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/device-headers-002/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+        "-I",
+        "{runtime_root}/tt-metal",
+        "-I",
+        "{runtime_root}/tt-metal/ttnn",
+        "-I",
+        "{runtime_root}/tt-metal/ttnn/api",
+        "-I",
+        "{runtime_root}/tt-metal/ttnn/core",
+        "-I",
+        "{runtime_root}/tt-metal/ttnn/cpp",
+        "-I",
+        "{runtime_root}/tt-metal/ttnn/cpp/ttnn",
+        "-I",
+        "{runtime_root}/tt-metal/ttnn/cpp/ttnn/deprecated",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/api",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/hostdevcommon/api",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/third_party/umd",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/third_party/umd/device/api",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/hw/inc",
+        "-I",
+        "{runtime_root}/tt-metal/generated",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/enchantum/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public",
+        "{native_source}/deferred_fetch_launch_4318.cpp",
+        "-ldl",
+        "{native_source}/closed_state_workspace_placement12261.cpp",
+        "-DFMT_HEADER_ONLY=1",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/reflect/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/enchantum/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tt-logger/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/fmt/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/tracy/public",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/spdlog/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/metal-stl",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/third_party/umd/device/api",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/hostdevcommon/api",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/api",
+        "-std=c++20",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-Wno-unknown-pragmas",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+        "-I",
+        "{native_source}/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+        "{native_source}/native_paged_commands_entry13407.cpp",
+        "{runtime_root}/lib64/libTTMLIRRuntime.so",
+        "{runtime_root}/lib64/libtt_metal.so",
+        "-Wl,-rpath,{runtime_library_rpath}",
+        "{runtime_root}/lib64/_ttnncpp.so",
+        "{runtime_root}/lib64/libtt_stl.so",
+        "-Wl,-z,defs",
+        "{native_source}/native_kernel_resource_observer11563.cpp",
+        "-I",
+        "{runtime_root}/tt-metal/tt_metal/impl",
+        "-o",
+        "{output}"
+      ],
+      "contract": "TT_NATIVE_EXACT_SOURCE_SDK_COMPILER_RECIPE_V1",
+      "environment_policy": "EXPLICIT_COMMAND_AND_SCRUBBED_TOOLCHAIN_SEARCH_V1",
+      "runtime_source_manifest_sha256": "f6089324e7655dac7aa4a873bbf4d1966225ae6669d0ef7a313b5876b3b20794"
+    },
+    "normalized_recipe_sha256": "444ceca9720fdab5e4151a3747515697acaffbec02ea112dd0d51fd52c9364e3",
+    "recorded_roots": {
+      "native_source": "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/src/staged-public-source/tt_finetune/_resources/native_runtime/source",
+      "output": "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/retry.A1oEUb/native-build-cache/native/runtimes/.build-1zoovrxv/unified_native.so",
+      "runtime_library_rpath": "$ORIGIN",
+      "runtime_root": "/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt"
+    },
+    "reviewed_toolchain_environment_enforced": true
+  },
+  "schema": "tt-finetune-native-prebuilt-host-v1",
+  "sdk_bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+  "source": {
+    "current_package_hardware_acceptance": false,
+    "dependencies": 480,
+    "manifest_sha256": "f6089324e7655dac7aa4a873bbf4d1966225ae6669d0ef7a313b5876b3b20794",
+    "origin_helper_sha256": "bb5e6ec32da754a88e7cd4c1be96871c864f1975e7534abde888292a6c3e21ca",
+    "portable_derivation": {
+      "derived_bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+      "numerical_or_physical_acceptance": false,
+      "original_bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+      "sha256": "dfe4b71d12b4b7e44f2792a83e9e87fead6ab7eaa8896eaac2a9f36078183a89"
+    }
+  }
+}

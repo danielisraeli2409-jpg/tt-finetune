@@ -1,0 +1,16 @@
+{
+  "schema": "REVIEW_CANDIDATE_DISABLED_MIXED_CLIP_SOURCE_IDENTITY_V1",
+  "status": "SOURCE_AST_AND_HOST_IDENTITY_ONLY;NOT_NATIVE_PHYSICAL_ACCEPTANCE",
+  "family": "SOURCE_MIXED_DISABLED_CLIP_IDENTITY_V1",
+  "independent_reference_scope": "SOURCE_EXACT_DISABLED_RAW_GRADIENT_TUPLE_IDENTITY_ONLY",
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_mixed_lane_update.py",
+    "sha256": "55e7cda0254bfee310557da801cae168d59ad954980e034c037d4ca8bf606811"
+  },
+  "actual_disabled_branch_AST": "If(test=Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='maximum', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), body=[Return(value=Tuple(elts=[Name(id='gradient_lanes', ctx=Load()), Constant(value=None), Constant(value=None)], ctx=Load()))])",
+  "actual_disabled_branch_AST_sha256": "dedb0b4723ad58e3f973afb7a91016ea9ea905f8f5ec8592ab012a1a2675270f",
+  "actual_validated_gradient_tuple_returned_by_identity": true,
+  "norm_coefficient_and_raw_publisher_not_executed": true,
+  "active_maximum1_evidence_NOT_substituted": true,
+  "actual_Source_Native_fullphysical_state_ownership_gates_still_required": true
+}

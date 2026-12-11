@@ -1,0 +1,371 @@
+{
+  "schema": "SOURCE552_SELECTED_SEQUENTIAL_AFFINE_PARENT_COMPOSITION_SOURCE_PROOF_V1",
+  "source552_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/SOURCE_552_001.json",
+    "sha256": "36d4e673fd90afd049fb20bab731a2cf914ded500002fe9cc2199570fb3b02a4"
+  },
+  "no_new_numerical_execution_or_independent_reference": true,
+  "full_bytes": [
+    {
+      "source": "runtime/dense_compiled_affine_replay.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_compiled_affine_replay.py",
+        "sha256": "6bb858c6b4664605f7127f7389ce28302cac4c05b8971e3b538db79fae174131"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_replay.py",
+        "sha256": "6bb858c6b4664605f7127f7389ce28302cac4c05b8971e3b538db79fae174131"
+      },
+      "exact": true
+    },
+    {
+      "source": "runtime/dense_compiled_eager_attention.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_compiled_eager_attention.py",
+        "sha256": "1782480cac2417a33d63e487ea263a7f200598f187deb11392fb7b459dd72c83"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_eager_attention.py",
+        "sha256": "1782480cac2417a33d63e487ea263a7f200598f187deb11392fb7b459dd72c83"
+      },
+      "exact": true
+    },
+    {
+      "source": "runtime/dense_eager_layer_attention.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_eager_layer_attention.py",
+        "sha256": "1441f63dd10416a38422bb3445706d396ce91373ab2c027a4a1f25d79b9fe67f"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_eager_layer_attention.py",
+        "sha256": "1441f63dd10416a38422bb3445706d396ce91373ab2c027a4a1f25d79b9fe67f"
+      },
+      "exact": true
+    },
+    {
+      "source": "runtime/dense_bounded_compiled_eager_attention.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_bounded_compiled_eager_attention.py",
+        "sha256": "cd173b2be1db4e225fc6b32f65ace4eecb12279a5f05958a6a7005ccab073a86"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_bounded_compiled_eager_attention.py",
+        "sha256": "cd173b2be1db4e225fc6b32f65ace4eecb12279a5f05958a6a7005ccab073a86"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/tt_lang_two_axis_output_schedule.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_two_axis_output_schedule.py",
+        "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_output_schedule.py",
+        "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/cpp/two_axis_native_backward_compute.cpp",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/two_axis_native_backward_compute.cpp",
+        "sha256": "ccd9e18d64b4391b6f1c32ae387808f8702d29aa445f4ad6b251e4f6ab5234a3"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_native_backward_compute.cpp",
+        "sha256": "ccd9e18d64b4391b6f1c32ae387808f8702d29aa445f4ad6b251e4f6ab5234a3"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/cpp/two_axis_native_backward_reader.cpp",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/two_axis_native_backward_reader.cpp",
+        "sha256": "1be51a3e0f7610c60193a2b98448eae60b9304dc25e19e5c76de06496e786d82"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_native_backward_reader.cpp",
+        "sha256": "1be51a3e0f7610c60193a2b98448eae60b9304dc25e19e5c76de06496e786d82"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/cpp/two_axis_native_backward_writer.cpp",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/two_axis_native_backward_writer.cpp",
+        "sha256": "4ec035688519b59dcfda63c05e731240d33a2849a9d9231890b7c8a78e9f2625"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_native_backward_writer.cpp",
+        "sha256": "4ec035688519b59dcfda63c05e731240d33a2849a9d9231890b7c8a78e9f2625"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/cpp/two_axis_native_forward_compute.cpp",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/two_axis_native_forward_compute.cpp",
+        "sha256": "ec5fd1ded02b7b56fbb30fa2da440eeced3250df7bb9455c04df60c3b0ed247c"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_native_forward_compute.cpp",
+        "sha256": "ec5fd1ded02b7b56fbb30fa2da440eeced3250df7bb9455c04df60c3b0ed247c"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/cpp/two_axis_native_forward_reader.cpp",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/two_axis_native_forward_reader.cpp",
+        "sha256": "6b6e2a62f8eb89552e34c23f7d877ee67c14cbf60bf344ceca4947d61ae56109"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_native_forward_reader.cpp",
+        "sha256": "6b6e2a62f8eb89552e34c23f7d877ee67c14cbf60bf344ceca4947d61ae56109"
+      },
+      "exact": true
+    },
+    {
+      "source": "kernels/cpp/two_axis_native_forward_writer.cpp",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/cpp/two_axis_native_forward_writer.cpp",
+        "sha256": "d343b39d5a2788f61b3d4244d87d6d8e267adb091d8473bddb55216ce3816836"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/two_axis_native_forward_writer.cpp",
+        "sha256": "d343b39d5a2788f61b3d4244d87d6d8e267adb091d8473bddb55216ce3816836"
+      },
+      "exact": true
+    }
+  ],
+  "exact_AST_methods": [
+    {
+      "source": "runtime/dense_training_engine.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_training_engine.py",
+        "sha256": "b29d82fcb61e1cf785805ee14748de9fa9a13ce0ae0dee4e0a053152191b6569"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_training_engine.py",
+        "sha256": "afdbca342362f1baac49559f4f2c651ab7e22941b60d072737043dd4571479e7"
+      },
+      "class_name": "DenseTrainingEngine",
+      "methods": [
+        "optimizer_state",
+        "forward_hidden",
+        "enable_compiled_replay",
+        "recompute_hidden",
+        "backward_raw",
+        "enable_compiled_parallel_replay",
+        "step",
+        "step_tokens",
+        "forward_inference"
+      ],
+      "different_methods": [
+        "__init__",
+        "validate_checkpoint_boundary"
+      ]
+    },
+    {
+      "source": "runtime/dense_compiled_replay.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_compiled_replay.py",
+        "sha256": "d38f3e13a71c78af7cdaebd3fa471efd459f7caa993878ebc486f9d4f4ee1b05"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_replay.py",
+        "sha256": "ba88d2143ab8541fc7afbe095c03b26f9cca32d51807f5ef7e4135b6cac9a726"
+      },
+      "class_name": "DenseCompiledReplay",
+      "methods": [
+        "__init__",
+        "require_head_replay",
+        "require_final_norm_adjoint",
+        "forward_hidden",
+        "recompute_hidden",
+        "backward_layer",
+        "provenance"
+      ],
+      "different_methods": [
+        "accept_final_norm_adjoint"
+      ]
+    },
+    {
+      "source": "runtime/dense_ordinary_layer.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "8ee597f481238b21b08611814d209f21321522ad78352a0f9da32fb5bf3304ac"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+      },
+      "class_name": "DenseOrdinaryLayer",
+      "methods": [
+        "observe_frozen_baddbmm_model",
+        "from_frozen_baddbmm_model",
+        "refresh",
+        "_add",
+        "_expression",
+        "_expression_adjoint",
+        "_drop_output",
+        "_activation_forward",
+        "_activation_backward",
+        "_partial_projection_forward",
+        "_partial_projection_backward",
+        "_norm_forward",
+        "_norm_backward",
+        "_split_fused_qkv",
+        "_join_fused_qkv",
+        "forward",
+        "_post_norm_mlp_tree",
+        "_forward_post_norm",
+        "_backward_post_norm"
+      ],
+      "different_methods": [
+        "__init__",
+        "from_model",
+        "_forward",
+        "backward",
+        "_backward_dropout",
+        "rebind"
+      ]
+    }
+  ],
+  "selected_branch_deltas": [
+    {
+      "source": "kernels/tt_lang_two_axis_native_forward.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "01822de337296714b483a68d2c4297ac4ba33af04f19436e3caf9b9449111e66"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "06ad8b96d2cb9e7ebc90b836b5034ee5dad3af3c8ea1345525287031d200b26b"
+      },
+      "all_constructor_program_CB_math_AST_exact": true,
+      "identity_only_delta": "SDK root path uses bundled_site_packages; exact SDK bytes still pinned separately",
+      "diff": "--- \n\n+++ \n\n@@ -11,6 +11,7 @@\n\n import hashlib\n import json\n from pathlib import Path\n+from tt_finetune._runtime_bootstrap import bundled_site_packages\n import struct\n \n import torch\n@@ -94,7 +95,7 @@\n\n \n     def identity(self):\n         from tt_finetune.kernels import tt_lang_streaming_row_carry as carry\n-        sdk=Path(carry.__file__).resolve().parents[1]/'_runtime/site-packages/pjrt_plugin_tt/tt-metal'\n+        sdk=bundled_site_packages()/'pjrt_plugin_tt/tt-metal'\n         names=['tt_metal/hw/inc/api/compute/'+name+'.h' for name in (\n             'matmul','bcast','pack','tile_move_copy','eltwise_unary/where',\n             'eltwise_unary/fill','eltwise_unary/exp','eltwise_unary/recip','eltwise_unary/typecast')]"
+    },
+    {
+      "source": "kernels/tt_lang_two_axis_native_backward.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "eca56219b5e9b20e7f72cb1d77596856105dc8305fb82f8a75c7f2995fd426e1"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "c93374336fd375aef154aa59de469ffb9b50be50679c39ebb0725cd97272320d"
+      },
+      "all_constructor_program_CB_math_AST_exact": true,
+      "identity_only_delta": "SDK root path uses bundled_site_packages; exact SDK bytes still pinned separately",
+      "diff": "--- \n\n+++ \n\n@@ -10,6 +10,7 @@\n\n import hashlib\n import json\n from pathlib import Path\n+from tt_finetune._runtime_bootstrap import bundled_site_packages\n import re\n \n import torch\n@@ -92,7 +93,7 @@\n\n \n     def identity(self):\n         from tt_finetune.kernels import tt_lang_streaming_row_carry as carry\n-        sdk=Path(carry.__file__).resolve().parents[1]/'_runtime/site-packages/pjrt_plugin_tt/tt-metal'\n+        sdk=bundled_site_packages()/'pjrt_plugin_tt/tt-metal'\n         deps=['tt_metal/hw/inc/api/compute/'+n+'.h' for n in ('eltwise_binary_sfpu','transpose','bcast')]\n         value=dict(geometry=vars(self.geometry),phase=self.phase,program=self.program(),version=1,\n             forward_dependency=NativeLoopForwardPlan(self.geometry).identity(),"
+    },
+    {
+      "source": "runtime/dense_layer_chain.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_layer_chain.py",
+        "sha256": "ef9e6937d9abe6362b981df6156c7d082c415dbc2729d8fefb88ab50814f5377"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_layer_chain.py",
+        "sha256": "8914c59e2a03a9547752d1a7ef633d4012757185c5fc6d74d89ffecf400c93e7"
+      },
+      "reviewed_selected_scope": "dense_adapters_v1, no source-module norms, no tuple arenas, no optional forward checkpoint lifetime: new plural/source-module branches are not executed",
+      "diff": "--- \n\n+++ \n\n@@ -14,7 +14,7 @@\n\n     def __init__(self,packed,*,model,device,cosine,sine,seed_namespace=0,shared_frozen_from=None,\n                  dropout_controller=None,external_mask_observations=None,frozen_block_inputs=None,global_edges=None,\n                  numerical_contract=None,raw_affine_norm_profile=None,four_norm_profile=None,\n-                 affine_gated_selection=None,scaled_rms_selection=None,shared_affine_profile=None,cached_key_scalar_precision=None,\n+                 affine_gated_selection=None,scaled_rms_selection=None,unscaled_rms_batch_selection=None,shared_affine_profile=None,cached_key_scalar_precision=None,\n                  centered_norm_contract=None,centered_position_factory=None):\n         if numerical_contract not in (None, 'original_compiled_tt_branch_replay', 'original_compiled_tt_pre_norm_replay',\n                 'original_tt_safe_streamed_branch_reported_checkpoints_v1',\n@@ -95,7 +95,7 @@\n\n                     and raw_affine_norm_profile.compiled_gqa_adjoint)\n             if numerical_contract not in ('architecture_safe_compiled_tt_affine_pre_norm_replay',\n                     'original_compiled_tt_branch_replay','original_tt_safe_streamed_branch_reported_checkpoints_v1',\n-                    'architecture_safe_compiled_tt_parallel_affine_replay') and affine_gated_selection is None and scaled_rms_selection is None and not raw_batch_profile and not four_norm_batch_profile and not centered_batch_profile and not frozen_batch_profile and not shared_batch_profile and not module_batch_profile:\n+                    'architecture_safe_compiled_tt_parallel_affine_replay') and affine_gated_selection is None and scaled_rms_selection is None and unscaled_rms_batch_selection is None and not raw_batch_profile and not four_norm_batch_profile and not centered_batch_profile and not frozen_batch_profile and not shared_batch_profile and not module_batch_profile:\n                 raise ValueError('dense batch chain needs its actual affine/eager or bounded branch owner')\n             selection['batch_size'] = packed.shape.batch_size\n             if shared_batch_profile:\n@@ -115,6 +115,15 @@\n\n                 scaled_rms_selection.validate(packed.canonical,packed.shape.sequence_length,\n                     batch_size=packed.shape.batch_size)\n                 selection['scaled_rms_batch_selection']=scaled_rms_selection\n+        if unscaled_rms_batch_selection is not None:\n+            from .dense_unscaled_rms_batch import UnscaledRMSBatchSelection\n+            if(not isinstance(unscaled_rms_batch_selection,UnscaledRMSBatchSelection)\n+                    or any(value is not None for value in(numerical_contract,raw_affine_norm_profile,\n+                        four_norm_profile,affine_gated_selection,scaled_rms_selection,shared_affine_profile,\n+                        centered_norm_contract,dropout_controller))):\n+                raise ValueError('Unscaled RMS batch chain needs its distinct actual typed source selection')\n+            unscaled_rms_batch_selection.validate(packed.canonical,packed.shape.sequence_length,batch_size=packed.shape.batch_size)\n+            selection['unscaled_rms_batch_selection']=unscaled_rms_batch_selection\n         if centered_norm_contract is not None:\n             from .dense_centered_norm_contract import centered_norm_checkpoint_identity\n             if any(value is not None for value in (numerical_contract,raw_affine_norm_profile,four_norm_profile,\n@@ -166,8 +175,9 @@\n\n             if not isinstance(global_edges,DenseGlobalCausalDeviceEdges):\n                 raise ValueError('global decoder chain requires complete typed causal edge ownership')\n             global_edges.validate_chain(packed,device)\n-        if (packed.abi_version != 'dense_adapters_v1'\n-                or bool(packed.canonical.global_projections)!=(global_edges is not None)):\n+        if (packed.abi_version not in('dense_adapters_v1','typed_matrix_parameters_v1','plural_typed_matrix_parameters_v1')\n+                or (not getattr(global_edges,'owns_trainable_module_edges',False)\n+                    and bool(packed.canonical.global_projections)!=(global_edges is not None))):\n             raise ValueError('dense ordinary chain requires its actual adapter ABI and no unowned global adapters')\n         self.packed,self.device = packed,torch.device(device)\n         self.global_edges=global_edges\n@@ -203,6 +213,9 @@\n\n \n     def _boundary(self,values):\n         values = tuple(values)\n+        if any(isinstance(value,tuple)for value in values):\n+            from .dense_mixed_packed_state import tensor_tree_boundary\n+            return tensor_tree_boundary(values,self._boundary)\n         if self.device.type == 'xla':\n             from .segmented_resident_engine import _device_data_leaves\n             return _device_data_leaves(values,allow_materialized_aliases=True)\n@@ -212,7 +225,9 @@\n\n     def forward_hidden(self,hidden,current_parameters,*,save_backward=True):\n         if self._failed or self._pending:\n             raise RuntimeError('dense chain must be healthy and have no pending backward')\n-        if current_parameters.device != self.device:\n+        actual_device=(self.packed.validate_lanes(current_parameters,planes=1)\n+            if self.packed.abi_version=='plural_typed_matrix_parameters_v1'else current_parameters.device)\n+        if actual_device != self.device:\n             raise ValueError('dense chain requires current parameter pages on its device')\n         forward_lifetime=getattr(self,'forward_checkpoint_lifetime',None) if save_backward else None\n         if forward_lifetime is not None:\n@@ -223,6 +238,10 @@\n\n             logical = self.packed.logical_state(current_parameters)\n             for owner in self.layers:\n                 owner.refresh(logical)\n+                from .dense_source_modules import source_module_norm_owners\n+                for norm in source_module_norm_owners(owner):\n+                    norm.refresh(logical)\n+                    norm._source_save_backward=save_backward\n                 owner.rebind(self._boundary)\n                 lifetime=getattr(getattr(owner,'compiled_replay_owner',None),'joint_checkpoint_lifetime',None)\n                 joint_input = hidden if lifetime is not None and save_backward else None\n@@ -260,6 +279,13 @@\n\n                 if forward_lifetime is not None:\n                     forward_lifetime.materialize(owner)\n                 gradient,values = owner.backward(gradient)\n+                values=dict(values)\n+                from .dense_source_modules import source_module_norm_owners\n+                for norm in source_module_norm_owners(owner):\n+                    contribution=norm.take_gradients()\n+                    if values.keys()&contribution.keys():\n+                        raise ValueError('Shared norm requires its independently observed source gradient arrival owner')\n+                    values.update(contribution)\n                 leaves = owner.rebind(self._boundary,(gradient,*values.values()))\n                 completed=getattr(getattr(owner,'compiled_replay_owner',None),'completed_layer_boundary',None)\n                 if completed is not None:"
+    },
+    {
+      "source": "runtime/dense_ordinary_layer.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "8ee597f481238b21b08611814d209f21321522ad78352a0f9da32fb5bf3304ac"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "ec15e717b12783147f0a21430290e06a42d9936fc3ea5bfc75a6a8bc3aa786ae"
+      },
+      "reviewed_selected_scope": "DenseBlockContract sequential affine: new DenseUnscaledRMSBlockContract alternative is false; actual selected projections/norms/attention and source operand order are separately matched",
+      "diff": "--- \n\n+++ \n\n@@ -55,7 +55,7 @@\n\n                  promoted_split_position_contract=None,centered_causal_bucket=None,module_causal_bucket=None,\n                  numerical_contract=None,raw_affine_norm_profile=None,centered_norm_contract=None,batch_size=1,\n                  centered_position_factory=None,affine_gated_batch_selection=None,scaled_rms_batch_selection=None,\n-                 shared_affine_batch_selection=None):\n+                 shared_affine_batch_selection=None,unscaled_rms_batch_selection=None):\n         # Retain the original object/ABI for homogeneous models; otherwise use\n         # this exact layer, never the first layer or a maximum-width surrogate.\n         descriptor = canonical.architecture.for_layer(layer)\n@@ -86,6 +86,17 @@\n\n                 raise ValueError('batched scaled RMS layer requires its distinct selected bounded profile')\n             scaled_rms_batch_selection.validate(canonical,tokens,batch_size=batch_size)\n             scaled_rms_batch=True\n+        unscaled_rms_batch=False\n+        if unscaled_rms_batch_selection is not None:\n+            from .dense_unscaled_rms_batch import UnscaledRMSBatchSelection\n+            if(not isinstance(unscaled_rms_batch_selection,UnscaledRMSBatchSelection)\n+                    or batch_size==1 or numerical_contract is not None or scaled_rms_batch or affine_gated_batch):\n+                raise ValueError('Unscaled RMS batch layer needs its distinct actual source numerical selection')\n+            unscaled_rms_batch_selection.validate(canonical,tokens,batch_size=batch_size)\n+            from .dense_unscaled_rms_block import DenseUnscaledRMSBlockContract\n+            if type(block_contract)is not DenseUnscaledRMSBlockContract:\n+                raise ValueError('Unscaled batch layer cannot replace actual source residual or insert unit scalars')\n+            unscaled_rms_batch=True\n         raw_gqa_batch=False\n         if batch_size!=1 and raw_affine_norm_profile is not None:\n             from .dense_raw_affine_profile import DenseRawAffineNormProfile\n@@ -147,7 +158,7 @@\n\n                     or os.environ.get(POLICY_ENV,'legacy')!=CANDIDATE_POLICY):\n                 raise ValueError('parallel batch requires its actual compact replay geometry')\n             parallel_batch=True\n-        if not affine_gated_batch and not scaled_rms_batch and not raw_gqa_batch and not centered_batch and not frozen_batch and not parallel_batch and not shared_affine_batch and not module_batch and (not compiled_affine_batch_candidate(canonical,batch_size) or\n+        if not affine_gated_batch and not scaled_rms_batch and not unscaled_rms_batch and not raw_gqa_batch and not centered_batch and not frozen_batch and not parallel_batch and not shared_affine_batch and not module_batch and (not compiled_affine_batch_candidate(canonical,batch_size) or\n                 (batch_size != 1 and numerical_contract != 'architecture_safe_compiled_tt_affine_pre_norm_replay')):\n             raise ValueError('batched dense layer requires its actual affine/eager contract')\n         if numerical_contract not in (None, 'original_compiled_tt_pre_norm_replay',\n@@ -246,6 +257,7 @@\n\n         from .dense_scaled_block import DenseScaledBlockContract\n         scaled_block = isinstance(block_contract, DenseScaledBlockContract)\n         from .dense_unscaled_rms_block import DenseUnscaledRMSBlockContract\n+        unscaled_rms=isinstance(block_contract,DenseUnscaledRMSBlockContract)\n         module_qk = module_causal_bucket is not None\n         from .dense_interleaved_position_observation import InterleavedPositionObservation\n         interleaved=interleaved_position_contract is not None\n@@ -419,7 +431,7 @@\n\n             from .dense_module_causal_domain import module_causal_domain\n             module_causal_domain(module_causal_bucket,self.layer.query_norm,self.layer.key_norm,cosine,sine)\n         if (descriptor.moe is not None or not (ordinary_mlp or gated_mlp)\n-                or not (descriptor.norm_kind == 'layer_norm' or descriptor.norm_kind == 'rms_norm' and (scaled_block or module_qk))\n+                or not (descriptor.norm_kind == 'layer_norm' or descriptor.norm_kind == 'rms_norm' and (scaled_block or unscaled_rms))\n                 or descriptor.attention_qk_norm is not None and not module_qk\n                 or (not eager and not centered and (descriptor.attention_window is not None or descriptor.local_attention_layers))\n                 or descriptor.block_norm_placement not in ('parallel_pre_norm','sequential_pre_norm','post_norm')\n@@ -458,13 +470,13 @@\n\n         if promoted_split_position_contract is not None:\n             from .dense_promoted_split_position import PromotedSplitPositionContract\n             if (not isinstance(promoted_split_position_contract, PromotedSplitPositionContract)\n-                    or not scaled_block or eager or interleaved or cached or frozen_score\n+                    or not (scaled_block or unscaled_rms) or eager or interleaved or cached or frozen_score\n                     or fp32_split_position_contract is not None or not descriptor.rope.uses_rope\n                     or promoted_split_position_contract.head_dimension != descriptor.head_dimension\n                     or descriptor.rope.rotary_dimension != descriptor.head_dimension\n                     or dict(attention_execution_contract.position_provenance) != promoted_split_position_contract.provenance()):\n                 raise ValueError('promoted position needs its distinct actual scaled-block/full SDPA consumer authority')\n-        if scaled_block and any(norm is None or norm.native_caller is None\n+        if (scaled_block or unscaled_rms) and any(norm is None or norm.native_caller is None\n                                 for norm in (self.layer.input_norm, self.layer.post_norm)):\n             raise ValueError('scaled RMS layer requires actual typed norm callers, not staged/fake affine operands')\n         if fp32_split_position_contract is not None:\n@@ -476,6 +488,10 @@\n\n                     or descriptor.rope.rotary_dimension!=descriptor.head_dimension):\n                 raise NotImplementedError('FP32 split position requires its observed full-width SDPA contract')\n         self.batch_size,self.sequence_length = batch_size,tokens\n+        # Standard batched Linear keeps its actual outer result view before\n+        # LoRA scale/add. Centered replay owns its separate, explicit source\n+        # group bindings and retains the established flat constructor context.\n+        self.outer_result_reshape = batch_size > 1 and not centered\n         tokens = batch_size*tokens\n         self.tokens,self.device,self.layout,self.scale = tokens,torch.device(device),fused_layout,attention_scale\n         self.query_heads,self.kv_heads,self.head_dimension = descriptor.attention_heads,descriptor.kv_heads,descriptor.head_dimension\n@@ -566,7 +582,8 @@\n\n         elif shared_frozen_from is not None and shared_frozen_from.frozen_baddbmm_contract is not None:\n             raise ValueError('shared frozen baddbmm layer cannot lose its actual score owner')\n         grouped_widths = {}\n-        if separate or partial:\n+        if (separate or partial)and all(p.lora_a is not None for p in self.layer.projections\n+                if p.role in('q','k','v','qk','kv')):\n             from tt_finetune.kernels.interleaved_matmul_contract import shared_lhs_projection_widths\n             qkv = tuple(self.layer.projection(role) for role in (\n                 partial_qkv_observation.layout.projection_order if partial else ('q','k','v')))\n@@ -574,9 +591,34 @@\n\n                     or len({p.bias is not None for p in qkv}) != 1):\n                 raise ValueError('mixed separate-QKV rank/scale/bias grouping needs an explicit numerical contract')\n             widths = shared_lhs_projection_widths(output_features=tuple(p.weight_out_in.shape[0] for p in qkv),\n-                logical_rank=qkv[0].logical_rank,scale=qkv[0].lora_scale,base_has_bias=qkv[0].bias is not None)\n+                logical_rank=qkv[0].logical_rank,scale=qkv[0].lora_scale,base_has_bias=qkv[0].bias is not None,\n+                outer_result_reshape=self.outer_result_reshape)\n             grouped_widths = {p.role:dict(reference_base_width=w[0],reference_rank_width=w[1])\n                               for p,w in zip(qkv,widths,strict=True)}\n+        elif separate or partial:\n+            # A real frozen K is still a source common-LHS base matmul. Only\n+            # present adapters contribute A matmuls to that compiler group.\n+            # Keep the established all-active branch above unchanged.\n+            qkv = tuple(self.layer.projection(role) for role in (\n+                partial_qkv_observation.layout.projection_order if partial else ('q','k','v')))\n+            active = tuple(p for p in qkv if p.lora_a is not None)\n+            literal = all(p.weight_out_in.dtype == torch.bfloat16 and p.source_storage_layout == 'out_in'\n+                and (p.lora_a is None or (p.lora_a.dtype == torch.bfloat16\n+                    and p.lora_b is not None and p.lora_b.dtype == torch.bfloat16))\n+                and all(getattr(p,name,None) is None for name in (\n+                    'dora_magnitude','ia3_scale','trainable_source_module','lora_dropout_source_module')) for p in qkv)\n+            if active and literal:\n+                if (len({p.logical_rank for p in active}) != 1 or len({p.lora_scale for p in active}) != 1\n+                        or len({p.bias is not None for p in qkv}) != 1):\n+                    raise ValueError('mixed separate-QKV rank/scale/bias grouping needs an explicit numerical contract')\n+                from tt_finetune.kernels.interleaved_matmul_contract import shared_lhs_projection_widths\n+                widths = shared_lhs_projection_widths(output_features=tuple(p.weight_out_in.shape[0] for p in qkv),\n+                    logical_rank=active[0].logical_rank,scale=active[0].lora_scale,\n+                    base_has_bias=qkv[0].bias is not None,adapter_active=tuple(p.lora_a is not None for p in qkv),\n+                    outer_result_reshape=self.outer_result_reshape)\n+                grouped_widths = {p.role:dict(reference_base_width=w[0],\n+                    reference_rank_width=w[1] if p.lora_a is not None else None)\n+                    for p,w in zip(qkv,widths,strict=True)}\n         from .dense_compiled_dropout import uses_compiled_postnorm_profile\n         from .dense_compiled_prenorm_profile import uses_compiled_prenorm_profile\n         compiled_stochastic = uses_compiled_postnorm_profile(dropout_controller) or uses_compiled_prenorm_profile(dropout_controller)\n@@ -586,7 +628,27 @@\n\n             base_contract=(dropout_controller.linear_base_for(layer,p.role)\n                 if compiled_stochastic and self.device.type=='xla' else None)\n             projection_owner,base_options=DenseProjectionOwner,{}\n-            if base_contract is not None:\n+            if p.trainable_source_module is not None:\n+                from .dense_full_module_projection import DenseFullModuleProjection\n+                projection_owner,base_options=DenseFullModuleProjection,dict(\n+                    caller_shape=(self.batch_size,self.sequence_length,p.weight_out_in.shape[1]))\n+            elif p.lora_a is None:\n+                from .dense_single_path_projection import DenseSinglePathProjection\n+                projection_owner,base_options=DenseSinglePathProjection,dict(\n+                    caller_shape=(self.batch_size,self.sequence_length,p.weight_out_in.shape[1]))\n+            elif p.lora_dropout_source_module is not None and p.dora_magnitude is None:\n+                if base_contract is not None:\n+                    raise ValueError('LoRA coefficient dropout cannot replace an unobserved promoted base tape')\n+                from .dense_lora_input_dropout import DenseLoRAInputDropoutProjection\n+                projection_owner,base_options=DenseLoRAInputDropoutProjection,dict(\n+                    caller_shape=(self.batch_size,self.sequence_length,p.weight_out_in.shape[1]))\n+            elif p.dora_magnitude is not None:\n+                if base_contract is not None:\n+                    raise ValueError('DoRA promoted linear caller needs its separately observed precision tape')\n+                from .dense_dora_projection import DenseDoRAProjection\n+                projection_owner,base_options=DenseDoRAProjection,dict(\n+                    caller_shape=(self.batch_size,self.sequence_length,p.weight_out_in.shape[1]))\n+            elif base_contract is not None:\n                 from .dense_compiled_fp32_base_projection import DenseCompiledFP32BaseProjection\n                 projection_owner,base_options=DenseCompiledFP32BaseProjection,dict(base_contract=base_contract)\n                 if uses_compiled_prenorm_profile(dropout_controller) and p.role=='mlp_up':\n@@ -608,6 +670,9 @@\n\n                 owner, observed = DenseGatedMLP, {}\n             self.gated_mlp = owner(canonical,layer=layer,tokens=tokens,device=device,\n                 namespace=namespace,destinations=self.destinations,\n+                **(dict(batch_size=self.batch_size,outer_result_reshape=self.outer_result_reshape)\n+                   if not fused_gated_mlp and not centered else\n+                   dict(batch_size=self.batch_size)if any(p.dora_magnitude is not None or p.lora_a is None or p.lora_dropout_source_module is not None for p in self.layer.projections)else{}),\n                 shared_frozen_from=None if shared_frozen_from is None else shared_frozen_from.gated_mlp,**observed)\n         self.norms = {}\n         self.native_norms = {}\n@@ -641,8 +706,14 @@\n\n                 elif raw_affine_norm_profile is not None:\n                     self.native_norms[slot]=raw_affine_norm_profile.build(norm,rows=tokens,device=device,\n                         destinations=self.destinations,prefix='raw_compiled_affine.'+slot)\n+                elif unscaled_rms_batch:\n+                    from .dense_unscaled_rms_batch import DenseBatchedUnscaledRMSNorm\n+                    self.native_norms[slot]=DenseBatchedUnscaledRMSNorm(norm.native_caller,norm.weight,\n+                        rows=tokens,batch_size=self.batch_size,sequence_length=self.sequence_length,\n+                        device=device,destinations=self.destinations,prefix='unscaled_batch_rms.'+slot)\n                 elif norm.native_caller is not None:\n                     from .dense_native_layer_norm import build_native_norm\n+                    from .dense_unscaled_rms_batch import ORIGINAL_PRIMAL_CONTRACT\n                     from .dense_compiled_module_position import CompiledModuleChunkPositionContract\n                     literal_module = (module_qk and isinstance(module_causal_bucket.observation.position,\n                         CompiledModuleChunkPositionContract))\n@@ -655,6 +726,8 @@\n\n                         rows=tokens,device=device,destinations=self.destinations,prefix='native_norm.'+slot,\n                         **(dict(execution_contract='recorded_compiled_nonaffine', adjoint_boundary='caller')\n                             if numerical_contract is not None else\n+                            dict(execution_contract=ORIGINAL_PRIMAL_CONTRACT)\n+                            if unscaled_rms and not module_qk else\n                             dict(execution_contract=centered_norm_contract,\n                                 **(dict(caller_batch_size=batch_size) if centered_batch else {})) if centered_norm_contract is not None else\n                             dict(execution_contract='recorded_caller_checkpoints',\n@@ -674,7 +747,7 @@\n\n                 centered and centered_causal_bucket.position is None):\n             rotary = descriptor.rope.rotary_dimension\n             if (rotary <= 0 or rotary%2 or cosine is None or sine is None\n-                    or cosine.shape != (1,self.sequence_length if affine_gated_batch or raw_gqa_batch or centered_batch or parallel_batch or module_batch else tokens,rotary) or sine.shape != cosine.shape\n+                    or cosine.shape != (1,self.sequence_length if affine_gated_batch or raw_gqa_batch or centered_batch or parallel_batch or module_batch or unscaled_rms_batch else tokens,rotary) or sine.shape != cosine.shape\n                     or cosine.dtype != (centered_causal_bucket.table_dtype if centered else\n                         module_causal_bucket.observation.position.table_dtype if module_qk else\n                         promoted_split_position_contract.table_dtype if promoted_split_position_contract is not None\n@@ -697,6 +770,7 @@\n\n         self.logical_head_attention = None\n         self.eager_attention = None\n         from .dense_head_attention import observed_streamed_statistics_precision\n+        from .dense_source_math_gqa_attention import has_observed_source_math_gqa_call\n         # This is a TT-native precision policy, not a replacement CPU oracle\n         # or checkpoint layout. Preserve the established host-reference seam.\n         statistics_precision=(observed_streamed_statistics_precision(attention_execution_contract)\n@@ -833,6 +907,28 @@\n\n                     dimension=self.head_dimension,tokens=tokens,contract=attention_execution_contract,\n                     mask_contract=attention_mask_contract,device=device,destinations=self.destinations,\n                     dropout_controller=dropout_controller)\n+        elif (unscaled_rms_batch or unscaled_rms and self.device.type=='xla'\n+                and numerical_contract is None and self.query_heads>self.kv_heads\n+                and fp32_split_position_contract is None\n+                and descriptor.rope.rotary_dimension==self.head_dimension\n+                and attention_execution_contract is not None\n+                and attention_execution_contract.algorithm=='sdpa'\n+                and not attention_execution_contract.query_scale_operations\n+                and attention_mask_contract is None\n+                and has_observed_source_math_gqa_call(attention_execution_contract,\n+                    query_heads=self.query_heads,kv_heads=self.kv_heads)):\n+            # Actual OriginalTT source widens before GQA, retains FP32 QK/PV,\n+            # and reduces repeated adjoints before BF16 for every positive B.\n+            # The distinct canonical BF16 Flash owner remains unchanged.\n+            from .dense_source_math_gqa_attention import SOURCE_MATH_GQA_CONTRACT\n+            from .dense_unscaled_rms_batch import DenseBatchedUnscaledRMSAttention\n+            self.logical_head_attention=DenseBatchedUnscaledRMSAttention(batch_size=batch_size,\n+                query_heads=self.query_heads,kv_heads=self.kv_heads,logical_dimension=self.head_dimension,\n+                tokens=self.sequence_length,scale=attention_scale,cosine=cosine,sine=sine,device=device,\n+                destinations=self.destinations,execution_contract=attention_execution_contract,\n+                statistics_precision='fp32-scratch-adjoint-v2',\n+                source_execution_contract=SOURCE_MATH_GQA_CONTRACT)\n+            self.checkpoint_bound_destination_lifetime=True\n         elif affine_gated_batch:\n             from .dense_batched_affine_gated_attention import DenseBatchedTwoAxisAffineGatedAttention\n             self.logical_head_attention=DenseBatchedTwoAxisAffineGatedAttention(batch_size=batch_size,\n@@ -859,7 +955,7 @@\n\n                    numerical_contract=None,raw_affine_norm_profile=None,four_norm_profile=None,\n                    cached_key_scalar_precision=None,centered_norm_contract=None,batch_size=1,\n                    centered_position_factory=None,affine_gated_batch_selection=None,scaled_rms_batch_selection=None,\n-                   shared_affine_batch_selection=None):\n+                   shared_affine_batch_selection=None,unscaled_rms_batch_selection=None):\n         if centered_norm_contract is not None:\n             from .dense_centered_norm_contract import centered_norm_checkpoint_identity\n             centered_norm_checkpoint_identity(canonical,contract=centered_norm_contract,sequence_buckets=(tokens,))\n@@ -894,12 +990,15 @@\n\n             raise ValueError('literal centered norm cannot select an unrelated decoder path')\n         if (canonical.architecture.norm_kind == 'rms_norm'\n                 and canonical.architecture.block_norm_placement == 'sequential_pre_norm'):\n-            from .dense_scaled_pre_norm_layer import DenseScaledPreNormLayer\n-            return DenseScaledPreNormLayer.from_model(model, canonical, layer=layer, tokens=tokens, device=device,\n-                cosine=cosine, sine=sine, namespace=namespace, shared_frozen_from=shared_frozen_from,\n-                dropout_controller=dropout_controller, external_mask_observations=external_mask_observations,\n-                **(dict(batch_size=batch_size,scaled_rms_batch_selection=scaled_rms_batch_selection)\n-                    if batch_size!=1 else {}))\n+            from .dense_sequential_rms_state import observe_sequential_rms_block,DenseScaledBlockContract\n+            residual=observe_sequential_rms_block(model,canonical,layer)\n+            if isinstance(residual,DenseScaledBlockContract):\n+                from .dense_scaled_pre_norm_layer import DenseScaledPreNormLayer\n+                return DenseScaledPreNormLayer.from_model(model, canonical, layer=layer, tokens=tokens, device=device,\n+                    cosine=cosine, sine=sine, namespace=namespace, shared_frozen_from=shared_frozen_from,\n+                    dropout_controller=dropout_controller, external_mask_observations=external_mask_observations,\n+                    **(dict(batch_size=batch_size,scaled_rms_batch_selection=scaled_rms_batch_selection)\n+                        if batch_size!=1 else {}))\n         if canonical.architecture.block_norm_placement == 'pre_post_norm':\n             from .dense_pre_post_norm_layer import DensePrePostNormLayer\n             return DensePrePostNormLayer.from_model(model, canonical, layer=layer, tokens=tokens, device=device,\n@@ -1048,9 +1147,24 @@\n\n                 output_dropout_contract=next((value for value in output_contracts if value.output_role=='o'),None),\n                 dropout_namespace=site_namespace+'.attention')\n         observe_block=observe_dense_block_contract\n+        if descriptor.norm_kind=='rms_norm'and descriptor.block_norm_placement=='sequential_pre_norm':\n+            from .dense_unscaled_rms_block import observe_unscaled_rms_block\n+            def observe_block(model,mapping,*,dropout_namespace=None,**options):\n+                if dropout_namespace is not None:\n+                    raise ValueError('unscaled RMS needs its actual stochastic residual authority')\n+                return observe_unscaled_rms_block(model,mapping,**options)\n+            from .dense_attention_return_observation import observe_dense_attention_return\n+            attention_return=observe_dense_attention_return(model,mapping,hidden_features=descriptor.hidden_size,\n+                rotary_dimension=descriptor.rope.rotary_dimension)\n         if descriptor.block_norm_placement=='post_norm':\n             from .dense_post_norm_observation import observe_dense_post_norm_block_contract\n             observe_block=observe_dense_post_norm_block_contract\n+        if unscaled_rms_batch_selection is not None:\n+            from .dense_unscaled_rms_block import observe_unscaled_rms_block as source_unscaled_observe\n+            def observe_block(actual_model,actual_mapping,*,hidden_features,attention_return_contract,dropout_namespace=None):\n+                if dropout_namespace is not None:raise ValueError('Unscaled RMS batch residual has no invented stochastic owner')\n+                return source_unscaled_observe(actual_model,actual_mapping,hidden_features=hidden_features,\n+                    attention_return_contract=attention_return_contract,batch_size=batch_size)\n         return cls(canonical,layer=layer,tokens=tokens,device=device,fused_layout=layout,\n             block_contract=observe_block(model,mapping,hidden_features=descriptor.hidden_size,\n                 dropout_namespace=None if dropout_controller is None else site_namespace+'.block',\n@@ -1063,6 +1177,8 @@\n\n             cached_position_contract=cached,partial_qkv_observation=partial_observation,\n             partial_backward_observation=partial_backward,fp32_split_position_contract=fp32_split_position_contract,\n             **(dict(batch_size=batch_size) if batch_size != 1 else {}),\n+            **(dict(unscaled_rms_batch_selection=unscaled_rms_batch_selection)\n+                if unscaled_rms_batch_selection is not None else{}),\n             **(dict(affine_gated_batch_selection=affine_gated_batch_selection)\n                 if affine_gated_batch_selection is not None else {}),\n             **(dict(shared_affine_batch_selection=shared_affine_batch_selection)\n@@ -1310,7 +1426,8 @@\n\n         else:\n             mlp = self.gated_mlp.forward(post,save_backward=save_backward)\n         mlp=self._drop_output('mlp_down' if self.gated_mlp is None else 'down',mlp,frame)\n-        if self.module_causal_bucket is not None:\n+        from .dense_unscaled_rms_block import DenseUnscaledRMSBlockContract\n+        if isinstance(self.contract,DenseUnscaledRMSBlockContract):\n             # The actual unscaled block reuses THIS same residual object in\n             # norm2 and the outer addition, rather than recomputing its tree.\n             left,right=self.contract.output_tree[1:]\n@@ -1352,8 +1469,9 @@\n\n         if self.post_norm:\n             return self._backward_post_norm(saved,gradient)\n         from .dense_scaled_block import DenseScaledBlockContract\n+        from .dense_unscaled_rms_block import DenseUnscaledRMSBlockContract\n         if (self.residual_dropout or self.output_dropout or self.module_causal_bucket is not None\n-                or isinstance(self.contract, DenseScaledBlockContract)):\n+                or isinstance(self.contract, (DenseScaledBlockContract,DenseUnscaledRMSBlockContract))):\n             return self._backward_dropout(saved,gradient)\n         named = {}\n         def projection(role,dy,accumulated=None):\n@@ -1575,7 +1693,7 @@\n\n                 residual=self._add(residual,mlp_dx,'backward_parallel_mlp')\n         head_gradient=projection('o',self._drop_output('o',attention_gradient,frame,backward=True))\n         dq,dk,dv,*_=saved['attention_owner'].backward(saved['attention'],\n-            head_gradient.reshape(1,self.tokens,self.query_heads,self.head_dimension).transpose(1,2))\n+            head_gradient.reshape(self.batch_size,self.sequence_length,self.query_heads,self.head_dimension).transpose(1,2))\n         if self.partial_words is not None:\n             normalized_gradient,values=self._partial_projection_backward(dq,dk,dv)\n             named.update(values)\n@@ -1611,6 +1729,9 @@\n\n         for owner in self.native_norms.values():\n             tensors.extend(owner.boundary_tensors())\n         for owner in self.projections.values():\n+            if getattr(owner,'typed_projection_checkpoint',False):\n+                tensors.extend(owner.boundary_tensors())\n+                continue\n             tensors.extend(v for v in (owner.weight,owner.bias,owner.a,owner.b) if v is not None)\n             if owner.pending is not None:\n                 p = owner.pending\n@@ -1651,6 +1772,9 @@\n\n             self.destinations.values.update({n:rebind(v) for n,v in self.destinations.values.items()})\n         self.norms.update({n:(rebind(w),rebind(b),e) for n,(w,b,e) in self.norms.items()})\n         for owner in self.projections.values():\n+            if getattr(owner,'typed_projection_checkpoint',False):\n+                owner.rebind_leaves(mapping)\n+                continue\n             owner.weight,owner.bias,owner.a,owner.b = map(rebind,(owner.weight,owner.bias,owner.a,owner.b))\n             if owner.pending is not None:\n                 p = owner.pending"
+    },
+    {
+      "source": "runtime/dense_compiled_replay.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_compiled_replay.py",
+        "sha256": "d38f3e13a71c78af7cdaebd3fa471efd459f7caa993878ebc486f9d4f4ee1b05"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_replay.py",
+        "sha256": "ba88d2143ab8541fc7afbe095c03b26f9cca32d51807f5ef7e4135b6cac9a726"
+      },
+      "reviewed_selected_scope": "accept_final_norm_adjoint obtains B/S from actual selected chain; same actual singleton-chain physical geometry, no arithmetic change",
+      "diff": "--- \n\n+++ \n\n@@ -109,7 +109,7 @@\n\n \n     def accept_final_norm_adjoint(self, raw):\n         self.require_head_replay(self.replay_hidden)\n-        if (raw.shape != (getattr(self.engine.packed.shape,'batch_size',1) * self.engine.packed.shape.sequence_length, self.engine.packed.shape.hidden_features)\n+        if (raw.shape != (getattr(self.engine.chain.packed.shape,'batch_size',1) * self.engine.chain.packed.shape.sequence_length, self.engine.packed.shape.hidden_features)\n                 or raw.dtype != torch.float32 or raw.device != self.engine.device):\n             raise ValueError('adjacent final norm requires its actual FP32 edge')\n         self.float_top = (raw, self.engine.optimizer_state)"
+    },
+    {
+      "source": "runtime/dense_two_axis_native_loop_attention.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_two_axis_native_loop_attention.py",
+        "sha256": "349fc217892c4d40468c3d9aeac80d8c19e5fe4613cfba0a31d36efda4820bfe"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_native_loop_attention.py",
+        "sha256": "bd6165ff1d3aecbf584c115b888d5e5a73fc7b5dd969173b0f6d1e6f78db5352"
+      },
+      "reviewed_selected_scope": "actual batch_attention_context is None, saved tuple has five roots; existing forward/backward operations remain, optional compact-mask builder and extra root are not selected",
+      "diff": "--- \n\n+++ \n\n@@ -20,6 +20,16 @@\n\n         self.native_forward_plan=output_scheduled_plan(NativeLoopForwardPlan(self.plan))\n         self.native_backward_plans={p:output_scheduled_plan(NativeLoopBackwardPlan(self.plan,p)) for p in PHASES}\n \n+    def bind_attention_context(self,value):\n+        if self.pending is not None:\n+            raise RuntimeError('Cannot replace compact metadata during a pending native-loop backward')\n+        if value is None:\n+            self.batch_attention_context=None;return\n+        if (value.device!=self.device or value.dtype!=torch.float32\n+                or tuple(value.shape)!=(self.plan.batch_size*self.plan.tokens,32)):\n+            raise ValueError('Compact native-loop input differs from its sequence-linear ABI')\n+        self.batch_attention_context=value\n+\n     @torch.no_grad()\n     def forward(self,context,query,key,value,scale):\n         if self.pending is not None:raise RuntimeError('consume the native-loop checkpoint lease before scratch reuse')\n@@ -37,21 +47,26 @@\n\n         output=self._buffer('native_loop.forward',actual.vector_shape,torch.bfloat16)\n         maximum=self._buffer('native_loop.maximum',actual.statistics_shape)\n         inverse=self._buffer('native_loop.inverse',actual.statistics_shape)\n-        operation=build_native_loop_forward(actual)\n-        output,maximum,inverse=self._retire(*operation(*inputs,output,maximum,inverse))\n+        from ..kernels.tt_lang_compact_attention_mask import CompactAttentionMaskPlan,build_compact_attention_mask\n+        attention_context=getattr(self,'batch_attention_context',None)\n+        extra=()if attention_context is None else(attention_context,)\n+        operation=(build_compact_attention_mask(CompactAttentionMaskPlan(actual))\n+            if extra else build_native_loop_forward(actual))\n+        output,maximum,inverse=self._retire(*operation(*inputs,output,maximum,inverse,*extra))\n         output,maximum,inverse=self._retire(output.reshape(p.vector_shape),\n             maximum.reshape(p.statistics_shape),inverse.reshape(p.statistics_shape))\n-        context.saved_tensors=(q,k,v,maximum,inverse) if training else ()\n+        context.saved_tensors=(q,k,v,maximum,inverse,*extra) if training else ()\n         self.pending=context if training else None;self.forward_calls+=1\n         return output\n \n     @torch.no_grad()\n     def backward(self,context,gradient):\n         p=self.plan\n-        if (self.pending is not context or len(context.saved_tensors)!=5\n+        if (self.pending is not context or len(context.saved_tensors) not in(5,6)\n                 or gradient.shape!=p.vector_shape or gradient.dtype!=torch.bfloat16 or gradient.device!=self.device):\n             raise ValueError('native-loop backward needs its current compact checkpoint and output gradient')\n-        q,k,v,maximum,inverse=context.saved_tensors\n+        q,k,v,maximum,inverse=context.saved_tensors[:5]\n+        extra=context.saved_tensors[5:]\n         if (any(t.shape!=p.vector_shape or t.device!=self.device or t.dtype!=dtype\n                 for t,dtype in zip((q,k,v),(torch.float32,torch.float32,torch.bfloat16),strict=True))\n                 or any(t.shape!=p.statistics_shape or t.device!=self.device or t.dtype!=torch.float32 for t in (maximum,inverse))):\n@@ -61,11 +76,15 @@\n\n             v.reshape(actual.vector_shape),gradient.reshape(actual.vector_shape),\n             maximum.reshape(actual.statistics_shape),inverse.reshape(actual.statistics_shape))\n         correction=self._buffer('native_loop.row_correction',actual.statistics_shape)\n-        correction,=self._retire(build_native_loop_backward(self.native_backward_plans['row_correction'])(*common,correction))\n+        from ..kernels.tt_lang_compact_attention_mask import CompactAttentionMaskPlan,build_compact_attention_mask\n+        def operation(phase):\n+            plan=self.native_backward_plans[phase]\n+            return build_compact_attention_mask(CompactAttentionMaskPlan(plan))if extra else build_native_loop_backward(plan)\n+        correction,=self._retire(operation('row_correction')(*common,correction,*extra))\n         dq=self._buffer('native_loop.dq',actual.vector_shape,torch.bfloat16)\n-        dq,=self._retire(build_native_loop_backward(self.native_backward_plans['dq'])(*common,correction,dq))\n+        dq,=self._retire(operation('dq')(*common,correction,dq,*extra))\n         dk,dv=(self._buffer('native_loop.'+name,actual.vector_shape,torch.bfloat16) for name in ('dk','dv'))\n-        dk,dv=self._retire(*build_native_loop_backward(self.native_backward_plans['dkdv'])(*common,correction,dk,dv))\n+        dk,dv=self._retire(*operation('dkdv')(*common,correction,dk,dv,*extra))\n         result=self._retire(dq.reshape(p.vector_shape).transpose(1,2),\n             dk.reshape(p.vector_shape).transpose(1,2),dv.reshape(p.vector_shape))\n         self.pending=None;context.saved_tensors=();self.backward_calls+=1"
+    },
+    {
+      "source": "runtime/dense_two_axis_eager_attention.py",
+      "source552": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_two_axis_eager_attention.py",
+        "sha256": "9c6cc4ca11443cd858951e8028ac98aa265b2eff2be7e0635387ab1ffba03079"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_eager_attention.py",
+        "sha256": "3ba06418f67acbc96324bc626d5756a7510a1d1c2b70c55fe42b600ae3638332"
+      },
+      "reviewed_selected_scope": "only current constructor/geometry are used through native-loop subclass; legacy tiled Python forward/backward are not called",
+      "diff": "--- \n\n+++ \n\n@@ -90,7 +90,20 @@\n\n         if self.device.type!='xla' or self.device!=destinations.device:\n             raise ValueError('two-axis native candidate requires one XLA destination owner')\n         self.pending=None;self.positions=None;self.zero=None\n+        self.batch_attention_context=None\n         self.forward_calls=self.backward_calls=0\n+\n+    def validate_attention_context(self,value):\n+        if self.pending is not None:\n+            raise RuntimeError('Cannot replace compact metadata during a pending backward')\n+        if value is None:return\n+        if (type(self)is not TwoAxisEagerAttention or value.device!=self.device\n+                or value.dtype!=torch.float32 or tuple(value.shape)!=(self.plan.batch_size*self.plan.tokens,32)):\n+            raise ValueError('Compact input needs its actual literal two-axis owner/geometry')\n+\n+    def bind_attention_context(self,value):\n+        self.validate_attention_context(value)\n+        self.batch_attention_context=value\n \n     def _retire(self,*values):\n         from .segmented_resident_engine import _device_data_leaves\n@@ -106,11 +119,17 @@\n\n             self.zero,=self._retire(torch.zeros(32,32,dtype=torch.float32).to(self.device))\n             self.positions,=self._retire(torch.arange(self.plan.tokens,dtype=torch.int32).to(self.device))\n \n-    def _allowed(self,q,k):\n+    def _allowed(self,q,k,*,batch=0):\n         query=self.positions[q:q+32].reshape(32,1)\n         key=self.positions[k:k+32].reshape(1,32)\n         mask=(key<=query) if self.plan.causal else (key==key).expand(32,32)\n         if self.plan.window is not None:mask=mask & (key>query-self.plan.window)\n+        if self.batch_attention_context is not None:\n+            start=batch*self.plan.tokens\n+            query_segment=self.batch_attention_context[start+q:start+q+32,1:2]\n+            key_segment=self.batch_attention_context[start+k:start+k+32,1:2].transpose(0,1)\n+            key_live=self.batch_attention_context[start+k:start+k+32,0:1].transpose(0,1)\n+            mask=mask & (key_live!=0) & (query_segment==key_segment)\n         return mask\n \n     def _mma(self,left,right,previous,*,role,offset,last,transpose_a=False,transpose_b=False):\n@@ -139,7 +158,7 @@\n\n         for channel in range(0,d,32):\n             left,right=self._retire(q[b,h,qi:qi+32,channel:channel+32],k[b,h,ki:ki+32,channel:channel+32])\n             state=self._mma(left,right,state,role='qk',offset=channel,last=channel+32==d,transpose_b=True)\n-        return self._retire(torch.where(self._allowed(qi,ki),state,self.plan.mask_fill))[0]\n+        return self._retire(torch.where(self._allowed(qi,ki,batch=b),state,self.plan.mask_fill))[0]\n \n     def _probability(self,q,k,maximum,inverse,b,h,qi,ki):\n         score=self._score(q,k,b,h,qi,ki)\n@@ -160,7 +179,7 @@\n\n         # The component must prove these exact TT expression boundaries. CPU\n         # agreement and mathematical equivalence do not grant byte acceptance.\n         ds=(dp-correction[:,:1])*probability\n-        ds=self._retire(torch.where(self._allowed(qi,ki),ds,0.))[0]\n+        ds=self._retire(torch.where(self._allowed(qi,ki,batch=b),ds,0.))[0]\n         return ds,rounded\n \n     def _put(self,target,b,h,row,column,tile):\n@@ -215,17 +234,19 @@\n\n                             val=self._retire(v[b,h,ki:ki+32,channel:channel+32])[0]\n                             state=self._mma(prob,val,state,role='pv',offset=ki,last=ki+32==s)\n                         output=self._put(output,b,h,qi,channel,state)\n-        context.saved_tensors=(q,k,v,maximum,inverse) if training else ()\n+        extra=()if self.batch_attention_context is None else(self.batch_attention_context,)\n+        context.saved_tensors=(q,k,v,maximum,inverse,*extra) if training else ()\n         self.pending=context if training else None;self.forward_calls+=1\n         return output\n \n     @torch.no_grad()\n     def backward(self,context,gradient):\n         p=self.plan;s,d=p.tokens,p.dimension\n-        if (self.pending is not context or len(context.saved_tensors)!=5\n+        if (self.pending is not context or len(context.saved_tensors) not in(5,6)\n                 or gradient.shape!=p.vector_shape or gradient.dtype!=torch.bfloat16 or gradient.device!=self.device):\n             raise ValueError('two-axis backward requires the current compact checkpoint and matching output gradient')\n-        q,k,v,maximum,inverse=context.saved_tensors\n+        q,k,v,maximum,inverse=context.saved_tensors[:5]\n+        self.batch_attention_context=context.saved_tensors[5]if len(context.saved_tensors)==6 else None\n         if (any(t.shape!=p.vector_shape or t.device!=self.device or t.dtype!=dtype\n                 for t,dtype in zip((q,k,v),(torch.float32,torch.float32,torch.bfloat16),strict=True))\n                 or any(t.shape!=p.statistics_shape or t.device!=self.device or t.dtype!=torch.float32"
+    }
+  ],
+  "pending_variants": [
+    "parallel_affine",
+    "shared_affine",
+    "frozen_baddbmm_ALiBi",
+    "stochastic",
+    "scaled_RMS",
+    "four_norm",
+    "module_QK",
+    "compact_attention_context"
+  ],
+  "actual_exercised_Source552_attention": {
+    "training_metrics": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/train/training_metrics.json",
+      "sha256": "6f677e90d9d17a89977f817b7aedcb65d9365777b2c67dfc87afc8849e141f7e"
+    },
+    "actual_layers": 12,
+    "actual_owner": "tt_finetune.runtime.dense_two_axis_native_loop_attention.DenseNativeLoopCompiledEagerAttention",
+    "actual_policy": "two_axis_native_loop_candidate",
+    "geometry_is_provenance_not_model_whitelist": true
+  },
+  "independent_source552_qualification": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+    "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+  },
+  "original_source275_STRICT5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "98c37b118f9c8c1186f32902d1ad1236da75d89a9448654a1918eb9acf04ce1a"
+  },
+  "actual_attention_physical": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/OUTPUT_ROW_PHYSICAL_REVIEW_001.json",
+    "sha256": "5d6bbec21b9867efcfac5cdb81d8b20f30b7907c9e806d4f14aabc8a3eb4f524"
+  },
+  "actual_joined_norm_physical": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/JOINED_GRADIENT_MODEL_LAYOUT_REVIEW_001.json",
+    "sha256": "1ae0742288d0f6cdf89b5742bd039a089b161012379417b208ff75662964e912"
+  },
+  "actual_forward_norm_physical": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source552-001/gptneo125-r32-b1-s512-strict5-001/FORWARD_WIDEN_MODEL_LAYOUT_REVIEW_001.json",
+    "sha256": "eecb97493310459b41a0a53a88c13d99e342c1853f8428f360e808a35ead4e98"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "actual_source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "no_accuracy_or_lifecycle_acceptance": true,
+  "observed": {
+    "elapsed_seconds": 16.009,
+    "exit_code": 0,
+    "host_telemetry": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/host_telemetry.jsonl",
+    "host_telemetry_sha256": "77e07720ccf1e458c6e2e7dc9dddea7a7cc4405087860250c8bccfe031b1b498",
+    "log": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-mask-component-card0-13731/stage.log",
+    "log_sha256": "a69614d2996cd42c078050eb8cf28148ab6ae86c76f0538fbf47e093c01dc340",
+    "safety_event": null,
+    "stopped_pids": []
+  },
+  "source_runtime_inputs_unchanged": true
+}

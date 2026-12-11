@@ -1,0 +1,369 @@
+{
+  "maximum": 1.0,
+  "source_fallback": {},
+  "fallback": {},
+  "comparisons": {
+    "norm": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "coefficient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "gradients": {
+      "bf16_matrix": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "fp32_vector": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "bf16_vector": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "fp32_matrix": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    },
+    "physical_lanes": [
+      {
+        "exact": false,
+        "bit_exact": false,
+        "value_exact": true,
+        "mismatches": 32,
+        "bit_mismatches": 32,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ],
+    "padding": [
+      {
+        "exact": false,
+        "bit_exact": false,
+        "value_exact": true,
+        "mismatches": 32,
+        "bit_mismatches": 32,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ],
+    "unchanged_raw": [
+      {
+        "exact": false,
+        "bit_exact": false,
+        "value_exact": true,
+        "mismatches": 34,
+        "bit_mismatches": 34,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ]
+  },
+  "all_signed_words_exact": false,
+  "source_norm_order": [
+    "bf16_matrix",
+    "fp32_vector",
+    "bf16_vector",
+    "fp32_matrix"
+  ],
+  "source_order_authority": {
+    "unique_complete_stack": true,
+    "source_norm_parameter_order": [
+      "bf16_matrix",
+      "fp32_vector",
+      "bf16_vector",
+      "fp32_matrix"
+    ],
+    "complete_stacks": [
+      [
+        "bf16_matrix",
+        "fp32_vector",
+        "bf16_vector",
+        "fp32_matrix"
+      ]
+    ],
+    "actual_gradient_placeholders": {
+      "bf16_matrix": "args_0",
+      "fp32_vector": "args_1",
+      "bf16_vector": "args_2",
+      "fp32_matrix": "args_3"
+    },
+    "stack_proofs": [
+      {
+        "node": "cat",
+        "operator": "aten.cat.default",
+        "normalized_stack_form": "CAT_DIM0_OF_SINGLETON_SCALAR_NORMS",
+        "ordered_norm_input_nodes": [
+          "unsqueeze",
+          "unsqueeze_1",
+          "unsqueeze_2",
+          "unsqueeze_3"
+        ],
+        "ordered_source_gradients": [
+          "bf16_matrix",
+          "fp32_vector",
+          "bf16_vector",
+          "fp32_matrix"
+        ],
+        "each_has_actual_scalar_vector_norm_ancestry": true
+      }
+    ],
+    "authority": "ACTUAL_UNMODIFIED_PUBLIC_CLIP_TT_FRONTEND_RETURNED_GRAPH"
+  },
+  "Native_clip": {
+    "contract": "SOURCE_ORDERED_MIXED_PRECISION_LOGICAL_CLIP_V1",
+    "source_parameter_order": [
+      "bf16_matrix",
+      "fp32_vector",
+      "bf16_vector",
+      "fp32_matrix"
+    ],
+    "source_norm_parameter_order": [
+      "bf16_matrix",
+      "fp32_vector",
+      "bf16_vector",
+      "fp32_matrix"
+    ],
+    "original_dtypes": [
+      "torch.bfloat16",
+      "torch.float32"
+    ],
+    "scalar_norm_stack_uses_original_pytorch_type_promotion": true,
+    "separate_physical_arenas": true,
+    "maximum": 1.0,
+    "Native_terminal_ABI": "REQUIRES_PLURAL_TYPED_ARENAS_V1",
+    "numerical_accepted": false,
+    "physical_accepted": false
+  },
+  "physical_lane_bytes": [
+    16384,
+    32768
+  ],
+  "independent_original_receipt": {
+    "source_fallback": {},
+    "loaded_libraries": {
+      "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+      "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-alias-source-14198/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+    },
+    "frontend": {
+      "tt_legacy_compile": true,
+      "tt_use_aot_autograd": false,
+      "tt_enable_torch_fx_fusion_pass": false,
+      "enable_const_eval": true
+    },
+    "actual_source_stack_proofs": [
+      {
+        "unique_complete_stack": true,
+        "source_norm_parameter_order": [
+          "bf16_matrix",
+          "fp32_vector",
+          "bf16_vector",
+          "fp32_matrix"
+        ],
+        "complete_stacks": [
+          [
+            "bf16_matrix",
+            "fp32_vector",
+            "bf16_vector",
+            "fp32_matrix"
+          ]
+        ],
+        "actual_gradient_placeholders": {
+          "bf16_matrix": "args_0",
+          "fp32_vector": "args_1",
+          "bf16_vector": "args_2",
+          "fp32_matrix": "args_3"
+        },
+        "stack_proofs": [
+          {
+            "node": "cat",
+            "operator": "aten.cat.default",
+            "normalized_stack_form": "CAT_DIM0_OF_SINGLETON_SCALAR_NORMS",
+            "ordered_norm_input_nodes": [
+              "unsqueeze",
+              "unsqueeze_1",
+              "unsqueeze_2",
+              "unsqueeze_3"
+            ],
+            "ordered_source_gradients": [
+              "bf16_matrix",
+              "fp32_vector",
+              "bf16_vector",
+              "fp32_matrix"
+            ],
+            "each_has_actual_scalar_vector_norm_ancestry": true
+          }
+        ],
+        "authority": "ACTUAL_UNMODIFIED_PUBLIC_CLIP_TT_FRONTEND_RETURNED_GRAPH"
+      }
+    ],
+    "original_reference_completed": true
+  },
+  "immutable_reference_regression": {
+    "norm": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "coefficient": {
+      "exact": true,
+      "bit_exact": true,
+      "value_exact": true,
+      "mismatches": 0,
+      "bit_mismatches": 0,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    "raw": [
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ],
+    "logical": {
+      "bf16_matrix": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "fp32_vector": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "bf16_vector": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "fp32_matrix": {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    },
+    "physical": [
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      {
+        "exact": true,
+        "bit_exact": true,
+        "value_exact": true,
+        "mismatches": 0,
+        "bit_mismatches": 0,
+        "finite": true,
+        "max_abs": 0.0
+      }
+    ],
+    "original_immutable_paths": {
+      "max_1p0_ORIGINAL_REFERENCE.pt": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14195/max_1p0_ORIGINAL_REFERENCE.pt",
+      "max_1p0_ORIGINAL_POST_PIPELINE.json": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14195/max_1p0_ORIGINAL_POST_PIPELINE.json",
+      "max_1p0_ORIGINAL_PRESUBMIT_000.json": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14195/max_1p0_ORIGINAL_PRESUBMIT_000.json",
+      "REFERENCE_CONTRACT.json": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-clip-14195/REFERENCE_CONTRACT.json"
+    },
+    "repeated_tiny_source_reason": "Repair missing original fallback/library receipt after prior parser failure; do not replace old words"
+  }
+}

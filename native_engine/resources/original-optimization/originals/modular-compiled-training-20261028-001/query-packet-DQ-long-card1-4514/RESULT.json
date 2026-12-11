@@ -1,0 +1,308 @@
+{
+  "ATen_fallback": {},
+  "cases": [
+    {
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "generation": 0,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "KV": 2,
+        "S": 4096,
+        "reference_Q": 128
+      },
+      "packet_output_sha256": "7180a04e3602ec2e4b280914a27371b5afe650e371db668ee4d6bb68710465b7",
+      "packet_rows": 4,
+      "policy": {
+        "KVheads": 2,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          32,
+          33,
+          34
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 8388608,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 16,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 8,
+        "new_CB_bytes_per_core": 684032,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 598016,
+        "padded_private_cache_bytes_per_core": 81920,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "dq",
+        "transport_replacements": 3,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "qualified_K_phases": {
+        "dp": 2,
+        "dq": 1,
+        "qk": 2
+      },
+      "shared_exact_device_inputs_and_statistics": true,
+      "startup_and_download_inclusive_component_seconds_NOT_clean_performance": {
+        "baseline": 0.7682662560109748,
+        "packet": 0.7424333829985699
+      }
+    },
+    {
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "generation": 1,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "KV": 2,
+        "S": 4096,
+        "reference_Q": 128
+      },
+      "packet_output_sha256": "a9c9336e186923634c5593cf467ac59fff4d4e10ac2040471f79ffebce1da474",
+      "packet_rows": 4,
+      "policy": {
+        "KVheads": 2,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          32,
+          33,
+          34
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 8388608,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 16,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 8,
+        "new_CB_bytes_per_core": 684032,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 598016,
+        "padded_private_cache_bytes_per_core": 81920,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "dq",
+        "transport_replacements": 3,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "qualified_K_phases": {
+        "dp": 2,
+        "dq": 1,
+        "qk": 2
+      },
+      "shared_exact_device_inputs_and_statistics": true,
+      "startup_and_download_inclusive_component_seconds_NOT_clean_performance": {
+        "baseline": 0.09677859999646898,
+        "packet": 0.05842287000268698
+      }
+    },
+    {
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "generation": 0,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 32,
+        "KV": 8,
+        "S": 4096,
+        "reference_Q": 128
+      },
+      "packet_output_sha256": "d88650de8de68529dc77572acdaad1d6f884f859e82dced2f9af18bd2e3e8fec",
+      "packet_rows": 4,
+      "policy": {
+        "KVheads": 8,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          32,
+          33,
+          34
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 33554432,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 32,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 4,
+        "new_CB_bytes_per_core": 913408,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 598016,
+        "padded_private_cache_bytes_per_core": 311296,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "dq",
+        "transport_replacements": 3,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "qualified_K_phases": {
+        "dp": 2,
+        "dq": 1,
+        "qk": 2
+      },
+      "shared_exact_device_inputs_and_statistics": true,
+      "startup_and_download_inclusive_component_seconds_NOT_clean_performance": {
+        "baseline": 0.8383206409926061,
+        "packet": 0.8013186680036597
+      }
+    },
+    {
+      "comparison": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "generation": 1,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 32,
+        "KV": 8,
+        "S": 4096,
+        "reference_Q": 128
+      },
+      "packet_output_sha256": "dec31fd017bc277a174b65ce1384218aee5e94b965e2752072eeeafbb7a73919",
+      "packet_rows": 4,
+      "policy": {
+        "KVheads": 8,
+        "actual_L1_peak": "UNKNOWN;descriptor sum is not total L1 peak",
+        "added_CB_ids": [
+          32,
+          33,
+          34
+        ],
+        "all_original_FIFO_operations_and_NoC_read_completion_boundaries_preserved": true,
+        "compact_payload_bytes": 33554432,
+        "directory_CB_bytes_per_core": 4096,
+        "geometry": {
+          "batch_size": 1,
+          "causal": true,
+          "dimension": 128,
+          "heads": 32,
+          "mask_fill": -Infinity,
+          "query_start": 0,
+          "query_tokens": 4096,
+          "reference_query_tokens": 128,
+          "score_scale": 0.08838834764831845,
+          "tokens": 4096,
+          "window": null
+        },
+        "grid": [
+          11,
+          10
+        ],
+        "head_repeats": 4,
+        "new_CB_bytes_per_core": 913408,
+        "only_already_expanded_F32_representative_heads_loaded": true,
+        "opaque_directory_bytes": 4096,
+        "original_CB_bytes_per_core": 598016,
+        "padded_private_cache_bytes_per_core": 311296,
+        "per_invocation_refill_and_all_consumers_retired": true,
+        "reader_literal_reverse_projection_pass": true,
+        "role": "dq",
+        "transport_replacements": 3,
+        "typed_repeat_proof_required_for_compression": true,
+        "unchanged_compute_and_writer_except_CB_descriptor_count": true,
+        "whole_step_HOST_autonomy": false,
+        "workers": 110
+      },
+      "qualified_K_phases": {
+        "dp": 2,
+        "dq": 1,
+        "qk": 2
+      },
+      "shared_exact_device_inputs_and_statistics": true,
+      "startup_and_download_inclusive_component_seconds_NOT_clean_performance": {
+        "baseline": 0.18543999599933159,
+        "packet": 0.11687343400262762
+      }
+    }
+  ],
+  "component_only": true,
+  "no_model_accuracy_or_clean_performance_or_actual_peak_acceptance": true,
+  "status": "BOUNDED_QUERY_PACKET_DQ_NATIVE_COMPONENT_SIGNED_WORD_PASS"
+}

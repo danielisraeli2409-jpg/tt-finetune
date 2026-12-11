@@ -1,0 +1,63 @@
+{
+  "HOST_payload_bytes_after_close": 0,
+  "NOT_public_FULL_STRICT20_AOT_or_clean_performance": true,
+  "Original_TT_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-reference-card1-1720/QUALIFIED_REFERENCE_REVIEW_001.json",
+    "sha256": "b3aba8b9fa0495d475987158f808e88bf5efd707507ebe8cb3ab91fb59b8360e"
+  },
+  "Original_reference_unmodified_all22_gates_preserved_ATen_gate_unwaived": true,
+  "all5_loss_raw_clipped_parameter_and_AdamW_records_exact": true,
+  "all_saved_physical_native_padding_exact": true,
+  "all_saved_signed_words": 687603724,
+  "candidate_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-cpp-audit-card1-1740/CPP_COMPACT_WORDS.bin",
+    "sha256": "7ad0d198c5e6d6125722fc04af0d651d610392a3d0cf90790050161b8a0ae768"
+  },
+  "comparison_chain": "ALL_ORIGINAL_BLOCKING_PHYSICAL_READBACK_BYTES_EQUAL_CURRENT_NATIVE5;ALL_NATIVE5_LOGICAL_RECORDS_EXACT_QUALIFIED_TT",
+  "dynamic_HOST_max_live_epochs": 1,
+  "full_physical_optimizer_arenas_at_all5_steps": true,
+  "future_variant_and_24step_acceptance_NOT_claimed": true,
+  "geometry": {
+    "B": 1,
+    "R": 8,
+    "S": 128
+  },
+  "model": {
+    "repo": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "negative_zero_words": 0,
+  "no_duplicate_reference_or_finite_interpreter_run_required": true,
+  "numerical_and_physical_allocation_acceptance_separate": true,
+  "observed_variant_join_review": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-emission-1734/VARIANT_HOST_REVIEW.json/VARIANT_PROGRAM_HOST_REVIEW_448.json",
+    "sha256": "b16002af622df0fc4ec9b2255d77a73ca5e3dc6232c1842a0c567518798b7c8e"
+  },
+  "periodic_variants": 1,
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-normalized-1739/qwen3p6-family-final-protocol-1737/PROGRAM_001.json",
+    "sha256": "2fec0c24dd1455c6ecd936787c220afc99f60a850792f64c27fccd0bcdd800fe"
+  },
+  "result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-cpp-audit-card1-1740/RESULT.json",
+    "sha256": "95692d6c06cbc398419facccfb4361ae9c8fb35a66d0c4dc58921f8c56c648ef"
+  },
+  "reviewer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/review_family_streamed_normalized_words_1527.py",
+    "sha256": "6619a53cda927ac13b34e5c947b496db378140ada29ba6dd055a2cfdc487dd38"
+  },
+  "runtime_steps": 5,
+  "signed_tensor_records": 9800,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/SOURCE_560_001.json",
+    "sha256": "1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab"
+  },
+  "source_native_STRICT5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3p6-family-final-native-capture-card1-1724/STRICT_5_REVIEW_001.json",
+    "sha256": "f8c93ef776ae3c5af8fb5596b8f949397e755067c97ac321c638bec092b43fd6"
+  },
+  "source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "startup_steps": 1,
+  "status": "NORMALIZED_GENERIC_VARIANT_RECURRENT_CPP_ORIGINAL_TT_STRICT5_PASS",
+  "strict_loss_ABI": "PRESERVE_CAPTURED_BF16_OR_FP32_BYTES;NO_NARROWING"
+}

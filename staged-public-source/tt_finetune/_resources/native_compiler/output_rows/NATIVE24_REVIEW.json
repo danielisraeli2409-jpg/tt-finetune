@@ -1,0 +1,135 @@
+{
+  "utc": "2026-11-07T05:09:05.051325+00:00",
+  "status": "GPT2_FULL90_ACTIVE;SELECTED_NATIVE24_SCOPE_PASS;NOT_FULL_PRODUCTION_ACCEPTANCE",
+  "clock": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/POST50_GPT2_FULL90_CLOCK10398.json",
+    "sha256": "c490938c92954499e4235b8d0049376bee7e51f8c3333f2daebd6349c4179de5"
+  },
+  "entire90_window_required": true,
+  "no_early_completion": true,
+  "all50_reviewed_experimental24_preserved": true,
+  "matched_same_card_CPU_and_geometry": true,
+  "card": 0,
+  "HOST_cpu": 3,
+  "geometry": {
+    "R": 8,
+    "alpha": 8,
+    "B": 1,
+    "actual_S": 128,
+    "dtype": "BF16",
+    "adapter": "ordinary_LoRA"
+  },
+  "measurements": [
+    {
+      "label": "unchanged",
+      "result": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-unchanged24-card0-10472/RESULT.json",
+        "sha256": "365ab1f67c242fe8d49d35431169cac58562e77697d5fc3c8ac1787a42d0df55"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-unchanged24-card0-10472/EXECUTION.json",
+        "sha256": "354372834d1aceb011adc2bf7cae78077358160f946aa6d45d78da82dcf85fd3"
+      },
+      "scope": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-unchanged24-card0-10472/MIXED_NATIVE24_SCOPE.json",
+        "sha256": "bc72a6191043f56b02622a1b0f2c1bf6ce1fe721af5ff1d2c968868288f2c9ab"
+      },
+      "runtime": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-unchanged24-card0-10472/ACTUAL_LOADED_RUNTIME.json",
+        "sha256": "cf544e70f10cd949e29d3e2a3f1f23bb4d47bab3b89e7026cae042c45a5c0a24"
+      },
+      "full_terminal": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-unchanged24-card0-10472/OWNED_STEP_WORDS.bin.FULL_PACKED_STATE.json",
+        "sha256": "51043205f2c79d142de2c898eca9bd6144c320e858139867f6d9103e8b38c04c"
+      },
+      "model_steps": 24,
+      "HOST_launches": 2,
+      "mean_full_step_wall_ms": 147.2809825,
+      "HOST_cpu": 3,
+      "all24_loss_bytes_exact": 96,
+      "terminal_bytes": 28311552,
+      "peak_live_routed_workspace_NOT_total_peak": 1409449984,
+      "private_L1_foreign_holders_and_phi_scope_pass": true
+    },
+    {
+      "label": "transport_RNG",
+      "result": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-selected24-card0-10471/RESULT.json",
+        "sha256": "a1c922ef6adfed1f8d3f5c94a243d2e6541de2eb6280ac01273724d53280b4dd"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-selected24-card0-10471/EXECUTION.json",
+        "sha256": "b9bfc2c47e07cc582c2aa68736c858003f4ebe32606567d0a38f38cd89fc61f6"
+      },
+      "scope": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-selected24-card0-10471/MIXED_NATIVE24_SCOPE.json",
+        "sha256": "76ca9a15d8f19cd4e70e68e2d4b5954433afc9e61c9aee4eb6aeb01fccaa1d5a"
+      },
+      "runtime": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-selected24-card0-10471/ACTUAL_LOADED_RUNTIME.json",
+        "sha256": "cf544e70f10cd949e29d3e2a3f1f23bb4d47bab3b89e7026cae042c45a5c0a24"
+      },
+      "full_terminal": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-selected24-card0-10471/OWNED_STEP_WORDS.bin.FULL_PACKED_STATE.json",
+        "sha256": "51043205f2c79d142de2c898eca9bd6144c320e858139867f6d9103e8b38c04c"
+      },
+      "model_steps": 24,
+      "HOST_launches": 2,
+      "mean_full_step_wall_ms": 131.89811755,
+      "HOST_cpu": 3,
+      "all24_loss_bytes_exact": 96,
+      "terminal_bytes": 28311552,
+      "peak_live_routed_workspace_NOT_total_peak": 1409449984,
+      "private_L1_foreign_holders_and_phi_scope_pass": true
+    },
+    {
+      "label": "transport_RNG_and_literal_gradient_reuse",
+      "result": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-gradient24-card0-10483/RESULT.json",
+        "sha256": "040daa140ad7fe33fc7ea4b61960ab4697f62e5a68a94bdad84272c7e9035b97"
+      },
+      "execution": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-gradient24-card0-10483/EXECUTION.json",
+        "sha256": "bfeed00d1505924ee575bffe425268cb89a1afcc7bd0076b4f6832a692916d36"
+      },
+      "scope": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-gradient24-card0-10483/MIXED_NATIVE24_SCOPE.json",
+        "sha256": "664602da6df7a8d8b058a8f1364208060e0c1c037bf4cb807eea99b74869a6c2"
+      },
+      "runtime": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-gradient24-card0-10483/ACTUAL_LOADED_RUNTIME.json",
+        "sha256": "cf544e70f10cd949e29d3e2a3f1f23bb4d47bab3b89e7026cae042c45a5c0a24"
+      },
+      "full_terminal": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gpt2-post50-gradient24-card0-10483/OWNED_STEP_WORDS.bin.FULL_PACKED_STATE.json",
+        "sha256": "51043205f2c79d142de2c898eca9bd6144c320e858139867f6d9103e8b38c04c"
+      },
+      "model_steps": 24,
+      "HOST_launches": 2,
+      "mean_full_step_wall_ms": 127.06823770000001,
+      "HOST_cpu": 3,
+      "all24_loss_bytes_exact": 96,
+      "terminal_bytes": 28311552,
+      "peak_live_routed_workspace_NOT_total_peak": 1474723840,
+      "private_L1_foreign_holders_and_phi_scope_pass": true
+    }
+  ],
+  "latency_reduction_percent": 13.723933977694635,
+  "speedup": 1.1590700018026612,
+  "input_physical_tokens_per_second": 1007.3327710910717,
+  "useful_supervised_tokens_per_second": "UNKNOWN;NOT_ASSUMED_EQUAL_TO_INPUT_TOKENS",
+  "size_target_ms": 98.14660266666667,
+  "size_target_gap_ms": 28.921635033333345,
+  "size_target_met": false,
+  "shared_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/SHARED_POST50_OPTIMIZATION_INVENTORY10484.json",
+    "sha256": "f52bb5bf3b82c85e9a8d1ffc73e4f666b571bed7644f71adf8b0f15461f75de5"
+  },
+  "no_new_reference_campaign": true,
+  "no_new_STRICT5_or_FULL_claim": true,
+  "all24_loss_and_whole_terminal_adapter_AdamW_padding_and_source_RNG_pass": true,
+  "raw_clipped_gradients_complete_transient_CB_peak_public_lifecycle_ongoing_input_streaming": "SEPARATE_PENDING",
+  "inherited_scope_label_is_conservative_diagnostic": true,
+  "matching_window_scope": "ISOLATED_DEVICE_4PLUS20_HOST_WALL_MEAN;INITIALIZATION_COMPILATION_AND_DETAILED_MODULE_PROBES_EXCLUDED;NO_CPU_POLICY_CHANGE",
+  "next": "Continue full90 with measured retention/recompute tradeoff,then freeze at real deadline and beginOPT350M ownfull90"
+}

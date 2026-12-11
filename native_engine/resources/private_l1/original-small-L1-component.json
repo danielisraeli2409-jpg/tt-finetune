@@ -1,0 +1,48 @@
+{
+  "actual_L1_banks": 110,
+  "actual_model_CB_execution_NOT_performed_by_this_component": true,
+  "both_unexpected_SDK_tensor_domains_rejected": [
+    {
+      "rejection": "ZERO_REQUEST_SMALL_L1_GUARD_REJECTED_UNEXPECTED_SDK_TENSOR_ALLOCATION",
+      "requested_pool": "L1"
+    },
+    {
+      "rejection": "ZERO_REQUEST_SMALL_L1_GUARD_REJECTED_UNEXPECTED_SDK_TENSOR_ALLOCATION",
+      "requested_pool": "L1_SMALL"
+    }
+  ],
+  "device_closed": true,
+  "foreign_address_per_core": 1568768,
+  "foreign_bytes_per_core": 4096,
+  "foreign_holder_compared_bytes": 450560,
+  "normal_L1_pool_allocated_bytes_unchanged": true,
+  "physical_device_fds": [
+    "/dev/tenstorrent/1",
+    "/dev/tenstorrent/1"
+  ],
+  "private_root": {
+    "SDK_allocations_routed": 0,
+    "SDK_logical_retirements": 0,
+    "actual_CB_intervals_checked": 0,
+    "actual_CB_peak_end": 0,
+    "actual_CB_program_checks": 0,
+    "allocation_receipt_blocks": {},
+    "allocation_receipts": [],
+    "enabled": true,
+    "full_private_guard_words_preserved_after_execution": true,
+    "memory_domain": "L1_SMALL",
+    "peak_live_routed_bytes": 0,
+    "physical_segments_base_and_per_core_bytes": [
+      [
+        1564672,
+        4096
+      ]
+    ],
+    "real_MeshBuffer_roots_retained_until_terminal_close": true,
+    "reserved_global_bytes": 450560,
+    "zero_request_sharded_small_guard": true
+  },
+  "private_root_poisoned_and_compared_bytes": 450560,
+  "status": "FULL_SIZE_SHARDED_SMALL_L1_PRIVATE_AND_FOREIGN_SIGNED_WORDS_EXACT",
+  "training_or_full_physical_peak_acceptance": false
+}

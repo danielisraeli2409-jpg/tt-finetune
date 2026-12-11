@@ -1,0 +1,325 @@
+{
+  "status": "DORA_TYPED_OWNER_EVOLVING5_TT_COMPONENT_PASS",
+  "results": [
+    {
+      "step": 1,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_magnitude_vector.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "full_physical_optimizer": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "candidate_fallback": {}
+    },
+    {
+      "step": 2,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_magnitude_vector.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "full_physical_optimizer": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "candidate_fallback": {}
+    },
+    {
+      "step": 3,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_magnitude_vector.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "full_physical_optimizer": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "candidate_fallback": {}
+    },
+    {
+      "step": 4,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_magnitude_vector.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "full_physical_optimizer": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "candidate_fallback": {}
+    },
+    {
+      "step": 5,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_A.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_B.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "base_model.model.linear.lora_magnitude_vector.default.weight": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "full_physical_optimizer": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "candidate_fallback": {}
+    }
+  ],
+  "physical_state_bytes": 49152,
+  "caller_shape": [
+    1,
+    32,
+    64
+  ],
+  "physical_device": "/dev/tenstorrent/1",
+  "loaded_libraries": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dora-evolving-owner-reference-state-14037/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dora-evolving-owner-reference-state-14037/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-dora-evolving-owner-reference-state-14037/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "reference_forward": "UNMODIFIED_PEFT_DORA",
+  "reference_optimizer": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-observed-selected-layers-native-13956/source/tt_finetune/optim.py",
+  "whole_model_Native_or_FULL_acceptance": false
+}

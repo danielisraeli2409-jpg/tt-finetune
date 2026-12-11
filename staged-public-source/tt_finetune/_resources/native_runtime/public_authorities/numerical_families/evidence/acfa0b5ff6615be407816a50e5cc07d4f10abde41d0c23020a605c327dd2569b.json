@@ -1,0 +1,1045 @@
+{
+  "CPU_byte_oracle": false,
+  "actual_branch_backward_calls": 240,
+  "actual_dense_owner_binding_sha256": "d9e49a3966873eb154b9e36cc8e7368cdab830ea590caaa208f79758019739a4",
+  "actual_dense_owner_replay_calls": 20,
+  "all22_native_gates": true,
+  "all_losses_and_state_hashes_exact": true,
+  "batch_authority": {
+    "exact_pinned_tokenizer_revision": "21def0189f5705e2521767faed922f1f15e7d7db",
+    "fixture_sha256": "019ab6d73f1ce0771ecf02583727dc024b00dbcc2be7afaf84111fc879d639e5",
+    "label_ABI": "generic S-1 vs native ignored prefix S, same127 targets",
+    "planner_sha256": "41981dcca1ba4174ae259fc9670772313a3dfc47beb563066a2c757a800d98a0"
+  },
+  "checkpoint_moments_independently_unpacked": true,
+  "checkpoint_parameters_verified": true,
+  "compared_tensor_hashes": 14400,
+  "comparison": [
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.310546875,
+      "original_loss": 0.310546875,
+      "step": 1
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.32421875,
+      "original_loss": 0.32421875,
+      "step": 2
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.3203125,
+      "original_loss": 0.3203125,
+      "step": 3
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.318359375,
+      "original_loss": 0.318359375,
+      "step": 4
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.30078125,
+      "original_loss": 0.30078125,
+      "step": 5
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.306640625,
+      "original_loss": 0.306640625,
+      "step": 6
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.29296875,
+      "original_loss": 0.29296875,
+      "step": 7
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.275390625,
+      "original_loss": 0.275390625,
+      "step": 8
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.263671875,
+      "original_loss": 0.263671875,
+      "step": 9
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.248046875,
+      "original_loss": 0.248046875,
+      "step": 10
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.240234375,
+      "original_loss": 0.240234375,
+      "step": 11
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.2060546875,
+      "original_loss": 0.2060546875,
+      "step": 12
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.1943359375,
+      "original_loss": 0.1943359375,
+      "step": 13
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.2099609375,
+      "original_loss": 0.2099609375,
+      "step": 14
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.189453125,
+      "original_loss": 0.189453125,
+      "step": 15
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.169921875,
+      "original_loss": 0.169921875,
+      "step": 16
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.1787109375,
+      "original_loss": 0.1787109375,
+      "step": 17
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.15625,
+      "original_loss": 0.15625,
+      "step": 18
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.146484375,
+      "original_loss": 0.146484375,
+      "step": 19
+    },
+    {
+      "categories": {
+        "clipped_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "first_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "parameters": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "raw_gradients": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        },
+        "second_moment": {
+          "differing_names": [],
+          "differing_tensors": 0,
+          "exact": true,
+          "tensors": 144
+        }
+      },
+      "loss_exact": true,
+      "native_loss": 0.14453125,
+      "original_loss": 0.14453125,
+      "step": 20
+    }
+  ],
+  "final_step_storage": {
+    "clipped_gradients": {
+      "finite": true,
+      "independently_unpacked": true,
+      "tensors": 144
+    },
+    "raw_gradients": {
+      "finite": true,
+      "independently_unpacked": true,
+      "tensors": 144
+    }
+  },
+  "finite_native_checks": {
+    "actual_batch": true,
+    "actual_native": true,
+    "actual_physical_sequence": true,
+    "actual_rank": true,
+    "actual_resident_sequence": true,
+    "adapter_changed": true,
+    "completed": true,
+    "evolving_step_count": true,
+    "final_adapter_finite": true,
+    "final_optimizer_finite": true,
+    "finite_losses": true,
+    "five_category_evolving_hashes_complete": true,
+    "launcher_completed": true,
+    "no_fallback": true,
+    "no_preload": true,
+    "physical_tokens": true,
+    "qualified_compiler": true,
+    "qualified_plugin": true,
+    "qualified_runtime": true,
+    "raw_gradient_finite": true,
+    "raw_gradient_nonzero": true,
+    "step_count": true
+  },
+  "full_lifecycle_accepted": false,
+  "model": {
+    "repo": "EleutherAI/gpt-neo-125m",
+    "revision": "21def0189f5705e2521767faed922f1f15e7d7db"
+  },
+  "no_TT_or_device": {
+    "Blackhole_fds": [],
+    "TT_modules": []
+  },
+  "numerical_accepted": true,
+  "original_ATen_gate_failed": false,
+  "original_ATen_gate_waived": false,
+  "original_two_step_prefix_preserved": {
+    "native": true,
+    "original": true
+  },
+  "receipts": {
+    "native": {
+      "ACTUAL_LOADED_RUNTIME.json": "d4ddde85fc27b43ebae6e902ef3a1744a39817b7b51842d1ea18515ecceecbef",
+      "COMPILE_OPTIONS.json": "fa3ab0ddf0779ee8c460f3c167a8c86ea5d559d73a8a2f574c0ba876a73dcc28",
+      "CONTRACT.json": "38986901bc2d4aeb8c4e51b084fa8a21660a035479b29375440edcd557e203d7",
+      "EXECUTION.json": "563578c8a3cb8b555ee63f3050de61f9cd3e0bd69dc8989e033e9411f1e37647",
+      "IMPORTED_SOURCE_MAP.json": "b2d23986c22063356b6c85d550c13f21ce1134032210a5fc4bf9591545db58ea",
+      "PRIVATE_COMPILE_OBSERVATION.json": "d7fa714ed0dd73c495fad75cf601c6b316974bc6175d3590d5c1ef91305e6285",
+      "RESULT.json": "406329ec6df1802a59d177576d69d6ed5e459453399c50770db2e2b7d977604a",
+      "WORKER_CONFIG.json": "3a887276afe16b8f937794e7c76d573292ed324b14bb34facdcd0b597c1ea1ff",
+      "train/training_metrics.json": "7cf21d2b70f1141da143b003726a4abb11a47d484b3cece5c218b2e44ecb506a",
+      "worker_pjrt_runtime.json": "426b5e1e5b2c33956ce029df69315ea11346e38b9e5923836e218c3920a8791a"
+    },
+    "original": {
+      "ACTUAL_LOADED_RUNTIME.json": "ebe7f4d9c564c365538843b9b3360a9f98dd3847f6c2a1a47bd5b81d8885d3ef",
+      "COMPILE_OPTIONS.json": "ebb3ddaede53a71bd3d1a0726270bbde0418652d2c1c6fe80c7815bbb342899f",
+      "CONTRACT.json": "50dfa0605a8520c276dd2959c4df34c18d61bfd2737d8d4f877c497b79caa0fb",
+      "EXECUTION.json": "95fd88813b997d520b21cd29af7c8f3726f9f88d819e4f6ab1d85c0584869a2b",
+      "IMPORTED_SOURCE_MAP.json": "717a766148653c3f0f1b62db5a7f3fbcf9433afa066edcac1a17e5dd18e177f9",
+      "PRIVATE_COMPILE_OBSERVATION.json": "bbf406eb20716f20437fb8e0840d8d94586df9f363111f5b6a01d7cbd080f0e7",
+      "RESULT.json": "ba73eb089c00120575ccda12c48683571060f8f0a27dec59e0d5700c61416278",
+      "WORKER_CONFIG.json": "d3f443875844f7adbe7158da8dd7986ecbf6388dc0b8d44102cbcd653726798f",
+      "train/training_metrics.json": "dda86db0c392a64d0f6b48f825c6089058b99757ca17f6fc8e172b9e391ae8da",
+      "worker_pjrt_runtime.json": "155ba210118aa93f3273a712e2c18b8633f77e0c30077e02c89ec494baa3151a"
+    }
+  },
+  "reconstructed_actual_batches": [
+    {
+      "epoch": 0,
+      "fixture_index": 14,
+      "generic_signature": "9b73b6b47ee5f2022810",
+      "ids_sha256": "d6691569c63c6182b424d79bc0b286f512e8d6f403f6176f35e42c31b87dd965",
+      "native_signature": "db34c49f8157651a5797",
+      "step": 1,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 0,
+      "generic_signature": "5278d8cf449e6fa7102a",
+      "ids_sha256": "58513642a336390c3c534273569a74923f49ec13b833ebd1b8550943ab86cae4",
+      "native_signature": "50c1f96ce466362a45c2",
+      "step": 2,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 8,
+      "generic_signature": "7e95a43a7a0c67093a6e",
+      "ids_sha256": "0598846cd40926ae225e4c423b108ae91ce5258619be492330f5a6528d749787",
+      "native_signature": "641e6596c70c74ec8f7e",
+      "step": 3,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 6,
+      "generic_signature": "302deaf58d27d94db9b2",
+      "ids_sha256": "941531bfaca8f973dc10c6395ff6fe767d409fb8220107f33daf1eb171edd28f",
+      "native_signature": "0093489e2ab37737a1b8",
+      "step": 4,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 13,
+      "generic_signature": "403756f8bbebf91e5864",
+      "ids_sha256": "25145f490c1b3cf7c4c13f418ba39258c021c28f7ab60a6910d6fcb022d45204",
+      "native_signature": "5dc4e98b60aafaf7d0b2",
+      "step": 5,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 29,
+      "generic_signature": "a769a4bd67b2ff1fd244",
+      "ids_sha256": "ee52084c76778ab799612f987e059182e7fc65f816349a234c9799982e532446",
+      "native_signature": "2a83e5e9d91edc736ded",
+      "step": 6,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 9,
+      "generic_signature": "d5ffbd6c4147ab32881a",
+      "ids_sha256": "0618d70bf2be98de058c52bbc08d01e13f60130525278735dfda063f4f2f9c55",
+      "native_signature": "956e01126417fbdaac79",
+      "step": 7,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 12,
+      "generic_signature": "56acfbe9da430e693cc5",
+      "ids_sha256": "d4609f38f1750446c109d7cfa997c4ba677a0845b094652b584dbb2a1895737a",
+      "native_signature": "931f46c8c9b556e98ab0",
+      "step": 8,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 25,
+      "generic_signature": "51d17e9bc1f0f707a26c",
+      "ids_sha256": "31565fd35aae85607ef0194643d604836abeddc382d7fa774a29a7f96667cbaa",
+      "native_signature": "fba2ed71600bb52fb54d",
+      "step": 9,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 28,
+      "generic_signature": "b9ece5b021ae312eb658",
+      "ids_sha256": "45f978afc3da42b7b7749e86fa49eab8746ba519343981d6affb8f284149b399",
+      "native_signature": "86286be5fb4ee4f4536d",
+      "step": 10,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 24,
+      "generic_signature": "db24bbebb56951dfdcc5",
+      "ids_sha256": "23289a90337cce795695710a6b2394923edf45784653d886db1e73ba4c95e165",
+      "native_signature": "0ed78c490de605f66765",
+      "step": 11,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 10,
+      "generic_signature": "b9c08b624a94f030c3a6",
+      "ids_sha256": "cc815a7cea0f16ba3e21e59ab3b346c530a2b3667e06b91227c4f96e6dc73a63",
+      "native_signature": "a1788babf6723582fa76",
+      "step": 12,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 11,
+      "generic_signature": "59a72b1dff488601349e",
+      "ids_sha256": "d773538544eb75fc767e1b5e5643d074aeb2ddab0acff81a03e65a383831ecb6",
+      "native_signature": "5b84d6b32963a815a677",
+      "step": 13,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 3,
+      "generic_signature": "c87a21fe5d3c371be303",
+      "ids_sha256": "cfc9abc48075b472628ad00e11f8eb4e5e6d34d7bddcbd95aab8643d50532e1d",
+      "native_signature": "c0b041339c6e69b7d54b",
+      "step": 14,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 23,
+      "generic_signature": "50a00f4d28ef5bab7529",
+      "ids_sha256": "206d59fe77a2a456fb5ac07406a3b1b9555a3e5e9147513446e21b6dd2e1049c",
+      "native_signature": "5647879c992cefe90c1c",
+      "step": 15,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 16,
+      "generic_signature": "56c886b0735677e21bf0",
+      "ids_sha256": "7d01f7414dea905f723c8fefacd9847725c003c9280ecc9a7a311db878d7388a",
+      "native_signature": "3ef53fbabef2e39851ef",
+      "step": 16,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 4,
+      "generic_signature": "60cc66b4751afd2a1935",
+      "ids_sha256": "0721ed289db4aa8cb0bc15b5c00e3792ada4047e7b5de46daf1067c6353c7c8d",
+      "native_signature": "46078e0aa45e79e1e2c0",
+      "step": 17,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 22,
+      "generic_signature": "b6ea2421b6f561e7a7af",
+      "ids_sha256": "f60369f7131a1fcad92bb467ce1cf806078d8fbcb66e151bf5682371687f761b",
+      "native_signature": "f849e677764548638d04",
+      "step": 18,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 15,
+      "generic_signature": "8c5a74327b2375b8f31a",
+      "ids_sha256": "60e015e3b350684d51fd87f7e04e3b24ace48c0b46e66e306e7fa215be69d642",
+      "native_signature": "4dba771e2533085b5a1f",
+      "step": 19,
+      "supervised_tokens": 127
+    },
+    {
+      "epoch": 0,
+      "fixture_index": 21,
+      "generic_signature": "01690eb5190483cbca6f",
+      "ids_sha256": "9e5983c4e192eab81eb7a2783a84f6459a4280ab50fde459f5994685ca2e0eff",
+      "native_signature": "83d9af7dc828421f0cfc",
+      "step": 20,
+      "supervised_tokens": 127
+    }
+  ],
+  "requested_steps": 20,
+  "scope": "Strict same-source affine20 loss/hash, storage and actual owner review.\n\nHost-only, no model load/TT execution/new oracle; unwaived normal TT reference.\nActual saved-word strict2 remains explicit. Twenty does not prove lifecycle.\n",
+  "script_sha256": "6dff91dfcf5f7b0c378df2c5b4db96f7d66d45a904e235fc25ee97179b5ced6b",
+  "source_sha256": "74aecfa6682dead535d66b784b54ee158cd1a92dfce3a1a9ecf809944bcc706f",
+  "strict_scope": "normal original-TT20 losses and existing SHA256 audits; actual two-step saved words in bound short authority",
+  "whole_family_or_other_geometry_accepted": false
+}

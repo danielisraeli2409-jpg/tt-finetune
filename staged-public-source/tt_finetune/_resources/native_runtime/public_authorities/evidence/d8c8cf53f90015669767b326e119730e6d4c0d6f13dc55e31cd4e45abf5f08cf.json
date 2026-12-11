@@ -1,0 +1,57 @@
+{
+  "status": "CURRENT_FROZEN_IA3_B2_PUBLIC_NATIVE5_COMPLETE",
+  "metrics": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/public-output/training_metrics.json",
+    "sha256": "352a0cc19cc05f988682ae234a7dd3ba655a18bf34dd79fcc3cb2f54fb1a8da9"
+  },
+  "execution": {
+    "actual_executor": "native_device_owned",
+    "fallback": null,
+    "binding": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/cache/native/9b02011c9174a18b79b856cb8f495dcb70b666472aa84d2bb64126dcc62c41f6/binding.json",
+    "runtime": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-reviewed-environment-runtime-build-14520/cache/native/runtimes/6a173a0949c18b76e8f8ef93c38eaa860bb5de25e5d853afbe2fc3e1b96c0529/unified_native.so",
+      "sha256": "64ec1dcc510d0ea7decb446418dbca6bd3f0ef5b186d8bbc62dce3143af6cf2c",
+      "bytes": 3324992
+    },
+    "program": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/public-output/PROGRAM.json",
+      "sha256": "693f8cd2636868e222f8ef7a375ab6953c54bd865374f68ff8178f386c72c74e",
+      "template": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-current-IA3-native5-14552/cache/native/compilations/88c16d16b5374bb19dff76e50a6ea2d3/lowered/PROGRAM.json",
+        "sha256": "07e813f08a9293ed3a096734000f4729957e69a13955835fd8a3c792e0ddfaa4"
+      },
+      "steps": 5,
+      "qualification_only_observations": {},
+      "numerical_instruction_or_initializer_or_state_binding_changes": false
+    },
+    "numerical_acceptance": "INTEGRATION_CANDIDATE",
+    "complete_step_one_launch": true,
+    "HOST_submissions": 1,
+    "HOST_numerical_submissions_during_device_execution": 0,
+    "HOST_checkpoint_IO_callbacks": 0,
+    "HOST_ready_publications": 2,
+    "autonomy_scope": "DEVICE_OWNED_BETWEEN_EXPLICIT_INPUT_AND_CHECKPOINT_IO_BOUNDARIES",
+    "no_interstep_HOST_decisions": false,
+    "all_evolving_updates_complete": true,
+    "selected_adapter": null,
+    "HOST_submissions_scope": "NUMERICAL_REGION_SUBMISSIONS_PLUS_CHECKPOINT_CALLBACKS_PLUS_POST_INITIAL_INPUT_READY_PUBLICATIONS",
+    "HOST_input_IO_windows": 2,
+    "HOST_input_IO_callbacks": 1,
+    "HOST_input_IO_boundaries_after_initial_launch": 1,
+    "invocation_launch_scope": "DEVICE_OWNED_WINDOWS_WITH_EXPLICIT_COMPLETED_INPUT_IO",
+    "input_transport": "BOUNDED_SOURCE_TYPED_INPUT_IO_V1",
+    "unrestricted_streaming": false,
+    "whole_invocation_device_owned_without_HOST_IO": false,
+    "device_owned_between_explicit_input_IO": true,
+    "input_IO_is_not_numerical_operation_dispatch": true
+  },
+  "losses": [
+    5.625,
+    5.625,
+    5.625,
+    5.625,
+    5.625
+  ],
+  "scope": "Current frozen-source public integration candidate, automatic Source/Native exact transport; not ordinary installed acceptance or independent Original FULL",
+  "physical_peak": "UNKNOWN"
+}

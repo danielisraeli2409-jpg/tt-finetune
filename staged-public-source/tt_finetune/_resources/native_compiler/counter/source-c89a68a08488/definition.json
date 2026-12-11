@@ -1,0 +1,506 @@
+{
+  "schema": "original_native_counter_scalar_module_v1",
+  "all_23_metadata_programs_identical_except_unit_counter_slice": true,
+  "numerical_images_modified": false,
+  "original_schedule_variants": [
+    {
+      "step": 2,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-3-1.ttnn",
+        "sha256": "c89a68a08488ea80bddf7aa88a3bc57c7f38bf691362a0c2a6817afb60850c49",
+        "binary_id": 3
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/c89a68a08488ea80bddf7aa88a3bc57c7f38bf691362a0c2a6817afb60850c49.json",
+        "sha256": "2e049ad9b84106722c6e4540bb8dc3c0404392054d68fd568a50905660236a17"
+      },
+      "program": 0,
+      "slice_index": 1,
+      "counter_cell": 52,
+      "output_cells": [
+        72,
+        75
+      ]
+    },
+    {
+      "step": 3,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-5-2.ttnn",
+        "sha256": "9569f8d26f2adc5f89b383663936c9a6bd82bbe319b55ac7cd7141d376ab38e7",
+        "binary_id": 5
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/9569f8d26f2adc5f89b383663936c9a6bd82bbe319b55ac7cd7141d376ab38e7.json",
+        "sha256": "11adb7a983e36f8d545b070b63f2df6e0e110eeab00bd140182332bd5ad56cdd"
+      },
+      "program": 0,
+      "slice_index": 2,
+      "counter_cell": 52,
+      "output_cells": [
+        89,
+        92
+      ]
+    },
+    {
+      "step": 4,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-7-3.ttnn",
+        "sha256": "07e83c5efd9de3eb03f02dc8da9117d02dfa7fa116f8f1603fa2735cac8bb3bd",
+        "binary_id": 7
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/07e83c5efd9de3eb03f02dc8da9117d02dfa7fa116f8f1603fa2735cac8bb3bd.json",
+        "sha256": "b0d63588574fb547d6766a65f427af53f4af68d063e0dbe449e6aec43b879ebe"
+      },
+      "program": 0,
+      "slice_index": 3,
+      "counter_cell": 52,
+      "output_cells": [
+        106,
+        109
+      ]
+    },
+    {
+      "step": 5,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-9-4.ttnn",
+        "sha256": "bc4035a35e6f1db769fc02dadcd83b79c36064c507af25b77e42208009467b03",
+        "binary_id": 9
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/bc4035a35e6f1db769fc02dadcd83b79c36064c507af25b77e42208009467b03.json",
+        "sha256": "dd44eee2258e275ceccd5d1fe2f2bd65be11d3c4d0233f35cd0f502072d19b08"
+      },
+      "program": 0,
+      "slice_index": 4,
+      "counter_cell": 52,
+      "output_cells": [
+        123,
+        126
+      ]
+    },
+    {
+      "step": 6,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-11-5.ttnn",
+        "sha256": "8d00e9df8cc7aac557954cfb1388097a6102cf605592127d080248fd62d6f7bd",
+        "binary_id": 11
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/8d00e9df8cc7aac557954cfb1388097a6102cf605592127d080248fd62d6f7bd.json",
+        "sha256": "1b1d62464fd0d7264c47c8622afe4d0619a570d34e36864960a6d2ef9769fca8"
+      },
+      "program": 0,
+      "slice_index": 5,
+      "counter_cell": 52,
+      "output_cells": [
+        140,
+        143
+      ]
+    },
+    {
+      "step": 7,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-13-6.ttnn",
+        "sha256": "4b8636d0ef0d2b96cf573e6cc020f041a5fea36d32a0d2d37d5780951f12c593",
+        "binary_id": 13
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/4b8636d0ef0d2b96cf573e6cc020f041a5fea36d32a0d2d37d5780951f12c593.json",
+        "sha256": "75013d2a8bf6ac6921021590cc269dc5a5a57f43093c327ee508ddecdd02ba22"
+      },
+      "program": 0,
+      "slice_index": 6,
+      "counter_cell": 52,
+      "output_cells": [
+        157,
+        160
+      ]
+    },
+    {
+      "step": 8,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-15-7.ttnn",
+        "sha256": "51fb77a280f2302d94510a304ec23b7f69222c53bc86c84ea1808d706b4fe1cb",
+        "binary_id": 15
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/51fb77a280f2302d94510a304ec23b7f69222c53bc86c84ea1808d706b4fe1cb.json",
+        "sha256": "02a8879a875b41fae423839b20d56cb71f2c2977ac46134900a48f4147fcbb67"
+      },
+      "program": 0,
+      "slice_index": 7,
+      "counter_cell": 52,
+      "output_cells": [
+        174,
+        177
+      ]
+    },
+    {
+      "step": 9,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-17-8.ttnn",
+        "sha256": "b44836a24ef2b6289a71e449a8156e4de61c6d92a0f7dc608dee69cfbb1485cc",
+        "binary_id": 17
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/b44836a24ef2b6289a71e449a8156e4de61c6d92a0f7dc608dee69cfbb1485cc.json",
+        "sha256": "77858539af674a86c4d0244bb43baaf50af53a796b7ad90ce6a2c244eef6ef80"
+      },
+      "program": 0,
+      "slice_index": 8,
+      "counter_cell": 52,
+      "output_cells": [
+        191,
+        194
+      ]
+    },
+    {
+      "step": 10,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-19-9.ttnn",
+        "sha256": "969dd1044d804aed7363ef9400c8ca32b697be5c813c39ec93665cdfbd02f894",
+        "binary_id": 19
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/969dd1044d804aed7363ef9400c8ca32b697be5c813c39ec93665cdfbd02f894.json",
+        "sha256": "64689688e2ab5a1b7f57161f44bfc5db1a2cadcfd5b657d7bec4eda5966b4f5e"
+      },
+      "program": 0,
+      "slice_index": 9,
+      "counter_cell": 52,
+      "output_cells": [
+        208,
+        211
+      ]
+    },
+    {
+      "step": 11,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-21-10.ttnn",
+        "sha256": "6f79e4dd7c209c494db85c89062e469344cefc64979f27d32fb7f7be679b9212",
+        "binary_id": 21
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/6f79e4dd7c209c494db85c89062e469344cefc64979f27d32fb7f7be679b9212.json",
+        "sha256": "615f3e9f14f346280f35c4c1bd73eb7848272f41a9848095745dd0489967d6de"
+      },
+      "program": 0,
+      "slice_index": 10,
+      "counter_cell": 52,
+      "output_cells": [
+        225,
+        228
+      ]
+    },
+    {
+      "step": 12,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-23-11.ttnn",
+        "sha256": "a5d45385c59981aa5706b43fea5d1f5f6d784f65e7706d1bc45d5fb1113a165b",
+        "binary_id": 23
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/a5d45385c59981aa5706b43fea5d1f5f6d784f65e7706d1bc45d5fb1113a165b.json",
+        "sha256": "cc14fd33ab1eeda993c3e0fc09bc898b471ac73fbd31a61fd43889f0de94c44a"
+      },
+      "program": 0,
+      "slice_index": 11,
+      "counter_cell": 52,
+      "output_cells": [
+        242,
+        245
+      ]
+    },
+    {
+      "step": 13,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-25-12.ttnn",
+        "sha256": "f7b7f5b32043f4c172029904859203c9bcbd32ceed753c043cdfc839ce7396f1",
+        "binary_id": 25
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/f7b7f5b32043f4c172029904859203c9bcbd32ceed753c043cdfc839ce7396f1.json",
+        "sha256": "7312836ec636e64c7ea7139e6ae8d0059f15666b12e0e922a3868f774f78bf4d"
+      },
+      "program": 0,
+      "slice_index": 12,
+      "counter_cell": 52,
+      "output_cells": [
+        259,
+        262
+      ]
+    },
+    {
+      "step": 14,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-27-13.ttnn",
+        "sha256": "e6026c9a30d66a67852e2c1f31d7947e9d93ba112f6a797a31f19b59633d588a",
+        "binary_id": 27
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/e6026c9a30d66a67852e2c1f31d7947e9d93ba112f6a797a31f19b59633d588a.json",
+        "sha256": "1f95254aca2cc0b866d581a14dd2aa02b7fba0b868e2e4f9350f13b2b0641858"
+      },
+      "program": 0,
+      "slice_index": 13,
+      "counter_cell": 52,
+      "output_cells": [
+        276,
+        279
+      ]
+    },
+    {
+      "step": 15,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-29-14.ttnn",
+        "sha256": "fb36197b12dddc4b53973b6b1060b94bee13e287a17dd6918c1d37d66cbe8770",
+        "binary_id": 29
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/fb36197b12dddc4b53973b6b1060b94bee13e287a17dd6918c1d37d66cbe8770.json",
+        "sha256": "6e1401f2fd851bf98f05842bbc98ff6d34d3e0d352cf2a618131e0e4a6c5300b"
+      },
+      "program": 0,
+      "slice_index": 14,
+      "counter_cell": 52,
+      "output_cells": [
+        293,
+        296
+      ]
+    },
+    {
+      "step": 16,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-31-15.ttnn",
+        "sha256": "1689a3d08f812f97153f5e8db7d526f5b01c3c092a90db70582698a845073a85",
+        "binary_id": 31
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/1689a3d08f812f97153f5e8db7d526f5b01c3c092a90db70582698a845073a85.json",
+        "sha256": "c88305509541690111f1ba30e58eece21f1f299fd658a84cb661e25ab5d6b6ea"
+      },
+      "program": 0,
+      "slice_index": 15,
+      "counter_cell": 52,
+      "output_cells": [
+        310,
+        313
+      ]
+    },
+    {
+      "step": 17,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-33-16.ttnn",
+        "sha256": "c7cef1096e4924d5d5e20c5d8a14d9d1096cf7c5e319136d7c5f36ceec8af3a9",
+        "binary_id": 33
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/c7cef1096e4924d5d5e20c5d8a14d9d1096cf7c5e319136d7c5f36ceec8af3a9.json",
+        "sha256": "1a60d17ba4656d20a61586039de84e84f54e6f3506af242c9f0430c46df9c742"
+      },
+      "program": 0,
+      "slice_index": 16,
+      "counter_cell": 52,
+      "output_cells": [
+        327,
+        330
+      ]
+    },
+    {
+      "step": 18,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-35-17.ttnn",
+        "sha256": "afc0abb14af73ec7c40170ee0754919761ac0c1a89d0c43881a6602c79aac47e",
+        "binary_id": 35
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/afc0abb14af73ec7c40170ee0754919761ac0c1a89d0c43881a6602c79aac47e.json",
+        "sha256": "eb9f6ccf53cb415acea405e622d6b6c8927ac67251a96d08281e67c2ae7649af"
+      },
+      "program": 0,
+      "slice_index": 17,
+      "counter_cell": 52,
+      "output_cells": [
+        344,
+        347
+      ]
+    },
+    {
+      "step": 19,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-37-18.ttnn",
+        "sha256": "d100a32de8aa83c9c21712272611350c0ec145b85e837ef1f38a157439a62ffa",
+        "binary_id": 37
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/d100a32de8aa83c9c21712272611350c0ec145b85e837ef1f38a157439a62ffa.json",
+        "sha256": "b5a16d3634c2404f4fe06eca6e66a685451161269d47d3ac60fdd10e94528bd2"
+      },
+      "program": 0,
+      "slice_index": 18,
+      "counter_cell": 52,
+      "output_cells": [
+        361,
+        364
+      ]
+    },
+    {
+      "step": 20,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-39-19.ttnn",
+        "sha256": "4330afe1cff1030c5980de7faa88b1f9010edf05d42e60c28a2c35b0836d9b40",
+        "binary_id": 39
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/4330afe1cff1030c5980de7faa88b1f9010edf05d42e60c28a2c35b0836d9b40.json",
+        "sha256": "c5b8ed283210c0211487934799e60421a801a2cd30d290f33d97277c506a52a2"
+      },
+      "program": 0,
+      "slice_index": 19,
+      "counter_cell": 52,
+      "output_cells": [
+        378,
+        381
+      ]
+    },
+    {
+      "step": 21,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-41-20.ttnn",
+        "sha256": "8dfe818705e2fdfbddbab89e258725b2dc4ed373bcda55fb1d2b7adde47bbdd7",
+        "binary_id": 41
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/8dfe818705e2fdfbddbab89e258725b2dc4ed373bcda55fb1d2b7adde47bbdd7.json",
+        "sha256": "e1a912b62e21c8ccf574927d81a277a558162c032f86052be76eecef13c6a4f2"
+      },
+      "program": 0,
+      "slice_index": 20,
+      "counter_cell": 52,
+      "output_cells": [
+        395,
+        398
+      ]
+    },
+    {
+      "step": 22,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-43-21.ttnn",
+        "sha256": "e6fb9c28dc1580e4d34a40bcbcf1fdb7b4f210b2af589a7ca211dfaa0f47b512",
+        "binary_id": 43
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/e6fb9c28dc1580e4d34a40bcbcf1fdb7b4f210b2af589a7ca211dfaa0f47b512.json",
+        "sha256": "0907c6a1318e5f5f9e95b53b03e346ac73a312a689922177e6538244d2b8d5cb"
+      },
+      "program": 0,
+      "slice_index": 21,
+      "counter_cell": 52,
+      "output_cells": [
+        412,
+        415
+      ]
+    },
+    {
+      "step": 23,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-45-22.ttnn",
+        "sha256": "831b1d499cc5fd329faa5581dfca9470b3378d92752338318e68af4b30628795",
+        "binary_id": 45
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/831b1d499cc5fd329faa5581dfca9470b3378d92752338318e68af4b30628795.json",
+        "sha256": "1572ad07b7fb7b9c07873725a8f1957809faee0b6cd1fc44e3ae7ba4c0645a7c"
+      },
+      "program": 0,
+      "slice_index": 22,
+      "counter_cell": 52,
+      "output_cells": [
+        429,
+        432
+      ]
+    },
+    {
+      "step": 24,
+      "binary": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/binaries/binary-47-23.ttnn",
+        "sha256": "2615a762da2b80762934a0701b51c72b8c807ea0d4498dfa04014a28301327a9",
+        "binary_id": 47
+      },
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/metadata/2615a762da2b80762934a0701b51c72b8c807ea0d4498dfa04014a28301327a9.json",
+        "sha256": "be44f386f0d20d318c58bbab01273a65ae42d4ccaa7122fea6eb60e3570ca2c5"
+      },
+      "program": 0,
+      "slice_index": 23,
+      "counter_cell": 52,
+      "output_cells": [
+        446,
+        449
+      ]
+    }
+  ],
+  "reusable_variant": {
+    "step": 2,
+    "binary": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ordinal-public-native-13987/cache/native/compilations/6a95a5986b7d4f0196bb6593cd0bc1e2/capture/binaries/binary-11-5.ttnn",
+      "sha256": "c89a68a08488ea80bddf7aa88a3bc57c7f38bf691362a0c2a6817afb60850c49",
+      "binary_id": 11
+    },
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-frozen-input-plan-native-13991/cache/native/compilations/1232249a150f4aefaa876530b727e3fe/metadata/c89a68a08488ea80bddf7aa88a3bc57c7f38bf691362a0c2a6817afb60850c49.json",
+      "sha256": "2e049ad9b84106722c6e4540bb8dc3c0404392054d68fd568a50905660236a17"
+    },
+    "program": 0,
+    "slice_index": 1
+  },
+  "reusable_counter_slot": 1,
+  "HOST_counter_vector": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0,
+    24.0,
+    25.0,
+    26.0,
+    27.0,
+    28.0,
+    29.0,
+    30.0,
+    31.0
+  ],
+  "original_toLayout_retain_option": 1,
+  "source_scalar_only_reference": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fixed-lr-scalar-component-13994/reference/REFERENCE.json",
+    "sha256": "5cacbe189b942173be83222658be7b8bcc0fd85365044150a6bedc3444ecef04"
+  },
+  "source_capture": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ordinal-public-native-13987/cache/native/compilations/6a95a5986b7d4f0196bb6593cd0bc1e2/capture/CAPTURE.json",
+    "sha256": "ff413c062513b7109a179ff0cbfa55cf0ad85df5e9ad8ebd692dfe1bc73a9804"
+  },
+  "source_pinned_hyperparameters_remain_specialized": true,
+  "arbitrary_LR_or_hyperparameter_changes": "NOT_QUALIFIED_BY_THIS_SPECIFIC_COMPONENT",
+  "first_step_special_fused_contract_remains_bootstrap": true,
+  "CPU_scalar_pow_divide_sqrt_or_training_reference_NOT_used": true
+}

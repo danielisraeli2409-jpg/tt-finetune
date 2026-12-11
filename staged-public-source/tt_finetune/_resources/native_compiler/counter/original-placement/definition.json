@@ -1,0 +1,587 @@
+{
+  "CPU_scalar_pow_divide_sqrt_or_training_reference_NOT_used": true,
+  "HOST_boundary_words": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/HOST_BOUNDARY_WORDS.bin",
+    "sha256": "852d9c90c5cb9e216998f27534cdc0633d43a7f585007f4d565b6a19a6ff323f"
+  },
+  "HOST_counter_vector": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0,
+    24.0,
+    25.0,
+    26.0,
+    27.0,
+    28.0,
+    29.0,
+    30.0,
+    31.0
+  ],
+  "all_23_metadata_programs_identical_except_unit_counter_slice": true,
+  "arbitrary_LR_or_hyperparameter_changes": "NOT_QUALIFIED",
+  "component_NOT_training_lifecycle_or_unbounded_iteration_acceptance": true,
+  "constant_learning_rate_decay_verified": true,
+  "counter_dtype": "Float32",
+  "counter_shape": [
+    32
+  ],
+  "first_step_special_fused_contract_remains_bootstrap": true,
+  "geometry": {
+    "B": 1,
+    "R": 32,
+    "S": 512
+  },
+  "model": {
+    "repo": "EleutherAI/gpt-neo-125m",
+    "revision": "21def0189f5705e2521767faed922f1f15e7d7db"
+  },
+  "numerical_images_modified": false,
+  "original_HOST_counter_creator": {
+    "binary_id": 0,
+    "blocking": false,
+    "call_id": 209,
+    "concurrent_calls_on_entry": 1,
+    "data_type_enum": 0,
+    "end_HOST_steady_ns": 277967978363350,
+    "host_payloads": [
+      {
+        "bytes": 128,
+        "data_type_enum": 0,
+        "itemsize": 4,
+        "offset": 526780416,
+        "role": "HOST_CREATOR_ARGUMENTS",
+        "shape": [
+          32
+        ],
+        "stride": [
+          1
+        ]
+      }
+    ],
+    "host_source_pointer_PROVENANCE_ONLY": 727837120,
+    "input_port": 0,
+    "inputs": [],
+    "itemsize": 4,
+    "kind": "create_borrowed_host",
+    "layout_wrapper_global_id": 0,
+    "mesh_shape": [],
+    "null_host_data": false,
+    "outputs": [
+      378
+    ],
+    "program": 0,
+    "real_exception": false,
+    "retain_option": -1,
+    "shape": [
+      32
+    ],
+    "start_HOST_steady_ns": 277967978325059,
+    "strategy": {},
+    "stride": [
+      1
+    ],
+    "thread": 9691494296090306766,
+    "untilize": false
+  },
+  "original_native_scalar_output_word_comparison": "PENDING_DEVICE_COMPONENT_CONTROL",
+  "original_schedule_variants": [
+    {
+      "binary": {
+        "binary_id": 11,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-11-5.ttnn",
+        "sha256": "378dae711df9ccf18fa2e772fbfbf2026cdee51439200a1a6a8a70c8b2c7d9c2"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-378dae711df9ccf18fa2e772fbfbf2026cdee51439200a1a6a8a70c8b2c7d9c2.json",
+        "sha256": "301c73a249c3c72e4ca3856722da2d474504da987f0ae541f3175da57d3d78ee"
+      },
+      "output_cells": [
+        451,
+        454
+      ],
+      "program": 0,
+      "slice_index": 1,
+      "step": 2
+    },
+    {
+      "binary": {
+        "binary_id": 13,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-13-6.ttnn",
+        "sha256": "dc09b1eccf801b7525e93ed0c81f062ecffe57a5353a8d594b94435f3cb24afc"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-dc09b1eccf801b7525e93ed0c81f062ecffe57a5353a8d594b94435f3cb24afc.json",
+        "sha256": "ef7989d6336dc05aab6ee8abc7a8bd7e283f22ca5ff35d6795ff57950cd8f244"
+      },
+      "output_cells": [
+        468,
+        471
+      ],
+      "program": 0,
+      "slice_index": 2,
+      "step": 3
+    },
+    {
+      "binary": {
+        "binary_id": 15,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-15-7.ttnn",
+        "sha256": "cbef0092f4ae7b6187822d3de4c99f4cbd3ffdf3c2927d590aa53cc57fa5a3ee"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-cbef0092f4ae7b6187822d3de4c99f4cbd3ffdf3c2927d590aa53cc57fa5a3ee.json",
+        "sha256": "a9991944a620baed4b38206e4670ddfb2f8c4f5e84e63405f17512416cac5804"
+      },
+      "output_cells": [
+        485,
+        488
+      ],
+      "program": 0,
+      "slice_index": 3,
+      "step": 4
+    },
+    {
+      "binary": {
+        "binary_id": 17,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-17-8.ttnn",
+        "sha256": "a19cf00d52cb78d244da5ecc85e7ef63c5084c593655379416dce1919498e777"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-a19cf00d52cb78d244da5ecc85e7ef63c5084c593655379416dce1919498e777.json",
+        "sha256": "572ba494435c4e97b22be108f905372ad67f2f11381e91037e0a8111c65318cf"
+      },
+      "output_cells": [
+        502,
+        505
+      ],
+      "program": 0,
+      "slice_index": 4,
+      "step": 5
+    },
+    {
+      "binary": {
+        "binary_id": 19,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-19-9.ttnn",
+        "sha256": "229b635ca2e938a6ce2494eb2e498ddfc4d9fc335ca54356641a7e1de78f7c58"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-229b635ca2e938a6ce2494eb2e498ddfc4d9fc335ca54356641a7e1de78f7c58.json",
+        "sha256": "533e85d220f83f4545f2436d09941940fee6dae41ecc8fe88b98bfca1a5c9f44"
+      },
+      "output_cells": [
+        519,
+        522
+      ],
+      "program": 0,
+      "slice_index": 5,
+      "step": 6
+    },
+    {
+      "binary": {
+        "binary_id": 21,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-21-10.ttnn",
+        "sha256": "e548cc84b6415217f8b45b79ec178201fd79c0ae700c9a0bf9d021d2adba9b74"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-e548cc84b6415217f8b45b79ec178201fd79c0ae700c9a0bf9d021d2adba9b74.json",
+        "sha256": "2f0bc3935ecaaaa71533b3c93cb6e6dfb51e2cd0afb57ce70d1d809127148dd2"
+      },
+      "output_cells": [
+        536,
+        539
+      ],
+      "program": 0,
+      "slice_index": 6,
+      "step": 7
+    },
+    {
+      "binary": {
+        "binary_id": 23,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-23-11.ttnn",
+        "sha256": "04c3dc4ec25fe2d5dbbe05941bf5a944e9c7fb42aad06f106cf9905693dae027"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-04c3dc4ec25fe2d5dbbe05941bf5a944e9c7fb42aad06f106cf9905693dae027.json",
+        "sha256": "90caa15e49904b4949c8f2172d71b16cc1dd792f959bea7cb2c5f6b3578ded4c"
+      },
+      "output_cells": [
+        553,
+        556
+      ],
+      "program": 0,
+      "slice_index": 7,
+      "step": 8
+    },
+    {
+      "binary": {
+        "binary_id": 25,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-25-12.ttnn",
+        "sha256": "74112d043af00ab5d62b346c8203e5544d4a243861244d601b3ddea9ef4d904f"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-74112d043af00ab5d62b346c8203e5544d4a243861244d601b3ddea9ef4d904f.json",
+        "sha256": "40abc8ee6e9c992e3b02c8b5b936df2c83943fdc995b71bfbefaca0fe3bfd58b"
+      },
+      "output_cells": [
+        570,
+        573
+      ],
+      "program": 0,
+      "slice_index": 8,
+      "step": 9
+    },
+    {
+      "binary": {
+        "binary_id": 27,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-27-13.ttnn",
+        "sha256": "73678e4501ecf663bd8ccbe0c12ec1f8e88b1bdd172b6f8e1167c430c13ae363"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-73678e4501ecf663bd8ccbe0c12ec1f8e88b1bdd172b6f8e1167c430c13ae363.json",
+        "sha256": "4c6ad1d212c954344fe3f1177c86ef164f00afa5045d2a7600dbe1a52102e7be"
+      },
+      "output_cells": [
+        587,
+        590
+      ],
+      "program": 0,
+      "slice_index": 9,
+      "step": 10
+    },
+    {
+      "binary": {
+        "binary_id": 29,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-29-14.ttnn",
+        "sha256": "9e2232988c3650fd9db60fc3764e01465249b071adc179b4eee3353bd24599e7"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-9e2232988c3650fd9db60fc3764e01465249b071adc179b4eee3353bd24599e7.json",
+        "sha256": "89b4bd1daf146697365c94535bab36375a463a14a3a88df8d8f6fa512cebdae8"
+      },
+      "output_cells": [
+        604,
+        607
+      ],
+      "program": 0,
+      "slice_index": 10,
+      "step": 11
+    },
+    {
+      "binary": {
+        "binary_id": 31,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-31-15.ttnn",
+        "sha256": "13478014e5678ba09081f32652ce8db5ea009f62687e6eb88d58a8dd39dd7af2"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-13478014e5678ba09081f32652ce8db5ea009f62687e6eb88d58a8dd39dd7af2.json",
+        "sha256": "28b32f8bdc668ad2db6ba7c13c838ec616b1824ba775b958bc65edd930535e8f"
+      },
+      "output_cells": [
+        621,
+        624
+      ],
+      "program": 0,
+      "slice_index": 11,
+      "step": 12
+    },
+    {
+      "binary": {
+        "binary_id": 33,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-33-16.ttnn",
+        "sha256": "101264d55688cac3abb498852a9873fe13c7b52934b195c8988dad3821065799"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-101264d55688cac3abb498852a9873fe13c7b52934b195c8988dad3821065799.json",
+        "sha256": "401f1a560f64323430054caed897bdea3a59f3ca8a5bbf5b620680261964736c"
+      },
+      "output_cells": [
+        638,
+        641
+      ],
+      "program": 0,
+      "slice_index": 12,
+      "step": 13
+    },
+    {
+      "binary": {
+        "binary_id": 35,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-35-17.ttnn",
+        "sha256": "92a23022fc963ce20f78bb6b41d8ed40f8b6f0324ebeac0324d7e6a3f67a0c89"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-92a23022fc963ce20f78bb6b41d8ed40f8b6f0324ebeac0324d7e6a3f67a0c89.json",
+        "sha256": "581f6b1ccde583cd42185c70fd7d6cf0f07d40bcdff0e540520fda66733b0619"
+      },
+      "output_cells": [
+        655,
+        658
+      ],
+      "program": 0,
+      "slice_index": 13,
+      "step": 14
+    },
+    {
+      "binary": {
+        "binary_id": 37,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-37-18.ttnn",
+        "sha256": "01b01b2af49c274eaed860b5ef69c6c5f2b0dfcd7e105859f18d8a08f0aab1da"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-01b01b2af49c274eaed860b5ef69c6c5f2b0dfcd7e105859f18d8a08f0aab1da.json",
+        "sha256": "3fe0f9b2be0c507507825c35d38f9b4b0f54ca197540ea26d9f746d1289726ad"
+      },
+      "output_cells": [
+        672,
+        675
+      ],
+      "program": 0,
+      "slice_index": 14,
+      "step": 15
+    },
+    {
+      "binary": {
+        "binary_id": 39,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-39-19.ttnn",
+        "sha256": "8a0a82b6cba1653163bb28d0c8708831d2dc538d500be121283be5ea7caf516a"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-8a0a82b6cba1653163bb28d0c8708831d2dc538d500be121283be5ea7caf516a.json",
+        "sha256": "49d4c29ff1b6aec1282f54a656e921af07e8775533c1d8df2604a12589474d88"
+      },
+      "output_cells": [
+        689,
+        692
+      ],
+      "program": 0,
+      "slice_index": 15,
+      "step": 16
+    },
+    {
+      "binary": {
+        "binary_id": 41,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-41-20.ttnn",
+        "sha256": "184bc9f8725530858568c32adf906d69f34df865c69c6c622218a958b7aa58c8"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-184bc9f8725530858568c32adf906d69f34df865c69c6c622218a958b7aa58c8.json",
+        "sha256": "9533f82b933df97b511863bcb2f885d1ccbf2789a79fcbf78e658ebb47c5b89b"
+      },
+      "output_cells": [
+        706,
+        709
+      ],
+      "program": 0,
+      "slice_index": 16,
+      "step": 17
+    },
+    {
+      "binary": {
+        "binary_id": 43,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-43-21.ttnn",
+        "sha256": "742613cb6b8716bf72b85b1da6949168beb13783c32980df918f078d7c720cde"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-742613cb6b8716bf72b85b1da6949168beb13783c32980df918f078d7c720cde.json",
+        "sha256": "07b393279bd9d52dab671f33ead2b989d5fb9e223c38071a7ed21dbf1fa53a64"
+      },
+      "output_cells": [
+        723,
+        726
+      ],
+      "program": 0,
+      "slice_index": 17,
+      "step": 18
+    },
+    {
+      "binary": {
+        "binary_id": 45,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-45-22.ttnn",
+        "sha256": "8d514dabc695024444e7e975b2776033c7b3f803c48f546c959fe7d8e93612a9"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-8d514dabc695024444e7e975b2776033c7b3f803c48f546c959fe7d8e93612a9.json",
+        "sha256": "5364c3c6dc59525c1bd8fcf2435206d076df20d55533057971da8fe019dd3d19"
+      },
+      "output_cells": [
+        740,
+        743
+      ],
+      "program": 0,
+      "slice_index": 18,
+      "step": 19
+    },
+    {
+      "binary": {
+        "binary_id": 47,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-47-23.ttnn",
+        "sha256": "ee186d9fbb1982bad9ce52a8b6cac01f7e9248bb6dec98d539ed14e98f2fee20"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-ee186d9fbb1982bad9ce52a8b6cac01f7e9248bb6dec98d539ed14e98f2fee20.json",
+        "sha256": "533ba792af0f57c1b8e329f9f4247c8c7f7ce88c2eca1c2f3b971f392e1b554a"
+      },
+      "output_cells": [
+        757,
+        760
+      ],
+      "program": 0,
+      "slice_index": 19,
+      "step": 20
+    },
+    {
+      "binary": {
+        "binary_id": 49,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-49-24.ttnn",
+        "sha256": "c4d2daa66a9e74804af065fe08d1a12c2ba7dc54239fe4008a5a9546a22150fd"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-c4d2daa66a9e74804af065fe08d1a12c2ba7dc54239fe4008a5a9546a22150fd.json",
+        "sha256": "def1e4130106c7e274d42d09ef2a846a2bee0273f592a245206b6b7b4b34dd79"
+      },
+      "output_cells": [
+        774,
+        777
+      ],
+      "program": 0,
+      "slice_index": 20,
+      "step": 21
+    },
+    {
+      "binary": {
+        "binary_id": 51,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-51-25.ttnn",
+        "sha256": "7e6684be7a853fd02daa8d0f40ca891d113da97928c4a56cd740cdfdb2a350b2"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-7e6684be7a853fd02daa8d0f40ca891d113da97928c4a56cd740cdfdb2a350b2.json",
+        "sha256": "18628c777e98e30a3373fedc861e76b71a050a6cf909b0e123669eecd9afb83c"
+      },
+      "output_cells": [
+        791,
+        794
+      ],
+      "program": 0,
+      "slice_index": 21,
+      "step": 22
+    },
+    {
+      "binary": {
+        "binary_id": 53,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-53-26.ttnn",
+        "sha256": "8cb82b0788991ad3a679579d8a79f0d2cab2c30c7d4645c6b10742f380c87715"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-8cb82b0788991ad3a679579d8a79f0d2cab2c30c7d4645c6b10742f380c87715.json",
+        "sha256": "39dd76d99ef8c888d6638359258ed74f2e9f97b06ddae693c584cc7092944ee6"
+      },
+      "output_cells": [
+        808,
+        811
+      ],
+      "program": 0,
+      "slice_index": 22,
+      "step": 23
+    },
+    {
+      "binary": {
+        "binary_id": 55,
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-55-27.ttnn",
+        "sha256": "44a9ae1e32810206066fb37ef11f9fcf3d5ad346b55fc0c8b6622003118ab3e9"
+      },
+      "counter_cell": 431,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-44a9ae1e32810206066fb37ef11f9fcf3d5ad346b55fc0c8b6622003118ab3e9.json",
+        "sha256": "b63acb29b1589ad16c91c2910d27cb03eb88e88b7bfa0d08e1f5b1a820707cc0"
+      },
+      "output_cells": [
+        825,
+        828
+      ],
+      "program": 0,
+      "slice_index": 23,
+      "step": 24
+    }
+  ],
+  "original_toLayout_retain_option": 1,
+  "parent_plan": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-loop-liveness-real-HOST-plan-001/PLAN_001.json",
+    "sha256": "29d35268ea41a5ebf44b554b9f08a2e918bdd972a7ba8bba94b0246557ac0f88"
+  },
+  "parent_real_HOST_proof": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-loop-liveness-real-HOST-plan-001/REAL_HOST_PORTS_REVIEW_001.json",
+    "sha256": "749b685ed8c319e991566f3143a71292a69510b7587455e24f7a7ed2034e8e07"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_modular_dynamic_scalar_module_002.py",
+    "sha256": "09fb5dcacb421bbccb2d4f007def219941fd60a80e12cd29434b2555f00305a0"
+  },
+  "replacement_semantics": "original_vector[reusable_slice_index]=optimizer_step_minus_one;all_other_words_preserved",
+  "reusable_counter_slot": 1,
+  "reusable_variant": {
+    "binary": {
+      "binary_id": 11,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-11-5.ttnn",
+      "sha256": "378dae711df9ccf18fa2e772fbfbf2026cdee51439200a1a6a8a70c8b2c7d9c2"
+    },
+    "counter_cell": 431,
+    "metadata": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-378dae711df9ccf18fa2e772fbfbf2026cdee51439200a1a6a8a70c8b2c7d9c2.json",
+      "sha256": "301c73a249c3c72e4ca3856722da2d474504da987f0ae541f3175da57d3d78ee"
+    },
+    "output_cells": [
+      451,
+      454
+    ],
+    "program": 0,
+    "slice_index": 1,
+    "step": 2
+  },
+  "schema": "original_native_counter_scalar_module_v1",
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source557-padded-head-completions-001/SOURCE_557_001.json",
+    "sha256": "1a19e8095647ee958f4eca0ca1aebb1a507b7a7ca00b4454896caf14d175797e"
+  },
+  "source_pinned_hyperparameters_remain_specialized": true
+}

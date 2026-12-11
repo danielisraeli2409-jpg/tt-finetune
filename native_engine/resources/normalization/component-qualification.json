@@ -1,0 +1,48 @@
+{
+  "BF16_words_compared": 638189568,
+  "DRAM_allocator_samples_bytes": [
+    0,
+    88211456,
+    176291840,
+    264372224,
+    352452608,
+    440532992,
+    528613376,
+    528613376,
+    137035776,
+    196608
+  ],
+  "L1_bytes_per_core": 1572864,
+  "actual_negative_zero_input_words": 0,
+  "all_output_comparisons_include_signed_zero": true,
+  "all_six_dynamic_generations_unchanged": true,
+  "allocation_scope": "actual phase samples, not instantaneous physical peak",
+  "complete_training_step": "NOT_TESTED",
+  "device_closed": true,
+  "generations": 6,
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalized-linked-component-build-001/component.so",
+    "sha256": "df4a2cdd09431209b975f2f2a5a0ccbe0211c3306f8e4b1a6171561685179561"
+  },
+  "input_negative_zero_upload_canonicalizations": 6,
+  "input_roots_unchanged": true,
+  "isolated_owned_uploads_only": true,
+  "live_training_producer_alias_NOT_qualified": true,
+  "no_new_STRICT5_FULL_or_performance_acceptance": true,
+  "original_port1_row_to_tile_slice_negative_zero_canonicalizations": 0,
+  "outputs_exact_after_external_source_overwrites": true,
+  "outputs_valid_after_input_wrappers_released": true,
+  "performance": "NOT_MEASURED",
+  "physical_device_fds": [
+    "/dev/tenstorrent/0",
+    "/dev/tenstorrent/0"
+  ],
+  "production_changed": false,
+  "source_sha256": "982afa51856087864f6d3ddb45e30cb1ad64fd425552c6cda274a0920c6ff5b6",
+  "status": "NORMALIZED_LINKED_MODULE_ORIGINAL_WORDS_AND_PRIVATE_OWNERSHIP_PASS",
+  "trace_replay": false,
+  "variant": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/normalized-prefix-003/normalized-inputs.ttnn",
+    "sha256": "97742dbbb99faf7e4fa68c288ac7e1daf47825c1059bd9f398c4347cf00bf6df"
+  }
+}

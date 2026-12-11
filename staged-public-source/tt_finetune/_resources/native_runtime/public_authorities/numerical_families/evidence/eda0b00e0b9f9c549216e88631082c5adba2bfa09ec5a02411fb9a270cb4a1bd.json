@@ -1,0 +1,227 @@
+{
+  "SDK_header_dependencies": {
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/bcast.h": "9df5531bfb74814424c5db1f05e2ef29b085b9acab2dee84b0bb3c8d47b02001",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/eltwise_binary_sfpu.h": "127d8eb94d5281b5c3a299187d7b5fb8212ade963c9c57e605dcee94ed1cf151",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/eltwise_unary/exp.h": "e9ba15e6ac64251ebb998a2fe15394ac2257604b630aa44c3b8eac61a0abe4de",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/eltwise_unary/fill.h": "e65b17d76e898a162e1967d9967fefc3a84879989a3a5747f166cfdb84d6aef6",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/eltwise_unary/recip.h": "8fe8f60591853a4c880022d4d9d1cc7657dd8e155322536792125e9cceae4b2c",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/eltwise_unary/typecast.h": "d79a7e796e82ff3a8515efbd11ea05528c1138b3efd06057a264d3313447e973",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/eltwise_unary/where.h": "19eb9526e032a3f52d22f161f0824fe57ed28253eef20c8d3f831302391143d0",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/matmul.h": "3c9574722aeb2020156ffbe1692f11d21f35bcd5b6fe75b704a45e7aa263e126",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/pack.h": "6ecc6e86c515f1261ca9802ccc16259ec02fe0a02545285299ad43dc0fcf0db2",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/tile_move_copy.h": "bf41c7c433dddb18aa3279a1976dfea8a89d0cfa1c60877a1903a8368fb342aa",
+    "pjrt_plugin_tt/tt-metal/tt_metal/hw/inc/api/compute/transpose.h": "c7b3869f8ab38ff3a92c15cbc5fb15070aab24e0b0b86372daf18ba18426e315",
+    "pjrt_plugin_tt/tt-metal/tt_metal/tt-llk/tt_llk_blackhole/common/inc/sfpu/ckernel_sfpu_where.h": "b4a46bb7a9e8531839dcf856a80297b416b2b1b1678d5ffa8e797704139b4ff1",
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/kernel_lib/reduce_helpers_common.hpp": "2b482c5dd5398cfcc60ea6b97dcd10c68d746cf2a98060be8c4f3b0477c0f374",
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.hpp": "5e15ab7d31c1d5b401afbf9751864e3b546aeabe23a2f4384fff96870aca5eff",
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/kernel_lib/reduce_helpers_compute.inl": "4f371fced83f8ad2be3a8ad89c61c764634f973be000cee4cae0423b506ece74",
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.hpp": "dc20c6c01a650a278b100433c20cb76353690c985df9b8f3d0f82dd89ef25448",
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/kernel_lib/reduce_helpers_dataflow.inl": "d6c26c600594abad8e1c4dc83ca35eaf96ee8b75e8e6c37637ac8650441e2734"
+  },
+  "actual_live_post_update_Source_parent_binding_and_complete_typed_ports_required": true,
+  "actual_parent_contract": "BF16position/repeat-before-FP32root;compactunexpandedFP32dQkey;FP32rawthreephaseadjoint;BF16terminal-before-onepackGQA",
+  "exact_complete_source_files": [
+    {
+      "sha256": "a848d15801ae30e5ed979d6b757888fbcd0727ad9e18fd638289e934382d6fbb",
+      "source": "runtime/streamed_two_axis_compiled_attention.py"
+    },
+    {
+      "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c",
+      "source": "kernels/tt_lang_two_axis_output_schedule.py"
+    },
+    {
+      "sha256": "710982c8906f5788f98c59139b33de30b7c7f32522efc467747c57e06083db63",
+      "source": "kernels/tt_lang_streamed_attention_backward_sequence.py"
+    },
+    {
+      "sha256": "9455eef37ae87250e9bc81a151473fa64a3654b56b6bc3100b57b246889627a2",
+      "source": "kernels/tt_lang_separate_key_adjoint.py"
+    },
+    {
+      "sha256": "e9c57a628b29315293056543227404542e5043a4d78a7266eabd8aa5d03c8e70",
+      "source": "kernels/tt_lang_bounded_gqa_reduce.py"
+    },
+    {
+      "sha256": "99347e0eba70d29626dd755ee1e39bb5241ef16f3c321f73870da2c80fbec883",
+      "source": "kernels/tt_lang_inverse_rope_backward.py"
+    },
+    {
+      "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49",
+      "source": "kernels/tt_lang_program_composition.py"
+    },
+    {
+      "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6",
+      "source": "kernels/tt_lang_adamw.py"
+    },
+    {
+      "sha256": "6b6e2a62f8eb89552e34c23f7d877ee67c14cbf60bf344ceca4947d61ae56109",
+      "source": "kernels/cpp/two_axis_native_forward_reader.cpp"
+    },
+    {
+      "sha256": "ec5fd1ded02b7b56fbb30fa2da440eeced3250df7bb9455c04df60c3b0ed247c",
+      "source": "kernels/cpp/two_axis_native_forward_compute.cpp"
+    },
+    {
+      "sha256": "d343b39d5a2788f61b3d4244d87d6d8e267adb091d8473bddb55216ce3816836",
+      "source": "kernels/cpp/two_axis_native_forward_writer.cpp"
+    },
+    {
+      "sha256": "1be51a3e0f7610c60193a2b98448eae60b9304dc25e19e5c76de06496e786d82",
+      "source": "kernels/cpp/two_axis_native_backward_reader.cpp"
+    },
+    {
+      "sha256": "ccd9e18d64b4391b6f1c32ae387808f8702d29aa445f4ad6b251e4f6ab5234a3",
+      "source": "kernels/cpp/two_axis_native_backward_compute.cpp"
+    },
+    {
+      "sha256": "4ec035688519b59dcfda63c05e731240d33a2849a9d9231890b7c8a78e9f2625",
+      "source": "kernels/cpp/two_axis_native_backward_writer.cpp"
+    },
+    {
+      "sha256": "3f6f5f5e59ab4f8886b13713139f1f57585c43cb12829eccf1f1d63e633a323e",
+      "source": "kernels/cpp/two_axis_fp32_additive_score.cpp"
+    },
+    {
+      "sha256": "18132cee8ffd6e43182759fdbf2f47be93032e19f792ed42ef196b2128c6e433",
+      "source": "kernels/cpp/gqa_reduce_reader.cpp"
+    },
+    {
+      "sha256": "bd783b6e038c4368138199d38f477ca8c345baaa14843d406d7d4a3226641b88",
+      "source": "kernels/cpp/gqa_reduce_compute.cpp"
+    },
+    {
+      "sha256": "3e4497fb151384de03d68f4622be01c1f1639874ab57b0a4dba4dd1fdcc8ef0a",
+      "source": "kernels/cpp/gqa_reduce_writer.cpp"
+    },
+    {
+      "sha256": "c5193852918e096abcc0eaf02b593031d1aa70e853fb8c4f4f8083f2489ca96b",
+      "source": "kernels/cpp/inverse_rope_backward_reader.cpp"
+    },
+    {
+      "sha256": "7ef281b59eae3a6c1cf4357f76b7cf89f773143fdbfb16eef164df44200a9cef",
+      "source": "kernels/cpp/inverse_rope_backward_compute.cpp"
+    },
+    {
+      "sha256": "2d06ffebe3728996f4a450b2f2dceebd380d3c885904dd6316ff109c3ba63c30",
+      "source": "kernels/cpp/inverse_rope_backward_writer.cpp"
+    }
+  ],
+  "explicit_SDK_relocation_only_AST_proofs": [
+    {
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+        "sha256": "f56ef40b0ae569adbb3708c8cba75677a2c67a6c4ee5aaa378231a05f3ae1b5c"
+      },
+      "entire_remaining_module_AST_exact": true,
+      "numerical_program_factories_and_all_arithmetic_unchanged": true,
+      "only_selected_qualified_SDK_root_import_and_identity_assignment_changed": true,
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+        "sha256": "6975f1809ed2df2473be1a4d540d6de62e7e3ac59bcec22026eb55ea35380bbf"
+      },
+      "source": "kernels/tt_lang_two_axis_fp32_probability.py"
+    },
+    {
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "06ad8b96d2cb9e7ebc90b836b5034ee5dad3af3c8ea1345525287031d200b26b"
+      },
+      "entire_remaining_module_AST_exact": true,
+      "numerical_program_factories_and_all_arithmetic_unchanged": true,
+      "only_selected_qualified_SDK_root_import_and_identity_assignment_changed": true,
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "01822de337296714b483a68d2c4297ac4ba33af04f19436e3caf9b9449111e66"
+      },
+      "source": "kernels/tt_lang_two_axis_native_forward.py"
+    },
+    {
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "c93374336fd375aef154aa59de469ffb9b50be50679c39ebb0725cd97272320d"
+      },
+      "entire_remaining_module_AST_exact": true,
+      "numerical_program_factories_and_all_arithmetic_unchanged": true,
+      "only_selected_qualified_SDK_root_import_and_identity_assignment_changed": true,
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "eca56219b5e9b20e7f72cb1d77596856105dc8305fb82f8a75c7f2995fd426e1"
+      },
+      "source": "kernels/tt_lang_two_axis_native_backward.py"
+    },
+    {
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_streaming_row_carry.py",
+        "sha256": "0f9311f9b7371d71ad634b1a7859297d3b805e6e3698ac325008c54b1cd15abf"
+      },
+      "entire_remaining_module_AST_exact": true,
+      "numerical_program_factories_and_all_arithmetic_unchanged": true,
+      "only_selected_qualified_SDK_root_import_and_identity_assignment_changed": true,
+      "original": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/kernels/tt_lang_streaming_row_carry.py",
+        "sha256": "78067cba25559eded907b884490bfd7e1669ef5cf4508b6b3f0ccd0d5f2179b7"
+      },
+      "source": "kernels/tt_lang_streaming_row_carry.py"
+    }
+  ],
+  "full_original_CPP_CB_core_config_tensor_compact_phase_tables_required": true,
+  "new_stock_HF_independent_attention_numerical_reference_NOT_claimed": true,
+  "no_new_numerical_kernel_reference_Source_or_device_execution": true,
+  "original_Source555_declared_reference_shares_attention_primitive": true,
+  "original_source_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "promoted_Dense_GQA_Source14329_NOT_substituted": true,
+  "schema": "ORIGINAL_SOURCE555_STREAMED_SPLIT_ROOT_ATTENTION_CHILD_PROOF_V1",
+  "source_typed_plan_and_parent_AST_proofs": [
+    {
+      "class_name": "StreamedCompiledAttention",
+      "full_class_constructor_equivalence_NOT_inferred": true,
+      "methods": [
+        {
+          "AST_sha256": "71199bea2711ac368508442e0ab0ab114f4fc81e2a0fa849e1182a4c2eec2bbf",
+          "name": "__init__",
+          "whole_AST_exact": true
+        },
+        {
+          "AST_sha256": "d426a8cd13ab814f7a39abd7cd2111bca20de43affac3387a1dfd3b36a8c5c34",
+          "name": "boundary",
+          "whole_AST_exact": true
+        },
+        {
+          "AST_sha256": "2687b62235dadd13de5af0d97de6ebc3072a7a2ff5fe60d25c5dd1a8c476451f",
+          "name": "repeat_bf16",
+          "whole_AST_exact": true
+        },
+        {
+          "AST_sha256": "d5756c9ee6e03809363bcc4e4f796f4b00f160422bb5961a612a2cf724bb612b",
+          "name": "forward",
+          "whole_AST_exact": true
+        },
+        {
+          "AST_sha256": "a8ff84c52af0edd117eec786884649bff60d129e185c13d3347ffa31464da86a",
+          "name": "backward",
+          "whole_AST_exact": true
+        }
+      ],
+      "source": "runtime/streamed_compiled_replay.py"
+    },
+    {
+      "AST_sha256": "5cb2b9906593db43e2071a7268e6fcf8f45037367c428f12eac977aa5537ae41",
+      "class_name": "TwoAxisEagerPlan",
+      "entire_class_AST_exact": true,
+      "other_eager_owner_mask_changes_NOT_granted": true,
+      "source": "runtime/dense_two_axis_eager_attention.py"
+    },
+    {
+      "AST_sha256": "0bae39931ca3ff69fcd0a1664362c93c9138bd09a48a699a010a1906e9c586ef",
+      "function": "interleaved_matmul_k_phase",
+      "source": "kernels/interleaved_matmul_contract.py",
+      "unrelated_shared_LHS_projection_width_changes_NOT_granted_by_attention_family": true,
+      "whole_function_AST_exact": true
+    }
+  ],
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED",
+  "unchanged_resource_capacity_completion_RNG_and_fullstate_guards_required": true
+}

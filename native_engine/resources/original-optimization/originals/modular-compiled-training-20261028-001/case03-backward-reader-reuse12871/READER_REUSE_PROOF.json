@@ -1,0 +1,115 @@
+{
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/RESULT.json",
+    "sha256": "fab111c128d57ebd7a846ac852086748bfcec8a3631d33c05983fef841a5f225"
+  },
+  "original_program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-cached-attention-transport12859/PROGRAM.json",
+    "sha256": "b1d84e7e2e4cfbb0511a9693995ede47caf95b809a31db53aebcd80806067798"
+  },
+  "program": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/PROGRAM.json",
+    "sha256": "54acae6c7756c43e1c3b3f6f8bd8959942a261659d256928c92635eafcc0056c"
+  },
+  "changes": [
+    {
+      "original": {
+        "image": {
+          "binary_id": 457,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-457-227.ttnn",
+          "sha256": "59468ea3fbc429b629656309671e45384e2ce766ed6c2a87730f36826faced91"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-59468ea3fbc429b629656309671e45384e2ce766ed6c2a87730f36826faced91.json",
+          "sha256": "83e67c51617ea88e22db286d46f23b53db5434528fde4bab6774a49bf9d1c98a"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 457,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-457.ttnn",
+          "sha256": "cec0f42ebd1fdd2e2fa380a4c5ae670c4820647b0488e459447af835833ef170"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-457.json",
+          "sha256": "3169ffcba454968523e751fe7c6ae72f9d3f53faf9645f3f757d449161589e40"
+        }
+      },
+      "reused_CB_index": 30,
+      "original_active_source_proves_CB_unused": true,
+      "original_compute_writer_and_FP_boundaries_verbatim": true,
+      "only_Reader_byte_transport_and_unused_CB_extent_changed": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 459,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-459-228.ttnn",
+          "sha256": "892900495a8e489589f82158b80b59d8677a0a3917941964cb5ebfa42466150c"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-892900495a8e489589f82158b80b59d8677a0a3917941964cb5ebfa42466150c.json",
+          "sha256": "1688fb472a2ef7c05f318d5e71ea7ed26730a018ab0b88fb4838d8d72b5c3179"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 459,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-459.ttnn",
+          "sha256": "d70b3da6732eb4b8669c0fdca6331301f1f34263bd759cfb5546a80a836be9e8"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-459.json",
+          "sha256": "274e3308aa498545a8a336c1dcdc6f2be01e257628c4d958db7eb658e77ed1ff"
+        }
+      },
+      "reused_CB_index": 30,
+      "original_active_source_proves_CB_unused": true,
+      "original_compute_writer_and_FP_boundaries_verbatim": true,
+      "only_Reader_byte_transport_and_unused_CB_extent_changed": true
+    },
+    {
+      "original": {
+        "image": {
+          "binary_id": 461,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-461-229.ttnn",
+          "sha256": "d591983c7a3c488628f78ccaf1502c63d9688e776cf6f5901b7238846c87d25e"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-d591983c7a3c488628f78ccaf1502c63d9688e776cf6f5901b7238846c87d25e.json",
+          "sha256": "bce5c5a2cbbdd4081091ccbfa1b51230a12b56ca400b4c1bde17b2052b28f86b"
+        }
+      },
+      "candidate": {
+        "image": {
+          "binary_id": 461,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-461.ttnn",
+          "sha256": "a771228d7a87fd05ab17d9bbd2f38695295404bdd4f650093ed273566f2f5344"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-461.json",
+          "sha256": "4b902b87dccf8e2503f0f54c33ae6815917a0df7e2c11f211d7dda5a326974c0"
+        }
+      },
+      "reused_CB_index": 22,
+      "original_active_source_proves_CB_unused": true,
+      "original_compute_writer_and_FP_boundaries_verbatim": true,
+      "only_Reader_byte_transport_and_unused_CB_extent_changed": true
+    }
+  ],
+  "tool_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/score-port-tool12861/BUILD.json",
+    "sha256": "0dc5b7b7bb5290c9e6c199c19b12e502093094abd09691f430db37f9591b2aad"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_backward_reader_reuse12871.py",
+    "sha256": "0c7ae0bb2b72c5b742259360d88ed0861190e9fcebaf44d1284b976a985d1514"
+  },
+  "HOST_byte_copy_oracle": {
+    "all_65536_BF16_high_word_patterns_and1024_arbitrary_F32_words_exact": true,
+    "local_NoC_copy_order_preserves_source_until_real_read_barrier": true,
+    "source_words": 66560
+  },
+  "inverse_original_program_exact": true,
+  "status": "EXPERIMENTAL;MODEL_AND_PHYSICAL_QUALIFICATION_PENDING"
+}

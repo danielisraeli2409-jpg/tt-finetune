@@ -1,0 +1,97 @@
+{
+  "schema": "PROPOSED_METADATA_ADMISSION_HELPER_SOURCE_SEAL_REFRESH_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW",
+  "files": [
+    {
+      "source": "runtime/native_source_projection_family.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/conv1d-source-scale-v2/source/tt_finetune/runtime/native_source_projection_family.py",
+        "sha256": "f74e4fc6a91d6480f68e4d907af53338bb55376a08f2d7ba08d90e149864c8cc"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_source_projection_family.py",
+        "sha256": "8e468ac9bcea5a05e2453ef2abe5bc8b5ed4d1b3bf9b9ce2062f6f9f5312c27e"
+      },
+      "exact_diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-numerical-family-interim-20261111/metadata_source_diffs/native_source_projection_family.f74e4fc6a91d.diff",
+        "sha256": "2f47599f694baf176a0bb3605eea6f1ea50845e324fe83eb4dc852ecd32b0c81"
+      },
+      "changed_metadata_or_admission_definitions": [
+        "_expected_graph",
+        "_verify_trainable_bias_receipts",
+        "source_projection_expression_relation",
+        "source_projection_scalar_metadata",
+        "source_projection_selector_matches",
+        "verify_source_projection_composition"
+      ],
+      "scope": "Metadata/expression-grammar/admission relation only; no executing numerical owner or kernel in this module",
+      "independent_numerical_evidence_and_existing_instance_gates_unchanged": true
+    },
+    {
+      "source": "runtime/native_ordinal_engine_family.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/ordinal-engine-disabled-clip-v2/before/tt_finetune/runtime/native_ordinal_engine_family.py",
+        "sha256": "c290b92afb03385076308d75c5a637fb030475dacc37358654b2727df3843f33"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_ordinal_engine_family.py",
+        "sha256": "921c165e3670afde02535db3754da221ef6cca1842e3ca3b1d8a7525cf477c30"
+      },
+      "exact_diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-numerical-family-interim-20261111/metadata_source_diffs/native_ordinal_engine_family.c290b92afb03.diff",
+        "sha256": "1f8db469f89c03424a9feb5cd1a0c56855a17b181ae849d44f0632606c13cc4c"
+      },
+      "changed_metadata_or_admission_definitions": [
+        "_actual_mixed_clip_scope",
+        "_endpoint_children",
+        "_qualified_endpoint",
+        "verify_ordinal_engine_composition"
+      ],
+      "scope": "Metadata/expression-grammar/admission relation only; no executing numerical owner or kernel in this module",
+      "independent_numerical_evidence_and_existing_instance_gates_unchanged": true
+    },
+    {
+      "source": "runtime/native_streamed_default_family.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/default-saved-ir-branch-v1/before/tt_finetune/runtime/native_streamed_default_family.py",
+        "sha256": "5a299bfb0668d2ea3dea37d7e819166687173ffabc0c01657201e22c8281da86"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_streamed_default_family.py",
+        "sha256": "bb9091a9f7566a469cbb331950b552cc226690964450dd0d61cf4344e59eacb3"
+      },
+      "exact_diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-numerical-family-interim-20261111/metadata_source_diffs/native_streamed_default_family.5a299bfb0668.diff",
+        "sha256": "d5049683f289768474443687470fca03fc1d4861db3c333ca023bc7e09e0f11a"
+      },
+      "changed_metadata_or_admission_definitions": [
+        "source_default_streamed_context"
+      ],
+      "scope": "Metadata/expression-grammar/admission relation only; no executing numerical owner or kernel in this module",
+      "independent_numerical_evidence_and_existing_instance_gates_unchanged": true
+    },
+    {
+      "source": "runtime/native_scheduled_optimizer_family.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-grouped-scheduled-family-20261111/before/tt_finetune/runtime/native_scheduled_optimizer_family.py",
+        "sha256": "f1d7812a1c7b705b4a7d420d2b5ffc6778f1edf8d8ceaed2f746dfd2f7d238bf"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_scheduled_optimizer_family.py",
+        "sha256": "e04c5a83b0de67e2cc0de8c45050ce6909bca0eddfba15f57529d78715b1319c"
+      },
+      "exact_diff": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-numerical-family-interim-20261111/metadata_source_diffs/native_scheduled_optimizer_family.f1d7812a1c7b.diff",
+        "sha256": "4f2c192bbd55914309465cc8682df9afa5b144a60276a83a008d2ed59f518425"
+      },
+      "changed_metadata_or_admission_definitions": [
+        "verify_scheduled_optimizer_composition"
+      ],
+      "scope": "Metadata/expression-grammar/admission relation only; no executing numerical owner or kernel in this module",
+      "independent_numerical_evidence_and_existing_instance_gates_unchanged": true
+    }
+  ],
+  "owner_class_source_or_MRO_rewritten": false,
+  "numerical_owner_or_kernel_sources_re_pinned": false,
+  "FX_frontend_functional_change_excluded_and_requires_specialized_source_continuity": true
+}

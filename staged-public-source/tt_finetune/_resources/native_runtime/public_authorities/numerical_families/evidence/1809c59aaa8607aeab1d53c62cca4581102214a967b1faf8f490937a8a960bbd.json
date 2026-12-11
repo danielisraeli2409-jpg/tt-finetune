@@ -1,0 +1,81 @@
+{
+  "explicit_mixed_domain": "single original FP32 dW mm within unchanged t\u2192BF16 conversion\u2192t, actual forward/cotangent/root proof",
+  "full_model_FP32_and_BFP_NOT_granted": true,
+  "mixed_FP32caller_BF16parameter_independent_math": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-head-original-component-14504/REQUEST.json",
+      "sha256": "4868795d2e128d17a86f0cce7c390278870e8ab25a10ada9e9af21a18531e2c5"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-head-original-component-14504/COMPARISON.json",
+      "sha256": "a23748474446d69b6d52c9c7f01986f7d8b316e83cd184d20299f640d8273abe"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-head-original-component-14504/SIGNED.pt",
+      "sha256": "b2274593e1eb79a6002c7c2a45442b103a0940ecbc98954409605737f7bc0f80"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-linear-adjoint-owner-14508/REQUEST.json",
+      "sha256": "f05b1bcf94a1229859a5b938e92af992f81d65daa8e24dbf2807610569c28b8b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-linear-adjoint-owner-14508/RESULT.json",
+      "sha256": "ec7b828956dd93bee38894db1df9d976297c4c2a49663308da08d6c367a3ac81"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-mixed-linear-adjoint-owner-14508/EXECUTED_OWNER.json",
+      "sha256": "ee14b7070af1c0cbb76480ce7c636c2ea83ff6d6bc60117b4f9acf5489f90d95"
+    }
+  ],
+  "new_OriginalTT_reference_rerun": false,
+  "old_domain_noop_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/FAMILY_AUTHORITY_REFRESH_v3/OLD_DOMAIN_NOOP_PROOF.json",
+    "sha256": "7a3708cd284f9bebac1b59571b3dd9dc75c31e29d9de799a53896bd4637c6ca9"
+  },
+  "physical_full_state_Native_lifecycle_and_installed_acceptance_NOT_granted": true,
+  "previous_failed14504_owner_preserved": true,
+  "prior_fixed_frozen_math_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/FIXED_MODULE_MATH_FAMILY_v1/SOURCE_PROOF.json",
+    "sha256": "21b3f77e643aef2f5bdb4498437882bfa0d74749f525fa60eb80733fedf7b3f0"
+  },
+  "prior_full_BF16_math_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/FIXED_TRAINABLE_MODULE_FAMILY_v2/SOURCE_PROOF.json",
+    "sha256": "363e866b9150c989d9a3fc97493ae73660f6e7ef8189adbe297d78193d4f68d0"
+  },
+  "schema": "REFRESHED_FROZEN_AND_TRAINABLE_BF16_MODULE_AUTHORITIES_V3",
+  "source_class_continuity": [
+    {
+      "class_source_unchanged": false,
+      "current_class_source_sha256": "441f51f186e6ee6e1a1570a633ad1e859c8ddc3e24c5b189c916735f16f5de0b",
+      "delta_accounted_by_exact_declared_constructor_hook": true,
+      "entire_source_file_unchanged": false,
+      "module": "tt_finetune.runtime.dense_trainable_modules",
+      "old_class_source_sha256": "8fe51fa7b4b190485f456dfaff493394f7f216b7c6e85dfcd1a49d34a957fb4d",
+      "qualname": "TrainableModuleOwner"
+    },
+    {
+      "class_source_unchanged": true,
+      "current_class_source_sha256": "813ca74befc94b887e682acceed3f9b6fdb26a2906d2b22b818588998073c627",
+      "delta_accounted_by_exact_declared_constructor_hook": true,
+      "entire_source_file_unchanged": false,
+      "module": "tt_finetune.runtime.dense_trainable_modules",
+      "old_class_source_sha256": "813ca74befc94b887e682acceed3f9b6fdb26a2906d2b22b818588998073c627",
+      "qualname": "_ModuleReplay"
+    }
+  ],
+  "source_delta": {
+    "current_source": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_trainable_modules.py",
+      "sha256": "e93a74a09e07d2c3dc86d0c8060c987657caf58ea7e332a69efcf70d6f2596d8"
+    },
+    "exact_added_hook": "            from .dense_mixed_linear_adjoint import select_source_first_mixed_linear_adjoint\n            observation=replace(observation,expression=select_source_first_mixed_linear_adjoint(\n                observation.expression,parameter_roles=tuple(role for role,_ in observation.parameter_ports)))\n",
+    "old_source": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-used-owner-census-source-14487/source/tt_finetune/runtime/dense_trainable_modules.py",
+      "sha256": "6dce6ac911950e7edcf242327c96b04421e84a12399bb118f2c09a98e5f37267"
+    },
+    "original_immutable_class_seals_are_NOT_rewritten": true,
+    "removing_only_exact_hook_recovers_entire_original_source_bytes": true,
+    "status": "EXPLICIT_CONSTRUCTOR_SELECTOR_DELTA_NOT_UNCHANGED_CLASS"
+  },
+  "statuses": "PROPOSED rules only; main review required before activation"
+}

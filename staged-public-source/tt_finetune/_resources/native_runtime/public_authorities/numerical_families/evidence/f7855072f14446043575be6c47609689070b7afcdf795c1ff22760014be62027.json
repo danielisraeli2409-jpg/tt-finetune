@@ -1,0 +1,274 @@
+{
+  "schema": "MAIN_CURRENT_COHERENT_PROPOSAL_SOURCE_SUCCESSORS_V1",
+  "status": "PROPOSED_SOURCE_SEALS_EXPLICIT_REVIEW_REQUIRED_NOT_ACTIVATION",
+  "source_fingerprint": "eb5db7fd2d873d39971f49e02576a0de6dd182bb5b31a02fbd907823e091fa64",
+  "changes": [
+    {
+      "rule_id": "original-source555-dense-separate-silu-actual-wrapper",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "actual-source552-compiled-affine-norm-typed-child",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/python_owners.json",
+        "sha256": "41d82c8fc30720b825cc06ea803830862795774e4b007e07498f7e74e7ff8411"
+      }
+    },
+    {
+      "rule_id": "original-source555-dense-swiglu-residual-actual-tables",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/custom_operations.json",
+        "sha256": "d123d12f0f0530f4839027ebd13a217e1040e46cc8a514934f6be43f4c9acfb5"
+      }
+    },
+    {
+      "rule_id": "actual-source181-compiled-gelu-typed-function-child",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/custom_operations.json",
+        "sha256": "d123d12f0f0530f4839027ebd13a217e1040e46cc8a514934f6be43f4c9acfb5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/custom_operations.json",
+        "sha256": "d123d12f0f0530f4839027ebd13a217e1040e46cc8a514934f6be43f4c9acfb5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/custom_operations.json",
+        "sha256": "d123d12f0f0530f4839027ebd13a217e1040e46cc8a514934f6be43f4c9acfb5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/custom_operations.json",
+        "sha256": "d123d12f0f0530f4839027ebd13a217e1040e46cc8a514934f6be43f4c9acfb5"
+      }
+    },
+    {
+      "rule_id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "43bc1be1509768ddfe89a9ea6c70a817cbb32bd09228577b8a7b52bc74850c56",
+      "after_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "original_proposal": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/coherent-family-proposals-current-012/custom_operations.json",
+        "sha256": "d123d12f0f0530f4839027ebd13a217e1040e46cc8a514934f6be43f4c9acfb5"
+      }
+    }
+  ],
+  "actual_core_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/FINAL_CORE_SOURCE_CONTINUITY_v2/SOURCE_PROOF.json",
+    "sha256": "639f1dddf7b5e348717d95762035860b0a77d737c04bedb8cdac3bdc75b68947"
+  },
+  "reviewed_scope_findings": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/MAIN_SCOPED_FAMILY_REVIEW_FINDINGS.json",
+    "sha256": "935ac4c2513e0bdb9c570e805edebe23301d57f28938c4d3cd9863d8813afe6c"
+  },
+  "successor_inputs": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-unscaled-rms-widen-closure-20261111/PROPOSED_RULES.json",
+      "sha256": "0364643972bc78def2f8a6aa57f0a8468e71dcbaf4325256c0d7b10981188fbd"
+    }
+  ],
+  "numerical_gate_or_original_reference_changed": false,
+  "current_descriptor_is_NOT_original_capture_descriptor": true,
+  "final_independent_numerical_physical_installed_and_lifecycle_gates_still_required": true
+}

@@ -1,0 +1,96 @@
+{
+  "Conv1D_grammar_has_only_two_scalar_parameters_added": true,
+  "HOST_metadata_current_selector_reconstructs_original14110_fullgraph_identities": [
+    {
+      "exact": true,
+      "rslora": false,
+      "sha256": "e3f5fd7c0794471e38ba4dfb499c609cbe259f63be408cf4fe0aee0fb6d173cd"
+    },
+    {
+      "exact": true,
+      "rslora": true,
+      "sha256": "927b85a01372455d1e28d4fb9493cd5fa598c34180646741df424d29e3f78783"
+    }
+  ],
+  "actual_scalar_literal_placement": [
+    [
+      {
+        "dtype": "torch.float32",
+        "index": 21,
+        "phase": "forward",
+        "scale": 1.0
+      },
+      {
+        "dtype": "torch.float32",
+        "index": 26,
+        "phase": "backward",
+        "scale": 1.0
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "index": 21,
+        "phase": "forward",
+        "scale": 2.82842712474619
+      },
+      {
+        "dtype": "torch.float32",
+        "index": 26,
+        "phase": "backward",
+        "scale": 2.82842712474619
+      }
+    ]
+  ],
+  "current_default_generic_adjoint_helper_note": "Internal helper now accepts optional parameter_roles and allow_addmm; current default A/B path fullgraphs exactly reconstruct immutable14110 identities. No false whole-helper AST equality claim.",
+  "current_original_PEFT_source": {
+    "file": {
+      "path": "/home/danielisraeli/model_zoo/qwen-continuation-20260927.EAkvlwzp/venv/lib/python3.12/site-packages/peft/tuners/lora/layer.py",
+      "sha256": "444bba0e5dbc5c55ed51a288a8366c18aa7ebe533d081312a19347eb48b215b6"
+    },
+    "forward_AST_sha256": "e2a2f9e788bb289199d9442549f7c7ba901d3f63126952f0c610423d639134a8",
+    "scaling_formula": "self.scaling[adapter] = alpha/sqrt(rank) if use_rslora else alpha/rank; actual source and canonical values are both observed, never injected."
+  },
+  "entire_LoRA_rsLoRA_graphs_equal_after_replacing_ONLY_two_source_scalar_literals": true,
+  "full_model_physical_lifecycle_or_performance_acceptance_granted": false,
+  "independent_originalTT_results": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-lora-dropout-vjp-original-tt-14110/RESULT.json",
+      "sha256": "d9de95ce0f3563b430f1569f8e175b3694307e92ee59d988b56f7c125cc4ab86"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-opmath-14178/RESULT.json",
+      "sha256": "508f100878fa9b052a609a5dd92b637704cf1210cf306fce5ff75a7226793bcb"
+    }
+  ],
+  "independent_scalar_graphs": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-lora-dropout-vjp-original-tt-14110/LORA_EXPRESSION.json",
+      "sha256": "5a894f3b4379d02ef3e567ef31bf3e46e461414c7b6a10026f821fa9c3720a8b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-lora-dropout-vjp-original-tt-14110/RSLORA_EXPRESSION.json",
+      "sha256": "6cd80dbd35a29f85676b51ee28f80a365c37f9d39a78b653107b990e13ddeeb1"
+    }
+  ],
+  "legacy_scope": "Unchanged scalar1 graphs may reuse independent14178 scope only when both new callback fields are absent and rule explicitly preserves it. Never applies to nonunit or partial receipts.",
+  "new_OriginalTT_Source_or_hardware_run": false,
+  "numerical_kernels_or_engine_changed": false,
+  "required_scalar_owner_receipt": "Port AND actual DenseLoRAInputDropoutProjection report identical original PEFT and canonical scale; forward and incoming-adjoint FP32 literals both equal it.",
+  "schema": "ORIGINAL_PEFT_POSITIVE_FINITE_SCALAR_SOURCE_COMPOSITION_V2",
+  "source_domain": {
+    "alpha": "positive finite original public scalar",
+    "no_changed_precision_or_scalar_placement": true,
+    "no_scalar_value_allowlist": true,
+    "rank": "positive actual integer",
+    "scale": "positive finite original PEFT float, exact alpha/r or alpha/sqrt(r)"
+  },
+  "source_first_owner_AST_continuity": {
+    "ProjectionExpressionOwner.backward": true,
+    "ProjectionExpressionOwner.forward": true,
+    "_source_first_weight_gradient": true,
+    "compiled_tt_fp32_linear_weight_adjoint": true
+  },
+  "source_scalar_literal_dtypes": "torch.float32",
+  "status": "STAGED_REVIEW_NOT_AUTHORITY_PROMOTION"
+}

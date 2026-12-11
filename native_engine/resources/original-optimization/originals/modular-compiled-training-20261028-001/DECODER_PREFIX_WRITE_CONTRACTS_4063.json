@@ -1,0 +1,1812 @@
+{
+  "cases": [
+    {
+      "all_prefix_Generic_contracts_known": true,
+      "checkpoint": {
+        "repo": "Qwen/Qwen2.5-3B",
+        "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+      },
+      "retention_accepted": false,
+      "run": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/RUN.json",
+        "sha256": "88a27e45db2b62247147e4195906a0922428eff1e6b7bd7d694ae9045634f395"
+      },
+      "unknown": [],
+      "verified_Generic_writers": [
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 6,
+          "original_sources_sha256": [
+            "76226b11cad6ee05ab85b3fc2c857884011139be9109d61f2f310899a43fd215",
+            "c97d7202f36f71afacad58fd89d3b163c8a286cea93cd20f6a6274064fa450ac",
+            "a5d51066f0fcb57c27e5803baa85c6bf4c083802dfe6ef3c3ab4c5c3d01a12d3"
+          ],
+          "output_global_id": 1,
+          "output_pages": 7040,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 9,
+          "original_sources_sha256": [
+            "3587acc6f62e5ea8d15c88c03bc33dd2272f91411943aed8d8db81dcc6932ec4",
+            "c2eb7f42712bf850430c488b5176fe5eeb1a9862667f4371b93ead587833943d",
+            "5905d1f97b4300ca95958817c3a0b9f57f090bce50e447ca3389f0c7aa338723"
+          ],
+          "output_global_id": 6,
+          "output_pages": 1152,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 24,
+          "original_sources_sha256": [
+            "02500999f52dbe7a48750453c0ad41e102a71dbd5cbbb88202c70cdb393a0e7a",
+            "efbe146742b074a2a5633b317aa290bd6dd7da07f87733d16285d7266b46c054",
+            "d61c8f6eda6a5df18fd5887c6959e839d02bd9fa9efc4acaad5b11bec342fe30"
+          ],
+          "output_global_id": 8,
+          "output_pages": 8192,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 42,
+          "original_sources_sha256": [
+            "f48ae7270391941cc87921f92124c5cfe338b6bb3e595253842e70b82af05ac9",
+            "2f2ade07b59955bc3bd7e0cdf0e81078b6fb7f413c51d830f462be0afd66e456",
+            "79ce6a34a838ab512490c5dcbb36cddf4d7b80b5b5a8c57d0f709544f555db10"
+          ],
+          "output_global_id": 14,
+          "output_pages": 1024,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 60,
+          "original_sources_sha256": [
+            "f48ae7270391941cc87921f92124c5cfe338b6bb3e595253842e70b82af05ac9",
+            "2f2ade07b59955bc3bd7e0cdf0e81078b6fb7f413c51d830f462be0afd66e456",
+            "79ce6a34a838ab512490c5dcbb36cddf4d7b80b5b5a8c57d0f709544f555db10"
+          ],
+          "output_global_id": 20,
+          "output_pages": 1024,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 96,
+          "original_sources_sha256": [
+            "02500999f52dbe7a48750453c0ad41e102a71dbd5cbbb88202c70cdb393a0e7a",
+            "efbe146742b074a2a5633b317aa290bd6dd7da07f87733d16285d7266b46c054",
+            "d61c8f6eda6a5df18fd5887c6959e839d02bd9fa9efc4acaad5b11bec342fe30"
+          ],
+          "output_global_id": 26,
+          "output_pages": 8192,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 102,
+          "original_sources_sha256": [
+            "11321a1c9a1269ca917008566aab39e87ff34ba763aa1c3da5cd334da6fc8d0f",
+            "1f17f953ddd2df29ae83dde68bc029258dc8fe3a0a24e6dfce43b0636aa6630f",
+            "3c2eb682e062edfa2f0fc38476caaa8ce28d80fd027c117306976f9b13b7ee2e"
+          ],
+          "output_global_id": 32,
+          "output_pages": 8192,
+          "owner": "QUALIFIED_TTLANG_TILED_BINARY_COMPLETE_WRITER",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 109,
+          "original_sources_sha256": [
+            "76226b11cad6ee05ab85b3fc2c857884011139be9109d61f2f310899a43fd215",
+            "c97d7202f36f71afacad58fd89d3b163c8a286cea93cd20f6a6274064fa450ac",
+            "a5d51066f0fcb57c27e5803baa85c6bf4c083802dfe6ef3c3ab4c5c3d01a12d3"
+          ],
+          "output_global_id": 33,
+          "output_pages": 7040,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 112,
+          "original_sources_sha256": [
+            "3587acc6f62e5ea8d15c88c03bc33dd2272f91411943aed8d8db81dcc6932ec4",
+            "c2eb7f42712bf850430c488b5176fe5eeb1a9862667f4371b93ead587833943d",
+            "5905d1f97b4300ca95958817c3a0b9f57f090bce50e447ca3389f0c7aa338723"
+          ],
+          "output_global_id": 35,
+          "output_pages": 1152,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 123,
+          "original_sources_sha256": [
+            "b42c46025204d46e6dca31c037a9dd55ea5aad3aecc0be5342f937e86f7f9a3b",
+            "a77c9de5a00fe5d2f0a1a28cdf72803c2485519f6aa5e164c0366e20976f4cfe",
+            "5eedae2d6adaef2c145b9be89453c1089c04ef4d904a2e1935e286f045591e8e"
+          ],
+          "output_global_id": 37,
+          "output_pages": 44032,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 134,
+          "original_sources_sha256": [
+            "b42c46025204d46e6dca31c037a9dd55ea5aad3aecc0be5342f937e86f7f9a3b",
+            "a77c9de5a00fe5d2f0a1a28cdf72803c2485519f6aa5e164c0366e20976f4cfe",
+            "5eedae2d6adaef2c145b9be89453c1089c04ef4d904a2e1935e286f045591e8e"
+          ],
+          "output_global_id": 42,
+          "output_pages": 44032,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "all_prefix_Generic_contracts_known": true,
+      "checkpoint": {
+        "repo": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+      },
+      "retention_accepted": false,
+      "run": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3-tiled-reshape-candidate-3830/RUN.json",
+        "sha256": "ab5e1451f2e443594647e3fbe111600a607dd67cd788b97c4b4b3a77c04af193"
+      },
+      "unknown": [],
+      "verified_Generic_writers": [
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 6,
+          "original_sources_sha256": [
+            "52c13cb0c00af6dcfaad4454bb05ac138c2c2ba8983d41790f193e8739647617",
+            "e891dd719f01fa5f2a7fade3a60db44d16f89e71a18fafa9e94d4256527ab685",
+            "ca5e11ebc16059ed2c33f8b444e227295ea40a351fc777b7930294eed0f7c5eb"
+          ],
+          "output_global_id": 1,
+          "output_pages": 8800,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 9,
+          "original_sources_sha256": [
+            "cee0e51a476414467018910e8da0820090c69f11f132d6013f03dc31bd86fa7e",
+            "5a01d53a6ae27e6886aee5b43007a6bfa740f28dc0f31133b1dbef8afd833713",
+            "a7ebedd5022f3344f2951344f1029b4ea6e8ed0f5e09b22b5d1a8d88f2061f4e"
+          ],
+          "output_global_id": 6,
+          "output_pages": 1440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 18,
+          "original_sources_sha256": [
+            "5268f9eb17a8c4a0f0d202a514a480e6aecc79ef1eedd05bbfb292c09c4e1edc",
+            "2b7113c37c3f68003a2959cd29205085874b77e7ebf949ceafcc483f2100c70a",
+            "1af3155a1ad14554b95f33d531dca1be2dd52a180d1d779664dc03b63caf37e7"
+          ],
+          "output_global_id": 8,
+          "output_pages": 16384,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 29,
+          "original_sources_sha256": [
+            "127ac51e61479784c3b8a44f69a04626a832bfbbf06c13653aac30a1ea25a4e8",
+            "c7b44eaf7741a24b63f9f8fcb3fc86dc31e98ef3bf881ccaced7f0aae3b33ee3",
+            "cbffd672f3745059f57a3fe54194dc24c1a5a016b842e5021b1b988e3d13d464"
+          ],
+          "output_global_id": 13,
+          "output_pages": 4096,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 40,
+          "original_sources_sha256": [
+            "127ac51e61479784c3b8a44f69a04626a832bfbbf06c13653aac30a1ea25a4e8",
+            "c7b44eaf7741a24b63f9f8fcb3fc86dc31e98ef3bf881ccaced7f0aae3b33ee3",
+            "cbffd672f3745059f57a3fe54194dc24c1a5a016b842e5021b1b988e3d13d464"
+          ],
+          "output_global_id": 18,
+          "output_pages": 4096,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 47,
+          "original_sources_sha256": [
+            "a21daf631c2f16b5c2327382adf7235c24ed4b889b32ca6a8b43003fe1b707ef",
+            "e24bcb53c441d468f3cef4682b8da3fc216296450ac96956ceda375782c54880",
+            "0ff570c07a0bdbfff1d083429c136c3ca6fd0039d7e5658e9d0cf3875fa69055"
+          ],
+          "output_global_id": 131,
+          "output_pages": 16384,
+          "owner": "QUALIFIED_RAW_TILED_RESHAPE_BIJECTIVE_FACE_ROW_WRITER",
+          "page_bytes": 2048,
+          "reads": [
+            0
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            1
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 53,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 22,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 56,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 24,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 59,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 25,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 62,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 26,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 65,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 27,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 68,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 28,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 71,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 29,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 74,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 30,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 77,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 31,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 80,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 32,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 83,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 33,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 86,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 34,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 89,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 35,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 92,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 36,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 95,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 37,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 98,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 38,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 101,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 39,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 104,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 40,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 107,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 41,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 110,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 42,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 113,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 43,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 116,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 44,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 119,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 45,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 122,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 46,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 125,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 47,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 128,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 48,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 131,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 49,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 134,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 50,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 137,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 51,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 140,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 52,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 143,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 53,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 146,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 54,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 149,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 55,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 152,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 56,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 155,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 57,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 158,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 58,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 161,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 59,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 165,
+          "original_sources_sha256": [
+            "09d6386a0a78639341354bf2074807e77d44443cb5f3eb9ac332c41f26a4558a",
+            "29a6bf1f4e7670a8eb89e23e2f67ed0a55fd8882938d5e0250346c888f658b1b",
+            "781345a353af4233bd6ef79eaabf4a820b333eb0dbec63ae9d03c7d4db8e0764"
+          ],
+          "output_global_id": 60,
+          "output_pages": 104,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 169,
+          "original_sources_sha256": [
+            "29d642695f0080e6c4b58263cb958d73a18c16bc838db67ca818bd208d1f27ae",
+            "e24bcb53c441d468f3cef4682b8da3fc216296450ac96956ceda375782c54880",
+            "7189c91b64142eafc28829a8bb9e3ca394b39613cb24eed5d0a33c038c0747d7"
+          ],
+          "output_global_id": 172,
+          "output_pages": 4096,
+          "owner": "QUALIFIED_RAW_TILED_RESHAPE_BIJECTIVE_FACE_ROW_WRITER",
+          "page_bytes": 2048,
+          "reads": [
+            0
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            1
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 175,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 61,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 178,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 63,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 181,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 64,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 184,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 65,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 187,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 66,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 190,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 67,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 193,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 68,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 196,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 69,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 199,
+          "original_sources_sha256": [
+            "f570432434b232abdc3d132be655d5593881920037d577818fe0292ee2dc297a",
+            "2c30ad54ec9676141661e7d34bde50452b2080d0b75700b3919a55ae0f07abe1",
+            "4c09069b6cfb7fb5f31cd46bc52eb98ed8aebe76c10101960195153c3939129b"
+          ],
+          "output_global_id": 70,
+          "output_pages": 440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 203,
+          "original_sources_sha256": [
+            "4913a539d1ecbd7426f5b0d7bb3e7173ef4d6f2579d023ddd2d7f8fe8141dade",
+            "0a6048ede77d800271b058be1434267bc2f26cfbd64ade1c3278e8dfdd0dcb12",
+            "434cf968634d0745971375715e32804cc572a862e6655fa130ca18dd255f7892"
+          ],
+          "output_global_id": 71,
+          "output_pages": 136,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 239,
+          "original_sources_sha256": [
+            "d93f1ace3696920fba3ec1b7c3d4c0734090c5d9cd66d84076f65f5f831183fa",
+            "b4ed5cc309bf8f050fcf278216730863a5e59ac8d73b65ee37223eab37bef21a",
+            "c4e54b280a2e54624627546f077c6c6a0f4d960801d48c54c4b63d661a9751ce"
+          ],
+          "output_global_id": 73,
+          "output_pages": 10240,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 245,
+          "original_sources_sha256": [
+            "4580763c3f1490ec499ee0aeb7542c6a2cf1f3f40af1ce445e325124560881fb",
+            "59ce2fcdbaf35750e7ffcbb79bcc6a9526b58d7c4ad43b3acd5450639c153f78",
+            "59aeb56476fcf2c0d8460e4bb7a761246cbd67080a0926159205402b0f31d0eb"
+          ],
+          "output_global_id": 79,
+          "output_pages": 10240,
+          "owner": "QUALIFIED_TTLANG_TILED_BINARY_COMPLETE_WRITER",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 252,
+          "original_sources_sha256": [
+            "52c13cb0c00af6dcfaad4454bb05ac138c2c2ba8983d41790f193e8739647617",
+            "e891dd719f01fa5f2a7fade3a60db44d16f89e71a18fafa9e94d4256527ab685",
+            "ca5e11ebc16059ed2c33f8b444e227295ea40a351fc777b7930294eed0f7c5eb"
+          ],
+          "output_global_id": 80,
+          "output_pages": 8800,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 255,
+          "original_sources_sha256": [
+            "cee0e51a476414467018910e8da0820090c69f11f132d6013f03dc31bd86fa7e",
+            "5a01d53a6ae27e6886aee5b43007a6bfa740f28dc0f31133b1dbef8afd833713",
+            "a7ebedd5022f3344f2951344f1029b4ea6e8ed0f5e09b22b5d1a8d88f2061f4e"
+          ],
+          "output_global_id": 82,
+          "output_pages": 1440,
+          "owner": "QUALIFIED_RMSNORM_FORWARD_WRITER_TEMPLATE",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [
+            2,
+            3
+          ],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            4
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 266,
+          "original_sources_sha256": [
+            "4d8125127ea0d7349d75137fe9abe6cec6c2d3ae677f656f30ece7c889db4ec4",
+            "5b257d5d1288d3550fda2fbc3677ab699accb63a4e6ebe5514285112b65b2a33",
+            "c6f6321294432677da155730d6d82b3e1e8a03632daf00816af118ab36f2adf4"
+          ],
+          "output_global_id": 84,
+          "output_pages": 38912,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        },
+        {
+          "no_allocator_alias_or_readonly_permission": true,
+          "operation": 277,
+          "original_sources_sha256": [
+            "4d8125127ea0d7349d75137fe9abe6cec6c2d3ae677f656f30ece7c889db4ec4",
+            "5b257d5d1288d3550fda2fbc3677ab699accb63a4e6ebe5514285112b65b2a33",
+            "c6f6321294432677da155730d6d82b3e1e8a03632daf00816af118ab36f2adf4"
+          ],
+          "output_global_id": 89,
+          "output_pages": 38912,
+          "owner": "QUALIFIED_PROJECTION_EPILOGUE_GENERATED_PROGRAM",
+          "page_bytes": 2048,
+          "reads": [
+            0,
+            1
+          ],
+          "unused_ports": [],
+          "write_only_full_physical_tile_output": true,
+          "writes": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "existing_accepted_head_sharing": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/adaptive-shared-values-b4-plans-041/scaling-b4-ordinary-run24-001/SHARING_001.json",
+    "sha256": "c4fc296dddf960a9011af87d3332ae68331d5046cfed517be39fee243f6214c3"
+  },
+  "head_optional_output_scope_checks": [
+    {
+      "binary_id": 199,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/scaling-b4-ordinary-metadata-001/module-680f6285722de1b7bce9ba2c1edc0507709f34ce89769e13d8979cb7d6c09c78.json",
+        "sha256": "f36959b0fe9684ddb166d2aeee4f6560e50334d8c8fdd6db3f181ef5b03a90c5"
+      },
+      "optional_destination_writes": 0
+    },
+    {
+      "binary_id": 203,
+      "metadata": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/scaling-b4-ordinary-metadata-001/module-2135d04e3d25bf4e4bddf4610b1487bb3b57679aa6dd6dcfe76482c4f0676093.json",
+        "sha256": "100194c1161f1925188c440769867058e3ba98babbe09c100fdc71bb47a3fa1e"
+      },
+      "optional_destination_writes": 0
+    }
+  ],
+  "no_device_compilation_training_or_production_edits": true,
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/decoder_prefix_write_contracts_4063.py",
+    "sha256": "afbab416a35eeaaf4c77b69d35f4cbfdc804f2903db17546b1c55f3e50fbafc1"
+  },
+  "status": "SCOPED_QUALIFIED_WRITER_CONTRACT_CENSUS;RETENTION_NOT_ACCEPTED"
+}

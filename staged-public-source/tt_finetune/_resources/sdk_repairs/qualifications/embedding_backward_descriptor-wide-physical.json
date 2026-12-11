@@ -1,0 +1,172 @@
+{
+  "Native_lifecycle_or_production_acceptance": false,
+  "cases": [
+    {
+      "all_logical_and_row_padding_words_exact": true,
+      "all_original_output_words_observed": true,
+      "capture_before": [
+        4990625284879692288,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "capture_completed": [
+        4990625284879692288,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1250048,
+        1048576,
+        1
+      ],
+      "capture_released": [
+        4990625284879692288,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1250048,
+        1048576,
+        0
+      ],
+      "coefficient_RNG_or_CPU_training": false,
+      "column_tiles": 64,
+      "fallback": {},
+      "logical_rows": 236,
+      "padded_rows": 256,
+      "physical_bytes": 1048576,
+      "repair": {
+        "actual_descriptor_calls": 2,
+        "actual_dso": {
+          "path": "/tmp/tt-finetune-modular-install-20261111-1000-005/lib/python3.12/site-packages/tt_finetune/_resources/sdk_repairs/embedding_backward_descriptor/d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670/embedding_bw_repair.so",
+          "sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670"
+        },
+        "contract": "EXPERIMENTAL_EMBEDDING_BACKWARD_PHYSICAL_INITIALIZER_DESCRIPTOR_V1",
+        "geometries": [
+          {
+            "descriptor_calls": 2,
+            "initialized_row_tiles": 8,
+            "logical_rows": 236,
+            "padded_rows": 256
+          }
+        ],
+        "global_symbol_binds_to_exact_repair_DSO": true,
+        "numerical_or_physical_acceptance": false,
+        "original_SDK_TTNN": {
+          "path": "/home/danielisraeli/.cache/tt-finetune/runtime-bundles/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so",
+          "sha256": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6"
+        },
+        "repair_manifest": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-wide-row-component-14416/repair-cache/0c60636f59f44cdbb86ad541dd3e7a45a0e002b1a83ca16d395057460157351c.json",
+          "sha256": "0c60636f59f44cdbb86ad541dd3e7a45a0e002b1a83ca16d395057460157351c"
+        },
+        "source_qualifier": "DISCLOSED_SDK_PHYSICAL_OUTPUT_INITIALIZATION_REPAIR"
+      },
+      "source_original_reader_and_compute_unchanged": true,
+      "width": 2048
+    },
+    {
+      "all_logical_and_row_padding_words_exact": true,
+      "all_original_output_words_observed": true,
+      "capture_before": [
+        4990625284879692288,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1250048,
+        1048576,
+        0
+      ],
+      "capture_completed": [
+        4990625284879692288,
+        2,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1938176,
+        4194304,
+        1
+      ],
+      "capture_released": [
+        4990625284879692288,
+        2,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1938176,
+        4194304,
+        0
+      ],
+      "coefficient_RNG_or_CPU_training": false,
+      "column_tiles": 256,
+      "fallback": {},
+      "logical_rows": 236,
+      "padded_rows": 256,
+      "physical_bytes": 4194304,
+      "repair": {
+        "actual_descriptor_calls": 4,
+        "actual_dso": {
+          "path": "/tmp/tt-finetune-modular-install-20261111-1000-005/lib/python3.12/site-packages/tt_finetune/_resources/sdk_repairs/embedding_backward_descriptor/d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670/embedding_bw_repair.so",
+          "sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670"
+        },
+        "contract": "EXPERIMENTAL_EMBEDDING_BACKWARD_PHYSICAL_INITIALIZER_DESCRIPTOR_V1",
+        "geometries": [
+          {
+            "descriptor_calls": 4,
+            "initialized_row_tiles": 8,
+            "logical_rows": 236,
+            "padded_rows": 256
+          }
+        ],
+        "global_symbol_binds_to_exact_repair_DSO": true,
+        "numerical_or_physical_acceptance": false,
+        "original_SDK_TTNN": {
+          "path": "/home/danielisraeli/.cache/tt-finetune/runtime-bundles/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so",
+          "sha256": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6"
+        },
+        "repair_manifest": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-wide-row-component-14416/repair-cache/0c60636f59f44cdbb86ad541dd3e7a45a0e002b1a83ca16d395057460157351c.json",
+          "sha256": "0c60636f59f44cdbb86ad541dd3e7a45a0e002b1a83ca16d395057460157351c"
+        },
+        "source_qualifier": "DISCLOSED_SDK_PHYSICAL_OUTPUT_INITIALIZATION_REPAIR"
+      },
+      "source_original_reader_and_compute_unchanged": true,
+      "width": 8192
+    }
+  ],
+  "no_full_model_or_new_training_reference_campaign": true,
+  "parametric_descriptor_proof_still_required": true,
+  "status": "WIDER_ORIGINAL_TT_EMBEDDING_DESCRIPTOR_PHYSICAL_WORDS_PASS",
+  "original_evidence_sha256": "8de8122ab333e6d377b56e29b77607ea3b62eaf76c49033be05b6779cefd1653",
+  "accepted_scope": "PARAMETRIC_DESCRIPTOR_WIDE_PHYSICAL_BOUNDARIES_NOT_NEW_MATH"
+}

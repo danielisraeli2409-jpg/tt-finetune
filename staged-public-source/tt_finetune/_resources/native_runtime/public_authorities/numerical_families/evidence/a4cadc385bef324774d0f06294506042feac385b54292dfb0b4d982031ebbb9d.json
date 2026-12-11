@@ -1,0 +1,23 @@
+{
+  "schema": "SOURCE552_AFFINE_LITERAL_RESIDUAL_CHILD_PROOF_V1",
+  "source552": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/SOURCE_552_001.json",
+    "sha256": "36d4e673fd90afd049fb20bab731a2cf914ded500002fe9cc2199570fb3b02a4"
+  },
+  "qualified_directOriginal275_strict5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+    "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+  },
+  "whole_original_ADD_and_global_cache_grid_helper_bytes_exact": {
+    "kernels/tt_lang_exact_residual_add.py": "d0f0ccc64d3b46c7bd64331a47265d50a523bcd903b6b7dff908dc02fe5f023c",
+    "kernels/tt_lang_adamw.py": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6",
+    "kernels/tt_lang_frozen_linear_lora.py": "e4f397891b9c4adaf31e7b98a58b838e3fc311fbd9a45b7a0ff167558342dafa"
+  },
+  "actual_Source552_numerical_scope": "Accepted actual compiled-affine sequential engine invokes DenseOrdinaryLayer._expression\u2192_add on its observed pureADD trees; Original275 strict5 and all24source551state/loss exact retained.",
+  "actual14544_inputs": "ActualSourcepostupdate ACTUAL_SOURCE552_SEQUENTIAL_AFFINE_PARENT_V1 records source block output/MLP subtree and exactB/S/H; no retrospective callback mutation",
+  "caller_rule": "Require actual selected replay, separate input/post affine slots, shared attention+input MLP subtree, pureBF16ADD grammar, no scalar/dropout/otherprofile; retain exactoperandtreeorder.",
+  "program_rule": "Delegate unchanged fixed Source555 exact-source factory/CPP/CB/core/config/typedport table relation for ADDonly; distributed owner_alignedFalse; no otherfixedchild admitted.",
+  "independent_reference_not_rerun": true,
+  "no_parent_or_lifecycle_or_peak_acceptance_added": true,
+  "INDEX_ACTIVATION": false
+}

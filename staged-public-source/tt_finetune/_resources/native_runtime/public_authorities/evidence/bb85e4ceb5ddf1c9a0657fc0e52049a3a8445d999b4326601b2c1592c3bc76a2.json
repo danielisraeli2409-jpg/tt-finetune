@@ -1,0 +1,176 @@
+{
+  "status": "INITIAL_NATIVE5_AND_EXPLICIT_RESUMED_NATIVE5_SAME_PROCESS_EXACT;SCOPED_PROBE",
+  "pid": 651337,
+  "device_fds_before_first_call": [],
+  "after_each": [
+    [
+      {
+        "fd": 158,
+        "target": "/dev/tenstorrent/0"
+      },
+      {
+        "fd": 159,
+        "target": "/dev/tenstorrent/0"
+      }
+    ],
+    [
+      {
+        "fd": 158,
+        "target": "/dev/tenstorrent/0"
+      },
+      {
+        "fd": 159,
+        "target": "/dev/tenstorrent/0"
+      }
+    ]
+  ],
+  "jobs": [
+    {
+      "job": "job_A",
+      "initial_step": 0,
+      "absolute_terminal_step": 5,
+      "pid": 651337,
+      "native_DSO_handle": 139962972694480,
+      "loaded_runtime": {
+        "pjrt_plugin_tt.so": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so",
+        "unified_native.so": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-plural-periodic-runtime-14205/cache/native/runtimes/eb35e75e8a87bb55dbeb1297569528ee8a63506d9d39554a1bc8772a8b6f2da5/unified_native.so"
+      },
+      "after_call_device_fds": [
+        {
+          "fd": 158,
+          "target": "/dev/tenstorrent/0"
+        },
+        {
+          "fd": 159,
+          "target": "/dev/tenstorrent/0"
+        }
+      ],
+      "loss_signed_bytes_exact": 10,
+      "terminal_state": {
+        "all_physical_optimizer_bytes_exact": 1179648,
+        "source_RNG_state_exact": true,
+        "source_RNG_state": {
+          "rng_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+          "seed": 3407,
+          "microstep": 5,
+          "consumer_signature": "f57ffba56a84e470f49cb14749f272529dcfc2b69a391a3a5bce67f9a1bb9f38"
+        },
+        "optimizer_step": 5,
+        "micro_step": 5,
+        "logical_parameter_order_and_signed_words_exact": true
+      },
+      "periodic": [
+        {
+          "step": 2,
+          "all_physical_optimizer_bytes_exact": 1179648,
+          "source_RNG_state_exact": true,
+          "source_RNG_state": {
+            "rng_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+            "seed": 3407,
+            "microstep": 2,
+            "consumer_signature": "f57ffba56a84e470f49cb14749f272529dcfc2b69a391a3a5bce67f9a1bb9f38"
+          },
+          "optimizer_step": 2,
+          "micro_step": 2,
+          "logical_parameter_order_and_signed_words_exact": true
+        },
+        {
+          "step": 4,
+          "all_physical_optimizer_bytes_exact": 1179648,
+          "source_RNG_state_exact": true,
+          "source_RNG_state": {
+            "rng_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+            "seed": 3407,
+            "microstep": 4,
+            "consumer_signature": "f57ffba56a84e470f49cb14749f272529dcfc2b69a391a3a5bce67f9a1bb9f38"
+          },
+          "optimizer_step": 4,
+          "micro_step": 4,
+          "logical_parameter_order_and_signed_words_exact": true
+        }
+      ],
+      "complete_changing_data_cursor_exact": true,
+      "device_closed": true,
+      "quarantined": false,
+      "full_call_seconds_DIAGNOSTIC_NOT_STEP_BENCHMARK": 11.823504274001607,
+      "preparation_program_count": 3693
+    },
+    {
+      "job": "job_B",
+      "initial_step": 5,
+      "absolute_terminal_step": 10,
+      "pid": 651337,
+      "native_DSO_handle": 139962972694480,
+      "loaded_runtime": {
+        "pjrt_plugin_tt.so": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so",
+        "unified_native.so": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-plural-periodic-runtime-14205/cache/native/runtimes/eb35e75e8a87bb55dbeb1297569528ee8a63506d9d39554a1bc8772a8b6f2da5/unified_native.so"
+      },
+      "after_call_device_fds": [
+        {
+          "fd": 158,
+          "target": "/dev/tenstorrent/0"
+        },
+        {
+          "fd": 159,
+          "target": "/dev/tenstorrent/0"
+        }
+      ],
+      "loss_signed_bytes_exact": 10,
+      "terminal_state": {
+        "all_physical_optimizer_bytes_exact": 1179648,
+        "source_RNG_state_exact": true,
+        "source_RNG_state": {
+          "rng_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+          "seed": 3407,
+          "microstep": 10,
+          "consumer_signature": "f57ffba56a84e470f49cb14749f272529dcfc2b69a391a3a5bce67f9a1bb9f38"
+        },
+        "optimizer_step": 10,
+        "micro_step": 10,
+        "logical_parameter_order_and_signed_words_exact": true
+      },
+      "periodic": [
+        {
+          "step": 6,
+          "all_physical_optimizer_bytes_exact": 1179648,
+          "source_RNG_state_exact": true,
+          "source_RNG_state": {
+            "rng_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+            "seed": 3407,
+            "microstep": 6,
+            "consumer_signature": "f57ffba56a84e470f49cb14749f272529dcfc2b69a391a3a5bce67f9a1bb9f38"
+          },
+          "optimizer_step": 6,
+          "micro_step": 6,
+          "logical_parameter_order_and_signed_words_exact": true
+        },
+        {
+          "step": 8,
+          "all_physical_optimizer_bytes_exact": 1179648,
+          "source_RNG_state_exact": true,
+          "source_RNG_state": {
+            "rng_contract": "original-tt-lifted-ordinal-fp32-inputs-v1",
+            "seed": 3407,
+            "microstep": 8,
+            "consumer_signature": "f57ffba56a84e470f49cb14749f272529dcfc2b69a391a3a5bce67f9a1bb9f38"
+          },
+          "optimizer_step": 8,
+          "micro_step": 8,
+          "logical_parameter_order_and_signed_words_exact": true
+        }
+      ],
+      "complete_changing_data_cursor_exact": true,
+      "device_closed": true,
+      "quarantined": false,
+      "full_call_seconds_DIAGNOSTIC_NOT_STEP_BENCHMARK": 13.736567060999732,
+      "preparation_program_count": 7389
+    }
+  ],
+  "one_uninterrupted_inherited_reset_card_lease": true,
+  "original14214_and14216_artifacts_unchanged": true,
+  "deliberately_different_initial_parameters_moments_RNG_and_data_authorities": true,
+  "device_lease_must_remain_held_for_entire_process_lifetime": true,
+  "persistent_service_or_per_job_lease_release_qualified": false,
+  "prepared_executable_cache_reuse_qualified": false,
+  "clean_performance_or_FULL_acceptance": false
+}

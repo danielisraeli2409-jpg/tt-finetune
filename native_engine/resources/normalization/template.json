@@ -1,0 +1,684 @@
+{
+  "mlir": null,
+  "programs": [
+    {
+      "debug_info": null,
+      "dylibs": [],
+      "inputs": [
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              512,
+              768
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              512,
+              768
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 1
+        },
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              512,
+              768
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              512,
+              768
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 2
+        }
+      ],
+      "mesh_shape": {
+        "x": 1,
+        "y": 1
+      },
+      "name": "main",
+      "operations": [
+        {
+          "debug_info": "candidate existing BF16 identity-copy/pack body;Original normalization equivalence PENDING",
+          "loc_info": "modular-isolation-copy-v1",
+          "type": {
+            "additional_args": [],
+            "additional_args_type": [],
+            "io_tensors": [
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "BFloat16",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    512,
+                    768
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    512,
+                    768
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 2
+              },
+              {
+                "desc": {
+                  "layout": {
+                    "memory_desc": {
+                      "data_type": "BFloat16",
+                      "memory_config": {
+                        "buffer_type": "DRAM",
+                        "tensor_memory_layout": "Interleaved"
+                      },
+                      "storage_type": "Device",
+                      "tile_shape": {
+                        "x": 32,
+                        "y": 32
+                      }
+                    },
+                    "oob_val": "Undef"
+                  },
+                  "local_shape": [
+                    1,
+                    512,
+                    768
+                  ],
+                  "mesh_shape": [
+                    1,
+                    1
+                  ],
+                  "shape": [
+                    1,
+                    512,
+                    768
+                  ],
+                  "shard_status": "Unsharded"
+                },
+                "global_id": 1
+              }
+            ],
+            "program": {
+              "cbs": [
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 0,
+                      "dtype": "BFloat16",
+                      "page_size": 2048
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 1,
+                      "dtype": "BFloat16",
+                      "page_size": 2048
+                    }
+                  ],
+                  "total_size": 4096
+                },
+                {
+                  "core_range": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "formats": [
+                    {
+                      "buffer_index": 2,
+                      "dtype": "BFloat16",
+                      "page_size": 2048
+                    }
+                  ],
+                  "total_size": 2048
+                }
+              ],
+              "kernels": [
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "ReaderKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\nvoid kernel_main() {\n    Noc noc(0);\n    const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n    const auto source=TensorAccessor(TensorAccessorArgs<tensor_accessor::detail::get_tensor_accessor_args_cta_offset<0,3>(),0>(),get_common_arg_val<uint32_t>(0),2048);\n    CircularBuffer words(0);\n    for(uint32_t local=0;local<4u;++local){\n        const uint32_t job=node*4u+local;\n        if(job>=384u)continue;\n        words.reserve_back(1);\n        noc.async_read(source,CoreLocalMem<uint32_t>(words.get_write_ptr()),2048,{.page_id=job},{});\n        noc.async_read_barrier();\n        // Source and target have the same explicit physical page grid.\n        // Clear ONLY non-model channels. Preserve active phase word sign bits.\n        if(job%24u+1==24u && 768u%32u){\n            volatile tt_l1_ptr uint16_t* bits=reinterpret_cast<volatile tt_l1_ptr uint16_t*>(words.get_write_ptr());\n            for(uint32_t i=0;i<1024;++i){\n                const uint32_t col=((i/256)%2)*16+i%16;\n                if(col>=768u%32u)bits[i]=0u;\n            }\n        }\n        words.push_back(1);\n    }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": []
+                  },
+                  "config": {
+                    "bfp8_pack_precise": false,
+                    "dst_full_sync_en": false,
+                    "fp32_dest_acc_en": false,
+                    "math_approx_mode": false,
+                    "math_fidelity": "HiFi4",
+                    "unpack_to_dest_modes": []
+                  },
+                  "config_type": "ComputeKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/compute/common.h\"\n#include \"api/compute/eltwise_unary/eltwise_unary.h\"\n#include \"api/compute/pack.h\"\n#include \"api/compute/reg_api.h\"\n#include \"api/compute/tile_move_copy.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"tools/profiler/kernel_profiler.hpp\"\ninline uint32_t float_to_bits(const float f) { uint32_t r; __builtin_memcpy(&r, &f, sizeof(r)); return r; }\n#ifndef INFINITY\n#define INFINITY __builtin_inff()\n#endif\nvoid kernel_main() {\n  constexpr uint32_t v4=0;\n  const uint32_t node=get_absolute_logical_y()*11+get_absolute_logical_x();\n  CircularBuffer input(get_compile_time_arg_val(0));\n  CircularBuffer output(get_compile_time_arg_val(1));\n  for(uint32_t local=0;local<4u;++local){\n    const uint32_t job=node*4u+local;\n    if(job>=384u)continue;\n    input.wait_front(1);output.reserve_back(1);\n      init_sfpu(get_compile_time_arg_val(0), get_compile_time_arg_val(1));\n      tile_regs_acquire();\n      copy_tile_init(get_compile_time_arg_val(0));\n      copy_tile(get_compile_time_arg_val(0), v4, v4);\n      tile_regs_commit();\n      tile_regs_wait();\n      pack_tile<true>(v4, get_compile_time_arg_val(1), v4);\n      tile_regs_release();\n\n    output.push_back(1);input.pop_front(1);\n  }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                },
+                {
+                  "common_rt_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgBufferAddressOfTensor"
+                      }
+                    ]
+                  },
+                  "config": {},
+                  "config_type": "WriterKernelConfig",
+                  "core_ranges": {
+                    "core_ranges": [
+                      {
+                        "end_coord": {
+                          "x": 10,
+                          "y": 9
+                        },
+                        "start_coord": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ]
+                  },
+                  "ct_args": {
+                    "args": [
+                      {
+                        "arg": {
+                          "buffer_index": 0
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 1
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "buffer_index": 2
+                        },
+                        "arg_type": "KernelArgCBBufferIndex"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 0
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      },
+                      {
+                        "arg": {
+                          "operand_index": 1
+                        },
+                        "arg_type": "KernelArgTensorAccessorArgs"
+                      }
+                    ]
+                  },
+                  "rt_args": [],
+                  "source": "#include <cstdint>\n#include \"api/compile_time_args.h\"\n#include \"api/core_local_mem.h\"\n#include \"api/dataflow/circular_buffer.h\"\n#include \"api/dataflow/noc.h\"\n#include \"api/tensor/noc_traits.h\"\n\nvoid kernel_main() {\n    Noc noc1(1);\n    const uint32_t node = get_absolute_logical_y()*11+get_absolute_logical_x();\n    const auto output = TensorAccessor(TensorAccessorArgs<\n        tensor_accessor::detail::get_tensor_accessor_args_cta_offset<1,3>(),0>(),\n        get_common_arg_val<uint32_t>(0),0 ? 4096 : 2048);\n    // Consume the assembled BF16 tile directly from reader CB0, without a\n    // floating-point compute copy through DEST.\n    CircularBuffer outgoing(get_compile_time_arg_val(1));\n#if 0\n    CircularBuffer bit_scratch(get_compile_time_arg_val(1));\n#endif\n    for (uint32_t local=0; local<4; ++local) {\n        const uint32_t job = node*4+local;\n        if (job>=384) continue;\n        outgoing.wait_front(1);\n#if 0\n        // Diagnostic numeric words survive normal FP32 host unpack without\n        // confusing signed zero with equal-valued zero. No BF16 arithmetic.\n        bit_scratch.reserve_back(1);\n        const auto* words = reinterpret_cast<const volatile uint16_t*>(outgoing.get_read_ptr());\n        auto* numeric = reinterpret_cast<volatile float*>(bit_scratch.get_write_ptr());\n        for (uint32_t i=0; i<1024; ++i) numeric[i] = static_cast<float>(words[i]);\n        noc1.async_write(CoreLocalMem<uint32_t>(bit_scratch.get_write_ptr()),output,4096,\n            {},{.page_id=job});\n#else\n        noc1.async_write(CoreLocalMem<uint32_t>(outgoing.get_read_ptr()),output,2048,\n            {},{.page_id=job});\n#endif\n        noc1.async_write_barrier();\n        outgoing.pop_front(1);\n    }\n}\n",
+                  "source_type": "SOURCE_CODE"
+                }
+              ],
+              "semaphores": []
+            },
+            "program_type": "ProgramDescriptor"
+          },
+          "type_type": "GenericOp"
+        },
+        {
+          "debug_info": "experimental raw word isolation transport;existing TypedHeadWordsPlan source;no FP arithmetic",
+          "loc_info": "modular-isolation-copy-v1",
+          "type": {
+            "force": false,
+            "in": {
+              "desc": {
+                "layout": {
+                  "memory_desc": {
+                    "data_type": "BFloat16",
+                    "memory_config": {
+                      "buffer_type": "DRAM",
+                      "tensor_memory_layout": "Interleaved"
+                    },
+                    "storage_type": "Device",
+                    "tile_shape": {
+                      "x": 32,
+                      "y": 32
+                    }
+                  },
+                  "oob_val": "Undef"
+                },
+                "local_shape": [
+                  1,
+                  512,
+                  768
+                ],
+                "mesh_shape": [
+                  1,
+                  1
+                ],
+                "shape": [
+                  1,
+                  512,
+                  768
+                ],
+                "shard_status": "Unsharded"
+              },
+              "global_id": 2
+            }
+          },
+          "type_type": "DeallocateOp"
+        }
+      ],
+      "outputs": [
+        {
+          "desc": {
+            "layout": {
+              "memory_desc": {
+                "data_type": "BFloat16",
+                "memory_config": {
+                  "buffer_type": "DRAM",
+                  "tensor_memory_layout": "Interleaved"
+                },
+                "storage_type": "Device",
+                "tile_shape": {
+                  "x": 32,
+                  "y": 32
+                }
+              },
+              "oob_val": "Undef"
+            },
+            "local_shape": [
+              1,
+              512,
+              768
+            ],
+            "mesh_shape": [
+              1,
+              1
+            ],
+            "shape": [
+              1,
+              512,
+              768
+            ],
+            "shard_status": "Unsharded"
+          },
+          "global_id": 1
+        }
+      ],
+      "private": false,
+      "semaphore_inputs": []
+    }
+  ],
+  "schema_hash": "ece7e590edb1621a326ef55fee632b351b2f6fe2984843a5ef25d2af4734d93d",
+  "system_desc": {
+    "chip_capabilities": [
+      "HostMMIO"
+    ],
+    "chip_channels": [],
+    "chip_coords": [
+      {
+        "rack": 0,
+        "shelf": 0,
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "chip_desc_indices": [
+      0
+    ],
+    "chip_descs": [
+      {
+        "arch": "Blackhole",
+        "coord_translation_offsets": {
+          "x": 1,
+          "y": 2
+        },
+        "dram_bank_to_logical_worker_noc0": [
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 9
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 4
+          }
+        ],
+        "dram_bank_to_logical_worker_noc1": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 5
+          }
+        ],
+        "dram_channel_size": 4278190080,
+        "dram_grid_size": {
+          "x": 8,
+          "y": 1
+        },
+        "dram_unreserved_base": 1048704,
+        "dram_unreserved_end": 4276519680,
+        "dst_physical_size_tiles": 16,
+        "erisc_l1_unreserved_base": 87872,
+        "grid_size": {
+          "x": 11,
+          "y": 10
+        },
+        "l1_size": 1572864,
+        "l1_unreserved_base": 111360,
+        "noc_dram_address_align_bytes": 64,
+        "noc_l1_address_align_bytes": 16,
+        "num_cbs": 64,
+        "num_compute_threads": 1,
+        "num_datamovement_threads": 2,
+        "num_dram_channels": 8,
+        "pcie_address_align_bytes": 64,
+        "supported_data_types": [
+          "Float32",
+          "Float16",
+          "BFloat16",
+          "BFP_Float8",
+          "BFP_BFloat8",
+          "BFP_Float4",
+          "BFP_BFloat4",
+          "BFP_Float2",
+          "BFP_BFloat2",
+          "UInt32",
+          "UInt16",
+          "UInt8",
+          "Int32"
+        ],
+        "supported_tile_sizes": [
+          {
+            "x": 16,
+            "y": 4
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 32
+          },
+          {
+            "x": 32,
+            "y": 4
+          },
+          {
+            "x": 32,
+            "y": 16
+          },
+          {
+            "x": 32,
+            "y": 32
+          }
+        ]
+      }
+    ],
+    "cpu_descs": [
+      {
+        "role": "Host",
+        "target_triple": "x86_64-pc-linux"
+      }
+    ]
+  },
+  "ttmlir_git_hash": "experimental-ir-builder-9e9d61091cafcaf5",
+  "version": {
+    "major": 0,
+    "minor": 0,
+    "patch": 3947
+  }
+}

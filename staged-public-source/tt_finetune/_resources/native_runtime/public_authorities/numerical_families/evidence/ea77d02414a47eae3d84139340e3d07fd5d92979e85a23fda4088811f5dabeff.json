@@ -1,0 +1,420 @@
+{
+  "schema": "ORIGINAL_PACKED_CLIP_EXACT_ADMISSION_SOURCE_SUCCESSOR_V1",
+  "status": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATION",
+  "execution_source_fingerprint": "6ba1adc0af66505cd019af8fa3ee5191830d4390a0ccace6776480e732381fb3",
+  "source_changes": [
+    {
+      "source": "package:tt_finetune/runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_original_packed_clip_family.py",
+      "before_sha256": null,
+      "after_sha256": "840ac430eded0931a08e2ea94caf639b7f87dac9b68f78a871f1735bf3d79e54"
+    },
+    {
+      "source": "package:tt_finetune/runtime/native_streamed_default_family.py",
+      "before_sha256": "bb9091a9f7566a469cbb331950b552cc226690964450dd0d61cf4344e59eacb3",
+      "after_sha256": "bc8147b11a36a741508ee70ce1cdef5c4e84653da6ca76cf1fa996d3ccfa98e5"
+    }
+  ],
+  "rule_source_changes": [
+    {
+      "section": "python_owners",
+      "id": "ORIGINAL_SOURCE555_STREAMED_DEFAULT_PARENT_COMPOSITION_V1:CausalLMDeviceEdges",
+      "source": "runtime/native_streamed_default_family.py",
+      "before_sha256": "bb9091a9f7566a469cbb331950b552cc226690964450dd0d61cf4344e59eacb3",
+      "after_sha256": "bc8147b11a36a741508ee70ce1cdef5c4e84653da6ca76cf1fa996d3ccfa98e5"
+    },
+    {
+      "section": "python_owners",
+      "id": "ORIGINAL_SOURCE555_STREAMED_DEFAULT_PARENT_COMPOSITION_V1:BucketedStreamedTrainingEngine",
+      "source": "runtime/native_streamed_default_family.py",
+      "before_sha256": "bb9091a9f7566a469cbb331950b552cc226690964450dd0d61cf4344e59eacb3",
+      "after_sha256": "bc8147b11a36a741508ee70ce1cdef5c4e84653da6ca76cf1fa996d3ccfa98e5"
+    },
+    {
+      "section": "python_owners",
+      "id": "ORIGINAL_SOURCE555_STREAMED_DEFAULT_PARENT_COMPOSITION_V1:StreamedCompiledReplay",
+      "source": "runtime/native_streamed_default_family.py",
+      "before_sha256": "bb9091a9f7566a469cbb331950b552cc226690964450dd0d61cf4344e59eacb3",
+      "after_sha256": "bc8147b11a36a741508ee70ce1cdef5c4e84653da6ca76cf1fa996d3ccfa98e5"
+    },
+    {
+      "section": "python_owners",
+      "id": "ORIGINAL_SOURCE555_STREAMED_DEFAULT_PARENT_COMPOSITION_V1:StreamedTwoAxisCompiledAttention",
+      "source": "runtime/native_streamed_default_family.py",
+      "before_sha256": "bb9091a9f7566a469cbb331950b552cc226690964450dd0d61cf4344e59eacb3",
+      "after_sha256": "bc8147b11a36a741508ee70ce1cdef5c4e84653da6ca76cf1fa996d3ccfa98e5"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-source555-dense-separate-silu-actual-wrapper",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "actual-source552-compiled-affine-norm-typed-child",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentAffineHandoff",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentInputAffineConsumer",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentInputAffineProducer",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseAdjacentInputDeviceEdges",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseFrozenBaddbmmLayerAttention",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-BucketedDenseTrainingEngine",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseBucketedCausalDeviceEdges",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledAffineCallerNorm",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledForwardAutodiffExpression",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledFrozenHead",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseCompiledFrozenDeviceEdges",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseInputDeviceEdges",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseLayerChain",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseMappedActivationObservation",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseOrdinaryLayer",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseTrainingEngine",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "python_owners",
+      "id": "original-frozen-profile-DenseTwoAxisFrozenScoreAttention",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-source555-dense-swiglu-residual-actual-tables",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-source555-cold-fp32-denominator-workspace-template",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "custom_operations",
+      "id": "actual-source181-compiled-gelu-typed-function-child",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source560_frozen_score_four_phase_programs_v1",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source319_frozen_logical_head_word_programs_v1",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source322_compiler_elected_fp32_frozen_head_program_v1",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    },
+    {
+      "section": "custom_operations",
+      "id": "original-frozen-profile-original_source560_frozen_profile_literal_residual_program_v1",
+      "source": "runtime/native_legacy_packed_optimizer_family.py",
+      "before_sha256": "8772a40ca3cd6ce49019094eaff2b9fc3748e006b6b1a57a33653f7b4d3447c3",
+      "after_sha256": "d26caa5bb0e6d9bb619e97b065152d0cd6784c746fdbb241d26205f9582df930"
+    },
+    {
+      "section": "custom_operations",
+      "id": "UNSCALED_RMS_BF16_WORD_TO_FP32_WIDEN",
+      "source": "runtime/native_capture_owner_families.py",
+      "before_sha256": "4e52e462ec607df495e9b70fb948b3210f5ead465159d4420d03bc823b80c002",
+      "after_sha256": "d2e73ab3f19178f4132262f059082098b26a1f1991e1ad4b6bee72552030801a"
+    }
+  ],
+  "prior_source_successor": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/closure-loader011/EXACT_SOURCE_AND_RULE_DELTA.json",
+    "sha256": "879a39e75572a440950bc241a1cc6e2ef14346cd6a4e8dee932f0b5fb0abd604"
+  },
+  "integration": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/integrated-original-packed-clip-011/INTEGRATION.json",
+    "sha256": "ab06eb5f73486465a33463c48d112347aaaefa51c4b14cc2c4e61b9a554688e2"
+  },
+  "staged_patch_seal": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-original-packed-clip-family-20261112/SEALED_v2.json",
+    "sha256": "75125440d9ee76f32006c45d5d99a60ea800abdde450e6d840c671c0322b1c6f"
+  },
+  "actual_saved_CPU_full_table_receipt": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-original-packed-clip-family-20261112/ACTUAL_VALIDATOR_RECEIPT.json",
+    "sha256": "786d9d98718a442cd4ecc8bcc081363ba40400e55d46181d97ace7f736de27b0"
+  },
+  "selected_original_independent_table_continuity": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/CLIP_SAVED_TABLE_CONTINUITY_001/SOURCE_PROOF.json",
+    "sha256": "f5527860f602a6a43cc005ebba45a287acc4aa13069e19a198291aeac69c99bf"
+  },
+  "existing_125_rule_math_selectors_classes_MRO_and_evidence_unchanged": true,
+  "disabled_clipping_original_body_AST_unchanged": true,
+  "active_clipping_is_distinct_positive_branch": true,
+  "no_Source_or_reference_or_HARDWARE_execution": true,
+  "no_runtime_or_numerical_kernel_or_tolerance_changes": true,
+  "original_independent_evidence_NOT_new_Source_transport_claim": true,
+  "whole_execution_peak": "UNKNOWN"
+}

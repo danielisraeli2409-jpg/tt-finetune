@@ -1,0 +1,78 @@
+{
+  "definitions": [
+    {
+      "definition": "templates",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/compile_modular_step_template_002.py",
+      "sha256": "3c36403b105be50700c746732164ea7e3095383f2df5e5ede89cbacb2b722114",
+      "original_definition_sha256": "de6f5225bbf8d23a20dcd12db62cec7b36adf1d73257c077e4418ea7dfc5cba3",
+      "canonical_definition_sha256": "de6f5225bbf8d23a20dcd12db62cec7b36adf1d73257c077e4418ea7dfc5cba3"
+    },
+    {
+      "definition": "strip",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_modular_dynamic_scalar_module_357.py",
+      "sha256": "e5dd1164b949105e8aad22eb9977de52329f660e34adaf51e34dc64aa2e0c034",
+      "original_definition_sha256": "2a202557fb0bea737855a57b4daa5d97397e353380492eb868f1a593b5b4ab9e",
+      "canonical_definition_sha256": "2a202557fb0bea737855a57b4daa5d97397e353380492eb868f1a593b5b4ab9e"
+    },
+    {
+      "definition": "PURE_TYPES",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_cache_free_instances_444.py",
+      "sha256": "a97b1349f01ba718b626f78081e1dcd8a3340b12abfe29777e932b4fa9393d16",
+      "original_definition_sha256": "57e31d3da78c5115fa50128e132685da55c8fe2e3429e365b5383d2a7cf9a9c2",
+      "canonical_definition_sha256": "57e31d3da78c5115fa50128e132685da55c8fe2e3429e365b5383d2a7cf9a9c2"
+    },
+    {
+      "definition": "eligible",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_cache_free_instances_444.py",
+      "sha256": "a97b1349f01ba718b626f78081e1dcd8a3340b12abfe29777e932b4fa9393d16",
+      "original_definition_sha256": "25e97514f859c53420d185285366b892572d76209c5e2b2ae4f4e00cb3b18e4b",
+      "canonical_definition_sha256": "25e97514f859c53420d185285366b892572d76209c5e2b2ae4f4e00cb3b18e4b"
+    },
+    {
+      "definition": "normalize",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_cache_free_instances_444.py",
+      "sha256": "a97b1349f01ba718b626f78081e1dcd8a3340b12abfe29777e932b4fa9393d16",
+      "original_definition_sha256": "4822f020a55fb5e879124f76243885756f875be9df114fdac744ec64d2791bca",
+      "canonical_definition_sha256": "4822f020a55fb5e879124f76243885756f875be9df114fdac744ec64d2791bca"
+    },
+    {
+      "definition": "qualify",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_bootstrap_cache_inputs_143.py",
+      "sha256": "c5e1fe1ad7c536e00aa793c3ec233297a26fbb2874de6546aad7c454b5540c84",
+      "original_definition_sha256": "395409354774131aa952dc6f3b6e5d33f559261b6aff2d95cfbc17c33b778dbb",
+      "canonical_definition_sha256": "395409354774131aa952dc6f3b6e5d33f559261b6aff2d95cfbc17c33b778dbb"
+    },
+    {
+      "definition": "check_pins",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_bootstrap_cache_inputs_143.py",
+      "sha256": "c5e1fe1ad7c536e00aa793c3ec233297a26fbb2874de6546aad7c454b5540c84",
+      "original_definition_sha256": "225b8fe818954b4f06d61e5847412e1516e14f55d85f8a83723fb322c7a394e1",
+      "canonical_definition_sha256": "225b8fe818954b4f06d61e5847412e1516e14f55d85f8a83723fb322c7a394e1"
+    },
+    {
+      "definition": "initializer_role",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_modular_real_HOST_ports_009.py",
+      "sha256": "086e74fb7847e1d978145977abc67c39bebe9da48cb882c4ca7356f956b137f7",
+      "original_definition_sha256": "dc5dbcf49a64289cf0080254a22236093c2d6716613938ea3433048235ad715f",
+      "canonical_definition_sha256": "dc5dbcf49a64289cf0080254a22236093c2d6716613938ea3433048235ad715f"
+    },
+    {
+      "definition": "compile_program",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/compile_modular_variant_schedule_493.py",
+      "sha256": "2676de424df79f66fdeca880105ed0f72dbf24a9632a07fba7bb168502893414",
+      "original_definition_sha256": "c77ffcae98a1319fe4bdb71698bf5a833bdff8c3d42aba666c138dec652421eb",
+      "canonical_definition_sha256": "c77ffcae98a1319fe4bdb71698bf5a833bdff8c3d42aba666c138dec652421eb"
+    },
+    {
+      "definition": "emit",
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/emit_modular_variant_program_447.py",
+      "sha256": "d18229b40cf874ee62f6b0472200f31c67b645292e0d4ec01cf11c044eba07cd",
+      "original_definition_sha256": "d8a0b7c9ba896072529d2feb7f71f72ab63ad0b3191fa5c5de7b6284aa02eba5",
+      "canonical_definition_sha256": "0df405c31097f1227027a0ca76285eb78a65959377e085f1e86bdc76d34cef01"
+    }
+  ],
+  "only_changes": [
+    "package-local internal imports",
+    "explicit original provenance-key selection"
+  ]
+}

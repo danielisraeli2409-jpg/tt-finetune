@@ -1,0 +1,20 @@
+{
+  "schema": "SCOPED_ACCEPTED_COMPILER_OWNERSHIP_REPAIR_EVIDENCE_V1",
+  "accepted_scope": "original_source_precision_math",
+  "original_artifacts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-fp32-mixed-norm-cow-component-14405/FP32_NORM_COMPONENT.json",
+      "sha256": "be499991774a7d5704450216b2f1516385e7c5fb0405c62be6186ce3d868a5bf",
+      "scope": "ISOLATED_ORIGINAL_NN_LAYERNORM"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-joint-source-norm-component-14418/JOINT_SOURCE_NORM_COMPONENT.json",
+      "sha256": "bd7d41cab676ddaa46f848f8e7f9d4089ce1daacf627c81a4e699294b5c6029b",
+      "scope": "JOINT_ORIGINAL_NN_LAYERNORM_IDENTITY_VJP"
+    }
+  ],
+  "original_bytes_unchanged": true,
+  "Native_or_full_model_acceptance": false,
+  "new_FP32_composed_cold_acceptance": false,
+  "Source_reference": "UNCHANGED_NN_LAYERNORM_AND_ACTUAL_AUTOGRAD_WITH_DISCLOSED_IDENTICAL_COW"
+}

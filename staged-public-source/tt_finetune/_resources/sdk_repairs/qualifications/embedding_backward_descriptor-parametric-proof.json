@@ -1,0 +1,41 @@
+{
+  "schema": "ORIGINAL_EMBEDDING_DESCRIPTOR_SINGLE_EXTENT_SUBSTITUTION_PROOF_V1",
+  "geometry_contract": "ORIGINAL_BF16_DENSE_EMBEDDING_PADDED_ROW_INITIALIZER_DOMAIN_V1",
+  "normalized_descriptor_matches_original_single_substitution": true,
+  "compiler_output_and_source_arithmetic_unchanged": true,
+  "original_reader_and_compute_bytes_unchanged": true,
+  "original_SDK_operation_validation_unchanged": true,
+  "only_descriptor_extent_and_non_numerical_observer_changed": true,
+  "physical_allocation_required_before_descriptor": true,
+  "width_work_split_unchanged": true,
+  "physical_capacity_and_L1_CB_guards_still_required": true,
+  "dtype_generalization_claimed": false,
+  "repair_dso_sha256": "d309b4cea6672ca0ac1db2b4b66e733e2bb53bd4556e8e558504f5a7c895d670",
+  "source_sha256": {
+    "original_descriptor": "ff6fc2c4d71525961db18a27117fecf592592eb80b346cf0b764f7b27bd647c5",
+    "repaired_descriptor": "60ee793f1b8a7d07bd8baeaff5c818cc0198239d43334735079cd25654e8d3ab",
+    "original_validation": "8347a5c40740bef3a3d4f70a2885607161309b2abea3160199e52dff561c7f7a",
+    "original_reader": "30ba32167505e6c234d2353b347a6692e6630e20a7d3d84c4b1defc05a74f5c3",
+    "original_compute": "1fe9d7a210aca93e2d35db149f7a5e88f5e6193a7d76f77ce42526b44cd4521b"
+  },
+  "physical_width_evidence": {
+    "2048": {
+      "logical_rows": 236,
+      "padded_rows": 256,
+      "physical_bytes": 1048576,
+      "all_physical_words_exact": true
+    },
+    "8192": {
+      "logical_rows": 236,
+      "padded_rows": 256,
+      "physical_bytes": 4194304,
+      "all_physical_words_exact": true
+    }
+  },
+  "wide_evidence": {
+    "path": "_resources/sdk_repairs/qualifications/embedding_backward_descriptor-wide-physical.json",
+    "sha256": "c8f7a2070410214086b9859b8d1ab782210e17f31d472406f737b06e2ab5555a"
+  },
+  "static_initializer_argument": "padded_output_row_count/32 replaces logical_row_count/32; original reader iterates all row tiles and unchanged column work partition exactly once",
+  "limitation": "Does not assert every embedding semantic/kernel is numerically qualified or physically fits; original selected source owner, SDK tensor validation, address bounds and DRAM/L1/CB admission remain mandatory"
+}

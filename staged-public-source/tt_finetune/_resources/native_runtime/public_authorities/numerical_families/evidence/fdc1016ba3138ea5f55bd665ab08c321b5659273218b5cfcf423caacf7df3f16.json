@@ -1,0 +1,30 @@
+{
+  "no_tensor_root_result_or_numerical_override": true,
+  "physical_peak": "UNKNOWN",
+  "read_only_constructor_observation": true,
+  "records": [
+    {
+      "FP32_frozen_weight_duplicate_bytes": 0,
+      "affine_caller_consumed": true,
+      "backward_completed": 5,
+      "caller_dtype": "torch.float32",
+      "contract": "compiled_affine_FP32_caller_shared_BF16_frozen_head_BF16_result_v1",
+      "forward_completed": 5,
+      "forward_only_completed": 0,
+      "frozen_dtype": "torch.bfloat16",
+      "frozen_weight_shared": true,
+      "generation": 5,
+      "hidden_width": 1024,
+      "logits_destination": "active_invocation_only_not_retained_in_inactive_buckets",
+      "numerical_accepted": false,
+      "owner_failed": false,
+      "pending": false,
+      "pending_absent": true,
+      "physical_peak": "UNKNOWN",
+      "physical_rows": 2048,
+      "result_dtype": "torch.bfloat16",
+      "vocabulary": 250880
+    }
+  ],
+  "source_sha256": "fb11677dbf99d2cf785fef2a7b6b1bbbc7bf99fc2e762acac4e60bbd50aadee4"
+}

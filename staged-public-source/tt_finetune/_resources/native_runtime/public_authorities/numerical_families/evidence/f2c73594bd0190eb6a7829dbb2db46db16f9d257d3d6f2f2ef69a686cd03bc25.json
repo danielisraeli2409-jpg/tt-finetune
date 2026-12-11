@@ -1,0 +1,57 @@
+{
+  "schema": "DENSE_BF16_SOURCE555_PROJECTION_CHILD_SOURCE_PROOF_V1",
+  "status": "PENDING_EXPLICIT_REVIEW_NOT_ACTIVATED",
+  "original_source181_owner": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/dense_projection.py",
+    "sha256": "f063a18066460f6b457791247a3d27677c098e255bd6c1fe7732e3be604e633f"
+  },
+  "current_owner": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_projection.py",
+    "sha256": "6b5b420e332503cbb65b346f30e989f02e4a06f21d731ae73d5becf46e1e92de"
+  },
+  "source181_forward_entire_AST_exact": true,
+  "selected_original_kernel_implementations_unchanged": {
+    "kernels/tt_lang_native_lora_o_path.py": "21e317df60f4b006e470bd47870728d4d6bdee5e35fbfa08261cdc87d5e51b49",
+    "kernels/tt_lang_native_frozen_lora_backward.py": "96d458ec109ee710b322654d33a8e52c007d680cb1278975a5fa00eecd5d9971",
+    "kernels/interleaved_matmul_contract.py": "2d88ae1e3f733b5783377c0de459a75d7b211396dd44716b7a4bfc6ab8e2ce30"
+  },
+  "independent_and_parameterized_source_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/SOURCE_181.json",
+      "sha256": "f0161754aaa1644d6d843acdf5dfb2197070191d32df1f758bb86daaf09218b6"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/GPT-NEO-125M_SOURCE181_NUMERICAL_LIFECYCLE_001.json",
+      "sha256": "0cc659b2f6ed724d16c64edaf8b5a635243a7ad1b4334fc1a1ba1bad5d1725d1"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-native-001/STRICT_SAVED_WORDS_001.json",
+      "sha256": "8ff120d9d69f9a1bdf5ec06ad04948fbb8a909055f257d2399fcd5200e67be11"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/DEFAULT_LITERAL_FACTORY_v15/SOURCE_PROOF.json",
+      "sha256": "bc28b8d54932436b9a0a04fd2a69cb288a46ef1b1fa8dc351b631cb8ac749e33"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/DEFAULT_PROJECTION_FAMILY_v12/PARTIAL_SOURCE_PROOF.json",
+      "sha256": "51f00496b99fdc869fbd5996c418ad179d9fe04a8b29a8b3c50cecb0c70a849e"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-native-owner-families-20261111/DEFAULT_PROJECTION_FAMILY_v12/ALL_ACTIVE_SOURCE_PROOF.json",
+      "sha256": "2bc6a806cc536d0fe01da786d85bfb3ff8f7306de5508029b75f093558441a8f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/QUALIFICATION_001.json",
+      "sha256": "619f19d0fbf7c3df3a4c12ac7377423926a4175a1406e31ae5792c1552388c2f"
+    }
+  ],
+  "executed_backward_is_only_admitted_by_exact_live_source_factory_table_and_closure": true,
+  "actual_accumulation_adapter_arrival_order_input_adjoint_reference_dtype_alias_wrapper_and_scale_are_checked": true,
+  "wrapper_distinctness_is_NOT_physical_alias_evidence": true,
+  "source_inventory_alone_is_NOT_executed_owner_evidence": true,
+  "original_source181_qualification_keeps_original_declared_source_contract_not_stock_HF_wholemodel": true,
+  "partial_target_old_phase_mismatch_is_NOT_accepted": true,
+  "separate_parent_scheduling_norm_attention_grouped_arrivals_physical_lifetime_CQ_and_fullstate_gates_remain": true,
+  "no_new_numerical_reference_or_hardware_execution": true,
+  "exact_peak": "UNKNOWN"
+}

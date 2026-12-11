@@ -1,0 +1,17 @@
+{
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/singleton_repeat_broadcast_linker_5242.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/singleton-repeat-broadcast-5243/singleton-repeat-broadcast-linker"
+  ],
+  "exit_code": 0,
+  "seconds": 7.3143150806427,
+  "source_sha256": "21cc18cefb26eb389171a53e1ae859e1e480ff19735ecfe20410f96f89abfddd",
+  "tool_sha256": "4ac15ac8a1d8f41d6bf26458930c600efce2fb273abc08639937a6a55d0190e1"
+}

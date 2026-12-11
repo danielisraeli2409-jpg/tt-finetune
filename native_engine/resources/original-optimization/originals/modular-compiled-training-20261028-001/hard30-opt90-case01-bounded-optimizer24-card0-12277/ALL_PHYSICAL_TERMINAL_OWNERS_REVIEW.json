@@ -1,0 +1,14 @@
+{
+  "complete_actual_physical_bytes": 2873622528,
+  "receipts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/STEP_DIAGNOSTIC_WORDS.bin.STATE_3106.FULL_PACKED_STATE.json",
+      "sha256": "80dc850fcf480e121cec6b9f8e1f84f3609152170fa2230d61219392cd6f6e2c"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/STEP_DIAGNOSTIC_WORDS.bin.STATE_190504.FULL_PACKED_STATE.json",
+      "sha256": "b0c5ad34c7c8ec8a92f1a53f45b5ee1eb00e18672bbeedf136c1d3727918f44e"
+    }
+  ],
+  "saved_CPP24_only_NOT_independent_OriginalTT_or_FULL": true
+}

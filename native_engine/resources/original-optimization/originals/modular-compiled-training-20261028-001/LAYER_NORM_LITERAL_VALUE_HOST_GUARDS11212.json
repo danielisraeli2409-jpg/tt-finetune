@@ -1,0 +1,38 @@
+{
+  "status": "HOST_LAYER_NORM_LITERAL_VALUE_AND_NEGATIVE_GUARDS_PASS;NO_DEVICE",
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/check_layernorm_literal_value_HOST11212.py",
+    "sha256": "5a9c6c836c21006ab939592eb3af0c64f05e01f836bacf142f384264e9786c35"
+  },
+  "contract": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/layernorm_literal_value_contract11210.py",
+    "sha256": "44f49c4441fe09000defe6daca589276d2f0a07ab45704cddabda105366c9308"
+  },
+  "raw_reader_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/BUILD.json",
+    "sha256": "17d48d57b8b766f2c002343d4508e038c021dd87fc0a4674cf3dfb33fe79ff00"
+  },
+  "actual_source_module": {
+    "binary_id": 27,
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/nemotron-native-FP32-modules8952/module-27/literal-ports.ttnn",
+    "sha256": "25cb1b584dcb1acd16dbd73a8cd557a4b0e9f28d1ad2c1df555c032fe658e26e"
+  },
+  "actual_scalar": {
+    "epsilon_float32_bits": 925353388,
+    "kind": "LayerNormOp",
+    "operation": 11,
+    "output": 23,
+    "program": 0
+  },
+  "checks": [
+    "SAME_RAW_EPSILON_INPUT_WEIGHT_BIAS_GENERATIONS_REUSE_LITERAL_RESULT",
+    "ONE_RAW_EPSILON_BIT_DIFFERS_DESPITE_IDENTICAL_ROUNDED_JSON",
+    "CHANGED_WEIGHT_GENERATION_DOES_NOT_MATCH",
+    "CHANGED_BIAS_GENERATION_DOES_NOT_MATCH",
+    "MISSING_RAW_EPSILON_CERTIFICATE_REMAINS_OPAQUE",
+    "UNKNOWN_EXTRA_TENSOR_OPERAND_REMAINS_OPAQUE",
+    "UNPROVEN_PARTIAL_PHYSICAL_TILE_OUTPUT_REMAINS_OPAQUE"
+  ],
+  "no_arithmetic_kernel_alias_or_retirement_permission_changed": true,
+  "numerical_physical_training_acceptance": "PENDING"
+}

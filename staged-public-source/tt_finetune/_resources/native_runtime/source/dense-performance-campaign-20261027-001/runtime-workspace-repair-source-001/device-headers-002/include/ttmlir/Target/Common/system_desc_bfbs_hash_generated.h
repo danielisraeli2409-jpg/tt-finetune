@@ -1,0 +1,7 @@
+// Auto-generated do not edit directly
+#ifndef TTMLIR_SHA256_INCLUDE_GEN_TT_TARGET_COMMON_SYSTEM_DESC_BFBS_SCHEMA_HASH
+#define TTMLIR_SHA256_INCLUDE_GEN_TT_TARGET_COMMON_SYSTEM_DESC_BFBS_SCHEMA_HASH
+namespace tt::target::common {
+static constexpr char system_desc_bfbs_schema_hash[] = "92f6a8a87b72abd510d53425c6cd90ab2e8ba161928ee94c8bdd6680f51d9cdb";
+}
+#endif // TTMLIR_SHA256_INCLUDE_GEN_TT_TARGET_COMMON_SYSTEM_DESC_BFBS_SCHEMA_HASH

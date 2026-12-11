@@ -1,0 +1,347 @@
+{
+  "ATen_fallback": {},
+  "cases": [
+    {
+      "comparisons": {
+        "CPU_logical_order": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "unchanged_XLA_chain": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "compile_samples": [
+        6,
+        6
+      ],
+      "fresh_BF16_seed_per_branch": true,
+      "geometry": {
+        "B": 2,
+        "D": 64,
+        "H": 3,
+        "S": 160,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "no_intermediate_BF16_root_materialization": true,
+      "numerical_scope": "ALL_RETURNED_WORDS;FULL_PHYSICAL_SPECIAL_VALUE_AND_MODEL_ACCEPTANCE_PENDING",
+      "physical_signed_zero_seed_independently_verified": true,
+      "proof": {
+        "B": 2,
+        "CB_bytes_per_core": 8192,
+        "D": 64,
+        "H": 3,
+        "S": 160,
+        "contract": "ALIGNED_HEAD_SPLIT_MERGE_WHOLE_TILE_PERMUTATION_V1",
+        "destination_page_writes": 60,
+        "direction": "split",
+        "input_shape": [
+          320,
+          192
+        ],
+        "intermediate_tensor_or_private_DRAM_map": false,
+        "kind": "BFloat16",
+        "numerical_compute": false,
+        "output_shape": [
+          960,
+          64
+        ],
+        "raw_word_transport": true,
+        "source_page_reads": 60,
+        "total_read_bytes": 122880,
+        "total_write_bytes": 122880,
+        "whole_step_accuracy_memory_and_performance_acceptance": false
+      },
+      "warmed_component_HOST_and_completion_ms": [
+        1.3317300035851076,
+        1.4419499930227175
+      ]
+    },
+    {
+      "comparisons": {
+        "CPU_logical_order": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "unchanged_XLA_chain": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "compile_samples": [
+        12,
+        12
+      ],
+      "fresh_BF16_seed_per_branch": true,
+      "geometry": {
+        "B": 2,
+        "D": 64,
+        "H": 3,
+        "S": 160,
+        "direction": "merge",
+        "kind": "BFloat16"
+      },
+      "no_intermediate_BF16_root_materialization": true,
+      "numerical_scope": "ALL_RETURNED_WORDS;FULL_PHYSICAL_SPECIAL_VALUE_AND_MODEL_ACCEPTANCE_PENDING",
+      "physical_signed_zero_seed_independently_verified": true,
+      "proof": {
+        "B": 2,
+        "CB_bytes_per_core": 8192,
+        "D": 64,
+        "H": 3,
+        "S": 160,
+        "contract": "ALIGNED_HEAD_SPLIT_MERGE_WHOLE_TILE_PERMUTATION_V1",
+        "destination_page_writes": 60,
+        "direction": "merge",
+        "input_shape": [
+          960,
+          64
+        ],
+        "intermediate_tensor_or_private_DRAM_map": false,
+        "kind": "BFloat16",
+        "numerical_compute": false,
+        "output_shape": [
+          320,
+          192
+        ],
+        "raw_word_transport": true,
+        "source_page_reads": 60,
+        "total_read_bytes": 122880,
+        "total_write_bytes": 122880,
+        "whole_step_accuracy_memory_and_performance_acceptance": false
+      },
+      "warmed_component_HOST_and_completion_ms": [
+        1.7606850014999509,
+        0.860579006257467
+      ]
+    },
+    {
+      "comparisons": {
+        "CPU_logical_order": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "unchanged_XLA_chain": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "compile_samples": [
+        15,
+        15
+      ],
+      "fresh_BF16_seed_per_branch": false,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "S": 4096,
+        "direction": "split",
+        "kind": "Float32"
+      },
+      "no_intermediate_BF16_root_materialization": false,
+      "numerical_scope": "ALL_RETURNED_WORDS;FULL_PHYSICAL_SPECIAL_VALUE_AND_MODEL_ACCEPTANCE_PENDING",
+      "physical_signed_zero_seed_independently_verified": false,
+      "proof": {
+        "B": 1,
+        "CB_bytes_per_core": 16384,
+        "D": 128,
+        "H": 16,
+        "S": 4096,
+        "contract": "ALIGNED_HEAD_SPLIT_MERGE_WHOLE_TILE_PERMUTATION_V1",
+        "destination_page_writes": 8192,
+        "direction": "split",
+        "input_shape": [
+          4096,
+          2048
+        ],
+        "intermediate_tensor_or_private_DRAM_map": false,
+        "kind": "Float32",
+        "numerical_compute": false,
+        "output_shape": [
+          65536,
+          128
+        ],
+        "raw_word_transport": true,
+        "source_page_reads": 8192,
+        "total_read_bytes": 33554432,
+        "total_write_bytes": 33554432,
+        "whole_step_accuracy_memory_and_performance_acceptance": false
+      },
+      "warmed_component_HOST_and_completion_ms": [
+        9.854073010501452,
+        9.811858995817602
+      ]
+    },
+    {
+      "comparisons": {
+        "CPU_logical_order": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "unchanged_XLA_chain": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "compile_samples": [
+        21,
+        21
+      ],
+      "fresh_BF16_seed_per_branch": true,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 16,
+        "S": 4096,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "no_intermediate_BF16_root_materialization": true,
+      "numerical_scope": "ALL_RETURNED_WORDS;FULL_PHYSICAL_SPECIAL_VALUE_AND_MODEL_ACCEPTANCE_PENDING",
+      "physical_signed_zero_seed_independently_verified": true,
+      "proof": {
+        "B": 1,
+        "CB_bytes_per_core": 8192,
+        "D": 128,
+        "H": 16,
+        "S": 4096,
+        "contract": "ALIGNED_HEAD_SPLIT_MERGE_WHOLE_TILE_PERMUTATION_V1",
+        "destination_page_writes": 8192,
+        "direction": "split",
+        "input_shape": [
+          4096,
+          2048
+        ],
+        "intermediate_tensor_or_private_DRAM_map": false,
+        "kind": "BFloat16",
+        "numerical_compute": false,
+        "output_shape": [
+          65536,
+          128
+        ],
+        "raw_word_transport": true,
+        "source_page_reads": 8192,
+        "total_read_bytes": 16777216,
+        "total_write_bytes": 16777216,
+        "whole_step_accuracy_memory_and_performance_acceptance": false
+      },
+      "warmed_component_HOST_and_completion_ms": [
+        7.5055049965158105,
+        6.242917006602511
+      ]
+    },
+    {
+      "comparisons": {
+        "CPU_logical_order": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        },
+        "unchanged_XLA_chain": {
+          "bit_exact": true,
+          "bit_mismatches": 0,
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "mismatches": 0,
+          "value_exact": true
+        }
+      },
+      "compile_samples": [
+        27,
+        27
+      ],
+      "fresh_BF16_seed_per_branch": true,
+      "geometry": {
+        "B": 1,
+        "D": 128,
+        "H": 2,
+        "S": 4096,
+        "direction": "split",
+        "kind": "BFloat16"
+      },
+      "no_intermediate_BF16_root_materialization": true,
+      "numerical_scope": "ALL_RETURNED_WORDS;FULL_PHYSICAL_SPECIAL_VALUE_AND_MODEL_ACCEPTANCE_PENDING",
+      "physical_signed_zero_seed_independently_verified": true,
+      "proof": {
+        "B": 1,
+        "CB_bytes_per_core": 8192,
+        "D": 128,
+        "H": 2,
+        "S": 4096,
+        "contract": "ALIGNED_HEAD_SPLIT_MERGE_WHOLE_TILE_PERMUTATION_V1",
+        "destination_page_writes": 1024,
+        "direction": "split",
+        "input_shape": [
+          4096,
+          256
+        ],
+        "intermediate_tensor_or_private_DRAM_map": false,
+        "kind": "BFloat16",
+        "numerical_compute": false,
+        "output_shape": [
+          8192,
+          128
+        ],
+        "raw_word_transport": true,
+        "source_page_reads": 1024,
+        "total_read_bytes": 2097152,
+        "total_write_bytes": 2097152,
+        "whole_step_accuracy_memory_and_performance_acceptance": false
+      },
+      "warmed_component_HOST_and_completion_ms": [
+        1.7338309990009293,
+        1.2897380074718967
+      ]
+    }
+  ],
+  "component_only": true,
+  "status": "DIRECT_HEAD_TILE_TRANSPORT_NATIVE_COMPONENT_WORD_PASS;BF16_PHYSICAL_SIGNED_ZERO_PASS;MODEL_PENDING"
+}

@@ -1,0 +1,287 @@
+{
+  "build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-zero-L1-small-guards-runtime9005/BUILD.json",
+    "sha256": "b31af58e185390ae905810f1225c093b86a6e0ad436bd7b4895b0630c2ff9f6a"
+  },
+  "hardware_opened": false,
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-zero-L1-small-guards-runtime9005/unified_native.so",
+    "sha256": "a75933276a9a2f86018b60642f7c950210b52794f56d3bd85481102a1b57170c"
+  },
+  "model_acceptance": false,
+  "observations": [
+    {
+      "accepted": true,
+      "expected": true,
+      "name": "source_CB",
+      "result": {
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_ACCEPTED"
+      },
+      "specification": {
+        "address": 111360,
+        "bytes": 1433600,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": true,
+      "expected": true,
+      "name": "before_private",
+      "result": {
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_ACCEPTED"
+      },
+      "specification": {
+        "address": 1556479,
+        "bytes": 1,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "through_private_start",
+      "result": {
+        "error": "actual CB overlaps retained sharded L1_SMALL guard",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1556479,
+        "bytes": 2,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "private_first_word",
+      "result": {
+        "error": "actual CB overlaps retained sharded L1_SMALL guard",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1556480,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "private_last_word",
+      "result": {
+        "error": "actual CB overlaps retained sharded L1_SMALL guard",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1560572,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "through_adjacent_guards",
+      "result": {
+        "error": "actual CB overlaps retained sharded L1_SMALL guard",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1560572,
+        "bytes": 8,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "foreign_first_word",
+      "result": {
+        "error": "actual CB overlaps retained sharded L1_SMALL guard",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1560576,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "foreign_last_word",
+      "result": {
+        "error": "actual CB overlaps retained sharded L1_SMALL guard",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1564668,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": true,
+      "expected": true,
+      "name": "after_foreign",
+      "result": {
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_ACCEPTED"
+      },
+      "specification": {
+        "address": 1564672,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": true,
+      "expected": true,
+      "name": "physical_last_word",
+      "result": {
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_ACCEPTED"
+      },
+      "specification": {
+        "address": 1572860,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "past_physical_end",
+      "result": {
+        "error": "actual CB physical extent exceeds L1",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1572860,
+        "bytes": 5,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "start_at_end",
+      "result": {
+        "error": "actual CB physical extent exceeds L1",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 1572864,
+        "bytes": 1,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "empty",
+      "result": {
+        "error": "actual CB physical extent exceeds L1",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 111360,
+        "bytes": 0,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "zero_address",
+      "result": {
+        "error": "actual CB physical extent exceeds L1",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 0,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "overflow_extent",
+      "result": {
+        "error": "actual CB physical extent exceeds L1",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 111360,
+        "bytes": 18446744073709551615,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    },
+    {
+      "accepted": false,
+      "expected": false,
+      "name": "overflow_address",
+      "result": {
+        "error": "actual CB physical extent exceeds L1",
+        "hardware_opened": false,
+        "status": "HOST_CB_GUARD_INTERVAL_REJECTED"
+      },
+      "specification": {
+        "address": 18446744073709551615,
+        "bytes": 4,
+        "foreign": 1560576,
+        "physical_end": 1572864,
+        "private": 1556480
+      }
+    }
+  ],
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/check_long_CB_small_L1_intervals12083.py",
+    "sha256": "e4bc4c5e2666655603f5f97be0e054a90ff9ce35b13a66fb60ebafd2c36a40e3"
+  },
+  "status": "HOST_CB_INTERVAL_BOUNDARIES_AND_NEGATIVES_PASS"
+}

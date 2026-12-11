@@ -1,0 +1,21 @@
+{
+  "source_image_sha256": "8916e669162bc726c6f8563d496751be25175899832d9b8779998977a92e6821",
+  "signed_direct_interface": {
+    "inputs": 3,
+    "outputs": 3,
+    "operations": 18,
+    "identity": "953e24d5a598937031c8c3729f7ab94bc09526e043a5664b66e5588c224d96d0"
+  },
+  "original_transform": {
+    "path": "modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/GROUP_HANDOFF_REVIEW.json",
+    "sha256": "ddf10b899d0dd55a32bb95d0e1dcc6226a2caf27a882ebafd716f012a9ca01e0"
+  },
+  "final_run_contract": {
+    "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/CONTRACT.json",
+    "sha256": "0cbfde87a0458046eea69a583d0ab9b4abff9bb6e5640e480341b65c6275b935"
+  },
+  "actual_device_result": {
+    "path": "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json",
+    "sha256": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0"
+  }
+}

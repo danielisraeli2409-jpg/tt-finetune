@@ -1,0 +1,84 @@
+{
+  "status": "IA3_TYPED_PROJECTION_ORIGINAL_TT_COMPONENT_PASS",
+  "cases": [
+    {
+      "feedforward": false,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "scale_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "fallback": {},
+      "expression_sha256": "11da2a41770a4501b5a37fdd6997da4be94c07bb85ac12e308e9dc6d66cb1d0b",
+      "source_scale_dtype": "torch.float32"
+    },
+    {
+      "feedforward": true,
+      "comparisons": {
+        "forward": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "input_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        },
+        "scale_gradient": {
+          "exact": true,
+          "bit_exact": true,
+          "value_exact": true,
+          "mismatches": 0,
+          "bit_mismatches": 0,
+          "finite": true,
+          "max_abs": 0.0
+        }
+      },
+      "source_fallback": {},
+      "fallback": {},
+      "expression_sha256": "0ba3ef9aa6268d088d0dc4dc9dcc0203c5aac978ac1450baaa4c9f94c438b571",
+      "source_scale_dtype": "torch.float32"
+    }
+  ],
+  "physical_device": "/dev/tenstorrent/0",
+  "loaded_libraries": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-ia3-typed-projection-tt-component-14065/source/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+  },
+  "FP32_optimizer_or_whole_model_Native_acceptance": false
+}

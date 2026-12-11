@@ -1,0 +1,37 @@
+{
+  "schema": "ACTUAL14522_SOURCE_EXACT_MOMENT_FX_FAMILY_PROOF_V1",
+  "state": "PENDING_MAIN_REVIEW",
+  "actual_saved_independent_oracles_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-source-exact-fx-adamw-saved-oracles-14522/bf16/RESULT.json",
+      "sha256": "c8bbb64af4913bcd12ff18795609f0e797ba4b85f75f2f52ba193c1e9f58734a"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-source-exact-fx-adamw-saved-oracles-14522/fp32/RESULT.json",
+      "sha256": "83ad830936f3d2f84378f14c813359715b0ada0acf60350241e5d6f46f595cce"
+    }
+  ],
+  "source_split_proof": {
+    "schema": "UNCHANGED_SOURCE_ADAMW_CONTIGUOUS_STATEMENT_SPLIT_V1",
+    "original_function_AST_sha256": "2590493f6a6192b66590360c2de7a81f3f550341aac7cc565f8f087e5fe35ec0",
+    "phase_statement_AST_sha256": [
+      "73fb657eec4535425e2d94e8eaaf1fa3da92bf0e1ce189276dd97f47de1513b9",
+      "e237da370c46e384bdb67952516941fdcf3f6940acbd2ae463cebb1f5e11068d",
+      "e747da76d55646229da3489ddb06e2b14ea9cce82de4acd448ac9d22d8e41054"
+    ],
+    "complete_original_statements_once_in_order": true,
+    "literal_lerp_source_AST_sha256": "41e8ee38cc5accaefbcfae279e0018da2bf954b463588952dd8fc1c0804f4d3f",
+    "literal_second_moment_source_AST_sha256": "0ef61052b53fa8dddfd06298e89902e64d0910a587e6ce809c731174a7ccb4b2",
+    "equations_copied_or_reassociated": false
+  },
+  "metadata_only_delta_preserves_original_phase_generator_and_prefix_suffix_AST": {
+    "source_adamw_phases": "a69ab5ee6115178552f70a379c72cd6911cd2d832be8a83e803f9d3c9b75d3c9",
+    "prefix": "9271222b6cc7f8358f032f5388895f5aaa42492414821329ae56a5e279e6bb9b",
+    "suffix": "025c671b61b10cf90be12d55074c8dd9b497c7b8cae42aefaf74bc64910929ff"
+  },
+  "common_math_sha256": "8002e8c5491565480691f1fc1152114a7d3b903476a39b01b56401458bbe34f0",
+  "historical14519_actual_precision_failure_unwaived": true,
+  "FX_flag_alone_not_authority": true,
+  "grouped_segment_bijection_and_actual_raw_publishers_still_required": true,
+  "wholemodel_physical_ownership_RNG_lifecycle_and_SourceNative_gates_still_required": true
+}

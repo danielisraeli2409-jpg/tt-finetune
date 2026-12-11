@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "B": 1,
+      "D": 128,
+      "H": 4,
+      "S": 128,
+      "unchanged_compute_writer_and_allocation_descriptors": true
+    },
+    {
+      "B": 2,
+      "D": 96,
+      "H": 3,
+      "S": 160,
+      "unchanged_compute_writer_and_allocation_descriptors": true
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "H": 16,
+      "S": 4096,
+      "unchanged_compute_writer_and_allocation_descriptors": true
+    },
+    {
+      "B": 1,
+      "D": 128,
+      "H": 32,
+      "S": 4096,
+      "unchanged_compute_writer_and_allocation_descriptors": true
+    }
+  ],
+  "no_silicon_words_or_speed_acceptance": true,
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/coordinated_statistics_transport_5120.py": "632b2884ae75aca40b89698716b0e7bd858a4c671b5a65cd3e53399509083c8d",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/coordinated_statistics_transport_builder_5121.py": "0a8fd514196186db5db9081b3c6f65e9a51402b9856e64a5c7a964446c08ae9c"
+  }
+}

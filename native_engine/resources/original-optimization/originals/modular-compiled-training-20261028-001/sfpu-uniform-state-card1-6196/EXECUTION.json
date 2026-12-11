@@ -1,0 +1,15 @@
+{
+  "actual_source_sha256": "1e43245e60f18bd77a3361797d24224c6022a1001060a9569e437510805831a2",
+  "no_accuracy_or_lifecycle_acceptance": true,
+  "observed": {
+    "elapsed_seconds": 38.019,
+    "exit_code": 0,
+    "host_telemetry": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/sfpu-uniform-state-card1-6196/host_telemetry.jsonl",
+    "host_telemetry_sha256": "b8f1186e0876bde3a7bf93f51cac350b6b57212b2d1193828d0b363e78aa1ae7",
+    "log": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/sfpu-uniform-state-card1-6196/stage.log",
+    "log_sha256": "ffe500c208ac79392dc1fb4857d51666b4b41c23426ba659fb7108a502038eb8",
+    "safety_event": null,
+    "stopped_pids": []
+  },
+  "source_runtime_inputs_unchanged": true
+}

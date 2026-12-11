@@ -1,0 +1,356 @@
+{
+  "actual_mask_cache_images": 5,
+  "checks": [
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        4,
+        1
+      ],
+      "case": 0,
+      "compared_words": 16384,
+      "completed_component_ms": 1416.9078409904614,
+      "geometry": [
+        1,
+        2,
+        128,
+        64,
+        32,
+        64,
+        true,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "718b130b6ddf24c6d87de7304461e7102744666149841a40de04ab655e09efaa",
+        "08cb213e0b3eb69893d0646099d72c891fe233add6b79cf768a17059d53f2cd9",
+        "08cb213e0b3eb69893d0646099d72c891fe233add6b79cf768a17059d53f2cd9"
+      ],
+      "iteration": 0,
+      "plan_identity": "115555fe2e02a51068b2e1cf44897813b49222f4cea596757b1ee03bc68b55c0",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_00.bin",
+        "sha256": "efd78755f75a92864c384456ffa49a43102bfb96c45aba9605060dded296f617"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        3
+      ],
+      "case": 1,
+      "compared_words": 98304,
+      "completed_component_ms": 775.2778060093988,
+      "geometry": [
+        2,
+        3,
+        512,
+        128,
+        160,
+        64,
+        true,
+        97
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "6a1893ce7d9c7604ab520c11eb05a5b17a5c5b1e7dd5b659060718e4ae9cb641",
+        "5bcd7766b62a2e327c7d87d891460bf6c1ac128190160726f91eec61e6e45e86",
+        "5bcd7766b62a2e327c7d87d891460bf6c1ac128190160726f91eec61e6e45e86"
+      ],
+      "iteration": 0,
+      "plan_identity": "5b3a19b0f32d5dab9835dbe669bf7ddaf26cbb8c4f4742d41cc350fe3009e6e2",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_01.bin",
+        "sha256": "24c0986093f22c463b0aace8b306fd8d07b34ebc9bc1f0f42ba111b33f40d3e1"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        7
+      ],
+      "case": 2,
+      "compared_words": 229376,
+      "completed_component_ms": 1075.0789539888501,
+      "geometry": [
+        1,
+        14,
+        4096,
+        128,
+        2048,
+        64,
+        true,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "5aa673cf14794078246e3b15e1ff69ad4ecced13a25653837a38f4d7482bd0f0",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784"
+      ],
+      "iteration": 0,
+      "plan_identity": "6e27c17ccdc95daa560dba0a1d1a210af90412a15d47f6f24fd4b355a16f0b86",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_02.bin",
+        "sha256": "a2efd5c26cec35ddbf635bc078cfbbb1aec5e954dea0387132ddb1e471205d85"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        7
+      ],
+      "case": 2,
+      "compared_words": 229376,
+      "completed_component_ms": 8.659768995130435,
+      "geometry": [
+        1,
+        14,
+        4096,
+        128,
+        2048,
+        64,
+        true,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "b5c2091eae0edeb5ec45c85646e188da48e11a2b9e9a6cb74a25526dc1839bf8",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784"
+      ],
+      "iteration": 1,
+      "plan_identity": "6e27c17ccdc95daa560dba0a1d1a210af90412a15d47f6f24fd4b355a16f0b86",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_03.bin",
+        "sha256": "d735f4905b3f0c5e9022bbf8dcb7404b73f1ad0f077412bd664069a9a33cfbeb"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        7
+      ],
+      "case": 2,
+      "compared_words": 229376,
+      "completed_component_ms": 9.086356993066147,
+      "geometry": [
+        1,
+        14,
+        4096,
+        128,
+        2048,
+        64,
+        true,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "6f8ee06a29805786f5bb4314185ff13ecd819d41cedab29ff2392641e5ba817e",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784"
+      ],
+      "iteration": 2,
+      "plan_identity": "6e27c17ccdc95daa560dba0a1d1a210af90412a15d47f6f24fd4b355a16f0b86",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_04.bin",
+        "sha256": "53c6aedbc5c2bb00adaf53728881e242225e313fd92cc6247cc571fc9b0bc3ab"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        7
+      ],
+      "case": 2,
+      "compared_words": 229376,
+      "completed_component_ms": 8.68317999993451,
+      "geometry": [
+        1,
+        14,
+        4096,
+        128,
+        2048,
+        64,
+        true,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "136dd079686180edec48e5194ec13e4d08d6ab9c02fa9491b046844aeece2456",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784"
+      ],
+      "iteration": 3,
+      "plan_identity": "6e27c17ccdc95daa560dba0a1d1a210af90412a15d47f6f24fd4b355a16f0b86",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_05.bin",
+        "sha256": "f84db4c846ccaaadf2c2e6c7def79e633e1c1591e0e555ecd96c28f35826c70c"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        7
+      ],
+      "case": 2,
+      "compared_words": 229376,
+      "completed_component_ms": 9.476107021328062,
+      "geometry": [
+        1,
+        14,
+        4096,
+        128,
+        2048,
+        64,
+        true,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "56d2d5f60b2f7d6dbc6f068e186587eaa584b350eb8eb45e40e2781b5831622b",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784",
+        "d05266333d48865b60f5f575328ff052b1f153c52dcbbcffe6d73261bfe88784"
+      ],
+      "iteration": 4,
+      "plan_identity": "6e27c17ccdc95daa560dba0a1d1a210af90412a15d47f6f24fd4b355a16f0b86",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_06.bin",
+        "sha256": "db221bf350a4154bf8eb44d5c73da9c519584d14c4473c1d27810f1a4082c56d"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        8,
+        3
+      ],
+      "case": 3,
+      "compared_words": 147456,
+      "completed_component_ms": 1292.776403017342,
+      "geometry": [
+        1,
+        8,
+        512,
+        96,
+        256,
+        128,
+        false,
+        null
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "b5836e715bb62a04a4f3fa81637e954a759c7f5dd9b24016fca4bfad80dc4d48",
+        "f3fd0b8e920b9d78fa9d2c3133c253298807ae53dca1005f16fbd5d788f6c672",
+        "f3fd0b8e920b9d78fa9d2c3133c253298807ae53dca1005f16fbd5d788f6c672"
+      ],
+      "iteration": 0,
+      "plan_identity": "677e792b253974b1e252927bd0c5d60544f0ec32399d443afaa8f846e759c7b9",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_07.bin",
+        "sha256": "2fdc07408edbe98bec73ac0903b4c859c702a05a5d7876c610f73675d7850701"
+      }
+    },
+    {
+      "ATen_delta": {},
+      "actual_plan_grid": [
+        7,
+        3
+      ],
+      "case": 4,
+      "compared_words": 107520,
+      "completed_component_ms": 1060.5712049873546,
+      "geometry": [
+        1,
+        7,
+        256,
+        96,
+        128,
+        96,
+        true,
+        65
+      ],
+      "independent_original_words_exact": true,
+      "input_hashes": [
+        "e6f767b59e5f247ad429747b2b3e478bdbeeef65ce030062be6ec9fc7023dfff",
+        "dec454df80e21e0d596e3518e30b7ea28ab1f1ef8c099dffd5c73a405215aa8b",
+        "dec454df80e21e0d596e3518e30b7ea28ab1f1ef8c099dffd5c73a405215aa8b"
+      ],
+      "iteration": 0,
+      "plan_identity": "44a93cabe2fbb8a72057c701400847fa0a24063640beef783b031260434bb811",
+      "words": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/WORDS_08.bin",
+        "sha256": "9627e8f421314fa52ddd1ebf83a39600aa55cc38ef4b971acd7791610f9e5958"
+      }
+    }
+  ],
+  "executed_candidate_images": 5,
+  "executed_original_images": 0,
+  "full_model_physical_peak_and_performance_acceptance": false,
+  "images": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/binaries/binary-1-0.ttnn",
+      "sha256": "dfc2045c12625b8a083e85fa300c4165d2406053c0f51aa626dc0763abe982fb"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/binaries/binary-3-1.ttnn",
+      "sha256": "dc9ecd8684e6fc814c0774442a1a1b8a060b4010eb457da6bbd0c76dbbe14d7d"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/binaries/binary-5-2.ttnn",
+      "sha256": "a890b7b7ee4ec2ec389bc7f3afae5d1d149d9c3c7097174b7532c8503de2773f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/binaries/binary-7-3.ttnn",
+      "sha256": "07ba6774d160991dc5e51c58f53646751c8d89cdded9fc9e1449237f8f6d9d45"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/binaries/binary-9-4.ttnn",
+      "sha256": "c3ad48b5f257a3e11dd5af775b1031cec73a23412e4581c9d628be626d70e756"
+    }
+  ],
+  "mode": "candidate",
+  "runtime": {
+    "checks": {
+      "compiler": true,
+      "no_preload": true,
+      "plugin": true,
+      "runtime": true
+    },
+    "libraries": {
+      "/home/danielisraeli/model_zoo/tt-finetune-release/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_core-2-958816ae.1.so.7.0.1": "fbd3c04d491ed6fdffa12fb5b67c73c41bf822a13cdc4b2a0640775c4de2abe0",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libevent_pthreads-2-f52f299e.1.so.7.0.1": "bbd1c48e871af7161ddb81c2c1b778edc6e0e3332114b47e9066cec303908ed0",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libhwloc-61de41b6.so.15.4.1": "71905d9a8f77938a625c770cc804932371c4367718132ffeec75adc1e1ecef67",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libmpi-6d20d447.so.40.40.7": "6c3086e739d788805ab77a73dc8f66114ac92fe164b47438ee58562b6b25cb79",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libopen-pal-d97d729e.so.80.0.5": "eec998c4c1f669b586097a0744572311d9a0da5c165caf490a1a150083be8ccc",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt.libs/libpmix-76f642c5.so.2.13.5": "0a10e171b408a10f2723b5cace13cdeeae00d28345737e1202385156d76bd726",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnn.so": "c505b534cd0434f34ba11d025d929a451a71672fe47f14f87fb915576a91291d",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRCompiler.so": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libatomic.so.1": "fd000171d141e02f138a4f1ea9e289bfeb7d9cfc0c380806d3dc593a3c6fa77f",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libprotobuf.so.32.0.12": "7b55969fb776114e4a117ca251ff7861158939275a7c51578a11bf8d6405284e",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtracy.so.0.13.3": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt-umd.so.0": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+      "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libtt_stl.so": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9"
+    },
+    "qualified": true,
+    "selected_plugin_alias": {
+      "requested": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so",
+      "resolved": "/home/danielisraeli/model_zoo/tt-finetune-release/generated/qwen_v401_pjrt_candidate/pjrt_plugin_tt.so",
+      "sha256": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "unique_actual_mapped_plugin_required": true
+    }
+  },
+  "status": "FRESH_PROCESS_ATTENTION_MASK_CACHE_SIGNED_WORD_COMPONENT_COMPLETE",
+  "timing_scope": "HOST_completion_readback_included;NOT_clean_full_step_or_exclusive_device",
+  "warm_completed_component_median_ms": 8.884768496500328
+}

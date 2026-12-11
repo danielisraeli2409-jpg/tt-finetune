@@ -1,0 +1,71 @@
+{
+  "arithmetic_tables_and_original_payloads_unchanged": true,
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001",
+    "-I",
+    "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/upstream-subset-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/runtime/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/public-headers-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-source-001/include",
+    "-I",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/header-dependencies-001/json/include",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/forward_ports_linker_5916.cpp",
+    "-o",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/forward-ports-linker-5916/literal_forward_ports"
+  ],
+  "delta": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/forward-ports-linker-5916/SOURCE.diff",
+    "sha256": "ddc7f9d227376bd54e60ce44dfd495ff7ed709d7a0827155040e814b3da0e378"
+  },
+  "exit_code": 0,
+  "header": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+  },
+  "helper": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/forward-ports-linker-5916/literal_forward_ports",
+    "sha256": "cf9418b4147c8745314c5d3352246ea0a7fe55052996a5ecf5c9a8adfacb93d6"
+  },
+  "inverse_rewrite_exact": true,
+  "log": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-concat-linker-4728/BUILD.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "only_typed_ref_discovery_and_pure_op_recognition_added": true,
+  "parent_build": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/backward-concat-linker-4728/BUILD.json",
+    "sha256": "2b9abc7330a08e7bf236e4948a5ee98108ab193873a5ca0678d06b85ade64b67"
+  },
+  "parent_source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/decoder_retained_ports_linker_4072.cpp",
+    "sha256": "f9ab7ac5fd0e86dadaa1f961b26a5ec36afc832333394feaa34c583b4199aa63"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_forward_ports_linker_5916.py",
+    "sha256": "042f1f766d9d6b2253f752a8c3e2b6e5df4d2faaa5e47d703de7f345c4290f28"
+  },
+  "raw_clone": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_copy_003.h",
+    "sha256": "5fd099ba148a96673415dc7c348ab54bcc7399b7f107802c2392ec722df90737"
+  },
+  "schema": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+    "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+  },
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/forward_ports_linker_5916.cpp",
+    "sha256": "5a3673e7c9d56eec20a3f444798436124fcbc2cbae5602a78069744af12706f7"
+  },
+  "status": "LITERAL_FORWARD_PORTS_BUILD_PASS"
+}

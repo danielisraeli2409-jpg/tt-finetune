@@ -1,0 +1,94 @@
+{
+  "HOST_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 9099
+  },
+  "actual_DRAM_peak_bytes": 2575413760,
+  "actual_explicit_completions_per_step": 428,
+  "actual_native_customop_calls_per_step": 2242,
+  "all24_native_losses_data_and393_saved_state_tensors_exact": true,
+  "attention_scratch": [
+    32,
+    32
+  ],
+  "clean_and_native24": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/QWEN3_SOURCE555_CLEAN_AND_NATIVE24_REVIEW_001.json",
+    "sha256": "860c35fe8f0b452e79f6269be7f5295e3c74841143288602a5275712ec1f9401"
+  },
+  "complete_DRAM": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-strict5-001/CURRENT_SOURCE_COMPLETE_DRAM_REVIEW_002.json",
+    "sha256": "46bac08a65cd949b83df83ef6e0a1b55a2519d90b795c48df6a98a5b370a3e7b"
+  },
+  "controlled_screen": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/streamed-projection-epilogue-001/PAIRED_STREAMED_EPILOGUE_FIXED_HOST_TIMING_REVIEW_001.json",
+    "sha256": "acc8ffacf6b3a95517d78b499e00bcd57575298ecf2be7338c4d808f6b0d7ce0"
+  },
+  "controlled_screen_is_source554_plus_existing_epilogue_candidate_NOT_published555_speedup": true,
+  "controlled_screen_mean_reduction_percent": 7.281377326592732,
+  "controlled_screen_median_reduction_percent": 8.688283276836966,
+  "direct_original_STRICT5": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+    "sha256": "4e900d3b4f2cf0437d7056aea3ed4bd6702ac0cb363c7ad7c5d316b7e48d927b"
+  },
+  "existing_projection_epilogue_physical": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-strict5-001/STREAMED_EPILOGUE_PHYSICAL_REVIEW_001.json",
+    "sha256": "acdf588ad81120d3148829d0bf9f5bdce6d586a31d68dd2c2e784ce8a5ba64e7"
+  },
+  "fixed_main_current_median_ms": 1197.1596439980203,
+  "focused_HOST_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 240
+  },
+  "geometry": {
+    "B": 1,
+    "R": 32,
+    "S": 128
+  },
+  "global_L1_NoC_peak": "UNKNOWN",
+  "global_engine_or_Qwen_performance_closure": false,
+  "inherited_grid_only_preflight_label": "STALE;CURRENT_COMPLETE_DRAM_AND_ACTUAL_CB_ARE_AUTHORITATIVE",
+  "model": {
+    "repo": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "new_Original_STRICT20_FULL_resume_reload_other_models_or_other_RBS_NOT_claimed": true,
+  "no_CPP_matmul_rank_bias_checkpoint_optimizer_or_reference_change": true,
+  "only_geometry_wrapper_option_and_BF16_streamed_caller_opt_in": true,
+  "physical": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-strict5-001/STREAMED_SPLIT_ROOT_PHYSICAL_REVIEW_001.json",
+    "sha256": "7447862dda1e41b0d8688e8c3b466c33dc3c7f167e3e8b4eea9115ab45bbda52"
+  },
+  "post_source555_dispatch_review": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/POST_SOURCE555_DISPATCH_AND_PROJECTION_REVIEW_001.json",
+    "sha256": "1dfc1f5aefbb1e702a0aa6e403d14d1568bff3d59f9b9f70a065c7390e6f56b9"
+  },
+  "post_source555_profile": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-host-profile-001/QWEN3_SOURCE555_PROFILE_REVIEW_001.json",
+    "sha256": "ee43bfe123f9cb8df1dbc6f5ffd4859394b15464bf26e236b16972cf0400693b"
+  },
+  "producer": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/qualify_source555_qwen3_001.py",
+    "sha256": "ab0309b25af5bd6248cbd5fe03fa51c21bd66ae0bbf4ba60a03bb8f63c0cd04e"
+  },
+  "production_trace": false,
+  "qualified_runtime_binaries_UNCHANGED": true,
+  "raw_callback_to_projection_callsite_mapping": "UNKNOWN:504_CPP_records_vs392_geometry_calls;failed_reader_assumptions_preserved;no_numerical_gates_changed",
+  "same_unmodified_qualified_Original280_no_ATen_waiver": true,
+  "separate_source554_and555_clean_windows_UNPAIRED_NOT_NET_SPEEDUP_PROOF": true,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+    "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+  },
+  "source_preservation": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/PRECHANGE_001.json",
+    "sha256": "79460a147ef2fec0f0564bcb4d3da42b56c116c9550946d3e67bf4f2cd640138"
+  },
+  "source_sha256": "c30a75fb6a177711f84aeac29cc921bf8315b6603c83f394e795e8913d1578ac",
+  "status": "SOURCE555_STREAMED_BF16_EPILOGUE_PRODUCTION_EXACT_PHYSICAL_AND_CLEAN_TIMING_QUALIFIED",
+  "three_unchanged_backward_programs_in_one_compiled_image": true,
+  "whole_physical_AdamW_padding_included": true
+}

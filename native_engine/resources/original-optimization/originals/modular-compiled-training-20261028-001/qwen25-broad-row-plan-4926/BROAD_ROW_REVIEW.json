@@ -1,0 +1,405 @@
+{
+  "all_external_instructions_state_RNG_optimizer_retention_and_completion_edges_unchanged": true,
+  "changes": [
+    {
+      "candidate": {
+        "image": {
+          "binary_id": 99,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/B99.ttnn",
+          "sha256": "1ede486895622118ee743f2b453f602034c93eb1033e777d8d854fc6bb3b3a56"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/B99.json",
+          "sha256": "7bda49ef9bfda0a404811f232ad365a74913f066fc6c38027896ad5241b3ff67"
+        }
+      },
+      "changed_binary_bytes": 6,
+      "operations": [
+        {
+          "candidate": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 16,
+            "out_block_w": 6,
+            "out_subblock_h": 1,
+            "out_subblock_w": 3,
+            "per_core_m": 16,
+            "per_core_n": 6,
+            "transpose_mcast": false
+          },
+          "operation": 93,
+          "original": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 1,
+            "out_block_w": 6,
+            "out_subblock_h": 1,
+            "out_subblock_w": 3,
+            "per_core_m": 13,
+            "per_core_n": 6,
+            "transpose_mcast": false
+          },
+          "program": 0,
+          "proof": {
+            "CB_bytes_per_core": 679936,
+            "actual_complete_L1_peak": "UNKNOWN",
+            "allocator_L1_pool_per_core": 1395968,
+            "candidate_M_blocks_per_core": 1,
+            "code_workspace_reserve_bytes": 131072,
+            "no_performance_acceptance": true,
+            "old_M_blocks_per_core": 13,
+            "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+            "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+          }
+        },
+        {
+          "candidate": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 16,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 16,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "operation": 119,
+          "original": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 1,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 13,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "program": 0,
+          "proof": {
+            "CB_bytes_per_core": 167936,
+            "actual_complete_L1_peak": "UNKNOWN",
+            "allocator_L1_pool_per_core": 1395968,
+            "candidate_M_blocks_per_core": 1,
+            "code_workspace_reserve_bytes": 131072,
+            "no_performance_acceptance": true,
+            "old_M_blocks_per_core": 13,
+            "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+            "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+          }
+        },
+        {
+          "candidate": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 16,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 16,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "operation": 130,
+          "original": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 1,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 13,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "program": 0,
+          "proof": {
+            "CB_bytes_per_core": 167936,
+            "actual_complete_L1_peak": "UNKNOWN",
+            "allocator_L1_pool_per_core": 1395968,
+            "candidate_M_blocks_per_core": 1,
+            "code_workspace_reserve_bytes": 131072,
+            "no_performance_acceptance": true,
+            "old_M_blocks_per_core": 13,
+            "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+            "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+          }
+        }
+      ],
+      "original": {
+        "image": {
+          "binary_id": 99,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B99-op83.ttnn",
+          "sha256": "33f880d0431adb09d0b367a9527da4d221a57c7681d3c59fd530d9762b7f28db"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B99-op83.metadata.json",
+          "sha256": "232558cdbed7d4f18cfefb830958de68ae02769f342dcc945bcf1373ba4593da"
+        }
+      },
+      "patch_stdout": "LITERAL_K1_OUTPUT_SCHEDULE_ONLY_PATCH 3\n",
+      "physical_buffer_descriptors_and_all_non_schedule_semantics_unchanged": true,
+      "schedule": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/B99-schedule.json",
+        "sha256": "9b0084c185414796974dec44d0e578d24082b4d0976d2364d898201e087b507e"
+      }
+    },
+    {
+      "candidate": {
+        "image": {
+          "binary_id": 177,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/B177.ttnn",
+          "sha256": "8c8493f59866fb7372a9ebf08e1e9f21571e91261eec50df442571d4ebcd787f"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/B177.json",
+          "sha256": "1f66a70414437ceab33fc02f0e7e5cbb8085f9b79128221d24c233144d7ae327"
+        }
+      },
+      "changed_binary_bytes": 6,
+      "operations": [
+        {
+          "candidate": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 16,
+            "out_block_w": 6,
+            "out_subblock_h": 1,
+            "out_subblock_w": 3,
+            "per_core_m": 16,
+            "per_core_n": 6,
+            "transpose_mcast": false
+          },
+          "operation": 106,
+          "original": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 1,
+            "out_block_w": 6,
+            "out_subblock_h": 1,
+            "out_subblock_w": 3,
+            "per_core_m": 13,
+            "per_core_n": 6,
+            "transpose_mcast": false
+          },
+          "program": 0,
+          "proof": {
+            "CB_bytes_per_core": 679936,
+            "actual_complete_L1_peak": "UNKNOWN",
+            "allocator_L1_pool_per_core": 1395968,
+            "candidate_M_blocks_per_core": 1,
+            "code_workspace_reserve_bytes": 131072,
+            "no_performance_acceptance": true,
+            "old_M_blocks_per_core": 13,
+            "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+            "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+          }
+        },
+        {
+          "candidate": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 16,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 16,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "operation": 132,
+          "original": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 1,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 13,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "program": 0,
+          "proof": {
+            "CB_bytes_per_core": 167936,
+            "actual_complete_L1_peak": "UNKNOWN",
+            "allocator_L1_pool_per_core": 1395968,
+            "candidate_M_blocks_per_core": 1,
+            "code_workspace_reserve_bytes": 131072,
+            "no_performance_acceptance": true,
+            "old_M_blocks_per_core": 13,
+            "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+            "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+          }
+        },
+        {
+          "candidate": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 16,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 16,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "operation": 143,
+          "original": {
+            "compute_with_storage_grid_size": {
+              "x": 11,
+              "y": 10
+            },
+            "fuse_batch": false,
+            "in0_block_w": 1,
+            "out_block_h": 1,
+            "out_block_w": 1,
+            "out_subblock_h": 1,
+            "out_subblock_w": 1,
+            "per_core_m": 13,
+            "per_core_n": 1,
+            "transpose_mcast": false
+          },
+          "program": 0,
+          "proof": {
+            "CB_bytes_per_core": 167936,
+            "actual_complete_L1_peak": "UNKNOWN",
+            "allocator_L1_pool_per_core": 1395968,
+            "candidate_M_blocks_per_core": 1,
+            "code_workspace_reserve_bytes": 131072,
+            "no_performance_acceptance": true,
+            "old_M_blocks_per_core": 13,
+            "original_K1_subblock_grid_column_placement_and_precision_unchanged": true,
+            "status": "EXPERIMENTAL_MAXIMUM_FITTING_OUTPUT_ROW_BLOCK"
+          }
+        }
+      ],
+      "original": {
+        "image": {
+          "binary_id": 177,
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B177-op96.ttnn",
+          "sha256": "88e41fe990d0a3b3445ee48a222945b559e80e55e1b905e8ec7ed6bab1de2ff3"
+        },
+        "metadata": {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B177-op96.metadata.json",
+          "sha256": "e674aa4bc79066d691fe71b14b30ace7bcc703eef0860e056a18320979b2fdd1"
+        }
+      },
+      "patch_stdout": "LITERAL_K1_OUTPUT_SCHEDULE_ONLY_PATCH 3\n",
+      "physical_buffer_descriptors_and_all_non_schedule_semantics_unchanged": true,
+      "schedule": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/B177-schedule.json",
+        "sha256": "e8b802d85c70a52dde65c5547901cba2b910d1436275726cdb9108376177bf26"
+      }
+    }
+  ],
+  "component": {
+    "contract": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/broad-row-component-card0-4923/CONTRACT.json",
+      "sha256": "76533fda0ac898c9ba2571e2b31ca1a9c5c52e0bf1592d39bca712684bd6c237"
+    },
+    "execution": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/broad-row-component-card0-4923/EXECUTION.json",
+      "sha256": "3f7a02feb7e7601ad07fb45ddaf0bca5f171697b640179595ff495422e49b72e"
+    },
+    "result": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/broad-row-component-card0-4923/RESULT.json",
+      "sha256": "f1c71c10212d638a97b027d10cdd12f33909ec3065d90fd7362927126a74b406"
+    }
+  },
+  "full_state_and_total_physical_peak_and_clean_performance_acceptance": false,
+  "no_K_precision_reduction_subblock_or_numerical_source_change": true,
+  "no_new_L1_policy_or_production_default": true,
+  "parent": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-column-DQ-plan-4908/RESULT.json",
+    "sha256": "313f204a54b5a8b1b063767b1d18a339bd4390ee4edc4cd01d2369d28147fb87"
+  },
+  "schedule_tool": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/projection-schedule-tool-3755/BUILD.json",
+    "sha256": "371b10813f2a76a4e9ed4de9bf18f36dca8bec102e36e5bd906edfff9160a1f4"
+  },
+  "source_files": {
+    "/home/danielisraeli/model_zoo/reference-system-20261011/broad_row_allocator_4921.py": "ccded962255df43424cc6315c7790bbb1a4771d0725227e802ec6d109713464f",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/broad_row_control_4919.py": "a448b5ddb733f31c3731b8eb614cc6e0163a9d81f2894df01617dd7b52e26925",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/check_resident_CB_relocation_3161.py": "16c22b5c626fac98a7388092564a5811739060e50ff5ad1a702ffa883abdd642",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/BROAD_ROW_REUSE_HOST_4918.json": "b7cc60d535702f9071a0a37a004182ed9534003bdb4ffcd0833215740fe3e9f5",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/QWEN25_CURRENT_PROJECTION_CRITICAL_PATH_3789.json": "debd1c32dded40af996d53e4bb7aa6de66734ba1d8eae31b20550c12e92ef07c",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/projection-schedule-tool-3755/BUILD.json": "371b10813f2a76a4e9ed4de9bf18f36dca8bec102e36e5bd906edfff9160a1f4",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-column-DQ-plan-4908/PROGRAM.json": "f8113b1bdc98d3b324239cef3a8f82402feb4af5c746252a71538b19f34a83fd",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-column-DQ-plan-4908/RESULT.json": "313f204a54b5a8b1b063767b1d18a339bd4390ee4edc4cd01d2369d28147fb87",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-column-DQ-training-card0-4912/RESULT.json": "63a9216eb68262640c483f6e416755f9ff9c41f8ae767a676a5625ced6956fd9",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B177-op96.metadata.json": "e674aa4bc79066d691fe71b14b30ace7bcc703eef0860e056a18320979b2fdd1",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B99-op83.metadata.json": "232558cdbed7d4f18cfefb830958de68ae02769f342dcc945bcf1373ba4593da",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-CB-precedence-HOST-3161/RESULT.json": "0e08bdbb9177273fad7f9361c47f4a05f0df57c6b3fae29f8739690f5cf68751",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-post-reset-health-card0-3163/EXECUTION.json": "294dd0990edc2029de6f449c68ee3712f4b09d78080b49dab8075f32d9c00674",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-post-reset-health-card0-3163/RESULT.json": "3136881081509bfeb75a7d3fb7f1a3808a52900fd0b2c2333ad3f0f9810919ce",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/new_controller_host_reservation_001.py": "3ae1b957db91182a1ad139830242173b4171ea9bd95e4d0009f6fb67a8e3cfc5",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/patch_projection_schedule_3755.cpp": "b32203855097e17356a8c7adc24549922dbdbe3738ebe4e93b317ea94b5f73d3",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_broad_row_reuse_4918.py": "c1682276ff282f3882a1907a1f900518486c1295bde2833773437fec963e529e",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_broad_row_training_4925.py": "232e3a493ed8a296011d7ed21e405e20abbce6187d4d28065ad5cc9faeeaa7c5",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/projection_full_row_block_plan_3766.py": "b734fcaaa01ecb51a79af54af825b4629f09697e98ca09b7c9fa48a703d86d26",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/projection_output_block_plan_3740.py": "2ad975acc7ad8c4644536eb76a24590412b6e40747e829f4e4710ffced7aa7ff",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_chunk_boolean_mask_cache_3001.py": "69d33b7e78108e9cf6ca903dccee3d060c4bde51ca61a8a487dc343159f7074b",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_chunk_output_schedule_2944.py": "1cefa0dc658196444a51c82c159c48946a8b58720fe1086242b30179903e230a",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_chunk_statistics_only_3019.py": "7a26c60226403d975ed0fb4acff4f235d4789fb198dd31d7ffddba663ff7b7ce",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_reader_complete_overwrite_3014.py": "fe4ef58f93501ec8330c602aeaebe434dd179f9d818d0822a34e3683ce22bbe7",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_reader_invariant_L1_3111.py": "aeffc1df4209488339ad03150b255d478ce5dfeb8fc924b3506711b89f37aed3",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/query_reader_transport_candidate_3033.py": "bd1425a1320f299151e223a232f01a2f555cf69b7303e16c68fb8ba9f97bda7d",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/resident_CB_source_relocation_3155.py": "f6d385eb4681190a79087da51bb850fed83943c3986ea00d380ab980e0e8ebfb",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/resident_query_statistics_correction_3156.py": "54d1fc2e06ba45665d0ad8152e41915bf5c848370e7caa140a4620e3a40aa482",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/resident_statistics_allocator_3158.py": "bebc49a80a341c2fdf364d96b1ca5863daf692af5f3df0bbd0b72fcaf77599d7",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/resident_statistics_component_3157.py": "63969e1a7bb376a538b75dd89f00b5afd1e798b35b6114f7b891b121ee9da6fb",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/api/tt-metalium/circular_buffer_constants.h": "de3272cd226f55736b90dc763484fccf2f3ba51b185939a4aa546d76fe550f2e",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/tt_metal/api/tt-metalium/hal.hpp": "f02cb48fab2694ce09a0c3f6fa9b255c3f30eb9cc785755d0bdd89f9a4c9d0a5",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/operations/matmul/device/factory/matmul_multicore_reuse_mcast_2d_program_factory.cpp": "d97960a92111d26b29d41865bede126c9dcaf845590f663ec88d43f3eaf65030",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/resident_layer_source_composer.py": "7e67c2d5ebf3a821b0aef077e1fcdff66edf7e168d4794e7c872d3c3bfd0084a",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_output_schedule.py": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c",
+    "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_query_chunk.py": "6e7155114ca66c24fd7877ef370fa67c561ca48b5f2bd6a98397b2bbc760ca6a"
+  },
+  "status": "ACTUAL_COMPONENT_PROVEN_K1_ROW_SCHEDULES_BOUND_TO_CURRENT_PROGRAM;FULL_STEP_PENDING"
+}

@@ -1,0 +1,49 @@
+{
+  "status": "SOURCE_TO_NATIVE_COMPILER_TRANSPORT_EXACT",
+  "evolving_steps": 5,
+  "all_losses_signed_words_exact": true,
+  "all_physical_terminal_bytes_exact": 75497472,
+  "signed_zero_and_padding_included": true,
+  "execution": {
+    "actual_executor": "native_device_owned",
+    "fallback": null,
+    "binding": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-inplace-parallel-native5-14572/cache/native/compilations/a7a077680e4a49aa9ace87d739de3060/candidate-binding.json",
+    "runtime": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-inplace-audit-runtime-build-14565/cache/native/runtimes/3813434501dcbff84044a94ca55c76d7028890b9dbcb22b475d47f6545164e82/unified_native.so",
+      "sha256": "67597d48edb346618c1461e57d56a6fb090a0687ed673bfed07e82e62430e45f",
+      "bytes": 3347752
+    },
+    "program": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-inplace-parallel-native5-14572/cache/native/compilations/a7a077680e4a49aa9ace87d739de3060/verification/PROGRAM.json",
+      "sha256": "fad3b919e46ef0a354b3e549eceb642ce92ca66cc73bfac5be1340e5d72ef53d",
+      "template": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-inplace-parallel-native5-14572/cache/native/compilations/a7a077680e4a49aa9ace87d739de3060/lowered/PROGRAM.json",
+        "sha256": "d64eb231f0d062ea23e2cfab502d4ea5a476bd0a4898cdfd2d2dd81023f9f74b"
+      },
+      "steps": 5,
+      "qualification_only_observations": {},
+      "numerical_instruction_or_initializer_or_state_binding_changes": false
+    },
+    "numerical_acceptance": "INTEGRATION_CANDIDATE",
+    "complete_step_one_launch": true,
+    "HOST_submissions": 1,
+    "HOST_numerical_submissions_during_device_execution": 0,
+    "HOST_checkpoint_IO_callbacks": 0,
+    "HOST_ready_publications": 2,
+    "autonomy_scope": "DEVICE_OWNED_BETWEEN_EXPLICIT_INPUT_AND_CHECKPOINT_IO_BOUNDARIES",
+    "no_interstep_HOST_decisions": false,
+    "all_evolving_updates_complete": true,
+    "selected_adapter": null,
+    "HOST_submissions_scope": "NUMERICAL_REGION_SUBMISSIONS_PLUS_CHECKPOINT_CALLBACKS_PLUS_POST_INITIAL_INPUT_READY_PUBLICATIONS",
+    "HOST_input_IO_windows": 2,
+    "HOST_input_IO_callbacks": 1,
+    "HOST_input_IO_boundaries_after_initial_launch": 1,
+    "invocation_launch_scope": "DEVICE_OWNED_WINDOWS_WITH_EXPLICIT_COMPLETED_INPUT_IO",
+    "input_transport": "BOUNDED_SOURCE_TYPED_INPUT_IO_V1",
+    "unrestricted_streaming": false,
+    "whole_invocation_device_owned_without_HOST_IO": false,
+    "device_owned_between_explicit_input_IO": true,
+    "input_IO_is_not_numerical_operation_dispatch": true
+  },
+  "independent_Original_TT_STRICT5_FULL_or_clean_performance_acceptance": false
+}

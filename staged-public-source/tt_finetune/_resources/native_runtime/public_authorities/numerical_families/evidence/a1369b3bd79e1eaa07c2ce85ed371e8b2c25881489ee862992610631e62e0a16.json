@@ -1,0 +1,625 @@
+{
+  "basis": [
+    {
+      "actual_frozen_source": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source",
+      "comparison": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-b1-fused-rms-saved-reference-14515/COMPARISON.json",
+        "sha256": "b45a66e819698763efaf72da01d31ecb086d3bb559c0b24dfe3578a14b891386"
+      },
+      "numerical_reference_rerun": false,
+      "request": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-b1-fused-rms-saved-reference-14515/REQUEST.json",
+        "sha256": "a57d636a6974bf8a17a1940fd91e4c4b5ad9ce6713d51bb40d3e745a16475014"
+      }
+    },
+    {
+      "actual_frozen_source": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source",
+      "comparison": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-b1-source-gqa-saved-reference-14518/COMPARISON.json",
+        "sha256": "df65d0b9de8a28838ecd164dad5efd1a91ae924cd80756ea0107d88c0f6f900f"
+      },
+      "numerical_reference_rerun": false,
+      "request": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-original-b1-source-gqa-saved-reference-14518/REQUEST.json",
+        "sha256": "69a2b931725abf97fb4dee43a5c3fcc7ca49ec78d940f5bfa67642e0e6dc343c"
+      }
+    }
+  ],
+  "not_a_new_oracle_or_numerical_run": true,
+  "ordinary_parent_history": [
+    {
+      "automatic_parent_grant": false,
+      "changed_or_new_methods": [
+        "__init__",
+        "_backward_dropout",
+        "from_model"
+      ],
+      "class": "DenseOrdinaryLayer",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "2070ff3fbde8e980b783267becaaaa0da0b43b1f87a3cd806eb8ddc165f5577f"
+      },
+      "full_AST_equal_methods": [
+        "_activation_backward",
+        "_activation_forward",
+        "_add",
+        "_backward_post_norm",
+        "_drop_output",
+        "_expression",
+        "_expression_adjoint",
+        "_forward",
+        "_forward_post_norm",
+        "_join_fused_qkv",
+        "_norm_backward",
+        "_norm_forward",
+        "_partial_projection_backward",
+        "_partial_projection_forward",
+        "_post_norm_mlp_tree",
+        "_split_fused_qkv",
+        "backward",
+        "forward",
+        "from_frozen_baddbmm_model",
+        "observe_frozen_baddbmm_model",
+        "rebind",
+        "refresh"
+      ],
+      "old_Source_transport_is_not_independent_original_model_math": true,
+      "old_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "9aa94a17b86a5808d1cf4e213db898caa086db700d3df657795774a49cb9bbee"
+      },
+      "whole_file_equal": false
+    },
+    {
+      "automatic_parent_grant": false,
+      "changed_or_new_methods": [
+        "__init__",
+        "validate_checkpoint_boundary"
+      ],
+      "class": "DenseTrainingEngine",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_training_engine.py",
+        "sha256": "afdbca342362f1baac49559f4f2c651ab7e22941b60d072737043dd4571479e7"
+      },
+      "full_AST_equal_methods": [
+        "backward_raw",
+        "enable_compiled_parallel_replay",
+        "enable_compiled_replay",
+        "forward_hidden",
+        "forward_inference",
+        "optimizer_state",
+        "recompute_hidden",
+        "step",
+        "step_tokens"
+      ],
+      "old_Source_transport_is_not_independent_original_model_math": true,
+      "old_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_training_engine.py",
+        "sha256": "bda6f81fba286014de1ffbc51ed5c3b43d65576d4496bd9fb32bdcd7309e963c"
+      },
+      "whole_file_equal": false
+    },
+    {
+      "automatic_parent_grant": false,
+      "changed_or_new_methods": [
+        "__init__",
+        "select_geometry"
+      ],
+      "class": "BucketedDenseTrainingEngine",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_buckets.py",
+        "sha256": "761b2b2be8db3171f35ad100020a26161db8ad65a117189e97d57bef4f6fd390"
+      },
+      "full_AST_equal_methods": [
+        "_tables",
+        "constructed_geometries",
+        "constructed_sequence_buckets",
+        "forward_hidden",
+        "forward_inference",
+        "select_sequence_bucket",
+        "selected_batch_size",
+        "selected_sequence_bucket",
+        "step_tokens"
+      ],
+      "old_Source_transport_is_not_independent_original_model_math": true,
+      "old_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_buckets.py",
+        "sha256": "70cb8356b0d0256638e5261c460d2714713fc93bbc48f0fe1b9225834dc72250"
+      },
+      "whole_file_equal": false
+    },
+    {
+      "automatic_parent_grant": false,
+      "changed_or_new_methods": [
+        "__init__",
+        "_boundary",
+        "backward_raw",
+        "forward_hidden"
+      ],
+      "class": "DenseLayerChain",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_layer_chain.py",
+        "sha256": "87c328609b98175da05c011c206ab8f4b47c7f6923c8567b64d9c05576429f2b"
+      },
+      "full_AST_equal_methods": [],
+      "old_Source_transport_is_not_independent_original_model_math": true,
+      "old_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_layer_chain.py",
+        "sha256": "95fbe3d181accd0a44302024794553e39a9619a0b2b7207b1268e78955e55cf7"
+      },
+      "whole_file_equal": false
+    },
+    {
+      "automatic_parent_grant": false,
+      "changed_or_new_methods": [
+        "__init__"
+      ],
+      "class": "DenseGatedMLP",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "e924f7c0231ea59c648c3a58b69e89f286cbe8daf754be83bc207479f5da0b94"
+      },
+      "full_AST_equal_methods": [
+        "_observed_product",
+        "backward",
+        "boundary_tensors",
+        "forward",
+        "rebind",
+        "rebind_leaves",
+        "refresh"
+      ],
+      "old_transport_source": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "0e75a3e82234240960d4d86fe33e08432fc370d8dcb88eaaa07f91de07519073"
+      },
+      "whole_file_equal": false
+    }
+  ],
+  "parent_granted": false,
+  "schema": "UNSCALED_RMS_GQA_COMPONENT_SOURCE_CONTINUITY_V1",
+  "scoped_interpretation": {
+    "attention_math_owner_and_raw_core": "Exact qualified14517 source; actual14329/B2 and14518/B1 source-math output/dQ/dK/dV signedexact. Original SDPA GQA sourcecall required; noFlash/eager/partialposition/mask substitution.",
+    "consumer_only_differences": "Current ordinaryconsumer includes separately staged actualB/S backwardview correction. Source14090._forward and residual/norm/refresh methods remain fullASTexact. This is a sourcecontinuity fact, not an independent fullmodeloracle.",
+    "full_precision_api": "Internal FP32 attention math only inside actualBF16 source call. Full-baseFP32/BFP public exclusions remain unchanged.",
+    "norm_math_owner_and_literal_dependencies": "Exact qualified14514/14517 source; actual14302 and14515 outputs/dX signedexact. Frozen gamma only. Legacy DenseNativeRMSNorm literal primal is not approved;14512 failure remains."
+  },
+  "source_files": [
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": false,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_ordinary_layer.py",
+            "sha256": "2e9295eaaeea8156e7adab0415d4607f08f02a59b83483268f33c21cb00c19ab"
+          }
+        },
+        {
+          "current_bytes_exact": false,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_ordinary_layer.py",
+            "sha256": "3cd22490d087b7991c1df24230ec0cb0d20a2387d99978a50a5bda0a4021945d"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "2070ff3fbde8e980b783267becaaaa0da0b43b1f87a3cd806eb8ddc165f5577f"
+      },
+      "source": "runtime/dense_ordinary_layer.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_unscaled_rms_batch.py",
+            "sha256": "6e8ef1e655518245ae140f136c16c3118261e88a3ec445c078437bc0486c5137"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_unscaled_rms_batch.py",
+            "sha256": "6e8ef1e655518245ae140f136c16c3118261e88a3ec445c078437bc0486c5137"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_unscaled_rms_batch.py",
+        "sha256": "6e8ef1e655518245ae140f136c16c3118261e88a3ec445c078437bc0486c5137"
+      },
+      "source": "runtime/dense_unscaled_rms_batch.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_native_rms_norm.py",
+            "sha256": "b8e44a19150c747c33f41bff571a400d72014847cba75b6a9180059b5850f668"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_native_rms_norm.py",
+            "sha256": "b8e44a19150c747c33f41bff571a400d72014847cba75b6a9180059b5850f668"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_native_rms_norm.py",
+        "sha256": "b8e44a19150c747c33f41bff571a400d72014847cba75b6a9180059b5850f668"
+      },
+      "source": "runtime/dense_native_rms_norm.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_rms_norm_caller.py",
+            "sha256": "6d1e76706d507283f3a82798952dae851f927e6497a999931ff9fd458ebf9920"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_rms_norm_caller.py",
+            "sha256": "6d1e76706d507283f3a82798952dae851f927e6497a999931ff9fd458ebf9920"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_rms_norm_caller.py",
+        "sha256": "6d1e76706d507283f3a82798952dae851f927e6497a999931ff9fd458ebf9920"
+      },
+      "source": "runtime/dense_rms_norm_caller.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/compiled_rms_norm_composite.py",
+            "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/compiled_rms_norm_composite.py",
+            "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/compiled_rms_norm_composite.py",
+        "sha256": "ad9ca2d9f1bee4ddce9fe542c89120ee48a1357552d274e1cbe9bbb8c09da04c"
+      },
+      "source": "runtime/compiled_rms_norm_composite.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_native_layer_norm.py",
+            "sha256": "24d9029df147d5da11f6269b6756de5c585043ebca5c45b6f78ec3092221503d"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_native_layer_norm.py",
+            "sha256": "24d9029df147d5da11f6269b6756de5c585043ebca5c45b6f78ec3092221503d"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_native_layer_norm.py",
+        "sha256": "24d9029df147d5da11f6269b6756de5c585043ebca5c45b6f78ec3092221503d"
+      },
+      "source": "runtime/dense_native_layer_norm.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_bf16_widen.py",
+            "sha256": "1f7d8f7fb97f64dc774118329b5de1ee2a86a5eadf22c7ed81b4fdf19ddfc62f"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_bf16_widen.py",
+            "sha256": "1f7d8f7fb97f64dc774118329b5de1ee2a86a5eadf22c7ed81b4fdf19ddfc62f"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_bf16_widen.py",
+        "sha256": "1f7d8f7fb97f64dc774118329b5de1ee2a86a5eadf22c7ed81b4fdf19ddfc62f"
+      },
+      "source": "kernels/tt_lang_bf16_widen.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/cpp/bf16_widen_reader.cpp",
+            "sha256": "065868bfaddfcc5b1f80d61714ed0ba21bf570064c7de7f2d5af558267624030"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/cpp/bf16_widen_reader.cpp",
+            "sha256": "065868bfaddfcc5b1f80d61714ed0ba21bf570064c7de7f2d5af558267624030"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/bf16_widen_reader.cpp",
+        "sha256": "065868bfaddfcc5b1f80d61714ed0ba21bf570064c7de7f2d5af558267624030"
+      },
+      "source": "kernels/cpp/bf16_widen_reader.cpp"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/cpp/bf16_widen_writer.cpp",
+            "sha256": "91ffa6b09e2cf149c40e5ca71054c5b20b8a3cf6196b867c082be1e4b815881e"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/cpp/bf16_widen_writer.cpp",
+            "sha256": "91ffa6b09e2cf149c40e5ca71054c5b20b8a3cf6196b867c082be1e4b815881e"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/cpp/bf16_widen_writer.cpp",
+        "sha256": "91ffa6b09e2cf149c40e5ca71054c5b20b8a3cf6196b867c082be1e4b815881e"
+      },
+      "source": "kernels/cpp/bf16_widen_writer.cpp"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_program_composition.py",
+            "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_program_composition.py",
+            "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_program_composition.py",
+        "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+      },
+      "source": "kernels/tt_lang_program_composition.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_adamw.py",
+            "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_adamw.py",
+            "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_adamw.py",
+        "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+      },
+      "source": "kernels/tt_lang_adamw.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": false,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_source_math_gqa_attention.py",
+            "sha256": "06427c31b955604f0bec540727864540175e3aecbdce6bb74097c13409b24b1e"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_source_math_gqa_attention.py",
+            "sha256": "f52b1615a09a298c79bcd557345fa6dd5aa065089534cb1b281ca0940cb492ba"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_source_math_gqa_attention.py",
+        "sha256": "f52b1615a09a298c79bcd557345fa6dd5aa065089534cb1b281ca0940cb492ba"
+      },
+      "source": "runtime/dense_source_math_gqa_attention.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_source_fp32_attention.py",
+            "sha256": "86112a240a6776c5683b9fc13739798fc0b6b7ee900261a24922962573c78f40"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_source_fp32_attention.py",
+            "sha256": "86112a240a6776c5683b9fc13739798fc0b6b7ee900261a24922962573c78f40"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_source_fp32_attention.py",
+        "sha256": "86112a240a6776c5683b9fc13739798fc0b6b7ee900261a24922962573c78f40"
+      },
+      "source": "runtime/dense_source_fp32_attention.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": false,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/runtime/dense_attention_semantics.py",
+            "sha256": "e1f0fa241d1acce776b517477d435c67ff313952635ea7bdfd0b05ba6700c8e3"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/runtime/dense_attention_semantics.py",
+            "sha256": "21ad8aa285860a7a9427b39aa12e906f5959c7d767cc6774ce73f4e3f5dd682b"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_attention_semantics.py",
+        "sha256": "21ad8aa285860a7a9427b39aa12e906f5959c7d767cc6774ce73f4e3f5dd682b"
+      },
+      "source": "runtime/dense_attention_semantics.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_source_fp32_attention.py",
+            "sha256": "b3652e65e0dbf2c6aa1fc4eabc109bf1713530207b6be23cafa72315cb9f2399"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_source_fp32_attention.py",
+            "sha256": "b3652e65e0dbf2c6aa1fc4eabc109bf1713530207b6be23cafa72315cb9f2399"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_source_fp32_attention.py",
+        "sha256": "b3652e65e0dbf2c6aa1fc4eabc109bf1713530207b6be23cafa72315cb9f2399"
+      },
+      "source": "kernels/tt_lang_source_fp32_attention.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+            "sha256": "f56ef40b0ae569adbb3708c8cba75677a2c67a6c4ee5aaa378231a05f3ae1b5c"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+            "sha256": "f56ef40b0ae569adbb3708c8cba75677a2c67a6c4ee5aaa378231a05f3ae1b5c"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+        "sha256": "f56ef40b0ae569adbb3708c8cba75677a2c67a6c4ee5aaa378231a05f3ae1b5c"
+      },
+      "source": "kernels/tt_lang_two_axis_fp32_probability.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+            "sha256": "06ad8b96d2cb9e7ebc90b836b5034ee5dad3af3c8ea1345525287031d200b26b"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+            "sha256": "06ad8b96d2cb9e7ebc90b836b5034ee5dad3af3c8ea1345525287031d200b26b"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_forward.py",
+        "sha256": "06ad8b96d2cb9e7ebc90b836b5034ee5dad3af3c8ea1345525287031d200b26b"
+      },
+      "source": "kernels/tt_lang_two_axis_native_forward.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+            "sha256": "c93374336fd375aef154aa59de469ffb9b50be50679c39ebb0725cd97272320d"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+            "sha256": "c93374336fd375aef154aa59de469ffb9b50be50679c39ebb0725cd97272320d"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_native_backward.py",
+        "sha256": "c93374336fd375aef154aa59de469ffb9b50be50679c39ebb0725cd97272320d"
+      },
+      "source": "kernels/tt_lang_two_axis_native_backward.py"
+    },
+    {
+      "component_sources": [
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-correctness-source-14514/source/tt_finetune/kernels/tt_lang_two_axis_output_schedule.py",
+            "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c"
+          }
+        },
+        {
+          "current_bytes_exact": true,
+          "frozen_source": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-owner-composition-source-14517/source/tt_finetune/kernels/tt_lang_two_axis_output_schedule.py",
+            "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c"
+          }
+        }
+      ],
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_output_schedule.py",
+        "sha256": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c"
+      },
+      "source": "kernels/tt_lang_two_axis_output_schedule.py"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "ACTUAL_SOURCE552_AND_SOURCE232_COMPILED_FINAL_ENDPOINT_COMPOSITION_V1",
+  "state": "PENDING_MAIN_EXPLICIT_REVIEW_NOT_ACTIVATED",
+  "source552_inventory": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/SOURCE_552_001.json",
+    "sha256": "36d4e673fd90afd049fb20bab731a2cf914ded500002fe9cc2199570fb3b02a4"
+  },
+  "source552_qualified_old_wrappers": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_native_norm_causal_edges.py",
+      "sha256": "ef1debbbbdd1a646459d748786a816af60b78ed4c4f9f45640f96b7f4f3ba494"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/runtime/dense_compiled_affine_causal_edges.py",
+      "sha256": "ce740b64f468464b582183c94c7221dc671a949a9ce0ce744119b909a31f769a"
+    }
+  ],
+  "actual_current_wrapper": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_compiled_affine_causal_edges.py",
+    "sha256": "aa95fbcc8e9e5ad706164009f5c4af90b75a1d66a8527d200c4e403e381ea03b"
+  },
+  "checks": [
+    {
+      "method": "_NativeFinalNormFunction.forward",
+      "full_AST_exact_Source552": true
+    },
+    {
+      "method": "_NativeFinalNormFunction.backward",
+      "full_AST_exact_Source552": true
+    },
+    {
+      "method": "DenseNativeNormDeviceEdges.loss_and_top_gradient",
+      "full_AST_exact_Source552": true
+    },
+    {
+      "method": "DenseCompiledParallelDeviceEdges.loss_and_top_gradient",
+      "full_AST_exact_Source552": true
+    },
+    {
+      "method": "DenseCompiledAffineDeviceEdges.final_norm",
+      "all_math_and_lifetime_AST_exact_Source552": true,
+      "sole_geometry_authority_delta": "engine.packed.shape -> actual selected engine.chain.packed.shape",
+      "actual_source_pointer_observation_required": true
+    },
+    {
+      "method": "DenseCompiledParallelDeviceEdges.final_norm",
+      "all_math_and_lifetime_AST_exact_Source552": true,
+      "sole_geometry_authority_delta": "engine.packed.shape -> actual selected engine.chain.packed.shape",
+      "actual_source_pointer_observation_required": true
+    }
+  ],
+  "independent_exercised_owners": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source552-gradient-widen-scheduling-001/QUALIFICATION_001.json",
+      "sha256": "0203be180409869f40a55d822b785595f4d128f16f597fcf0c7699a1d8bfb6b3"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/PYTHIA410M_SOURCE232_D64_NUMERICAL_LIFECYCLE_001.json",
+      "sha256": "89472632ac01208e535ed82d22ca4d3d1536a93b905492602438027a9a7521e9"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/pythia-410m-source232-full-native-evolving20-001/train/training_metrics.json",
+      "sha256": "b7c182a73e52c2e9982be354563fc40865e48277269cd28c7d5c0834438b9b7e"
+    }
+  ],
+  "parallel_source232_actual_contract": "architecture_safe_compiled_tt_parallel_affine_replay",
+  "Source228_CodeGen_shared_affine_endpoint_NOT_borrowed_for_parallel_wrapper": true,
+  "shared_norm_child_required": "REVIEWED_SOURCE552_COMPILED_AFFINE_NORM_CHILDREN_V1",
+  "actual_final_norm_source_affine_identity_consumer_boundary_replay_engine_and_current_outer_geometry_required": true,
+  "literal_statistics_axes_1_rows_H_not_historical_or_measured_outer_B_S": true,
+  "plain_analytic_StableLN_and_other_native_profiles_NOT_granted": true,
+  "no_new_Source_reference_or_hardware_execution": true,
+  "parent_and_all_instance_physical_fullstate_RNG_lifecycle_gates_remain": true,
+  "physical_peak": "UNKNOWN"
+}

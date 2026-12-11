@@ -1,0 +1,150 @@
+{
+  "RMSBW_all_seven_actual_closed_numerical_experiment_flags_must_be_false": true,
+  "RMS_absolute_include_normalization": "Only the unchanged layernorm_compute_utils.h include path; both actual and current locations must resolve to the exact pinned qualified helper bytes; no other source/table field normalized",
+  "actual_14510_available_artifact_relation": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/SOURCE555_FIXED_CHILDREN_v1/ACTUAL_14510.json",
+    "sha256": "7f14291fc377478e334bd431eaabb2dbc5417949c1b078d9f04b9bc4a1c45d71"
+  },
+  "admission_requires_10GiB_HOST_headroom_and_no_TT_FD_or_initialized_XLA_client": true,
+  "exact_factory_closure_typed_ports_full_kernel_CB_core_config_and_operand_tables_required": true,
+  "exact_qualified_SDK_CPP_dependency": {
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/operations/normalization/layernorm/device/kernels/compute/layernorm.cpp": "23f4827ac111cd160381dd2e9b361760e0802da29e35387e1042d8da9721169a",
+    "pjrt_plugin_tt/tt-metal/ttnn/cpp/ttnn/operations/normalization/layernorm/device/kernels/compute/layernorm_compute_utils.h": "76b6ad4c83f11c0194d52111389bad349dc88cac7df446a8c08f91049106d5ff"
+  },
+  "full_file_and_transitive_CPP_source_relations": [
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_rmsnorm_forward.py",
+      "sha256": "26088172f904d71d95ddf2c984c0757c601d1d055c4b26fa2b14454226280710"
+    },
+    {
+      "exact_original": "SOURCE556_CB_ACCOUNTING_ONLY",
+      "path": "kernels/tt_lang_rmsnorm_backward.py",
+      "sha256": "07b39e95424fb9b58af771684a80ce10ebd9cabc03dcbdb4c91f15290e2e2571"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_swiglu.py",
+      "sha256": "17b847528f7eaa5bcb6af77bd545c2f64cf4cd7cc85e88a33008d2981747a80f"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_exact_residual_add.py",
+      "sha256": "d0f0ccc64d3b46c7bd64331a47265d50a523bcd903b6b7dff908dc02fe5f023c"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_adamw.py",
+      "sha256": "fad0a13f986529e931cb3d82cfe2cfc99c00bdbbeb2c2cd766a515422473c7d6"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_frozen_linear_lora.py",
+      "sha256": "e4f397891b9c4adaf31e7b98a58b838e3fc311fbd9a45b7a0ff167558342dafa"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_program_composition.py",
+      "sha256": "44e75782124416a7c6a4d173a1f267828f1a98f0c874186afe518b71bf93cd49"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/tt_lang_lora.py",
+      "sha256": "edd3faa2676b9a57784951835b95969f1bd63d9f1fc3c9c5920c1e819e9ec1d3"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/resident_swiglu_down_compute.cpp",
+      "sha256": "4a218c9eca79271866e70f5ceb13e870797c54d773d8c6cad542bc7f99c52dda"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/swiglu_exact_compute.cpp",
+      "sha256": "a208c182f1fa7277d4893e642b552a5ce16fa7e4b9171f7c471d6bdea3c990bf"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/swiglu_backward_exact_compute.cpp",
+      "sha256": "ffbde72fdbb7637caac96f6316493b7ba21f243b8486a4fff4548eefa6451eef"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/rmsnorm_forward_reader.cpp",
+      "sha256": "f09a3517db91624bd0445e9fabb91b08e4935e7ed58a8d72769124aa64dcf0c3"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/rmsnorm_forward_compute.cpp",
+      "sha256": "f7e08198a804a9e793c1f0e8d31d131a745056a18d3f3e4c734fc2c3dfc50d2c"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/rmsnorm_forward_writer.cpp",
+      "sha256": "7692e667c74188ac0bdb4693b1f0be308116f46d424f669539e45bacf60ad557"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/rmsnorm_backward_reader.cpp",
+      "sha256": "c6cd8c0165804164a7b3f1bb158bf292d174c34d618e3d80f1f7ff8e27b367ee"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/rmsnorm_backward_compute.cpp",
+      "sha256": "c98e40538e482b63ee9e6986144b6bacc1ae38856aae9a3ebfbd0c0f87f1b4e6"
+    },
+    {
+      "exact_original": "SOURCE555",
+      "path": "kernels/cpp/rmsnorm_backward_writer.cpp",
+      "sha256": "94154d3ee9f47caa7f3cc49f428f2f1970cf2f53f71e19904826d3c5fed1a02e"
+    }
+  ],
+  "independent_math_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/QUALIFICATION_001.json",
+      "sha256": "619f19d0fbf7c3df3a4c12ac7377423926a4175a1406e31ae5792c1552388c2f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source555-001/qwen3-06b-r32-b1-s128-strict5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "4e900d3b4f2cf0437d7056aea3ed4bd6702ac0cb363c7ad7c5d316b7e48d927b"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/QUALIFICATION_001.json",
+      "sha256": "da13ba463f38661064eafeeb21220324ff32de22b9c5d4860a2fe9a2425a590a"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/SCOPE_001.json",
+      "sha256": "8b1d8e3d42bd19cce12a073e01c5f1a342285486c7f2fe4f571491e74ff9f228"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/QWEN25_7B_SOURCE556_STRICT5_PHYSICAL_001.json",
+      "sha256": "7d35be533d331a623bb07b95a7c59bbbd4f0f889ba8c29f93d602cab5a562e86"
+    }
+  ],
+  "metadata_renderer": "Unchanged original SDK _make_deviceless_ttnn_args/_drive_ttl_compile/_serialize_compiled_operation; private exact function-cache clone; one compile per unique source configuration",
+  "model_names_graph_SHA_or_benchmark_geometry_allowlists": false,
+  "new_execution_physical_fullstate_lifecycle_or_performance_acceptance": false,
+  "no_new_DSL_interpreter_or_numerical_owner": true,
+  "original_SDK_metadata_compiler_serializer_dependency": {
+    "tt_torch/tt_lang.py": "88b2e3c5f69f4b18e86b40843d8f631cbce2d9a0f21de22d6e451c861c8b86cb"
+  },
+  "original_failed14510_census_NOT_promoted": true,
+  "original_source_inventory": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source555-streamed-projection-epilogue-001/SOURCE_555_001.json",
+      "sha256": "800addf2e2eca6cc84bdd8bb1b0e63c8e9b460d07c1a770996ea10132716c69f"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/SOURCE_556_001.json",
+      "sha256": "73ff62515aee38c7821d9d87432c7653e885d545702e113bdc4e6b69b8520858"
+    }
+  ],
+  "parent_join": "Existing actual Source555 late context + exact geometry/chunks/epsilon/stage/knobs joined by native_streamed_default_family; not child class/file hash alone",
+  "preserved_source556_CB_only_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-data-lifecycle-20261110/default-streamed-source-continuity-v1/SOURCE_PROOF.json",
+    "sha256": "715a1640ee4991003e1152e486845d208d3731222b7808cb9479eecf8a147935"
+  },
+  "reused_OriginalTT_and_qualification_no_new_reference_or_device_run": true,
+  "schema": "ORIGINAL_SOURCE555_FIXED_NUMERICAL_CHILD_FACTORY_PROOF_V1",
+  "source_resolver_cache_not_modified": true,
+  "stages": "Original fused RMS primal + backward-rstd statistic + compact tensor-power derivative; exact BF16 SwiGLU forward/pair-VJP; distributed residual"
+}

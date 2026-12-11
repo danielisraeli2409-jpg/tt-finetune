@@ -1,0 +1,107 @@
+{
+  "status": "completed",
+  "execution": {
+    "actual_executor": "native_device_owned",
+    "fallback": null,
+    "binding": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/BINDING.json",
+    "runtime": {
+      "bytes": 3209704,
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-runtime-build-14399/cache/native/runtimes/d9edb73e64ea92cce88aa371d3e8b9ae374244b8e2318d779c563c56ce16eb86/unified_native.so",
+      "sha256": "8a91749dfbdce70558b4435e8fb3e305858ffc0a4833933db938c34124f36095"
+    },
+    "program": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/native/PROGRAM.json",
+      "sha256": "37c170e851e95104a020613275567231f84983bb224fdef852df555f37f9224b",
+      "template": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/PROGRAM.json",
+        "sha256": "ecef2e59be19356de392ea46900ba502c0a3006fd2db156860da3ad9f231050d"
+      },
+      "steps": 5,
+      "qualification_only_observations": {},
+      "numerical_instruction_or_initializer_or_state_binding_changes": false
+    },
+    "numerical_acceptance": "INTEGRATION_CANDIDATE",
+    "complete_step_one_launch": true,
+    "HOST_submissions": 1,
+    "HOST_numerical_submissions_during_device_execution": 0,
+    "HOST_checkpoint_IO_callbacks": 0,
+    "HOST_ready_publications": 2,
+    "autonomy_scope": "DEVICE_OWNED_BETWEEN_EXPLICIT_INPUT_AND_CHECKPOINT_IO_BOUNDARIES",
+    "no_interstep_HOST_decisions": false,
+    "all_evolving_updates_complete": true,
+    "selected_adapter": null,
+    "HOST_submissions_scope": "NUMERICAL_REGION_SUBMISSIONS_PLUS_CHECKPOINT_CALLBACKS_PLUS_POST_INITIAL_INPUT_READY_PUBLICATIONS",
+    "HOST_input_IO_windows": 2,
+    "HOST_input_IO_callbacks": 1,
+    "HOST_input_IO_boundaries_after_initial_launch": 1,
+    "invocation_launch_scope": "DEVICE_OWNED_WINDOWS_WITH_EXPLICIT_COMPLETED_INPUT_IO",
+    "input_transport": "BOUNDED_SOURCE_TYPED_INPUT_IO_V1",
+    "unrestricted_streaming": false,
+    "whole_invocation_device_owned_without_HOST_IO": false,
+    "device_owned_between_explicit_input_IO": true,
+    "input_IO_is_not_numerical_operation_dispatch": true
+  },
+  "train_losses": [
+    5.375,
+    5.46875,
+    5.34375,
+    5.46875,
+    5.34375
+  ],
+  "optimizer_state_saved": true,
+  "optimizer_step": 5,
+  "invocation_steps": 5,
+  "prepared_data_state": {
+    "schema": "tt-native-prepared-data-v1",
+    "data_plan": "discarded-compile-probe:2709373758e0c2cfc59081efdef93f872a0b8bd02276f1a22cfb0581fa567f42",
+    "input_contract": "a00ab22c41535674564ce01346d1d4846785d42a308cb95d76204e0da2c393a8",
+    "cursor": {
+      "epoch": 0,
+      "batch_cursor": 5
+    },
+    "completed_optimizer_updates": 5,
+    "completed_microbatches": 5
+  },
+  "physical_state": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/native/execution/NATIVE_STEP_WORDS.bin.TERMINAL_STATE.bin",
+    "sha256": "2f42e532f25e45f51ecb35245e793dd4d4578634efda502dcb8c2b2eac8f9893",
+    "receipt": {
+      "all_physical_words_finite": true,
+      "bytes": 49152,
+      "contract": "COMPLETE_TILED_BF16_OPTIMIZER_STATE_V1",
+      "data_type_enum": 2,
+      "includes_internal_rank_parameter_and_moment_padding": true,
+      "independent_numerical_acceptance": false,
+      "itemsize": 2,
+      "layout": "TILE32_FACE16_BF16_WORDS",
+      "observed_after_real_terminal_CQ_completion": true,
+      "physical_page_bytes": 2048,
+      "shape": [
+        768,
+        32
+      ],
+      "state_label": 1746,
+      "steps": 5
+    }
+  },
+  "device_closed": true,
+  "checkpoint": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/native/checkpoints/final_model.pth",
+  "native_runtime_report": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-installed-saved-row-native5-14407/native/execution/native_program_metrics.json",
+  "total_job_seconds": 9.209532393004338,
+  "new_FULL_or_STRICT5_acceptance": false,
+  "clean_performance_acceptance": false,
+  "step_seconds": [
+    0.003070957037037037,
+    0.0031010874074074075,
+    0.0031007651851851854,
+    0.0031073385185185188,
+    0.0031052
+  ],
+  "step_timing_scope": "DEVICE_FULL_STEP_BOUNDARY_ENVELOPES;DIAGNOSTIC_MARKERS_INCLUDED",
+  "useful_tokens": 640,
+  "physical_tokens": 640,
+  "supervised_targets": 635,
+  "diagnostic_mean_step_ms": 7.8813516,
+  "diagnostic_useful_tokens_per_second": 16240.869142292802,
+  "diagnostic_physical_tokens_per_second": 16240.869142292802
+}

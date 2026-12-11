@@ -1,0 +1,626 @@
+{
+  "Original_counters": {
+    "CreateCompileHandles": 1,
+    "CreateDataHandles": 27,
+    "CreateXlaTensor": 5452,
+    "DestroyLtcTensor": 3526,
+    "DestroyXlaTensor": 3526,
+    "DeviceDataCacheMiss": 1,
+    "ExecuteComputation": 1,
+    "PersistentCacheMiss": 1,
+    "StableHloCompile": 1,
+    "UncachedCompile": 1,
+    "xla::_copy_from": 391,
+    "xla::_propagate_xla_data": 4,
+    "xla::_softmax": 24,
+    "xla::_to_copy": 391,
+    "xla::_unsafe_view": 193,
+    "xla::add": 412,
+    "xla::alias": 25,
+    "xla::alias_copy": 25,
+    "xla::arange_out": 3,
+    "xla::clone": 25,
+    "xla::div": 24,
+    "xla::einsum": 48,
+    "xla::embedding_symint": 2,
+    "xla::empty_strided_symint": 99,
+    "xla::empty_symint": 497,
+    "xla::expand_copy_symint": 78,
+    "xla::fill_": 50,
+    "xla::index": 1,
+    "xla::le": 1,
+    "xla::logical_and": 2,
+    "xla::mean": 98,
+    "xla::mm": 289,
+    "xla::mul": 604,
+    "xla::permute_copy": 313,
+    "xla::pow": 24,
+    "xla::rsqrt": 49,
+    "xla::slice_copy": 120,
+    "xla::sub": 49,
+    "xla::tanh": 24,
+    "xla::unsqueeze_copy": 2,
+    "xla::view_copy_symint": 684,
+    "xla::view_symint": 976,
+    "xla::where": 25
+  },
+  "Original_observability_logit_guard": {
+    "bit_exact": true,
+    "bit_mismatches": 0,
+    "exact": true,
+    "finite": true,
+    "max_abs": 0.0,
+    "mismatches": 0,
+    "value_exact": true
+  },
+  "canonical_baseline_locality_usable": true,
+  "first_differing_layer": 0,
+  "model": {
+    "repo": "openai-community/gpt2-medium",
+    "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+  },
+  "model_accepted": false,
+  "native_counters": {
+    "CachedCompile": 231,
+    "CreateCompileHandles": 181,
+    "CreateDataHandles": 1160,
+    "CreateXlaTensor": 5373,
+    "DestroyLtcTensor": 4336,
+    "DestroyXlaTensor": 4336,
+    "ExecuteComputation": 412,
+    "PersistentCacheMiss": 181,
+    "StableHloCompile": 181,
+    "UncachedCompile": 181,
+    "xla::_copy_from": 990,
+    "xla::_log_softmax": 1,
+    "xla::_log_softmax_backward_data": 1,
+    "xla::_propagate_xla_data": 264,
+    "xla::_softmax": 24,
+    "xla::_to_copy": 800,
+    "xla::_unsafe_view": 1,
+    "xla::add": 294,
+    "xla::addmm": 96,
+    "xla::constant_pad_nd": 192,
+    "xla::copy": 240,
+    "xla::detach_copy": 51,
+    "xla::div": 26,
+    "xla::empty_strided_symint": 25,
+    "xla::empty_symint": 800,
+    "xla::expand_copy_symint": 74,
+    "xla::fill_": 25,
+    "xla::gelu": 24,
+    "xla::mean": 98,
+    "xla::mm": 2,
+    "xla::mul": 275,
+    "xla::neg": 1,
+    "xla::nll_loss_backward": 1,
+    "xla::nll_loss_forward": 1,
+    "xla::permute_copy": 288,
+    "xla::pow": 25,
+    "xla::rsqrt": 49,
+    "xla::slice_copy": 651,
+    "xla::slice_scatter": 1,
+    "xla::split_copy": 24,
+    "xla::sub": 49,
+    "xla::sum": 2,
+    "xla::t_copy": 2,
+    "xla::tanh": 24,
+    "xla::transpose_copy": 96,
+    "xla::view_copy_symint": 752,
+    "xla::where": 24,
+    "xla::zero_": 1
+  },
+  "native_observability_logit_guard": {
+    "bit_exact": true,
+    "bit_mismatches": 0,
+    "exact": true,
+    "finite": true,
+    "max_abs": 0.0,
+    "mismatches": 0,
+    "value_exact": true
+  },
+  "observations": [
+    {
+      "input": {
+        "bit_exact": true,
+        "bit_mismatches": 0,
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "mismatches": 0,
+        "value_exact": true
+      },
+      "layer": 0,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 126162,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.138824462890625,
+        "mismatches": 126162,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 126162,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.138824462890625,
+        "mismatches": 126162,
+        "value_exact": false
+      },
+      "layer": 1,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 130529,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.264892578125,
+        "mismatches": 130529,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 130529,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.264892578125,
+        "mismatches": 130529,
+        "value_exact": false
+      },
+      "layer": 2,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 130786,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6855926513671875,
+        "mismatches": 130786,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 130786,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6855926513671875,
+        "mismatches": 130786,
+        "value_exact": false
+      },
+      "layer": 3,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 130890,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.3993377685546875,
+        "mismatches": 130890,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 130890,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.3993377685546875,
+        "mismatches": 130890,
+        "value_exact": false
+      },
+      "layer": 4,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 130952,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.517578125,
+        "mismatches": 130952,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 130952,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.517578125,
+        "mismatches": 130952,
+        "value_exact": false
+      },
+      "layer": 5,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 130993,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.5283203125,
+        "mismatches": 130993,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 130993,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.5283203125,
+        "mismatches": 130993,
+        "value_exact": false
+      },
+      "layer": 6,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131006,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.799560546875,
+        "mismatches": 131006,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131006,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.799560546875,
+        "mismatches": 131006,
+        "value_exact": false
+      },
+      "layer": 7,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131016,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.631591796875,
+        "mismatches": 131016,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131016,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.631591796875,
+        "mismatches": 131016,
+        "value_exact": false
+      },
+      "layer": 8,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131027,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.62109375,
+        "mismatches": 131027,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131027,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.62109375,
+        "mismatches": 131027,
+        "value_exact": false
+      },
+      "layer": 9,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131036,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.64990234375,
+        "mismatches": 131036,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131036,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.64990234375,
+        "mismatches": 131036,
+        "value_exact": false
+      },
+      "layer": 10,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131037,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6499099731445312,
+        "mismatches": 131037,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131037,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6499099731445312,
+        "mismatches": 131037,
+        "value_exact": false
+      },
+      "layer": 11,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131041,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6585845947265625,
+        "mismatches": 131041,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131041,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6585845947265625,
+        "mismatches": 131041,
+        "value_exact": false
+      },
+      "layer": 12,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131052,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6471939086914062,
+        "mismatches": 131052,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131052,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6471939086914062,
+        "mismatches": 131052,
+        "value_exact": false
+      },
+      "layer": 13,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131051,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6259765625,
+        "mismatches": 131051,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131051,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6259765625,
+        "mismatches": 131051,
+        "value_exact": false
+      },
+      "layer": 14,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131057,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6171875,
+        "mismatches": 131057,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131057,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6171875,
+        "mismatches": 131057,
+        "value_exact": false
+      },
+      "layer": 15,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131053,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.61376953125,
+        "mismatches": 131053,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131053,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.61376953125,
+        "mismatches": 131053,
+        "value_exact": false
+      },
+      "layer": 16,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131053,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.607421875,
+        "mismatches": 131053,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131053,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.607421875,
+        "mismatches": 131053,
+        "value_exact": false
+      },
+      "layer": 17,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131062,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6162109375,
+        "mismatches": 131062,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131062,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6162109375,
+        "mismatches": 131062,
+        "value_exact": false
+      },
+      "layer": 18,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131059,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6162109375,
+        "mismatches": 131059,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131059,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.6162109375,
+        "mismatches": 131059,
+        "value_exact": false
+      },
+      "layer": 19,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131062,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.631103515625,
+        "mismatches": 131062,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131062,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.631103515625,
+        "mismatches": 131062,
+        "value_exact": false
+      },
+      "layer": 20,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131063,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.640869140625,
+        "mismatches": 131063,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131063,
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.640869140625,
+        "mismatches": 131063,
+        "value_exact": false
+      },
+      "layer": 21,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131061,
+        "exact": false,
+        "finite": true,
+        "max_abs": 1.7126121520996094,
+        "mismatches": 131061,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131061,
+        "exact": false,
+        "finite": true,
+        "max_abs": 1.7126121520996094,
+        "mismatches": 131061,
+        "value_exact": false
+      },
+      "layer": 22,
+      "output": {
+        "bit_exact": false,
+        "bit_mismatches": 131066,
+        "exact": false,
+        "finite": true,
+        "max_abs": 6.4608917236328125,
+        "mismatches": 131066,
+        "value_exact": false
+      }
+    },
+    {
+      "input": {
+        "bit_exact": false,
+        "bit_mismatches": 131066,
+        "exact": false,
+        "finite": true,
+        "max_abs": 6.4608917236328125,
+        "mismatches": 131066,
+        "value_exact": false
+      },
+      "layer": 23,
+      "output": null
+    }
+  ],
+  "original_reference_replaced": false,
+  "production_changed": false,
+  "scope": "One held-initial-state whole-forward locality diagnostic, not a new oracle.\n\nThe installed model's standard output_hidden_states API exposes decoder edges.\nIts logits MUST match the saved unmodified Original first-forward words before\nthose edges can explain that baseline. Native existing retired block outputs\nare observed, and its logits must match its saved baseline too. No optimizer,\ntraining-reference modification, production change or model acceptance.\n",
+  "source_sha256": "c9b6a2ddb23ba9f1c916913dbae696aeb40e29ac0dfb387df9db71e4aa646726",
+  "status": "FORWARD_LOCALITY_DIAGNOSTIC_COMPLETE",
+  "tensors_sha256": "885b40eb0809491146298c2ceb7f59599a312db107ca62ffaa1a3d653bc59509"
+}

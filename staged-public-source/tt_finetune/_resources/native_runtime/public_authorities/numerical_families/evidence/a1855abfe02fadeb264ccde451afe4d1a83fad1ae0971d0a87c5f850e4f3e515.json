@@ -1,0 +1,236 @@
+{
+  "Source_native_transport_is_NOT_independent_reference": true,
+  "actual_ordinal_input_requirement": "original consumer path/order/FP32 coefficient geometry and all changing Source MT seed/microstep frames",
+  "actual_used_program_requirement": "four exact regenerated parent phases already checked against actual Source GenericOps and separate independent component family",
+  "geometry_parameterization": "same existing typed Plan constructors, independent MHA example/head products and unchanged MQA head-reduction domain; no model/RBS ceilings",
+  "numerical_scope": "original FP32 ordinal attention only; not arbitrary SDPA, alternate reduction/precision/scale/softcap owners",
+  "physical_scope": "existing generation/context/CQ guards mandatory; exact execution peak UNKNOWN",
+  "proofs": [
+    {
+      "evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-compact-mask-component-14475/COMPARISON_MHA_micro5.json",
+          "sha256": "a08f22cbd387fe9ccd6185bc3b3755e9a2de65ba4289cc4f6e587234db9c9cee"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-compact-mask-component-14475/COMPARISON_MHA_micro6.json",
+          "sha256": "3c72db1c2b5eeb94b39be49bdc9a568290ab2ce5c9f2a99f8bdcbc49cb0df380"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-compact-mask-component-14475/ORIGINAL_SOURCE_AUTHORITY.json",
+          "sha256": "6a5100bb8cdab5ab57f7a244c53b8077e73098dcd2f75ced5538211d44e390a6"
+        }
+      ],
+      "kind": "MHA",
+      "source_checks": [
+        {
+          "class_name": "DenseOrdinalMHAAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_mha_attention.py",
+            "sha256": "c7ba913fa14276e8498c723daa4f611ba2d5c799443b528fdafa39032eeabba9"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/dense_ordinal_mha_attention.py",
+            "sha256": "c7ba913fa14276e8498c723daa4f611ba2d5c799443b528fdafa39032eeabba9"
+          },
+          "removed_metadata": [],
+          "whole_file_byte_exact": true
+        },
+        {
+          "class_name": "DenseOrdinalMQAAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_mqa_attention.py",
+            "sha256": "e65d3d01d12261a0e8f662e77422ee3986d6bce3da93e542a80819dbb4504324"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/dense_ordinal_mqa_attention.py",
+            "sha256": "a41fd9cad2a54640ee67f47af78bff891876648e7f334c38ba9ce8cdc23f5873"
+          },
+          "removed_metadata": [
+            "metadata_local_plan_alias",
+            "metadata_local_plan_alias",
+            "inline_same_original_compact_constructor",
+            "constructor_observer_import",
+            "constructor_observer_callback",
+            "metadata_local_plan_alias",
+            "metadata_local_plan_alias",
+            "inline_same_original_compact_constructor",
+            "constructor_observer_import",
+            "constructor_observer_callback"
+          ],
+          "whole_file_byte_exact": false
+        },
+        {
+          "class_name": "DenseFlattenedMQATwoAxisAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_flattened_mqa_attention.py",
+            "sha256": "a90e57ea146ba1e4e21de8aa9feb0d69a8acf939f1831a351eeb7d02fda9376d"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/dense_two_axis_flattened_mqa_attention.py",
+            "sha256": "a90e57ea146ba1e4e21de8aa9feb0d69a8acf939f1831a351eeb7d02fda9376d"
+          },
+          "removed_metadata": [],
+          "whole_file_byte_exact": true
+        },
+        {
+          "class_name": "DensePhasedTwoAxisAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_phased_attention.py",
+            "sha256": "1cec4c1f7da5131da866054d1eccb8c2c34acce7cfb5bb1103f6988f71941c98"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/dense_two_axis_phased_attention.py",
+            "sha256": "1cec4c1f7da5131da866054d1eccb8c2c34acce7cfb5bb1103f6988f71941c98"
+          },
+          "removed_metadata": [],
+          "whole_file_byte_exact": true
+        },
+        {
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_probability_tiles.py",
+            "sha256": "cf2acde373ec5fbbd1d4543e308c4af902f1231b9d258908fcfe819771a26ae0"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/dense_ordinal_probability_tiles.py",
+            "sha256": "cf2acde373ec5fbbd1d4543e308c4af902f1231b9d258908fcfe819771a26ae0"
+          },
+          "original_RNG_input_source_byte_exact": true
+        },
+        {
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_promoted_dropout.py",
+            "sha256": "3a6e6ec7f2550882fb4835d6103c21e1d9bceac3aef799ea21876869f4461480"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/dense_promoted_dropout.py",
+            "sha256": "3a6e6ec7f2550882fb4835d6103c21e1d9bceac3aef799ea21876869f4461480"
+          },
+          "original_RNG_input_source_byte_exact": true
+        },
+        {
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/training_dropout.py",
+            "sha256": "16fa7f48bb451b1c262c36b7791ad846b5ca4462d1e3688a3588f7b4a28ac1a3"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-compact-source-14473/source/tt_finetune/runtime/training_dropout.py",
+            "sha256": "16fa7f48bb451b1c262c36b7791ad846b5ca4462d1e3688a3588f7b4a28ac1a3"
+          },
+          "original_RNG_input_source_byte_exact": true
+        }
+      ]
+    },
+    {
+      "evidence": [
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-compact-mqa-component-14482/COMPARISON_MQA_micro5.json",
+          "sha256": "770b55ba31a3a5ec6009fd42e9a535aafdd46d8c616bd06cdc2acd85c9df90f8"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-compact-mqa-component-14482/COMPARISON_MQA_micro6.json",
+          "sha256": "033fdb540f35de5a7ef2a00487aebb28d37148fc4d873d759901356187cce181"
+        },
+        {
+          "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-ordinal-compact-mqa-component-14482/ORIGINAL_SOURCE_AUTHORITY.json",
+          "sha256": "6a5100bb8cdab5ab57f7a244c53b8077e73098dcd2f75ced5538211d44e390a6"
+        }
+      ],
+      "kind": "MQA",
+      "source_checks": [
+        {
+          "class_name": "DenseOrdinalMQAAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_mqa_attention.py",
+            "sha256": "e65d3d01d12261a0e8f662e77422ee3986d6bce3da93e542a80819dbb4504324"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-replay-source-14476/source/tt_finetune/runtime/dense_ordinal_mqa_attention.py",
+            "sha256": "a41fd9cad2a54640ee67f47af78bff891876648e7f334c38ba9ce8cdc23f5873"
+          },
+          "removed_metadata": [
+            "metadata_local_plan_alias",
+            "metadata_local_plan_alias",
+            "inline_same_original_compact_constructor",
+            "constructor_observer_import",
+            "constructor_observer_callback",
+            "metadata_local_plan_alias",
+            "metadata_local_plan_alias",
+            "inline_same_original_compact_constructor",
+            "constructor_observer_import",
+            "constructor_observer_callback"
+          ],
+          "whole_file_byte_exact": false
+        },
+        {
+          "class_name": "DenseFlattenedMQATwoAxisAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_flattened_mqa_attention.py",
+            "sha256": "a90e57ea146ba1e4e21de8aa9feb0d69a8acf939f1831a351eeb7d02fda9376d"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-replay-source-14476/source/tt_finetune/runtime/dense_two_axis_flattened_mqa_attention.py",
+            "sha256": "a90e57ea146ba1e4e21de8aa9feb0d69a8acf939f1831a351eeb7d02fda9376d"
+          },
+          "removed_metadata": [],
+          "whole_file_byte_exact": true
+        },
+        {
+          "class_name": "DensePhasedTwoAxisAttention",
+          "complete_class_AST_exact_after_only_listed_metadata_substitution": true,
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_phased_attention.py",
+            "sha256": "1cec4c1f7da5131da866054d1eccb8c2c34acce7cfb5bb1103f6988f71941c98"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-replay-source-14476/source/tt_finetune/runtime/dense_two_axis_phased_attention.py",
+            "sha256": "1cec4c1f7da5131da866054d1eccb8c2c34acce7cfb5bb1103f6988f71941c98"
+          },
+          "removed_metadata": [],
+          "whole_file_byte_exact": true
+        },
+        {
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinal_probability_tiles.py",
+            "sha256": "cf2acde373ec5fbbd1d4543e308c4af902f1231b9d258908fcfe819771a26ae0"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-replay-source-14476/source/tt_finetune/runtime/dense_ordinal_probability_tiles.py",
+            "sha256": "cf2acde373ec5fbbd1d4543e308c4af902f1231b9d258908fcfe819771a26ae0"
+          },
+          "original_RNG_input_source_byte_exact": true
+        },
+        {
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_promoted_dropout.py",
+            "sha256": "3a6e6ec7f2550882fb4835d6103c21e1d9bceac3aef799ea21876869f4461480"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-replay-source-14476/source/tt_finetune/runtime/dense_promoted_dropout.py",
+            "sha256": "3a6e6ec7f2550882fb4835d6103c21e1d9bceac3aef799ea21876869f4461480"
+          },
+          "original_RNG_input_source_byte_exact": true
+        },
+        {
+          "current": {
+            "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/training_dropout.py",
+            "sha256": "16fa7f48bb451b1c262c36b7791ad846b5ca4462d1e3688a3588f7b4a28ac1a3"
+          },
+          "original": {
+            "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-bf16-ordinal-replay-source-14476/source/tt_finetune/runtime/training_dropout.py",
+            "sha256": "16fa7f48bb451b1c262c36b7791ad846b5ca4462d1e3688a3588f7b4a28ac1a3"
+          },
+          "original_RNG_input_source_byte_exact": true
+        }
+      ]
+    }
+  ],
+  "schema": "ORIGINAL_ORDINAL_PARENT_COMPOSITION_SOURCE_PROOF_V1",
+  "state": "PENDING_MAIN_REVIEW_NOT_ACTIVE"
+}

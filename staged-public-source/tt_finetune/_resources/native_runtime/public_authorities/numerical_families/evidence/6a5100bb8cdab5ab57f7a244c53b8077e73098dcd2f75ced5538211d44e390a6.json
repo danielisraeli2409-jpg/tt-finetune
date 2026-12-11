@@ -1,0 +1,13 @@
+{
+  "files": {
+    "/home/danielisraeli/model_zoo/qwen-continuation-20260927.EAkvlwzp/hf-cache/hub/models--bigcode--santacoder/snapshots/bb3be599767d93ce716293e9193c027e855a9524/modeling_gpt2_mq.py": "ffb76a95babdbb1cbf218a3dc0fcb9ad96ba1db8ea1baf4253dae8e87faa934e",
+    "/home/danielisraeli/model_zoo/qwen-continuation-20260927.EAkvlwzp/venv/lib/python3.12/site-packages/transformers/models/gpt2/modeling_gpt2.py": "b591253d7acadd39635bbf6f9f6fd0a97d6be5d7cf901074e2d959ff3e478e80",
+    "/home/danielisraeli/model_zoo/qwen-continuation-20260927.EAkvlwzp/venv/lib/python3.12/site-packages/transformers/masking_utils.py": "7a963feed8173b8265298dd24350c166222ce6b4719442fce48ab414d0478a6a"
+  },
+  "MHA": "installed transformers.models.gpt2.modeling_gpt2.eager_attention_forward unmodified",
+  "MQA": "pinned GPT2MQAttention._attn FunctionDef compiled without AST changes",
+  "MQA_method_ast_sha256": "237ecd213facaac61f02dee14f82a74a6570fce31e38ea3f1ba0a04c13e144a7",
+  "scalar_and_causal_where_and_add_and_softmax_and_VJP_unmodified": true,
+  "additive_producer": "actual Transformers eager_mask with causal/key-padding and packed_sequence_mask_function",
+  "lifted_probability_dropout": "existing ExplicitMaskDropout actual original ordinal FP32 coefficient product"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "tt-native-qualified-counter-component-resource-v1",
+  "files": {
+    "component.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/COUNTER_COMPONENT_REVIEW_001.json",
+      "sha256": "ba90296731812e7d1dbb02bcdcd326b9907a28a16fa591bbb8f03a130faaa3bb",
+      "bytes": 2423
+    },
+    "definition.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/dynamic-native-scalar-module-001/DYNAMIC_SCALAR_MODULE_001.json",
+      "sha256": "107481972d82c6175569964d8a60bda1d75ea79bedafc25f66b65f775086433a",
+      "bytes": 23110
+    },
+    "module.ttnn": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/gptneo-24-HOST-boundary-card0-016/binaries/binary-11-5.ttnn",
+      "sha256": "378dae711df9ccf18fa2e772fbfbf2026cdee51439200a1a6a8a70c8b2c7d9c2",
+      "bytes": 38544
+    },
+    "metadata.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-24-005/module-378dae711df9ccf18fa2e772fbfbf2026cdee51439200a1a6a8a70c8b2c7d9c2.json",
+      "sha256": "301c73a249c3c72e4ca3856722da2d474504da987f0ae541f3175da57d3d78ee",
+      "bytes": 117782
+    },
+    "signed_words.bin": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/SCALAR_WORDS.bin",
+      "sha256": "ff10b5e576af0d44544d317c6a31275ad01359e17476010a1cfda915ea125c62",
+      "bytes": 376832
+    },
+    "result.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/RESULT.json",
+      "sha256": "39972422568788a000c53c6d97a63d61b24beccacfe9583a727e9b493a72794a",
+      "bytes": 11411
+    },
+    "runtime.json": {
+      "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/native-scalar-counter-component-card0-001/ACTUAL_LOADED_RUNTIME.json",
+      "sha256": "727788c6b1033f17fd0fabd3c52b8b75aa5c517c03eb53e47497fcc612da9b78",
+      "bytes": 3379
+    }
+  },
+  "scope": "EXISTING_47104_FP32_SIGNED_WORD_COMPONENT;NOT_NEW_MODEL_QUALIFICATION"
+}

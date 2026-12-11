@@ -1,0 +1,19 @@
+{
+  "before": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-frozen-baddbmm-closure-20261111/source/tt_finetune/runtime/native_owner_families.py",
+    "sha256": "2183f140b466f92833b818d295fa763b9b7b96513f66e90eec9a70f3d3002d1d"
+  },
+  "classification": "A_FIXED_METADATA_OBSERVER_OR_VERIFIER_ONLY",
+  "current": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_owner_families.py",
+    "sha256": "902655667a50718f0c6241e23551f7d3e6b125bbc8fee819045338ae5f07277d"
+  },
+  "exact_diff": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/CURRENT_INNER_SEAL_REVIEW_v1/metadata-diffs/frozen-current-owner-hook.diff",
+    "sha256": "09b200f39ce886ebb055b9d638ea18ca72c617adb82761fa25eb8564fc10155e"
+  },
+  "new_semantic_domain_requires_separate_Source560_evidence": true,
+  "numerical_owner_or_kernel_or_class_MRO_sources_changed": false,
+  "schema": "FROZEN_CHILD_CURRENT_METADATA_HOOK_SUCCESSOR_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVE"
+}

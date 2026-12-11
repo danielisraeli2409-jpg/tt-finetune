@@ -1,0 +1,2343 @@
+{
+  "assets": {
+    "MODULES.json": "b14d7275821a19341cd3c36c9e012b1224bee17deb62f0b9f90212625ae393a8",
+    "allocation_lifetime_replay_5155.py": "81df096492d0df152493f169e4b33e0cd6d57fcb7f0877f8359d3cad500e3efb",
+    "attention_mask_page_cache13692.py": "00f09b91c22ae9300551aa97fae4455dbfccd0a19d49b458911b5deb1d213832",
+    "backward_concat_ports_linker_4728.cpp": "2024b045201ccb60f36c773151b021a2ce6c502d5729b824af2b82629cb0c92c",
+    "backward_shared_concat_4725.py": "9d7157f4ad321302e0e43f6f549b8e56fc450d517983ed9c210a7e2042664b0f",
+    "backward_shared_values_4710.py": "020106a52e83034427286af5f5ac0755ff511e468f0c7724fca2a3ffdca41444",
+    "balanced_identity_scatter_banks12992.py": "f004eeab1757520f723a9ee4e15b25794a940336301f48d23cd1c6c5a1484ce8",
+    "build_attention_reader_tool_3009.py": "6259e3b30423961b27cd40f69a36f5283dbab74b951af1d49ff35942fcd3b4ab",
+    "build_backward_concat_linker_4728.py": "ee11c45ce076caf58539546f391f5743843db4a6144ced504ae2e95a501a154d",
+    "build_compiler_workspace_runtime_3237.py": "62094b65b611479a483b5c6c8c957ac95787936a4588044ffba2269010acd1a7",
+    "build_query_attention_schedule_tool_2970.py": "5d88efbc0d62cb07666521ae0b9ab6d6ba8ae7be7ecc95b2c3c31e640121b0cc",
+    "build_raw_input_layout_tool_3102.py": "71dfd94895190ac3c0930671ce6bc2b6d07cef6073c2674c36f6df6295852c43",
+    "caller_mutation_value_graph_5977.py": "935499328cc3483c1752c77005d5b8eb4186468aa86d750543d2a8ce57bf147a",
+    "caller_value_generations_5927.py": "5eed827f06d416fff5a250fa3e560e6e034e325e5bdb47eedd8a60ad921d3e25",
+    "causal_statistics_suffix_4756.py": "ef888cc5128bd695e6b2347ed78359d32f918fbc778fe0efb456377ddfb586be",
+    "causal_suffix_transport_4766.py": "dbcf2db1e7e1ea6665ec0b3a1a3339b61e01e7468ce48847d89c4068330cc65a",
+    "check_backward_concat_4726.py": "28828aa733f8d2e228638a70d9a8bee80de4933a20b2e80b47303edcb916f48d",
+    "check_causal_statistics_suffix_4757.py": "453f9eae2d4cd8ef984cff528653b15e11a0d42a82f6f5bcac089c39bb4e1d4e",
+    "check_causal_suffix_transport_4767.py": "d4927dcf58b95d3adffb386f36ace88a91f44c619cf10097e1be1e1cb3e8ba3c",
+    "check_coordinated_statistics_reuse_5104.py": "c04519aca34f359fe58acbfb61fed545a9814ca246e756885be090caf7a529dd",
+    "check_guarded_KV_prefix_4801.py": "7d3165ac9cff601fed424a5e1ebeecffdd05812e4b1e1f2f99f47562cf5434c2",
+    "check_head_tile_transport_4675.py": "8ce54d1cde56277247fa9b798fedeef03603671b1930e38cc5064b0ac9d84fdf",
+    "check_query_packet_DQ_4510.py": "d0aaa87725bfb423fac17a99735f89a9e702ce5d7d0ec4de76c6e951bb53db04",
+    "check_resident_FP32_group_reduce_4557.py": "18d7d1ccd98daecaae5fd200c4d4176b23c70d9d55fd2da912693d04b1a4f587",
+    "check_workspace_intervals10050.py": "bb81673be5218436d9ee7bec3b15876a5e5ea3d207597b05f240d38e2d2bb1e5",
+    "collapsed_causal_KV_prefix_4978.py": "c4166732351f9408d7653afcb5495d56689ba5ce70013f6998a21a24c4812e2b",
+    "column_packet_KV_4986.py": "add7f692ad7bc23d769be925c044679a0c8a39c67b9367935bad7c8bdb5e1088",
+    "combined_safe_program_specs_host_001.py": "e654d0df0ecb1febade029fc5a1283d78f1075948bf607ed37d9746b5ff6d140",
+    "compact_uniform_mask_linker_5230.cpp": "71e0a3d5beb70b00bacaccfa9b1f4c2fd8e09d3ea71dfbf5d456bc2da353631f",
+    "compile_independent_ordinal_rows_7187.py": "24d95706ac255ec07942f0dca384cf92308c9557532b7f17f44e82049bc4e023",
+    "compile_modular_loop_liveness_001.py": "58913a9f98794ebfbe22ba7337c2fb0bba22c8efdb8f60be1b16fc397382ed0b",
+    "compile_offline_intervals10065.py": "633e6bd6dd21d440aa5d9bc1997b08662d73237b05e9aaa413b017c7e9071b28",
+    "compile_variant_completion_liveness_685.py": "9f3eb4541305d4b8c1412f44a7111ee43294f3b65d0284fea9587fe19207cc97",
+    "compile_workspace_intervals10047.py": "e1a57c42fed9b59562de254cf7fe13c5e9f4a92c22020ac65209952d287e7d6c",
+    "coordinated_statistics_builder_5101.py": "31bbaef68c0fcccfd4a421cfd2162fabe79baf7b35cb64a3e10ca5f6ce130d12",
+    "coordinated_statistics_reuse_5100.py": "9fd32a866c0fef402771975c3745293bccad44f749e590054a474f240224f84b",
+    "coordinated_statistics_transport_5120.py": "632b2884ae75aca40b89698716b0e7bd858a4c671b5a65cd3e53399509083c8d",
+    "coordinated_statistics_transport_builder_5121.py": "0a8fd514196186db5db9081b3c6f65e9a51402b9856e64a5c7a964446c08ae9c",
+    "current_retention_analysis_4838.py": "4dbd55d0cb2c244b6db405879cb4f37e1864777d65c5f2528755d62dd844be07",
+    "decoder_prefix_port_plan_4070.py": "2644207e4d79311b83ddc35fc466111795ef81a477a4eecc08b2af44b9714433",
+    "decoder_prefix_port_plan_4074.py": "40803cb7be52ee4be31434e938eeacdddb3b9cca35accc24e901c37884d8cb6f",
+    "decoder_prefix_retention_census_4060.py": "2a40cb383015e8fefcd57842a2494c4abb6364d9bcd949a047d7696d029434b2",
+    "decoder_prefix_value_proof_4065.py": "72378feac10295475bff14ca24bd9008224230cd5f65a8cba476dca1cd61b8f4",
+    "decoder_prefix_write_contracts_4063.py": "afbab416a35eeaaf4c77b69d35f4cbfdc804f2903db17546b1c55f3e50fbafc1",
+    "decoder_retained_ports_linker_4072.cpp": "f9ab7ac5fd0e86dadaa1f961b26a5ec36afc832333394feaa34c583b4199aa63",
+    "decoder_retention_effects_4068.py": "844b52d4a1a324377761d113e94b09f312d97934b9e1009dd113466d81519977",
+    "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-build-001/flatc": "f60930f69abfc8aedbe57ed3842cd12efff1fab32c338f2276d43870f70f87a3",
+    "distributed_KV_cache_3386.py": "ee868a0818edb9eb52979695b1e814eba997ea01e31a35bfac8d1920e069b9bf",
+    "distributed_KV_internal_3402.py": "25187acee4689289b46934a733278916469b059fdef7e25cccd90fa289719997",
+    "emit_tagged_prefix_pad_3073.cpp": "83cfef1405b2b76d662556231713708ecbff8d5f83795015f783cdbd2b582e95",
+    "exact_caller_values_5967.py": "b6bd646bec8120d907230c6979cf0e0527270659fa54648931a16ddaa67357d5",
+    "exact_consumed_CPU_authority9153.py": "bc6dbcbe961b341507e1c2aec817ea2ffc1928b0f49b2480bc5a6a446f0c0b99",
+    "export_causal_suffix_transport_4772.py": "295a2e39e6a750ed7da8446368b83ff432f5ff3e6313af599caf6a83b6eb961a",
+    "export_column_KV_4992.py": "835bb9a17fa85dff3579f4fd60f1a8e00739c99815184b71c1113ee090cf35c6",
+    "export_coordinated_statistics_5108.py": "1cf46c0c01d6b505e2f2839afbcfd20bc550c59acb890410bdafd20f7872d882",
+    "export_coordinated_statistics_transport_5127.py": "a40b91e6aef575ce7586fccee47ee51e9cc50097eba73255321063afbf11a6f2",
+    "export_guarded_KV_prefix_4806.py": "13b69652d7a61f8fda43e1356fc87b29e1305e4c82e0a5bb121265756c25d73e",
+    "export_internal_KV_3410.py": "a718bf843024b68406a571018d7a5db598aa67500b2383200d002c8a9e6a8042",
+    "export_query_packet_DQ_4515.py": "417ce85e61b930d5603a27cf17c71ef3e025d96ce0f2cab782d236bd673e908c",
+    "export_score_exponential_lifetime_5202.py": "a5e0abe522392d891c2b1e026a27665d202bd3bdecf0c56e643f4b63997c6e8f",
+    "export_streamed_bound_5032.py": "a2cf45ffbcec423e6c362fae1da7931f1939cc28dae3b87efb0200091ea9ae4d",
+    "export_two_key_packet_4098.py": "3b32f6fd03a50c65c92daf8c4dfda02a2c8442f2ca709d06bd05e5974991bb6d",
+    "export_two_key_packet_4491.py": "20e0bd7dcf7bc2d8ebb2a4d2aeeb0fceebf801b380bf805c1b588cabc991d15f",
+    "forward_ports_layernorm_linker11207.cpp": "e83a0fc85bc313881081548fa5251ead59a3d0b04a89a9bb0aa4fc4e423c20fe",
+    "forward_shared_values_5909.py": "3a62e7b26dd5a3f1d8b5251351ebb6d1be409b8d9db75d7221ce4e2a33c1e03a",
+    "full_statistics_query_backward_3233.py": "6178a743fc36e883de42652149736addcb725b7c5777c34dbc7e9d3d5861df1f",
+    "full_word_value_contracts_5964.py": "2934d9ccc33019faa50b55ba5bba2058a2f2afcc3b8d608a54b494d3bf0daab8",
+    "full_writer_value_graph_5965.py": "e27993cedae14acfbaf903f8e8c7ec635573f055bd100c88f02706df4a9d732b",
+    "generic_attention_mask_overlay_6270.cpp": "c887396972fbecedc29fcf10161a0048ec8bb1fd97db3c11af3688c657e50344",
+    "generic_rng_program_overlay_6192.cpp": "1f98263abd5c23f1ca84932149137c23f457f7bec1d05de68790e3e13b9c12f5",
+    "guarded_KV_prefix_builder_4800.py": "7d9ed4767de46781be6c2f5ce8eb897326a39b1f5b986c2709456f262cd62cda",
+    "guarded_causal_KV_prefix_4799.py": "24b0d9766c6960d9b5ecb689fb2c13874baf92ea9a8d4e9ea3e04e91dae66b57",
+    "head_tile_transport_4674.py": "f06a3c7c989a231d9ac85336b6f12c0193ef0694063ead5694d609b7ce7169a1",
+    "independent_query_row_schedule13620.py": "271a2d3fa589c07e1cff037a821f3c10831bd4d22d71532524497394730df8d5",
+    "inspect_compact_KV_cones_3340.py": "e948f9500cdd8edf999507101fd129144c257337823322294e5e0c585fd22d70",
+    "inspect_native_exact_pure_reuse10631.py": "3611d9c978100a787c8b7e6c4866bbfc7078dc0d5c5685ecf42c152ff5e16d2d",
+    "inspect_native_layernorm_math11211.py": "1f03f6f4dc0b55757333fde95d8f06ea8962b64dca9cdc09478c808d7ad9cd4a",
+    "inspect_native_repeated_math10913.py": "2b2b6ee94dae3d1bb98718b2d61b9c162cfb3d92b1b6278093270fd17b48479e",
+    "inspect_native_repeated_reductions10570.py": "b93749266534427dbabec581fa078d1048a1b76e6667916f1e47e5f4827d4d8d",
+    "inspect_outer_layout_generation_reuse10912.py": "4944b5274fb5e220493c923dcfabdcf682fd6b1ce4d67b9c537a9da542304542",
+    "inspect_packed_matrix_transport10541.py": "2a373616bc71ee155fae5ef7b1f655859bbb15009cbe01484132768745ad3a6a",
+    "inspect_post50_gradient_reuse10473.py": "ba3f12a449ab352e1e0a6c6f69e0d411729abeb7950b52bdb432a45fd0fa1225",
+    "inspect_repeated_outer_layout10667.py": "97ef2bce5d0d74e3c7cda20fec013634411ba1b56082dc642cd56a689999fbe5",
+    "inspect_shared_backward_model_5829.py": "943098e55a092143b8b6581e54bec2a4720597eaf27718e29913841c0c8f055b",
+    "last_use_output_reuse_5258.py": "7f63b42d407f7de2acb6cdfda7eb307a661ac39e1f3abcc4be0a56379c16ff08",
+    "last_use_region_plan_5273.py": "3d105953fe9ee94af092a87fa46f4659f9ae98085c1c987191abb0e212c98bd7",
+    "layernorm_literal_value_contract11210.py": "44f49c4441fe09000defe6daca589276d2f0a07ab45704cddabda105366c9308",
+    "leading_unit_value_congruence_5931.py": "3adb26ae9dbeb8214b227bb43ec487910ae6ec937dd9db621ba1f1c28f41ccbc",
+    "link_FP32_group_component_4565.cpp": "1d102d642fd085189d25e0c88b4ade5c31282cfbee275f9a2becaa37fd8f5da5",
+    "link_head_tile_transport_4685.cpp": "fe7cae1c2c0be55dc599f96ec2955bd5250aaba98a10147c72c7d336b60e84d9",
+    "literal_CPU_caller_values11760.py": "06436b4edddd49ab6e352e79cdd7d42c84103908351264eee2cb4c1e592395fd",
+    "literal_aligned_CPU_values11771.py": "5dc4b2aa4d8621bf5dc5eeee473ab3572475e87e8ebd46d6c9961a3788706595",
+    "literal_numeric_attributes_layernorm11208.cpp": "87ae4849b7b4b2254d4ead6ef0d27d3009dc378d9fc3084106065900cddbd17f",
+    "literal_operation_replacement10855.cpp": "47359d2cf1ad64d48ece37c1a4ac0c4ac6e659a4a578ad68d582996b404fa6e6",
+    "literal_root_subgraph_3303.py": "7523fdafdf6d327d30231015a699c980c7736e855c68d6aac363ed75a968acbd",
+    "modular-compiled-training-20261028-001/ATTENTION_MASK_CACHE_HOST13694.json": "26820fc340f19cdad22dc73e33f54bf859e35b38f613453f495d1aef6765e757",
+    "modular-compiled-training-20261028-001/CAUSAL_STATISTICS_SUFFIX_HOST_4757.json": "19ebc37b0751db4b737f7cb3d98f24420798b6c456ea6896488ab4c1028a36d4",
+    "modular-compiled-training-20261028-001/CAUSAL_SUFFIX_TRANSPORT_HOST_4767.json": "0b8e6339d0827666d315a31f92caaf7bf3a0de81be91c4d9b056c5cdbdcd3d89",
+    "modular-compiled-training-20261028-001/COLLAPSED_CAUSAL_KV_HOST_4980.json": "a6841edb9432e337b6cf53bebd7e1f97e40eab6cba625d9bfc99b805c9320bfd",
+    "modular-compiled-training-20261028-001/COLUMN_KV_HOST_4987.json": "525a9ad1f845f431359add635dd12b0201e21496c93beb6d5c58b6d1784d501c",
+    "modular-compiled-training-20261028-001/COORDINATED_STATISTICS_HOST_5104.json": "854d0070f4264a69cc278db2d66904ddef4941ac94959142d19eb28a35174127",
+    "modular-compiled-training-20261028-001/COORDINATED_TRANSPORT_HOST_5124.json": "c6b93223bc443babd6a0a169a8b2c3f0d02a131b7cf8658ca0e27d46d953d041",
+    "modular-compiled-training-20261028-001/DECODER_PREFIX_WRITE_CONTRACTS_4063.json": "c97ab0e45001f6a3704b76f2e48191acb1d3ae3e0dd2ce31fd8ceb472de76b5b",
+    "modular-compiled-training-20261028-001/FP32-group-linker-4565/BUILD.json": "def10f4fcae440b908256cd75fec79e91460829f424d231b9eb92846a278b8e8",
+    "modular-compiled-training-20261028-001/FP32-group-linker-4565/link_FP32_group_component": "a2d8d2080e3c0a2622bbd10ee156747c9f835c14abac80360961a2d568aa3314",
+    "modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/H16-KV2.json": "9871550529166481bb4d3be8a1105bc62e62eff025a3efcde49cd83ccc5e5a55",
+    "modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/H16-KV2.ttnn": "16ca997405089be903793f5c4d877e0bb6409ac234837a828c48fd8f31885700",
+    "modular-compiled-training-20261028-001/FP32-group-reduce-export-4562/RESULT.json": "f91324d3a97a990cb065cbbfecd9938756b2f3294c1bde7d679c4ff9159888e6",
+    "modular-compiled-training-20261028-001/GUARDED_CAUSAL_KV_PREFIX_HOST_4801.json": "d27c979d09e89bed0f51f5d95fbc5686b15dd12c5252b3a7e1b984c907ffa2f2",
+    "modular-compiled-training-20261028-001/LAYER_NORM_LITERAL_VALUE_HOST_GUARDS11212.json": "8410851f76ad92f332a3c1f55beacbfcbaf86521282c26586c56b47d38b976cd",
+    "modular-compiled-training-20261028-001/ORDINAL_TWIST_LOAD_DELTA10459.json": "56770353d63c05b5aca220230d991be2c8277c28ecb37d0250376982b7ba0992",
+    "modular-compiled-training-20261028-001/SCORE_EXPONENTIAL_LIFETIME_HOST_5197.json": "1f7ebc2d61ed333b316310fb06ccaaff906f34f4501785bc31872b2a51a7cd51",
+    "modular-compiled-training-20261028-001/SOURCE_PURE_TILED_WRITER_TEMPLATES10629.json": "c0eb2686dc9762f18b637d7d6dcae6d7315e542392f5e8b7ab94f2b67f864fa0",
+    "modular-compiled-training-20261028-001/TILED_CONCAT_HOST_WORD_GUARDS10861.json": "7a9507cb5e728b35133457054185d17722b13e5e2fdcd2056db009118a1f96b0",
+    "modular-compiled-training-20261028-001/TWO_KEY_QUERY_PACKET_HOST_4092.json": "d4be527eab8e9655cc41e40172ebeecc267f5603397a001d2cac6fe9cb793f37",
+    "modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/EXECUTION.json": "363c5a2130f88df3fc5b080093e9797e7402b83b1f8d63635b022f0949530135",
+    "modular-compiled-training-20261028-001/attention-mask-cache-card1-13697/SPLIT_COMPONENT_RESULT.json": "a04cd7d3050d1c66ec59a23280dcaaab582bd167f26eff2bc07d6899c2dd9c0a",
+    "modular-compiled-training-20261028-001/attention-mask-overlay-6271/attention_mask_overlay": "23855fd162f3d074b36ed200717072049af954f04565936e1dd472bfa1a975e1",
+    "modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/attention_output_schedule": "b4572bc52ea573fc729ed34a5ff53df09d234fb67184de0007bacad659390d0b",
+    "modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/generic_attention_output_schedule10519.cpp": "0ddd243031ee27b29fd375d06870c67fda0742f5ee0914047fc7bd8fd1c30776",
+    "modular-compiled-training-20261028-001/attention-reader-tool-3009/rewrite_attention_reader": "e903824b64df0a1d53ec84eb510c6d3cedc135eb99ae8503e0489ddb912c9713",
+    "modular-compiled-training-20261028-001/backward-concat-linker-4728/BUILD.json": "2b9abc7330a08e7bf236e4948a5ee98108ab193873a5ca0678d06b85ade64b67",
+    "modular-compiled-training-20261028-001/backward-concat-linker-4728/backward_shared_ports_linker": "2725c9e2f4682b22b6f7987e8eb261dc193c12d34a32ab6986f2ff1e4298c8ee",
+    "modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/READER_TRANSPORT_PROOF.json": "44f7e75bb31ff3f25051e08373cb658d24ec5def506fb06feda579f5f8b4128c",
+    "modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-457.json": "fa264a79687ff187874954acb6045ada3f9b0dece49b10e282fe473a0a8ad102",
+    "modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-457.ttnn": "43dd13e215f8679126b2893fe68a80176cb2910ef1b4009dc89e66282fc0643d",
+    "modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-459.json": "5db5482dd03cdf0175630222e30cf3b9f1ecfcdb20ff64f24a00df537ca35e48",
+    "modular-compiled-training-20261028-001/bloom-new90-attention-q-dy-braced13036/module-459.ttnn": "1bf46c80036ff524df64a91d551454a1da05ac09efcc00094be3a0bceddd4dba",
+    "modular-compiled-training-20261028-001/bloom-new90-balanced-banks12995/READER_TRANSPORT_PROOF.json": "185b62c60b56c398a9f980208f57142b41799a5a1c519cae8f88f3f37caa0686",
+    "modular-compiled-training-20261028-001/broad-row-component-card0-4923/CONTRACT.json": "76533fda0ac898c9ba2571e2b31ca1a9c5c52e0bf1592d39bca712684bd6c237",
+    "modular-compiled-training-20261028-001/broad-row-component-card0-4923/EXECUTION.json": "3f7a02feb7e7601ad07fb45ddaf0bca5f171697b640179595ff495422e49b72e",
+    "modular-compiled-training-20261028-001/broad-row-component-card0-4923/RESULT.json": "f1c71c10212d638a97b027d10cdd12f33909ec3065d90fd7362927126a74b406",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/READER_REUSE_PROOF.json": "6315956f6e043b7dad20c62137e3b564c171e8909932c4d87c8ce7129a5f004b",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-457.json": "3169ffcba454968523e751fe7c6ae72f9d3f53faf9645f3f757d449161589e40",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-457.ttnn": "cec0f42ebd1fdd2e2fa380a4c5ae670c4820647b0488e459447af835833ef170",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-459.json": "274e3308aa498545a8a336c1dcdc6f2be01e257628c4d958db7eb658e77ed1ff",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-459.ttnn": "d70b3da6732eb4b8669c0fdca6331301f1f34263bd759cfb5546a80a836be9e8",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-461.json": "4b902b87dccf8e2503f0f54c33ae6815917a0df7e2c11f211d7dda5a326974c0",
+    "modular-compiled-training-20261028-001/case03-backward-reader-reuse12871/module-461.ttnn": "a771228d7a87fd05ab17d9bbd2f38695295404bdd4f650093ed273566f2f5344",
+    "modular-compiled-training-20261028-001/case03-cached-attention-transport12859/LOCAL_KEY_CACHE_PROOF.json": "1a21457abdc203e62de97dccdcc6daafc97ef473c14287e116dd33920c389168",
+    "modular-compiled-training-20261028-001/case03-cached-attention-transport12859/module-49.json": "8db24e84f85e7af9aa261f1793cd43a0311f47ebcb8a7a07c6a596697cb533f6",
+    "modular-compiled-training-20261028-001/case03-cached-attention-transport12859/module-49.ttnn": "383f7551ac173a73cfe60acffbe500c08f0f7269e9d153fb30ef96e3ea99eb19",
+    "modular-compiled-training-20261028-001/case03-compact-bias-cache12875/COMPACT_BIAS_CACHE_PROOF.json": "b03a0b128a7f953c84f1058c18f51015076eabaefa0fcdaf1863d0c900859cd9",
+    "modular-compiled-training-20261028-001/case03-compact-bias-cache12875/module-49.json": "025e538ecb86594097932571ab8b5804bfc5648b633153f6c70d3dbedb48dda3",
+    "modular-compiled-training-20261028-001/case03-compact-bias-cache12875/module-49.ttnn": "e11ee182b100a2cf7d906f5425e69aec15d9cfe111f4cb2cd3e7de57f4bd4ac4",
+    "modular-compiled-training-20261028-001/case03-zero-page-main-plan-card1-13250/RESULT.json": "a4ecf417637352d88b6e3a000bbc2b2fb3f0b89bf32a1ee68c77cb080d8ce2ac",
+    "modular-compiled-training-20261028-001/case03-zero-page13246/READER_TRANSPORT_PROOF.json": "337aec05c068a54d14e21b43c90e80ed4a340476031fdde8152a4ec25a576c25",
+    "modular-compiled-training-20261028-001/causal-suffix-transport-regions-4772/H16-full-ports.json": "6ecc29d71a37eefcb0104b96254a1c84045cfc9d3013ef062d4d2397aca2368a",
+    "modular-compiled-training-20261028-001/causal-suffix-transport-regions-4772/H16-full-ports.ttnn": "1eb7186eb2bb468053e314fe3818f4781cddef1d3708c66c952a75cfbd752ef1",
+    "modular-compiled-training-20261028-001/column-DQ-component-card0-4904/EXECUTION.json": "7888756d357ccf6e343fb06fd22c47e411a692f7045b131280c19a82780caa19",
+    "modular-compiled-training-20261028-001/column-DQ-component-card0-4904/PROGRAM_2.json": "8d4e527deeb7ff2b9657a21bbaeb337585568bafd737ae13a6d27244c082ede3",
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-bridge.json": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e",
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.json": "24f2c9d72f40ddc29e3fda9c118b5ddb5d078d454c1362e752438174500c6db6",
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.ttnn": "39d55040092ea5b32ab6bfcf6dfc51f920b8b9a5c2dd41128eeb73c4e394e062",
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-bridge.json": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a",
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-full-ports.json": "4feec2b474c78088cd26eafb2afbed3f7b1f985b8c297474f0c683c3c3e6799b",
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-full-ports.ttnn": "5de8b89f344ebd1a58625de044928f314b9e61e5b25e13a5da71ea1f92069fa0",
+    "modular-compiled-training-20261028-001/column-KV-regions-4992/H16-private-full-ports.json": "12996c570c1ba5fc008b2421c9ef4ddfae37f6b184bc337f310cf8cf064fc26b",
+    "modular-compiled-training-20261028-001/column-KV-regions-4992/H16-private-full-ports.ttnn": "f0c49682f6b3f0769dc5efd2198e17bc7f8893b4deb66c5000166f991b5fb41c",
+    "modular-compiled-training-20261028-001/compact-uniform-mask-v2-5231/BUILD.json": "eb4616417c7b4ea4dd44723052cdfbe4398d8a71468d891fc010f1dffb86cc3c",
+    "modular-compiled-training-20261028-001/compact-uniform-mask-v2-5231/compact-uniform-mask-linker": "b2b7ac810aba5a6dcc411abdbe90d406df20dd53500dc70712927922b957fc46",
+    "modular-compiled-training-20261028-001/compiler-workspace-runtime-3237/BUILD.json": "2f585d0dd77b28f7694d3305549b316bb2af286f0f12601b39932de05d4dffbb",
+    "modular-compiled-training-20261028-001/contiguous-port-component-card0-3232/EXECUTION.json": "d17d1700acf41b93be8ce81e34cfe44d455440f41c18b3e4a117c65e161cabc7",
+    "modular-compiled-training-20261028-001/contiguous-port-component-card0-3232/RESULT.json": "52b8babd11456539ce4e368e8428f04dd03f8cdd4e61400c3a20f0e63f5c485f",
+    "modular-compiled-training-20261028-001/coordinated-statistics-regions-5108/H16-full-ports.json": "de581f37994b1e958b2118676080289e78ba35ac14ae6ed1be2c3a2b3a4a44c2",
+    "modular-compiled-training-20261028-001/coordinated-statistics-regions-5108/H16-full-ports.ttnn": "f30eed592fc422243328003c6837d8aadc632209d819bf5727aa9a7fe3a956d4",
+    "modular-compiled-training-20261028-001/coordinated-statistics-training-5110/0/REVIEW.json": "e59f22ad4283d3a6cfebc01475c8b7153f3d7affd133e1f905b13c3fea19c09c",
+    "modular-compiled-training-20261028-001/coordinated-statistics-transport-regions-5127/H16-full-ports.json": "a37d01f68e586113b4d0000f9d650bcbd3febdf5bd9b606244b4bbedb269ebae",
+    "modular-compiled-training-20261028-001/coordinated-statistics-transport-regions-5127/H16-full-ports.ttnn": "50293ff4eb4906cfd4b01696bd5b29648e7ecd17d602b6fb6ed923045b4c1f8d",
+    "modular-compiled-training-20261028-001/coordinated-statistics-transport-training-5128/0/REVIEW.json": "32aeb8e711db17cd45d53c29bed008e65ff72dfec06635f713bca9190be2553a",
+    "modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/CONTRACT.json": "61b8832cac376a395c767e1de8e7a42835a9eb11fea28b45bdf1dfd26165639d",
+    "modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/EXECUTION.json": "7fb01cc57c9f897c8e2e2c5fa5c46b6f8c4aa083cf7893109a130b5642db9c00",
+    "modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/PROGRAM_0.json": "9c098eb5da5dc284eee5f1a935100d7507c09d45b5868e1c7f3b6ce295d47829",
+    "modular-compiled-training-20261028-001/direct-FP32-group-long-card1-4561/RESULT.json": "4c7db13544dd628f77cb44980343b15542e4eb3f05258c1d0c07171ae23770c6",
+    "modular-compiled-training-20261028-001/dq-scale-passthrough-tool-3279/rewrite_dq_scale_passthrough": "d3a856fa81ddedfdaca93da05c4cbbb25692ae645acb33d11ea0e22e54ff2b86",
+    "modular-compiled-training-20261028-001/final-qwen25-medium-metadata-2876/module-505c42de71c65ceeeb2e83cd390ad4e53f2aa409a538ef457094285ba2b38322.json": "b5b42825f0a70e7e8ff91af6ebe4efc5c2a04b942d6aeabdaabcc8fa9ed2b0b4",
+    "modular-compiled-training-20261028-001/final-qwen25-medium-metadata-2876/module-6481296f147efd60829db2a64bc72b1eac1d1ce3f61d20c47dd872938fe79ae4.json": "7a8bd774d9345df7bdeb290c2a18faae01b7f82bd6b78ceae433ea92c0003631",
+    "modular-compiled-training-20261028-001/final-qwen25-medium-metadata-2876/module-6481296f147efd60829db2a64bc72b1eac1d1ce3f61d20c47dd872938fe79ae4.raw-runtime-json": "c64bf3db84becc2983df7d6f78e37572867387c6c5885afd4886dc57970d4b6f",
+    "modular-compiled-training-20261028-001/final-qwen25-medium-metadata-2876/module-6e09f4dcddcd20456a177b4365c5e82c1103fd40e0e562bbee3d6a889d46b1ea.json": "a773e37cb287eb20294dfec834c417b415933ee333fbe3cbafaf399c5ca29b64",
+    "modular-compiled-training-20261028-001/final-qwen25-medium-sparse-filebacked-r128-b1-s4096-native5-card1-2869/binaries/binary-515-257.ttnn": "6481296f147efd60829db2a64bc72b1eac1d1ce3f61d20c47dd872938fe79ae4",
+    "modular-compiled-training-20261028-001/fixed-selective-retention-5025/0/BOUND_SCAN_REVIEW.json": "247fc2a030723f94a72a4c350ac47714293746d4fe41632aead84422839356f3",
+    "modular-compiled-training-20261028-001/forward-ports-linker-5916/literal_forward_ports": "cf9418b4147c8745314c5d3352246ea0a7fe55052996a5ecf5c9a8adfacb93d6",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dkdv.json": "56751484307c356ed1d1228f63f74f9e7dd51d51a16d6f8205a4a04a5b2ed7f6",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dkdv.ttnn": "6a333c0180e161d18f406092be4ddae66a2b13af5e0d74785f80a92425842f86",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dq.json": "030cad6d52d05c97a85939f66704360607b4d2076d5e0f0f18c5107ab3c0c5f5",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dq.ttnn": "780fa02066f2d6f3dcbaa0ba651b1f8b3b4951ff21e6af0d307a72c869c883c4",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dkdv.json": "948408fbb28e8fea40b1dcac4ed272d08256d95dc59c153d02b0b8e6f5714d19",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dkdv.ttnn": "83b8f325294c704f25d2745b7d8fbdd7ebf00bd4322846436c0368540572545a",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dq.json": "273cba3427fa528834e830cc315c28ab0d9c323fe7b77bbd00f218a1ab21f4c8",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dq.ttnn": "7f374fd23f3f20295d1d00cfb2bcbb50a4ec243fbd3e5f9b3ed44b5b76c02b81",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dkdv.json": "c33fbb81692883c06c48d26781c9f17e113911b84259f2feb104a9d0a69681cf",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dkdv.ttnn": "4642a3e1761bebc18c3f4e73fa910d2885c185f23a8467bbead79510e952f9f7",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dq.json": "38d69b16dbb1a3b7933915cad717981260cf5c2d70ccfed5d18786c352937ede",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dq.ttnn": "9f05b8f26162cf8ec3c662d47bd1b843c922cae9c8f9b964d4cf062df158e011",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dkdv.json": "5ce1a8d7b246130cbb0a1fb3f39ed02d5e9555154e47197f3dfb0ef37e9b67c4",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dkdv.ttnn": "003d48128b5e45d8fa88ecfde9851d43c5fc1d1b89d79a77a8decd4b9de6bdf9",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dq.json": "f5dfbd51bc716eaed6a1b5614d91c47d6c88ba1d3da3563b536ca4629b6c4fe4",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dq.ttnn": "e8dac03a054a3f7dda8d4f08648d868c6b3cf360af0b2e38ffb57b8fe9263c88",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dkdv.json": "e3ea8892dbffa4fe0f3f840305c5cd686a0384f05ada0d8526d4c6ff8de3841a",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dkdv.ttnn": "747b62e722412dc1689e9fb2ae88d50bb9a8cd3777220f89d3044f45b6229ab9",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dq.json": "526d3c310a4cb3ddbafc732d3c9f22ad4051d7d7d66ff3c9f9946f05df81d110",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dq.ttnn": "dd5393fc5a1a7fc415a26c34ffbec274a484d4552c72ac0eaf3b203b79d1116e",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dkdv.json": "69b371d63d86e37a4925fc9aaa9df93aad748c908cc8d856c42b185076c0dfb0",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dkdv.ttnn": "4b66bb41900f351e9e54cfa6ffbe56e77b775eb81f06e995209c16aae2365310",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dq.json": "c95d0e74b5e82a0037e88f6a81aa0005af65eb0f819000b2eaf06349c07d570a",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dq.ttnn": "dd0e67304b7ab6ba91612fa0bf2b06c86f6ebd021e138265934124691686b81d",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dkdv.json": "d7bbce87cdff8c550ffce860753b7331f43fd2a55ef996d0fbdbcd37f672178f",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dkdv.ttnn": "ca485419249d2fa2062715c158b00e2ed16d20823f1b7d025f9badc67e4534a2",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dq.json": "d63215e6809195ec63f7e0ab34f065ec1fdcd488a14c539a2c1e2274fe7e632e",
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dq.ttnn": "c4e1fd9ebb530c0667274fbd07741de061bee726bec9415c20ad1b3575f2d6e1",
+    "modular-compiled-training-20261028-001/full-statistics-component-card1-3236/EXECUTION.json": "33c8b17c77972cbf74ec8bd1531346c4d16f960bb9e375218889935f39dd1a96",
+    "modular-compiled-training-20261028-001/full-statistics-component-card1-3236/RESULT.json": "9c629e7c6aa2a9fadea1892301af69b4e5d59be45c7f8381cc111f0fe6a8e18a",
+    "modular-compiled-training-20261028-001/guarded-KV-prefix-regions-4806/H16-private-full-ports.json": "3a24ff5faf79b7e8eebba95cbcad9396800dbca984f47bbcdd93b038b76cfcc3",
+    "modular-compiled-training-20261028-001/guarded-KV-prefix-regions-4806/H16-private-full-ports.ttnn": "4a65a325726f37d0e594132d80c969937830a8a6066f6da2d0dbf2cbc5211183",
+    "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/ALL_PHYSICAL_TERMINAL_OWNERS_REVIEW.json": "14d94abf1e732ca5b0f54c9ba38b2ff7ea2d25595a0212417d4f99fca0080765",
+    "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/CONTRACT.json": "0cbfde87a0458046eea69a583d0ab9b4abff9bb6e5640e480341b65c6275b935",
+    "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/RESULT.json": "cfd8145f196b1b4e563f8eb997d518df7531325b7dc46bd7be72e5bfdffb59a0",
+    "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/STEP_DIAGNOSTIC_WORDS.bin.STATE_190504.FULL_PACKED_STATE.json": "b0c5ad34c7c8ec8a92f1a53f45b5ee1eb00e18672bbeedf136c1d3727918f44e",
+    "modular-compiled-training-20261028-001/hard30-opt90-case01-bounded-optimizer24-card0-12277/STEP_DIAGNOSTIC_WORDS.bin.STATE_3106.FULL_PACKED_STATE.json": "80dc850fcf480e121cec6b9f8e1f84f3609152170fa2230d61219392cd6f6e2c",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-457-227.ttnn": "59468ea3fbc429b629656309671e45384e2ce766ed6c2a87730f36826faced91",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-459-228.ttnn": "892900495a8e489589f82158b80b59d8677a0a3917941964cb5ebfa42466150c",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-461-229.ttnn": "d591983c7a3c488628f78ccaf1502c63d9688e776cf6f5901b7238846c87d25e",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-existing-lifetime-source5-card0-12345/binaries/binary-49-23.ttnn": "b91a86eae2280bc061d4463f782d88f5335448ce389dedd3f656e758e41487d7",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-59468ea3fbc429b629656309671e45384e2ce766ed6c2a87730f36826faced91.json": "83e67c51617ea88e22db286d46f23b53db5434528fde4bab6774a49bf9d1c98a",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-892900495a8e489589f82158b80b59d8677a0a3917941964cb5ebfa42466150c.json": "1688fb472a2ef7c05f318d5e71ea7ed26730a018ab0b88fb4838d8d72b5c3179",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-b91a86eae2280bc061d4463f782d88f5335448ce389dedd3f656e758e41487d7.json": "4acb620b031dd9c108f0acbd659a5fe3b640a773f31333a248d12f411aa1fa8a",
+    "modular-compiled-training-20261028-001/hard30-opt90-case03-metadata12350/module-d591983c7a3c488628f78ccaf1502c63d9688e776cf6f5901b7238846c87d25e.json": "bce5c5a2cbbdd4081091ccbfa1b51230a12b56ca400b4c1bde17b2052b28f86b",
+    "modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/CONTRACT.json": "5614b3b7d4d040785917e464cd9db4440bfdf18074c22febe25a3ca78f5feb4c",
+    "modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/EXECUTION.json": "3b0299a853894387f8523408f1ab9e5e566f40283cb010c365ad7687dd20a110",
+    "modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_2.json": "f2ef130e1999259b6b47be7775dfae169f1f6e4dbd545f0808548826e96ab058",
+    "modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/PROGRAM_4.json": "b16889690de652fd422f165e367f67a40cd9a401663f5fb7b232dbec61cb5f07",
+    "modular-compiled-training-20261028-001/head-tile-device-chain-card0-4695/RESULT.json": "d6ae84fcb312c5ade92326f9661635c7ca65f04bdb5594bc469f622425c246e5",
+    "modular-compiled-training-20261028-001/head-tile-linker-4685/BUILD.json": "0ed39e2ae87ad2f7a592ff64d3f2aa3255fd43ac7d11e2657fbdf3b2f0abbf81",
+    "modular-compiled-training-20261028-001/head-tile-linker-4685/link_head_tile_transport": "8a898ed9d7ec60970c62b2d989e022b7b8d367aea65bf52d203000ee57cf6c61",
+    "modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H16-S4096-D128-Float32-split.json": "a61a34a5aa3af66283df69996ce351f0c0136fead48afc1a80c516f962dc38a1",
+    "modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H16-S4096-D128-Float32-split.ttnn": "d56bcb26c30a9f6dbade23ea634f43852208c9fe6bd65bde017d7347559d7ad4",
+    "modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H2-S4096-D128-BFloat16-split.json": "dd58d38e0646f7231e521f6e9c70ffe6a40007476b2b525948cc0bf74e345f9c",
+    "modular-compiled-training-20261028-001/head-tile-transport-export-4692/B1-H2-S4096-D128-BFloat16-split.ttnn": "b02dcf75851dbb4597ddf1a663c6d27f4e106f8dd9d0bc87bebe7f610c1996cc",
+    "modular-compiled-training-20261028-001/head-tile-transport-export-4692/RESULT.json": "96001b8f86312f22bffb02365d81c3c447e25bf2ecb40b11b68bb22f48c237e6",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-bridge-proof.json": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.json": "e47e83a8c620707e3f4c8a70f6d72c8f7c77ed7b899923c21b0d34be76a051b3",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.ttnn": "d1477ab8b7cf8f58699e1b1eadb1d21ac4c37925077580713d8fa17ddbd71abf",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-bridge-proof.json": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.json": "0d90df7e3f3f414d899bc0b8162f93137ef862ec135ed0ed56562b10a39b5b30",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.ttnn": "24a25e1ce46a5fad79dfd96311ea70cccc9a4262f18624a23e07a5dff4d385f2",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-bridge-proof.json": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.json": "acaf963b368b4a7d0b70780eb11abb8cd9d59ef1a2dc47103904cfffa8849f0a",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.ttnn": "f54b1e1ea63ae223bbc11d2f651f7fdc15c4cca51c842c2e757f9677b3358991",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-bridge-proof.json": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.json": "9be80696512bdd65b244b19689da815aa2f2fae33e0c87bf2d9c1158e8081b15",
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.ttnn": "8e69b696d5246f279b01f4f788c39707a5009a998d80af088a2e9836be031c17",
+    "modular-compiled-training-20261028-001/layernorm-ports-linker11207/linker": "ce32fa6dbcd735f5cee725ad799fc3f27e52395fa263f86f816a7de9820713a9",
+    "modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/literal_numeric_attributes": "231b4469bd1698881f49bf26520b6a53f6eb0e9d5b48c6542e486d4715c49b99",
+    "modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/literal_numeric_attributes": "ac2c9ac0f24c27b4f668bde30c5b83628656d73b63dfb94ad3bd3f75cdf392f9",
+    "modular-compiled-training-20261028-001/literal-operation-replacement10856/literal_replace": "9bf6361161df9237892145c54946422c18ae6c234869f2b1be7a51c8fad2f0af",
+    "modular-compiled-training-20261028-001/literal-reader-tool12935/rewrite_literal_reader": "855705216661edc6175d7ab580f699326078f107a6093eadcd558d39e9e6f2c5",
+    "modular-compiled-training-20261028-001/literal-root-subgraph-tool-3303/rewrite_literal_root_subgraph": "7720d7568325b8984fc77127faf46e007e10d5719c2031260059cbd5443a09a7",
+    "modular-compiled-training-20261028-001/morning-case03-BF16-source-modules12702/RESULT.json": "e6411364741e9d3c2e03a54d5d9f26e7aa57a12ed9d1cd965b66fc6de87e2910",
+    "modular-compiled-training-20261028-001/noc-topology-card0-3373/RESULT.json": "562e74c02eca153164da10d3bd39411cf6b60305da088647ff49de6816b1b79f",
+    "modular-compiled-training-20261028-001/noc-topology-card1-3382/RESULT.json": "f70032eff29b2cf73e318b0d41c8e1216d3ab7379a6047717f97c8cc401ccfcd",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-HOST12266/ADDRESS_PROOF.json": "9e2d9b3252b272f57769052c4608b46c372ece7abc682df1e5a982cf050a9801",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-HOST12266/PLAN.json": "08f501c8776982defe7fd088f28ef7d24385b80473b1b9a915c63e25c0f638ed",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-HOST12266/PROGRAMS.json": "04d4fbf64fb1b5ea0905a93466f3c30cce5691828207fad07859c8066d191d38",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-native12268/optimizer.json": "bf702bfbbc0b21344763e12823e6152d1ae3c9ac79026a738e776b7a304bfdc5",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-native12268/optimizer.ttnn": "5e0156f3f6d6f6389a157594ca11dfce94942484a639fef9871fbbb5036192e1",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-native24-12276/RESULT.json": "faaf6dc4aedded08654fbfd847f5bea60f03a984b2780eb6094b55a1bc511f45",
+    "modular-compiled-training-20261028-001/opt90-bounded-optimizer-native24-12276/REVIEW.json": "2559118e2e78ebcf54be6e0620c63dee4cb50ccdeaaa46e264b6b6aaacb3b559",
+    "modular-compiled-training-20261028-001/pointwise-owner-token-regions-5328/BUILD.json": "97596cc7a1030988caadab64459eca3f7fe0b80ac638ca1ef3ee423ff02f9743",
+    "modular-compiled-training-20261028-001/pointwise-owner-token-regions-5328/literal-region-linker": "62dee8bcdc679cdc666124673aa7311cc783258d3e85ee86f8aed841d2799c97",
+    "modular-compiled-training-20261028-001/private-import-prefix-tool10745/literal_prefix": "b6bc284aeff6e41bc3d04a4a25450b92456f8e00c76b6e7ceaf7dcf15bd36a19",
+    "modular-compiled-training-20261028-001/projection-full-row-card0-3769/CONTRACT.json": "a91fd66265ec4f443a9188b9d1459447799c6df1407923269f2c5347ab01372e",
+    "modular-compiled-training-20261028-001/projection-full-row-card0-3769/EXECUTION.json": "4245198a600df5b01e34e7f147e2dbe678ba79026ec86bbd6335515cbbb64b82",
+    "modular-compiled-training-20261028-001/projection-full-row-card0-3769/RESULT.json": "05e44c98efed2ce401bea232f59ed82a11b42c4004b8f244aeef9ccbace220a8",
+    "modular-compiled-training-20261028-001/projection-output-block-card0-3748/CONTRACT.json": "32a6c7ea776956abc943a228fee0abfd5a97f1bdfc755706e12408159326ff3f",
+    "modular-compiled-training-20261028-001/projection-output-block-card0-3748/EXECUTION.json": "da2c3934a792fdc2e2e61e795b1e23b91dd279a2c571811cb24b04503b7748c1",
+    "modular-compiled-training-20261028-001/projection-output-block-card0-3748/RESULT.json": "e098c116ee882471dc9d00137c02580f341ed7988ee346998ae47aed5eec60a2",
+    "modular-compiled-training-20261028-001/projection-schedule-tool-3755/BUILD.json": "371b10813f2a76a4e9ed4de9bf18f36dca8bec102e36e5bd906edfff9160a1f4",
+    "modular-compiled-training-20261028-001/projection-schedule-tool-3755/patch_projection_schedule": "dcc353e7e11fb414d9dba8f212016d0ae55888c528c71ebe11d38315fa78870b",
+    "modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so": "00d142d2d3cb37a448c17243e915832074c5276de6650f032f948ed495c2e871",
+    "modular-compiled-training-20261028-001/pythia410-final-clean-normalized-1351/variant-295aa1f8849064d0d24e2a61dfda3fa85c77fb81d38dd6bb79467167e4db93f1/PUBLIC_EXPECTED_METADATA_001.json": "1424bcc1aa4a434442dcf74cb6e16a3f8ebde0bda226b2919588e440d9ed9fbd",
+    "modular-compiled-training-20261028-001/pythia410-post50-tiled-concat10860/REVIEW.json": "42ed09ee23aba927d644266b3cf35bfb152f9cd48dd4b1fc8484ec4340fdb2e9",
+    "modular-compiled-training-20261028-001/pythia69-selected-clean24-card0-6435/SELECTED_OWNED24_CHECKS.json": "b3fe13c81e928e17d07c9ca8779b599e17d6861dfb2fa428e5985729be03d3f6",
+    "modular-compiled-training-20261028-001/query-attention-schedule-tool-2970/rewrite_query_attention_rows": "bcee070b6107bf484e89b83f13c0cd81ba32a4f99f14897bd6c867ff088eb64e",
+    "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/CONTRACT.json": "63b9fe99d6b40a63097fba4856b2087b6d1bc365913d8325712d33ab97f2b7c2",
+    "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/EXECUTION.json": "edfd28fb605bc51803914b1fb8d089e6dfaa65b6ebcef2cf3fa78e4a0cf6bf24",
+    "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/PROGRAM_0.json": "60f56e3548f24d9b4d8bf042ce62d374f57d0f4e90863fd2c20fb0b760b6fd81",
+    "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/PROGRAM_1.json": "6c0984b17bd1e1ebfd0c988128ec162f074a1a6578072ff89d7b16c3c58ed7c5",
+    "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/RESULT.json": "b46ef32613f3cd58aba90651ef33cefda1f16f2978cc11612af477891d14a071",
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-bridge.json": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e",
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.json": "4d2b84720617ca59d656cf45a1400a87a4a07ac0ba42413ed9b48abae267acd3",
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.ttnn": "fdccfe73350cb551d9d7d63a4a75cffbcca78053404e664156d059afd6fe4d6b",
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-bridge.json": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a",
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-full-ports.json": "7d49e5614bebf61ce35594c89ae7b58e69ab5109b39f45a9f89f9b7ab073b847",
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-full-ports.ttnn": "ab48a2c782db32f211ee59ad8a4f78b8d0a85089b7fc66a3787a230e20c09d67",
+    "modular-compiled-training-20261028-001/qwen25-broad-row-plan-4926/BROAD_ROW_REVIEW.json": "2569612b25e53b950d07db61d34058f5fb4343ddaf932688f7f12585b49d9d95",
+    "modular-compiled-training-20261028-001/qwen25-causal-suffix-plan-4774/CAUSAL_SUFFIX_REVIEW.json": "e607cc7db141b0044d4ddab4cf2ea6e898246c363e5af95f79126929868a75d1",
+    "modular-compiled-training-20261028-001/qwen25-column-DQ-plan-4908/COLUMN_DQ_REVIEW.json": "6a0c4dd687dfa2d4cd492dbdf2197ab9becd0fd7c0cf79d016fa594ee32440b7",
+    "modular-compiled-training-20261028-001/qwen25-column-KV-plan-4994/COLUMN_KV_REVIEW.json": "8760eac3370597bc0b95c7294a785bbc017a4a4fb3a555be271336dbc8c54ac9",
+    "modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B177-op96.metadata.json": "e674aa4bc79066d691fe71b14b30ace7bcc703eef0860e056a18320979b2fdd1",
+    "modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B179-op366.metadata.json": "3c69f767a9eaf8858547f55fc2bbc7abc5023a91df1300892910cf18d9d3ced9",
+    "modular-compiled-training-20261028-001/qwen25-direct-head-tile-plan-4698/B99-op83.metadata.json": "232558cdbed7d4f18cfefb830958de68ae02769f342dcc945bcf1373ba4593da",
+    "modular-compiled-training-20261028-001/qwen25-guarded-KV-prefix-plan-4808/GUARDED_KV_REVIEW.json": "7561c942b9075ce783cc9da7025fb381db2217983cdc0370a1b06cf3c9a0425a",
+    "modular-compiled-training-20261028-001/qwen25-output-rows-complete-CB-candidate-2975/binary-185.ttnn": "3d31693099aeff7e5c8f745e92d28bfc7160537d1cbe912006d588dcaadacffd",
+    "modular-compiled-training-20261028-001/qwen25-projection-block-candidate-3759/PROJECTION_SCHEDULE_REVIEW.json": "0df0a18e570bfbe2ac2a06798952155f8e04559fb6f7bb1bb104ce324c309db1",
+    "modular-compiled-training-20261028-001/qwen25-projection-block-candidate-3759/module-177.json": "6d521b84e2a57f52c053ee10f60865879463425718706d996faf1d015d75ce8a",
+    "modular-compiled-training-20261028-001/qwen25-projection-block-candidate-3759/module-99.json": "1b49147102824c5a94f6fc5ea2b44c4d9650934069f31a1fa22c2dcb5a9b55eb",
+    "modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/PROJECTION_SCHEDULE_REVIEW.json": "035a13b821020632e9b999733c95de4fc5c60ad17ddb7cedab13fb88c31fc51f",
+    "modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/module-99.json": "be2e5503fed4357fd9f809982d54cd1acd7437221da812861a015560b71890d4",
+    "modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-0.json": "4f70346780ce848fdc3dbf8c60ef106286bedc88e0ec622a1a44ab6655bb900c",
+    "modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.json": "a9b78b9c01473065bc5b1c3a6eb9ed83edcf7cf4999a8744ccef15f23d12c42d",
+    "modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.metadata.json": "297b72a174013b6760b574b6f095e5d573281e9f2f90f19debfaf9f6a574f70d",
+    "modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/B4611686018427387943-reduce-1.ttnn": "c74021a8e556c98e65d8b4f8321866dbfeed10ba6cadab30443500bf35d9c0cc",
+    "modular-compiled-training-20261028-001/qwen25-raw-token-group-handoff-plan-4567/GROUP_HANDOFF_REVIEW.json": "ddf10b899d0dd55a32bb95d0e1dcc6226a2caf27a882ebafd716f012a9ca01e0",
+    "modular-compiled-training-20261028-001/qwen25-raw-token-two-key-plan-4493/QUERY_PACKET_REVIEW.json": "1c70caf2a02a2d014fc5811491cdd9861de113ca019e800d6b8cc236d66da26b",
+    "modular-compiled-training-20261028-001/qwen25-whole-dq-candidate-3311/literal-post-concat-tail-507.json": "c9d284dc16b5eec7797987f24869a67cfa535fdedf0a9ec92c338d490c8418c1",
+    "modular-compiled-training-20261028-001/qwen25-whole-dq-candidate-3311/literal-post-concat-tail-507.ttnn": "8916e669162bc726c6f8563d496751be25175899832d9b8779998977a92e6821",
+    "modular-compiled-training-20261028-001/qwen3-tiled-reshape-candidate-3830/B99-op46.metadata.json": "fdb0410ed6e6c8345654a202a329e36cd92ae9a63c8a4beb5ac650a2c29408a6",
+    "modular-compiled-training-20261028-001/raw-input-layout-tool-3102/rewrite_fp32_input_layouts": "7afe9885053cec1a0396cd2625701431856ff88ee8c4f39a6786f62651685468",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-bridge-proof.json": "e5d2f12c42e9db008f90bc887563dd44f401be8d42a802ff1a142f651153ddbc",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-full-ports.json": "5c9576d7b9461348480a87b54b4b07ffc8bc2425f2f23221709557c7831f0465",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-full-ports.ttnn": "3b3710f52fa0ee549ab81685e732d5765bcd3b38c67fb7f2d175e0ac88d6b7a0",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-bridge-proof.json": "8636cd6fbd21e079e19b0ea3b020e30ce49bf2ad812516083dc042b0fbbaa13a",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-full-ports.json": "4988c542626b55aef70f982831e7ef5eda03e73a4061ea902f88925d628a82a7",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-full-ports.ttnn": "7611ae6f41deeb85f9140356a9e94f659bfc7d1c0d180f49918dbde0c81e1fa3",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-bridge-proof.json": "1162e361cfff5f3f59c1bc7b4fe58a727ad20ed175785cfff44687bda7c6d17b",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-full-ports.json": "29adb9fa0a7b5d798d88408c8c653cd581bb26134a08c270db27af63b40c87ad",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-full-ports.ttnn": "5ecc6fc40e4132cb8b5dff352cae8ec78b8c05b045b174338861a4524ec1afd0",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-bridge-proof.json": "f75248a983f90b86643b4791fa91fbed6efff848eaabf4ba4fadf6e8da288d87",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-full-ports.json": "6f971376bfeead60c7046e9aba429c2fb51a02182177e6cc7ea8796bc809d4b6",
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-full-ports.ttnn": "d34876af162af83a7074fd536355f999a4bd756f9e1f733792e9f42d9b725ace",
+    "modular-compiled-training-20261028-001/resident-kv-component-card1-3278/CONTRACT.json": "8111886510a43cdedd7180a3b6e103e51a0ac24d7d34dcab7498fd4937acd7aa",
+    "modular-compiled-training-20261028-001/resident-kv-component-card1-3278/EXECUTION.json": "392549eac859de76c076dc10f2deb5bd9f45abd073755c96b1408f1d97e0f5c8",
+    "modular-compiled-training-20261028-001/resident-kv-component-card1-3278/RESULT.json": "cf1a0f4289e42eae3f8350e33de04550c3f495ad5a81e173a33c898a107c8d94",
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.json": "dc81dd838442d31828674e895e1beb1490683bc00e1f2b4d9bfa8918fb1860c8",
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.ttnn": "3add5822ba86b70d8c0a5807292223684776f8a0eb41d285a2961b2d2b0b725a",
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.json": "abab49f5e90be2c6cacdb79f8860c2228e638c1af98e3b04ac7c307eb67039ab",
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.ttnn": "af50130df1e6ffeca5dfe9c2709371641f8b9ca6318e9e8513b46a84aab86bc0",
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.json": "f65f5ffbedab0b002f222afc415d498bef4c1d5037300fc995f5be650a14efed",
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.ttnn": "d76a65113f15ad66f5493cea560fed4a823dd4136d67585fb0b0f142cc3beb06",
+    "modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/EXECUTION.json": "db42578158a58e30b48b8184a6be12cad527f8c6121a0d1140f0e89f31925972",
+    "modular-compiled-training-20261028-001/resident-statistics-correction-card0-3159/RESULT.json": "d6205c165dc21521ce09b35b3b29afa4a51edfbb15ea49dc9d62e4b540c42250",
+    "modular-compiled-training-20261028-001/rng-program-overlay-6193/rng_program_overlay": "25ec3b865e4ca32bd5dcd25248dd4a20eb285226d1afa999e2839be1706c3f7d",
+    "modular-compiled-training-20261028-001/score-exponential-lifetime-regions-5202/H16-full-ports.json": "26ea76811215deb95557d3e5ec8686e2ab4cb9c6a46a65a03801a3459d22e747",
+    "modular-compiled-training-20261028-001/score-exponential-lifetime-regions-5202/H16-full-ports.ttnn": "3f572f801f8c3458ca2d3fbfd246a11b4f140cee44bdd1c215852bec42707832",
+    "modular-compiled-training-20261028-001/score-exponential-lifetime-training-5203/0/REVIEW.json": "e7928d68807a5a014021e11f6f85ee2b362960e8b95fdf54df128e9a282fd798",
+    "modular-compiled-training-20261028-001/sfpu-attention-mask-card1-6281/EXECUTION.json": "4a428e59c7f2cc6f8b671cfd78447b51e2b6cc7df8e70e339b2e252fb7e8ba3e",
+    "modular-compiled-training-20261028-001/sfpu-attention-mask-card1-6281/RESULT.json": "2109524620a427d605d197b099469ff34bb74185cc8bb71e46d66f5ec91e75eb",
+    "modular-compiled-training-20261028-001/sfpu-uniform-state-card1-6196/EXECUTION.json": "7cb32547d23283deca95f4069850d22290e70f43c74792f4b80aaafe4437b336",
+    "modular-compiled-training-20261028-001/sfpu-uniform-state-card1-6196/RESULT.json": "c56fdfba996ed1da9da58187842703b1ae9aeae2984d85696cbc77633fbad2a4",
+    "modular-compiled-training-20261028-001/singleton-repeat-broadcast-5243/BUILD.json": "77f3cd5e49a1fcaf0604e1dd990a0112b9023971190c136a91ba9dc3aa699ff8",
+    "modular-compiled-training-20261028-001/singleton-repeat-broadcast-5243/singleton-repeat-broadcast-linker": "4ac15ac8a1d8f41d6bf26458930c600efce2fb273abc08639937a6a55d0190e1",
+    "modular-compiled-training-20261028-001/streamed-bound-regions-5032/H16-private-full-ports.json": "204f19ffae561c62d4182417c9ac3bfee414d637dbfcd3eff8fdb71ef75f082c",
+    "modular-compiled-training-20261028-001/streamed-bound-regions-5032/H16-private-full-ports.ttnn": "52d6cf5ad0419e876acda01f3c8ca24be74859870240437129fcfbb5fe8d3d2e",
+    "modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/emit_tagged_prefix_pad": "308d550fede9ee9b56e99ead86969977da386b2f58812ec118ad3ec89454349d",
+    "modular-compiled-training-20261028-001/tiled-concat-4096-descriptor-1292/DESCRIPTOR.json": "9d3e56bf9417047cdac2ac73b2cd27a13774c64aa6a7db353c38804de1a4f94a",
+    "modular-compiled-training-20261028-001/tiled-concat-module-component-card0-1268/RESULT.json": "9cbf268b560219a76d1bb6aa71275c6aa4cf5f7006bec7ee1b334171a6aca552",
+    "modular-compiled-training-20261028-001/tiled-concat-wide-descriptor-1263/DESCRIPTOR.json": "c4176a919f1bf3b984380c2697eb621df58cf75414b66db84e95464d59d39bd0",
+    "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d",
+    "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec",
+    "modular-compiled-training-20261028-001/two-key-packet-regions-4491/H16-full-ports.json": "0f44aa53f1dfea0b44e0bd0fd2a4e07c640853ca18d9321c543694fa9d40386e",
+    "modular-compiled-training-20261028-001/two-key-packet-regions-4491/H16-full-ports.ttnn": "c713afb393d77888d59ab15935f547dab2075fade39235251256cc24a4dd3079",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq-proof.json": "302245f13ed263fe65095740a32d253a9fad957f9bca76c9f4e227fab5a7cc7d",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq.json": "ddac5d633fb2894f2221624dc8d9f4318af23c92c39a762107de93d2bb7f3cf1",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq.ttnn": "f9fc568de46f56066f916abf639337fd4dd8a2a36365e53135da5ed5b5c40a98",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-statistics_correction.json": "1888968f379c707686bde084c8f77479fba4152891e6a30cbc05d5f9cbfb7d03",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-statistics_correction.ttnn": "7eab53399553bdadf759995ffe7f30409fddf6613ff4912fdd41faad026b3e1d",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq-proof.json": "87170b8bec616e6ca471fe1eb866f1c98ddc5d871c301a8daec4a1029fa0d724",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq.json": "f54520e3d8314d004ba65090a373a115e2518e5d2762298001a3f1461b30ec62",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq.ttnn": "a1dfd672425c4fb005048f4807c52801c3d5c9b7e82971c59ca6ac1826dee33d",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-statistics_correction.json": "2ffae250a197f29a21c1c85babf9679e8565f529948f240a94edbfa9ee33c9a1",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-statistics_correction.ttnn": "21d8c156f4d02ed8c937565a53a69729a4cb47faeb56991d8a329f8f63549f98",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq-proof.json": "999e48e28886a41378ad36c53fbeb03d939885104c3e791d310b261e0aac0b01",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq.json": "5af458a375e93669a1207430f2fc77a20fce090ec096a0c45c5c134cb584d18d",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq.ttnn": "7c55ac6db96bd263afca8068406a6863fb04acd8ccb6e0281c643b568c521a71",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-statistics_correction.json": "4ccc1c28cfa7d7fbadde96ad5fe43c300cd5fe8ccd85e8f1133c1e0ca80389df",
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-statistics_correction.ttnn": "ff4253a1d8572d072d4b03144fb52be9bb0fc8c38e120f0ab798c5b45c6d656c",
+    "modular-compiled-training-20261028-001/whole-query-reference-context-component-card1-3214/EXECUTION.json": "bde8d79133fc89e59dee197135e10e8411204329a9430158f988e4807ae1bc84",
+    "modular-compiled-training-20261028-001/whole-query-reference-context-component-card1-3214/RESULT.json": "650663067b7ebf166c61bdf624dca5d575150f2248f3504ccb1ddb983df3f5e5",
+    "modular_flatbuffer_raw_copy_003.h": "5fd099ba148a96673415dc7c348ab54bcc7399b7f107802c2392ec722df90737",
+    "modular_flatbuffer_raw_override_721.h": "90dcac9e8e5b28ba528f96a20b0a310a78ecb5fce6039ed46086adf433fac90e",
+    "modular_flatbuffer_raw_string_override_736.h": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3",
+    "modular_flatbuffer_raw_vector_override12853.h": "3041f82d3371aab1a0967067d5a435c1df7d56fc1fd8bf75172d0fee73ac1b49",
+    "modular_phase_resource_geometry_001.py": "ff8562a12e9611f4bac5c5a5b25e483afc1b6abe9339018023d890922e1bcb38",
+    "modular_raw_vector_override_3102.h": "cb62f06fc72129566a5e9fc6b0a453ffbd8658b8a655e5bb4b2e8685c8457ef4",
+    "modular_runtime_program_metadata_001.cpp": "f222b4e7c6299a904d1407b7da1e85f73831f13201f4e8451dde072237d78aa4",
+    "modular_shared_value_analysis_002.py": "c13be1ab7076410677bb88f172bc4629f28eddbffafc1d13d56fa14bff1cfadb",
+    "modular_shared_value_effects_001.py": "f70f76e54c50cb075ba3bee276f3f9e7812d394f28acfc45f630e9d04c0cb4b3",
+    "module_allocation_substitution_5222.py": "b8c637ffdc73a7b6a20a19707fb6032d91a911d59bec433258f4e0fef5ca8ef8",
+    "native_FP32_read_consumers13184.py": "d766fa1ea95d206a1d40811be7197c0d82abfc4fae005f3e514a1b8256e61090",
+    "noc_topology_probe_3370.py": "115d15279912de0272aceb24f26559ead98dad498c8d11ddcebab898b6f8f851",
+    "nonhot_nll_zero_tiles_strict13028.py": "fac8a00164d5403bc68523ee7683c5325d9ef3bcbcc945d590134849c6e63ded",
+    "ordinal_probability_register_cursor10454.hpp": "32f30aaf20f2b82ff565311d4873756ecb4e0c103698c949f296d456b4ac6641",
+    "pack_interval_offsets10064": "34671c28f4dbc4db3549ed63ddb6df5a3d1c49228f757893dd665cbd9fb88e7d",
+    "pack_interval_offsets10064.cpp": "3c268c4608e79afec25eab4acab4141a2a2ae3e597f17a09ff212ba5f58b15c8",
+    "packed_reader_window_2420": "ee51a29600b6d52132a22b56db19f69d25ce1c693a491ae6fda38e3de7c095b2",
+    "packed_reader_window_2420.cpp": "bdc432bc02ebbe09cff062d39c253f711a6f1505c74fa471d2bf7d5cd19f3351",
+    "packed_window_before_layout_662": "f5f9c7ea43b01c47f1f32e38c49f00467c7631a323db7a915e63d468fa1d0942",
+    "packed_window_before_layout_662.cpp": "5818c80b40efd679a5fcd2317cd3127e743872705bfa68f4e88b04ebd11b0321",
+    "patch_projection_schedule_3755.cpp": "b32203855097e17356a8c7adc24549922dbdbe3738ebe4e93b317ea94b5f73d3",
+    "peer_L1_explicit_source_3391.py": "5bb4d9240c065d4bce516bbf97cb7f4b5419bf38c2edb969fc09aec03863a2b9",
+    "peer_L1_transport_3375.py": "94e988416283a569f2908c1824eab62ceaf28ee0abc39dc122d597e88c5f342d",
+    "plan_full_reset_epoch_targets9418.py": "ba69554de9b7ad445fdef0f224eefc3fbe017d6f586d351dc09c7386ea6c504f",
+    "plan_pre_backward_retirement_1491.py": "39d288b5d37c0c290305fec14e57ad399b77c40c3975c12a0f9bc15d9a4736be",
+    "plan_readonly_constant_staging12760.py": "a05af6f9010602dfd880d154478d0871c42b00754ba5395665be63f64f50e859",
+    "plan_streamed_owner_retirement_1678.py": "ba6c04101bbde2a1ef5b0e593bd5459fda8e63016a736f2dbf3249f25718e869",
+    "pointwise_DPS_lifetimes_5312.py": "c67b86f8228143733904a7c100c03965bce6d4c2d9eea97b9b26c3a7aa978886",
+    "pointwise_DPS_plan_5299.py": "01d5d708bab6ef1ae9635442407464a9d02a0748b774272bce5745d3ffe2af8a",
+    "pointwise_owner_plan_5326.py": "b379e32158362efbf672cc003a711f83302ea6fe0361970f6fcebd5958043eb6",
+    "pointwise_owner_token_linker_5327.cpp": "406164a991701bf6d0cad055d358ad76145e0cdfadbb3a11f3b4bb1df10b8287",
+    "prepare_FP32_group_training_4566.py": "5ab46442ba140fb239c9425d2c21cdd87c51b25ad987ca7c78e50d5e46a413bf",
+    "prepare_attention_mask_candidate_6277.py": "cbfa1f2951c377359a9cec7b9cd53d74799de2459590aab2c9e4690d430e7aa9",
+    "prepare_attention_mask_candidate_6282.py": "2a1aa68e73050487b11b58b5047663fb9da7a863f698fdf83730334dc224e9b0",
+    "prepare_attention_output_tile_workers11124.py": "c3c03fd1b83b104d35e1fccc847593bc7516d2bfd7e0b68ab69f9b86ef343aeb",
+    "prepare_attention_q_dy_braced13035.py": "105ebe1f2c522bc7773dc3532c9a846c7f5457de2c6aed2a1e1501844540a89a",
+    "prepare_backward_concat_training_4730.py": "a25c4f124b97ca0072fe58c7b30345591f91233e083e74cf14c1c4eb8967a90b",
+    "prepare_backward_reader_reuse12871.py": "0c7ae0bb2b72c5b742259360d88ed0861190e9fcebaf44d1284b976a985d1514",
+    "prepare_bound_scan_regions_5032.py": "11b6263da1968f1dd3d82b58758fae5fa78d30b0cb71721640da03b7f8558cec",
+    "prepare_bounded_optimizer_native12268.py": "7bd68c3acc68c1b816e0155a961c4a5f3149d4b680935e8cb8e933ef984bdc0a",
+    "prepare_cached_attention_transport12859.py": "4b936eac772ead8adfa02586fccdd95d496691cb2e64b333a0be541ef457cfe9",
+    "prepare_causal_suffix_training_4773.py": "5b111c9bbd32c37c66aef89bf98284e38827279ab8dfe61c6764df51bc7ff861",
+    "prepare_collapsed_KV_4980.py": "7ddf57be31b5c9a8804938ff3cdb1ca16e3b6944b8d26705f03cbf4ddf846f39",
+    "prepare_column_DQ_training_4907.py": "91d4b0341babe2f3d4639249b355dd7c24e9e46a662458caa37ae354e8caf49d",
+    "prepare_column_KV_4987.py": "940d507f4d422ea3744cef585054fc7de44aea4d752a8d2b73f6ed218fcebeb8",
+    "prepare_column_KV_export_4992.py": "816857709f1050b1d527b211498b32fa4da9c87f031ae6bfd679149d441ec46f",
+    "prepare_column_KV_training_4993.py": "5b9f651c76395d0875908023aefdf19741d9927a54033ccce97385a6888565e1",
+    "prepare_compact_bias_cache12875.py": "cd50bf2775bef2c48e5d187c3686b89de314892b53e6e2177d1fc827e1a4d133",
+    "prepare_compact_uniform_mask_5232.py": "294b358faaa0acb2c41e547c4685c4d141d06db3cbbffc7c80a193843deff7df",
+    "prepare_coordinated_statistics_training_5110.py": "9d6f51be68eaae28d82e4bf140bdf1fb5e86a2508f00844dae259049b079ba3f",
+    "prepare_coordinated_statistics_transport_training_5128.py": "f1d0154ee99fb626addacbef15d421b4c4f65b2bb6a2d2b1c1f09ae7b14a638d",
+    "prepare_dead_vector_zeros10436.py": "4aadf63afc76ac66511995f870d5e7dc3aa68430695af41ea65df8258a7d51ef",
+    "prepare_decoder_retention_4073.py": "ce5d07413038326896243d6c1a04d73ab5b94651bba57e7a29999e3cfa227594",
+    "prepare_dense_owner_retirement_1910.py": "674ffbb8775262696713efa37a9b4e21e8ff0575dbcc0b70bd6cc52a79c1378a",
+    "prepare_dense_owner_retirement_1920.py": "0acafed91e80802d6db04fcb56736d359f730a33f217b2e06045887635f4bcda",
+    "prepare_direct_packed_windows11101.py": "0c2984066beed55f068dfd91b228f1c686788d9c02c4ce5bab95cf7cb24c487d",
+    "prepare_distributed_KV_training_3411.py": "6b6529d9d1c9406e88a410b7fee42526b891b2c52a0907301f7f33820c55bf54",
+    "prepare_dq_scale_passthrough_3279.py": "14ce643c6f72a8b510ebcb4d045366fc920bb35633561a7fabb25ba7189f8f2a",
+    "prepare_exact_callsite_roles11049.py": "3088041943ae91ba313d37186032d24e2770bcacfc096124f6d8cef912a33777",
+    "prepare_external_packed_windows11130.py": "0f065b522c325893e67a07ab24329d9c698d298b8b75b674fbc19f21827f651c",
+    "prepare_external_packed_windows11148.py": "3531f5686d5f6aff81311231ddd3531dfba765f9a54a90bc260989a96742b38e",
+    "prepare_generic_packed_window_701.py": "273a4913f4d2420d07ad661f6d9c26d42fa846ce8a1f6a9520064d513b92ae1a",
+    "prepare_guarded_KV_training_4807.py": "9e681b59995f66515e5ddcd64b02d923afdbb94faf8193b0ca7e35836aa47f8d",
+    "prepare_layout_only_FP32_ports_3189.py": "e5c46b6e4c70feef0ee30397650a03c90611be3182672d820fde3c1badffe7a6",
+    "prepare_literal_query_output_rows12400.py": "50197405f4652336efc5c6d71cf949e85a2e480f3d1e1728faff90c40c4667b8",
+    "prepare_mask_page_cache13700.py": "f8921dce541c6a4d736676bd59e928a57b4c302fd4c083921df2e6a60dee4fd3",
+    "prepare_native_FP32_handoffs10564.py": "065cd414ec87dc68af94ccb993bb48777e934950b784b45a3c1eb2e9c5c56996",
+    "prepare_native_FP32_layout_flow10567.py": "bc663d62b79657a225338290bc0b7489629fad3809a473219a5f886b0aaf8299",
+    "prepare_native_attention_outer10521.py": "da246a6979ba59099566bba299f9f22ffb165133b4ab100fdba8112d894f061f",
+    "prepare_native_layernorm_reuse11218.py": "386d65376396e46d9ecbe07bf2f1bab00ebf540998b2b5eedf7132216226d806",
+    "prepare_native_private_pure_reuse10639.py": "6dda29d3e2d994eed81d2fa9b28029ad90585dbf29caf32c7e9b48afc789af68",
+    "prepare_native_private_pure_reuse10918.py": "64ae5d6f7d8f8825fd130d571189da5bcce146dcd825f038967458a0fe95d4db",
+    "prepare_native_serial_attention_output10699.py": "4936858833ee2b8e7744447f0947aa2cca39044b50563c0165f9be73580cf6d6",
+    "prepare_native_singlecore_attention_output10695.py": "a0983715e1f3e1a2707b2e79cc84e8f72cb9ba35871eabd57da657904bc694fe",
+    "prepare_ordinal_pair_copy10415.py": "231461240f7ef18a16c42d79c1fb5937262f0d2af8f7bfba47fab3c4b301e97b",
+    "prepare_ordinal_writer_overlap10443.py": "57ae33bd4912f9412e63049d89d58f2134d022a808cce0ee44bac4c9c09bbcea",
+    "prepare_outer_layout_generation_reuse10668.py": "e41a89b82bfc8c6d1248f92f5a336f582693b5fcfd052c7b33c3042ecdc30d45",
+    "prepare_outer_layout_generation_reuse10914.py": "7a74f3bbc83f9e52a737bc143777acfc4c1a823c65b5cf1207b47124f497396e",
+    "prepare_packed_matrix_transport10543.py": "07c48014b91f736aa210d146b6c24a5f63feda9dc9e9cff7bc121bf6e7016595",
+    "prepare_packed_prefix_transport_2408.py": "af2b00ecb145dcc8c1ddf902d86c994c09e68b9ad99b5ad29e0cd3b894e11895",
+    "prepare_packed_reader_transport_2421.py": "990b392efaf7ffcb6301ac848a9b01ed5e55c092c4436f24d36581e2cf9d4fd7",
+    "prepare_packed_window_candidate_663.py": "af5e4b7fcdec8e7214a621bb959c9db73a0233a16e9052b34d08da90aad430ec",
+    "prepare_paired_threefry_738.py": "5a7f3e2a9a4cbf73eac05d0d1d0084cd8533d1e702ebe7d48acd87b252322eb0",
+    "prepare_pressure_dependency_cuts9816.py": "91f7c7bcd6d0a74d38ce469b7a4b3ca8f46db7db300acb2481d98d33e5eefaf9",
+    "prepare_private_import_copies10749.py": "50c1bdcde23f8bcaa886ad89632bd0a92832cab4d182fe589f9f22eb752cf710",
+    "prepare_private_import_copies11226.py": "688daaa33eb31089658d5c06b73f9d36f655a12efa44d497c2e4228fc8401e75",
+    "prepare_private_import_copies11262.py": "2ae319d02abad43bbe6a90aba74398c573824f4df52937df777a7b19b9725cff",
+    "prepare_probability_register_cursor10454.py": "d79aee751a5a79b6e50f56b282bf92c0468f72831f8d6f973abae414403a3f64",
+    "prepare_probability_register_cursor10455.py": "900f808ee4b1bc240f02a31e46a696982c3f4d1684e8f42cbd720e89877735b1",
+    "prepare_probability_twist_read_reuse10462.py": "ebd58ef6908f6da7af0012e9cdfcd6f6e27490a811b717a8fadd2cc7e4cf287e",
+    "prepare_query_job_schedule13673.py": "08872c8cf4205ea757c23c56327959d5262d17c716f29a995677ea9ddcf34afa",
+    "prepare_raw_token_query_packet_DQ_4525.py": "a8d910c86e32ae1f175ee85cd92b2334fdc01e4535357a9ec8bae38e6a738c12",
+    "prepare_raw_token_two_key_packet_4492.py": "3724cd32b067669675d1f4f7f9501467d0ef264493e019216ea35c67b1ce7d69",
+    "prepare_rectangular_output_rows_2969.py": "82885e905dee9082a1d22badec920c04a75d324524e8d859db2bcf886996771f",
+    "prepare_resident_kv_training_3282.py": "fc5637658a52401dba5b8ca56075e4aaa75a36ada3be9a5a934a83570e370a84",
+    "prepare_resident_training_pairs_3178.py": "46456e4be0bfa1be2632afa865546f5cce1d9ae0624024495a407656a3c0a2bc",
+    "prepare_rms_backward_row_replicas11887.py": "9e346c5a66f5350dbf3bbbd1fc2a3f38a1b8fbc6c6ee23f4f7cbe2435ccefb1d",
+    "prepare_score_exponential_lifetime_training_5203.py": "7c8dd4cf7166c42acdb2638e345fb603f73c90ccf543d039c1ec127386e4839a",
+    "prepare_sfpu_model_rng_6197.py": "202324bb88c0093f4092a7990b7b4760768ed4ff51f6cdb52f3508aa66c7b4ba",
+    "prepare_sfpu_model_rng_6198.py": "f3df13674ab54f425bca60aedccb1b27f48bb0ca67e1325dd8e2764f843df74a",
+    "prepare_singleton_repeat_broadcast_5244.py": "92448a17a66222edd032ddbd21e2c64d43187cc2c297cc9f1f42f2693c9493c0",
+    "prepare_static_tile_multiprogram_1475.py": "61a8ebd8600dc59ffcc279414da1f0e690ebed88a51b905269baa3f2beeecc1a",
+    "prepare_streamed_bound_scan_5024.py": "97743276def267d7a6d11309592601a92989ef8c7cb137dc57d4e18404dfdb22",
+    "prepare_tiled_FP32_inputs_3104.py": "8fe377cd73d12cfb57aec9671666fdc039f02d2149949eb3c5ca5dd7ecc65f3d",
+    "prepare_tiled_last_concat10859.py": "c912b4f34515c90230d210f843f9d22ac9fb835dc551e37324e890a7347230e5",
+    "prepare_two_key_packet_4099.py": "63b15c6675967a0325cdd3b8c02bdf6be9b5800621ecdfcca21250dfa75ea00a",
+    "prepare_whole_dq_training_3309.py": "619daa1276631c50ce92bf7f9c2ce13e51ae34feb7d43073c304f7c53353650c",
+    "prepare_whole_query_statistics_3239.py": "801cdbeab00a52c9aa52d22f86f07efa7ac0b6cd91f887ff002e4db140abca2e",
+    "producer_literal_regions_linker_5503.cpp": "7d29de05e2c63d218757de3141134ef74b1557541851c0aa250243b924bfdf01",
+    "projection_full_row_block_plan_3766.py": "b734fcaaa01ecb51a79af54af825b4629f09697e98ca09b7c9fa48a703d86d26",
+    "projection_output_block_plan_3740.py": "2ad975acc7ad8c4644536eb76a24590412b6e40747e829f4e4710ffced7aa7ff",
+    "pure_region_memory_schedule_5225.py": "7bca539a386477ee7186117ff9c67a2d77e36d2a2bad45a6d59bec8c7e9975ee",
+    "pure_tiled_writer_contract10630.py": "7e5e16b4d8ea1d0559a30e9d166cdc7b02756790016cba231c4bc037ee28e0dc",
+    "qualify_reporting_followup.py": "39ea06abb96315a5b374ad15481398fc15ca4c62bb51d017f77b3a48c77c94dd",
+    "query_chunk_boolean_mask_cache_3001.py": "69d33b7e78108e9cf6ca903dccee3d060c4bde51ca61a8a487dc343159f7074b",
+    "query_chunk_output_schedule_2944.py": "1cefa0dc658196444a51c82c159c48946a8b58720fe1086242b30179903e230a",
+    "query_chunk_statistics_only_3019.py": "7a26c60226403d975ed0fb4acff4f235d4789fb198dd31d7ffddba663ff7b7ce",
+    "query_packet_DQ_4509.py": "c5534d414e55973dc0f04f53c3d2454b0c67d489ff6d6cc7b23fd8deb4592baa",
+    "query_reader_complete_overwrite_3014.py": "fe4ef58f93501ec8330c602aeaebe434dd179f9d818d0822a34e3683ce22bbe7",
+    "query_reader_invariant_L1_3111.py": "aeffc1df4209488339ad03150b255d478ce5dfeb8fc924b3506711b89f37aed3",
+    "query_reader_transport_candidate_3033.py": "bd1425a1320f299151e223a232f01a2f555cf69b7303e16c68fb8ba9f97bda7d",
+    "replay_workspace_lifetime_placement10021.py": "6a89b3466614a2f25f34494218ada504afa8b2b5da55ce894f58d7c3083e2c16",
+    "replay_workspace_placement9802.py": "9caa5a79f323981b04acc18cc6c5af65a721f525e147f8a0e8e9f1306f0f3f1d",
+    "reservation_scenarios_5348.py": "ac48a2059b1becdb05005b87ad60f7d49b9a798c34d3931e8ac5f518a2c268a6",
+    "resident_CB_source_relocation_3155.py": "f6d385eb4681190a79087da51bb850fed83943c3986ea00d380ab980e0e8ebfb",
+    "resident_FP32_group_control_4558.py": "cdc65ceea380e3b0374e27ef08528a3a35a468383372a6ef96f4d96dab5e824b",
+    "resident_FP32_group_reduce_4557.py": "8ec3cffc6c06373cb7040a558401d8c84a0e1109a4c6ec6d1c251088a79f4162",
+    "resident_KV_qualified_query_packet_4021.py": "1294e136baebfd3c3acf977ed0d56bff151751acb59a6182a762a476fcaa62db",
+    "resident_current_transport_region_3176.py": "1db5fcc18cf8838254ed5be07e5723d223ef26ea77cb806bb9e94c8b05ca4d3e",
+    "resident_kv_training_linker_3281.py": "60c1ac596002285a68cfcf09b3b5b3788b0400a4c1a7c6d6eca1556c407818d7",
+    "resident_pair_program_linker_3177.py": "c872f6549bbf4a89ac118c17f0dffef7317e8c14a33e2a6cb146b5d3909069f4",
+    "resident_query_epoch_kv_3275.py": "ca44af7c364205cd62a08628b9ff0bc2124cd069054c9f8b2668ea130d72bbb3",
+    "resident_query_statistics_correction_3156.py": "54d1fc2e06ba45665d0ad8152e41915bf5c848370e7caa140a4620e3a40aa482",
+    "resident_two_key_query_packet_4091.py": "e2d6d296c0fc3affcc091140f7cf119dea94257dabf174375497fb2466ad13b6",
+    "retained_pool_contract_5023.py": "259dd421900da39506f5f55875b82b53a469d2d98771bef8b0715ab15be9daac",
+    "retention_placement_forecast_5365.py": "eb935b3e1437b2ce11bb8ef86f698aa0fd61167e4ced1ed21e16a1bc2a21312f",
+    "reuse_attention_q_dy_braced13034.py": "a07bf54c70afe9ebe0df781160232a6ec93c8c25e525f4b4f1d7d911ad07f7ec",
+    "review_resident_cached_regions_3165.py": "c40e8af2aef760989b738139a931cd5c96ff4bb9d78a8a1b7ed35dbfff1cf384",
+    "review_selective_retention_cuts_5000.py": "0cf6895cd9067690834d824c8d619bd9c9a4348f1bcc7713f6b7eeab2c28af87",
+    "review_unused_attention_result_3018.py": "ec110314b171ccc7c1819f2786bc8189bcdb2d4bc64fb985c409d14b824e697f",
+    "rewrite_attention_reader_3002.cpp": "e4c984fc66bc280c9a095efcf191a9ad666b394f41c12979a59a50c78e2aa7e6",
+    "rewrite_dq_scale_passthrough_3279.cpp": "e424739c1b93c09b6d2c52149c6df52ecf35edec0ed1f4cc996e5815db17de32",
+    "rewrite_fp32_input_layouts_3103.cpp": "94b31c8b2a8520e6d0fc92ae8f1d8e3fa7c886f6fbb70cb2f0cecaba9b343385",
+    "rewrite_literal_reader12935.cpp": "9dd8c4a179c9ed84b138bfdd46aab7f98ca47d3a8c5bf487bf2a8be20cc142b1",
+    "rewrite_literal_root_subgraph_3302.cpp": "92cfece5a87e15bc7f320b3412d09dae3af91a0e3c0f3c2dd7919c9eea6d2559",
+    "rewrite_query_attention_rows_2968.cpp": "9e82af7823b6ba0ab8b4adeffd2d93058b3dbf2876390f77251565c84057b05f",
+    "same_storage_scatter_transport12960.py": "830627ea83c25f57f9a595b6da8daabc81b3bf51aa262be1aee47ad7807f1c3d",
+    "score_exponential_lifetime_builder_5196.py": "1c00724101e7fd25727001dcdab7e7c1920044133b0e2eb9875e225b01f6c1a4",
+    "score_exponential_lifetime_reuse_5195.py": "9af61f094d4b8a41e26b3c1c8542cded17420f909898c1b9a1e58fb06fc4d423",
+    "sfpu_attention_mask_6269.py": "a605470a4c5322e013be5cd802ca2e234b17da98f66768c916208a59a177ced2",
+    "sfpu_threefry_uniform_6189.py": "ec1b72ebd8f0d21ee41d679ca2ea2f147c8c9a77472175755fe6c8abc248c571",
+    "sfpu_threefry_word_component_6181.cpp": "e594299bce61502fa2d206870bce2828a4dbd4c1c637169aec5e86002ec39f39",
+    "singleton_repeat_broadcast_linker_5242.cpp": "21cc18cefb26eb389171a53e1ae859e1e480ff19735ecfe20410f96f89abfddd",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/rmsnorm_backward_reader.cpp": "c6cd8c0165804164a7b3f1bb158bf292d174c34d618e3d80f1f7ff8e27b367ee",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/rmsnorm_backward_writer.cpp": "94154d3ee9f47caa7f3cc49f428f2f1970cf2f53f71e19904826d3c5fed1a02e",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/rmsnorm_forward_reader.cpp": "f09a3517db91624bd0445e9fabb91b08e4935e7ed58a8d72769124aa64dcf0c3",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/rmsnorm_forward_writer.cpp": "7692e667c74188ac0bdb4693b1f0be308116f46d424f669539e45bacf60ad557",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/swiglu_backward_exact_compute.cpp": "ffbde72fdbb7637caac96f6316493b7ba21f243b8486a4fff4548eefa6451eef",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/cpp/threefry_uniform_reader.cpp": "0974d3e8bc686b65637c2c7e9d76306332fc3cfb99ce3f28347f42f1af67c22b",
+    "source560-phased-head-schedule-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_phased_forward.py": "0b7eabfa49210755421fad26558089e54ef0df721671f1317588b4ef772d5940",
+    "source_variant_schedule10911.py": "b69e1ade76cc0a23048eca5e8a6aa5ae95d2bbb90318980e22a38deec3f13686",
+    "static_tile_multiprogram_1474": "1e6455ca6a27eadf7a20efd600a1804ae2abf29b0a5e909912dffbbe756d80fd",
+    "static_tile_multiprogram_1474.cpp": "b7f83d2946ce9caf3d23bda1db79daf65638982a87d1cf40ec801864d9153334",
+    "streamed_bound_scan_5018.py": "fa798274056e8835336d8b61ad76221f00458713f4f65df9e8597d03fbd32a41",
+    "tiled_reshape_scatter_3800.py": "0a45c1129516d3004e0cb2e4fde2fb3915e55bdc37da7dee3163b42e366f2aca",
+    "uniform_reference_query_context_3210.py": "ea395c1150f2dbcc0a43d3ac4cea239656845c576ff1a887d1441fe9ab12ca1d",
+    "whole_dq_training_linker_3308.py": "837b295ec2517abbaa50226ea6055032c00315559c85f1c399013a06e67a0b63",
+    "whole_query_statistics_linker_3240.py": "9b03cea674b15fd26538498f1d8bea9b660df0e189da9a45a2504392f32762c0",
+    "whole_query_statistics_linker_3250.py": "aaa3cb3ae50a0a7c44124992e71e73770712f99ec5c491083f1997aaa787d9bb",
+    "workspace_placement_policies_5364.py": "1f34a18fa8b7c5da3ed8db0610fb1fa7106696b64bfa75c6963dcd9a72812b4e",
+    "zero_slice_scatter_fastpath12881.py": "7b5f453fb5eb19369603213cb88960aa33b1669108208fb2abdd75f6c5cefcfc"
+  },
+  "receipts": {
+    "modular-compiled-training-20261028-001/DECODER_PREFIX_RETENTION_CENSUS_4060.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/module-99.json",
+          "keys": [
+            "cases",
+            0,
+            "producer",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-projection-full-row-candidate-3774/module-99.json",
+          "sha256": "be2e5503fed4357fd9f809982d54cd1acd7437221da812861a015560b71890d4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/qwen3-tiled-reshape-candidate-3830/B99-op46.metadata.json",
+          "keys": [
+            "cases",
+            1,
+            "producer",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen3-tiled-reshape-candidate-3830/B99-op46.metadata.json",
+          "sha256": "fdb0410ed6e6c8345654a202a329e36cd92ae9a63c8a4beb5ac650a2c29408a6"
+        }
+      ],
+      "sha256": "0d134a6ceb9f90b8289e2f148a29c1bb84bf0e9caab8dba3ffac7ebfed0595fd"
+    },
+    "modular-compiled-training-20261028-001/attention-mask-overlay-6271/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "generic_attention_mask_overlay_6270.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/generic_attention_mask_overlay_6270.cpp",
+          "sha256": "c887396972fbecedc29fcf10161a0048ec8bb1fd97db3c11af3688c657e50344"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/attention-mask-overlay-6271/attention_mask_overlay",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-mask-overlay-6271/attention_mask_overlay",
+          "sha256": "23855fd162f3d074b36ed200717072049af954f04565936e1dd472bfa1a975e1"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      ],
+      "sha256": "7680e83de32dd3f5e8cc62bb30391e9f1aa8d4fb984a479fb072927b8feefa14"
+    },
+    "modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/attention_output_schedule",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/attention_output_schedule",
+          "sha256": "b4572bc52ea573fc729ed34a5ff53df09d234fb67184de0007bacad659390d0b"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/attention-output-schedule-overlay10520/generic_attention_output_schedule10519.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/generic_attention_output_schedule10519.cpp",
+          "sha256": "0ddd243031ee27b29fd375d06870c67fda0742f5ee0914047fc7bd8fd1c30776"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      ],
+      "sha256": "027366a35957b3a16cb591f230056e8f8584967a6ec8cd3b1ed655faefd31fa3"
+    },
+    "modular-compiled-training-20261028-001/attention-reader-tool-3009/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "rewrite_attention_reader_3002.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_attention_reader_3002.cpp",
+          "sha256": "e4c984fc66bc280c9a095efcf191a9ad666b394f41c12979a59a50c78e2aa7e6"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/attention-reader-tool-3009/rewrite_attention_reader",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/attention-reader-tool-3009/rewrite_attention_reader",
+          "sha256": "e903824b64df0a1d53ec84eb510c6d3cedc135eb99ae8503e0489ddb912c9713"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        {
+          "asset": "modular_flatbuffer_raw_string_override_736.h",
+          "keys": [
+            "raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_string_override_736.h",
+          "sha256": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3"
+        },
+        {
+          "asset": "build_attention_reader_tool_3009.py",
+          "keys": [
+            "producer"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_attention_reader_tool_3009.py",
+          "sha256": "6259e3b30423961b27cd40f69a36f5283dbab74b951af1d49ff35942fcd3b4ab"
+        }
+      ],
+      "sha256": "ab0f72d0e1164618f9daceda68d15da77989358618141063c8b94da67b324546"
+    },
+    "modular-compiled-training-20261028-001/column-DQ-regions-4906/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.ttnn",
+          "sha256": "39d55040092ea5b32ab6bfcf6dfc51f920b8b9a5c2dd41128eeb73c4e394e062"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-full-ports.json",
+          "sha256": "24f2c9d72f40ddc29e3fda9c118b5ddb5d078d454c1362e752438174500c6db6"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-bridge.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H16-bridge.json",
+          "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-full-ports.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-full-ports.ttnn",
+          "sha256": "5de8b89f344ebd1a58625de044928f314b9e61e5b25e13a5da71ea1f92069fa0"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-full-ports.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-full-ports.json",
+          "sha256": "4feec2b474c78088cd26eafb2afbed3f7b1f985b8c297474f0c683c3c3e6799b"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-bridge.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/column-DQ-regions-4906/H32-bridge.json",
+          "sha256": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a"
+        }
+      ],
+      "sha256": "62f3a8916cf9b2d557948f9e1be0173fc737802ecbabd6fb33b7ad6759bd61a9"
+    },
+    "modular-compiled-training-20261028-001/dq-scale-passthrough-tool-3279/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/dq-scale-passthrough-tool-3279/rewrite_dq_scale_passthrough",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/dq-scale-passthrough-tool-3279/rewrite_dq_scale_passthrough",
+          "sha256": "d3a856fa81ddedfdaca93da05c4cbbb25692ae645acb33d11ea0e22e54ff2b86"
+        },
+        {
+          "asset": "rewrite_dq_scale_passthrough_3279.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_dq_scale_passthrough_3279.cpp",
+          "sha256": "e424739c1b93c09b6d2c52149c6df52ecf35edec0ed1f4cc996e5815db17de32"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "asset": "modular_raw_vector_override_3102.h",
+          "keys": [
+            "raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_raw_vector_override_3102.h",
+          "sha256": "cb62f06fc72129566a5e9fc6b0a453ffbd8658b8a655e5bb4b2e8685c8457ef4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        {
+          "asset": "prepare_dq_scale_passthrough_3279.py",
+          "keys": [
+            "producer"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/prepare_dq_scale_passthrough_3279.py",
+          "sha256": "14ce643c6f72a8b510ebcb4d045366fc920bb35633561a7fabb25ba7189f8f2a"
+        }
+      ],
+      "sha256": "b166025545b21cbe6164857f07ce8550a80b1867f9d47e676f2c7f14a8f37527"
+    },
+    "modular-compiled-training-20261028-001/forward-ports-linker-5916/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/forward-ports-linker-5916/literal_forward_ports",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/forward-ports-linker-5916/literal_forward_ports",
+          "sha256": "cf9418b4147c8745314c5d3352246ea0a7fe55052996a5ecf5c9a8adfacb93d6"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        }
+      ],
+      "sha256": "3a86990845954fafabb19785db706420631359a2cb9b9ab8ab1c5e4e7790f634"
+    },
+    "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-component-card1-3236/RESULT.json",
+          "keys": [
+            "component"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-component-card1-3236/RESULT.json",
+          "sha256": "9c629e7c6aa2a9fadea1892301af69b4e5d59be45c7f8381cc111f0fe6a8e18a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-component-card1-3236/EXECUTION.json",
+          "keys": [
+            "execution"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-component-card1-3236/EXECUTION.json",
+          "sha256": "33c8b17c77972cbf74ec8bd1531346c4d16f960bb9e375218889935f39dd1a96"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dkdv.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dkdv.ttnn",
+          "sha256": "6a333c0180e161d18f406092be4ddae66a2b13af5e0d74785f80a92425842f86"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dkdv.json",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dkdv.json",
+          "sha256": "56751484307c356ed1d1228f63f74f9e7dd51d51a16d6f8205a4a04a5b2ed7f6"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dq.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dq.ttnn",
+          "sha256": "780fa02066f2d6f3dcbaa0ba651b1f8b3b4951ff21e6af0d307a72c869c883c4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dq.json",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/0-dq.json",
+          "sha256": "030cad6d52d05c97a85939f66704360607b4d2076d5e0f0f18c5107ab3c0c5f5"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dkdv.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dkdv.ttnn",
+          "sha256": "83b8f325294c704f25d2745b7d8fbdd7ebf00bd4322846436c0368540572545a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dkdv.json",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dkdv.json",
+          "sha256": "948408fbb28e8fea40b1dcac4ed272d08256d95dc59c153d02b0b8e6f5714d19"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dq.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dq.ttnn",
+          "sha256": "7f374fd23f3f20295d1d00cfb2bcbb50a4ec243fbd3e5f9b3ed44b5b76c02b81"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dq.json",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/1-dq.json",
+          "sha256": "273cba3427fa528834e830cc315c28ab0d9c323fe7b77bbd00f218a1ab21f4c8"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dkdv.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dkdv.ttnn",
+          "sha256": "4642a3e1761bebc18c3f4e73fa910d2885c185f23a8467bbead79510e952f9f7"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dkdv.json",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dkdv.json",
+          "sha256": "c33fbb81692883c06c48d26781c9f17e113911b84259f2feb104a9d0a69681cf"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dq.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dq.ttnn",
+          "sha256": "9f05b8f26162cf8ec3c662d47bd1b843c922cae9c8f9b964d4cf062df158e011"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dq.json",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/2-dq.json",
+          "sha256": "38d69b16dbb1a3b7933915cad717981260cf5c2d70ccfed5d18786c352937ede"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dkdv.ttnn",
+          "keys": [
+            "cases",
+            3,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dkdv.ttnn",
+          "sha256": "003d48128b5e45d8fa88ecfde9851d43c5fc1d1b89d79a77a8decd4b9de6bdf9"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dkdv.json",
+          "keys": [
+            "cases",
+            3,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dkdv.json",
+          "sha256": "5ce1a8d7b246130cbb0a1fb3f39ed02d5e9555154e47197f3dfb0ef37e9b67c4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dq.ttnn",
+          "keys": [
+            "cases",
+            3,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dq.ttnn",
+          "sha256": "e8dac03a054a3f7dda8d4f08648d868c6b3cf360af0b2e38ffb57b8fe9263c88"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dq.json",
+          "keys": [
+            "cases",
+            3,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/3-dq.json",
+          "sha256": "f5dfbd51bc716eaed6a1b5614d91c47d6c88ba1d3da3563b536ca4629b6c4fe4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dkdv.ttnn",
+          "keys": [
+            "cases",
+            4,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dkdv.ttnn",
+          "sha256": "747b62e722412dc1689e9fb2ae88d50bb9a8cd3777220f89d3044f45b6229ab9"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dkdv.json",
+          "keys": [
+            "cases",
+            4,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dkdv.json",
+          "sha256": "e3ea8892dbffa4fe0f3f840305c5cd686a0384f05ada0d8526d4c6ff8de3841a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dq.ttnn",
+          "keys": [
+            "cases",
+            4,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dq.ttnn",
+          "sha256": "dd5393fc5a1a7fc415a26c34ffbec274a484d4552c72ac0eaf3b203b79d1116e"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dq.json",
+          "keys": [
+            "cases",
+            4,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/4-dq.json",
+          "sha256": "526d3c310a4cb3ddbafc732d3c9f22ad4051d7d7d66ff3c9f9946f05df81d110"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dkdv.ttnn",
+          "keys": [
+            "cases",
+            5,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dkdv.ttnn",
+          "sha256": "4b66bb41900f351e9e54cfa6ffbe56e77b775eb81f06e995209c16aae2365310"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dkdv.json",
+          "keys": [
+            "cases",
+            5,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dkdv.json",
+          "sha256": "69b371d63d86e37a4925fc9aaa9df93aad748c908cc8d856c42b185076c0dfb0"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dq.ttnn",
+          "keys": [
+            "cases",
+            5,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dq.ttnn",
+          "sha256": "dd0e67304b7ab6ba91612fa0bf2b06c86f6ebd021e138265934124691686b81d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dq.json",
+          "keys": [
+            "cases",
+            5,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/5-dq.json",
+          "sha256": "c95d0e74b5e82a0037e88f6a81aa0005af65eb0f819000b2eaf06349c07d570a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dkdv.ttnn",
+          "keys": [
+            "cases",
+            6,
+            "artifacts",
+            "dkdv",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dkdv.ttnn",
+          "sha256": "ca485419249d2fa2062715c158b00e2ed16d20823f1b7d025f9badc67e4534a2"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dkdv.json",
+          "keys": [
+            "cases",
+            6,
+            "artifacts",
+            "dkdv",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dkdv.json",
+          "sha256": "d7bbce87cdff8c550ffce860753b7331f43fd2a55ef996d0fbdbcd37f672178f"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dq.ttnn",
+          "keys": [
+            "cases",
+            6,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dq.ttnn",
+          "sha256": "c4e1fd9ebb530c0667274fbd07741de061bee726bec9415c20ad1b3575f2d6e1"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dq.json",
+          "keys": [
+            "cases",
+            6,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/full-statistics-compiled-regions-3238/6-dq.json",
+          "sha256": "d63215e6809195ec63f7e0ab34f065ec1fdcd488a14c539a2c1e2274fe7e632e"
+        }
+      ],
+      "sha256": "525230b6a3e8fdd99320f139812d19140a2b0225ae34d80c13a45258a1c7c16e"
+    },
+    "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.ttnn",
+          "sha256": "24a25e1ce46a5fad79dfd96311ea70cccc9a4262f18624a23e07a5dff4d385f2"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-full-ports.json",
+          "sha256": "0d90df7e3f3f414d899bc0b8162f93137ef862ec135ed0ed56562b10a39b5b30"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-bridge-proof.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-statistics_correction-bridge-proof.json",
+          "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.ttnn",
+          "sha256": "d1477ab8b7cf8f58699e1b1eadb1d21ac4c37925077580713d8fa17ddbd71abf"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-full-ports.json",
+          "sha256": "e47e83a8c620707e3f4c8a70f6d72c8f7c77ed7b899923c21b0d34be76a051b3"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-bridge-proof.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H16-dq-bridge-proof.json",
+          "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.ttnn",
+          "sha256": "8e69b696d5246f279b01f4f788c39707a5009a998d80af088a2e9836be031c17"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.json",
+          "keys": [
+            "cases",
+            2,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-full-ports.json",
+          "sha256": "9be80696512bdd65b244b19689da815aa2f2fae33e0c87bf2d9c1158e8081b15"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-bridge-proof.json",
+          "keys": [
+            "cases",
+            2,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-statistics_correction-bridge-proof.json",
+          "sha256": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.ttnn",
+          "keys": [
+            "cases",
+            3,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.ttnn",
+          "sha256": "f54b1e1ea63ae223bbc11d2f651f7fdc15c4cca51c842c2e757f9677b3358991"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.json",
+          "keys": [
+            "cases",
+            3,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-full-ports.json",
+          "sha256": "acaf963b368b4a7d0b70780eb11abb8cd9d59ef1a2dc47103904cfffa8849f0a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-bridge-proof.json",
+          "keys": [
+            "cases",
+            3,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/internal-KV-compiled-regions-3410/H32-dq-bridge-proof.json",
+          "sha256": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a"
+        }
+      ],
+      "sha256": "c260f16011914c179ee33d5789f7482a7a89ee9d822cfdd7df654ac89e2d346c"
+    },
+    "modular-compiled-training-20261028-001/layernorm-ports-linker11207/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "forward_ports_layernorm_linker11207.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/forward_ports_layernorm_linker11207.cpp",
+          "sha256": "e83a0fc85bc313881081548fa5251ead59a3d0b04a89a9bb0aa4fc4e423c20fe"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/layernorm-ports-linker11207/linker",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/layernorm-ports-linker11207/linker",
+          "sha256": "ce32fa6dbcd735f5cee725ad799fc3f27e52395fa263f86f816a7de9820713a9"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      ],
+      "sha256": "2a67ab9077c7973b7822666917e8e62290f7021439fc1b1447f79e58f66e197d"
+    },
+    "modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "literal_numeric_attributes_layernorm11208.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/literal_numeric_attributes_layernorm11208.cpp",
+          "sha256": "87ae4849b7b4b2254d4ead6ef0d27d3009dc378d9fc3084106065900cddbd17f"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/literal_numeric_attributes",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-layernorm-scalar-reader11209/literal_numeric_attributes",
+          "sha256": "231b4469bd1698881f49bf26520b6a53f6eb0e9d5b48c6542e486d4715c49b99"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      ],
+      "sha256": "17d48d57b8b766f2c002343d4508e038c021dd87fc0a4674cf3dfb33fe79ff00"
+    },
+    "modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/literal_numeric_attributes",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-numeric-attributes-reader-5961/literal_numeric_attributes",
+          "sha256": "ac2c9ac0f24c27b4f668bde30c5b83628656d73b63dfb94ad3bd3f75cdf392f9"
+        }
+      ],
+      "sha256": "ad33114c972a320fb12b82a48ba2f4b6da8ebd193712e4396400c07a97f164df"
+    },
+    "modular-compiled-training-20261028-001/literal-operation-replacement10856/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "literal_operation_replacement10855.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/literal_operation_replacement10855.cpp",
+          "sha256": "47359d2cf1ad64d48ece37c1a4ac0c4ac6e659a4a578ad68d582996b404fa6e6"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/literal-operation-replacement10856/literal_replace",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-operation-replacement10856/literal_replace",
+          "sha256": "9bf6361161df9237892145c54946422c18ae6c234869f2b1be7a51c8fad2f0af"
+        }
+      ],
+      "sha256": "7840fe97d2b786efceeae761671e430232c5bd162d868f370340632f12aede1a"
+    },
+    "modular-compiled-training-20261028-001/literal-reader-tool12935/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "rewrite_literal_reader12935.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_literal_reader12935.cpp",
+          "sha256": "9dd8c4a179c9ed84b138bfdd46aab7f98ca47d3a8c5bf487bf2a8be20cc142b1"
+        },
+        {
+          "asset": "rewrite_literal_reader12935.cpp",
+          "keys": [
+            "producer"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_literal_reader12935.cpp",
+          "sha256": "9dd8c4a179c9ed84b138bfdd46aab7f98ca47d3a8c5bf487bf2a8be20cc142b1"
+        },
+        {
+          "asset": "modular_flatbuffer_raw_vector_override12853.h",
+          "keys": [
+            "raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_vector_override12853.h",
+          "sha256": "3041f82d3371aab1a0967067d5a435c1df7d56fc1fd8bf75172d0fee73ac1b49"
+        },
+        {
+          "asset": "modular_flatbuffer_raw_string_override_736.h",
+          "keys": [
+            "qualified_parent_raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_string_override_736.h",
+          "sha256": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "qualified_schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/literal-reader-tool12935/rewrite_literal_reader",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-reader-tool12935/rewrite_literal_reader",
+          "sha256": "855705216661edc6175d7ab580f699326078f107a6093eadcd558d39e9e6f2c5"
+        }
+      ],
+      "sha256": "98374a37554ab7ecd6ccc8857d0976c966cc4fd6e5bd5e1229a0635e7aa2ec34"
+    },
+    "modular-compiled-training-20261028-001/literal-root-subgraph-tool-3303/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/literal-root-subgraph-tool-3303/rewrite_literal_root_subgraph",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/literal-root-subgraph-tool-3303/rewrite_literal_root_subgraph",
+          "sha256": "7720d7568325b8984fc77127faf46e007e10d5719c2031260059cbd5443a09a7"
+        },
+        {
+          "asset": "rewrite_literal_root_subgraph_3302.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_literal_root_subgraph_3302.cpp",
+          "sha256": "92cfece5a87e15bc7f320b3412d09dae3af91a0e3c0f3c2dd7919c9eea6d2559"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "asset": "modular_raw_vector_override_3102.h",
+          "keys": [
+            "raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_raw_vector_override_3102.h",
+          "sha256": "cb62f06fc72129566a5e9fc6b0a453ffbd8658b8a655e5bb4b2e8685c8457ef4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        {
+          "asset": "literal_root_subgraph_3303.py",
+          "keys": [
+            "producer"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/literal_root_subgraph_3303.py",
+          "sha256": "7523fdafdf6d327d30231015a699c980c7736e855c68d6aac363ed75a968acbd"
+        }
+      ],
+      "sha256": "f71f77fd5d25142b44df90cb0c3f3b08fd6c0a330f133c7b33b8b6709b002de1"
+    },
+    "modular-compiled-training-20261028-001/private-import-prefix-tool10745/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/private-import-prefix-tool10745/literal_prefix",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/private-import-prefix-tool10745/literal_prefix",
+          "sha256": "b6bc284aeff6e41bc3d04a4a25450b92456f8e00c76b6e7ceaf7dcf15bd36a19"
+        }
+      ],
+      "sha256": "0e9d515c5f8dbb1da2cd08d036f05d6eb358e0ce612fa0999cba95dd96b3d3e6"
+    },
+    "modular-compiled-training-20261028-001/public-program-metadata-001/PROGRAM_METADATA_BUILD_001.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/public-program-metadata-001/public_program_metadata_001.so",
+          "sha256": "00d142d2d3cb37a448c17243e915832074c5276de6650f032f948ed495c2e871"
+        },
+        {
+          "asset": "modular_runtime_program_metadata_001.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_runtime_program_metadata_001.cpp",
+          "sha256": "f222b4e7c6299a904d1407b7da1e85f73831f13201f4e8451dde072237d78aa4"
+        },
+        {
+          "installed_sdk_runtime": true,
+          "keys": [
+            "qualified_runtime"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+          "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+        }
+      ],
+      "sha256": "430d1b4f53a6cfc34d16af85f75c5851dd65d0c534c8d8bf790f58d031725ebe"
+    },
+    "modular-compiled-training-20261028-001/query-attention-schedule-tool-2970/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "rewrite_query_attention_rows_2968.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_query_attention_rows_2968.cpp",
+          "sha256": "9e82af7823b6ba0ab8b4adeffd2d93058b3dbf2876390f77251565c84057b05f"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-attention-schedule-tool-2970/rewrite_query_attention_rows",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-attention-schedule-tool-2970/rewrite_query_attention_rows",
+          "sha256": "bcee070b6107bf484e89b83f13c0cd81ba32a4f99f14897bd6c867ff088eb64e"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        {
+          "asset": "modular_flatbuffer_raw_string_override_736.h",
+          "keys": [
+            "raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_flatbuffer_raw_string_override_736.h",
+          "sha256": "cee5b36cbc142ea8057de0e0426a49962521d46980f6dfdf0cd354c3d252c4f3"
+        },
+        {
+          "asset": "build_query_attention_schedule_tool_2970.py",
+          "keys": [
+            "producer"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_query_attention_schedule_tool_2970.py",
+          "sha256": "5d88efbc0d62cb07666521ae0b9ab6d6ba8ae7be7ecc95b2c3c31e640121b0cc"
+        }
+      ],
+      "sha256": "011b3652b57ad85185978b5dc545749572d0e5a99e354eb17cf20b0c16ee1904"
+    },
+    "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.ttnn",
+          "sha256": "fdccfe73350cb551d9d7d63a4a75cffbcca78053404e664156d059afd6fe4d6b"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-full-ports.json",
+          "sha256": "4d2b84720617ca59d656cf45a1400a87a4a07ac0ba42413ed9b48abae267acd3"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-bridge.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H16-bridge.json",
+          "sha256": "5559b13b868fa5f2e2ed955d3e3b38a1aedd88e3b70877cc6b9057135167ee2e"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/RESULT.json",
+          "keys": [
+            "cases",
+            0,
+            "component"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/RESULT.json",
+          "sha256": "b46ef32613f3cd58aba90651ef33cefda1f16f2978cc11612af477891d14a071"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/EXECUTION.json",
+          "keys": [
+            "cases",
+            0,
+            "execution"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/EXECUTION.json",
+          "sha256": "edfd28fb605bc51803914b1fb8d089e6dfaa65b6ebcef2cf3fa78e4a0cf6bf24"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/CONTRACT.json",
+          "keys": [
+            "cases",
+            0,
+            "source_contract"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/CONTRACT.json",
+          "sha256": "63b9fe99d6b40a63097fba4856b2087b6d1bc365913d8325712d33ab97f2b7c2"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/PROGRAM_0.json",
+          "keys": [
+            "cases",
+            0,
+            "actual_program"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/PROGRAM_0.json",
+          "sha256": "60f56e3548f24d9b4d8bf042ce62d374f57d0f4e90863fd2c20fb0b760b6fd81"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-full-ports.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-full-ports.ttnn",
+          "sha256": "ab48a2c782db32f211ee59ad8a4f78b8d0a85089b7fc66a3787a230e20c09d67"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-full-ports.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-full-ports.json",
+          "sha256": "7d49e5614bebf61ce35594c89ae7b58e69ab5109b39f45a9f89f9b7ab073b847"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-bridge.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-regions-4515/H32-bridge.json",
+          "sha256": "584cfaf4d67310662719e16453a40ab78c7998112bc053b455e5743ca64c397a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/RESULT.json",
+          "keys": [
+            "cases",
+            1,
+            "component"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/RESULT.json",
+          "sha256": "b46ef32613f3cd58aba90651ef33cefda1f16f2978cc11612af477891d14a071"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/EXECUTION.json",
+          "keys": [
+            "cases",
+            1,
+            "execution"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/EXECUTION.json",
+          "sha256": "edfd28fb605bc51803914b1fb8d089e6dfaa65b6ebcef2cf3fa78e4a0cf6bf24"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/CONTRACT.json",
+          "keys": [
+            "cases",
+            1,
+            "source_contract"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/CONTRACT.json",
+          "sha256": "63b9fe99d6b40a63097fba4856b2087b6d1bc365913d8325712d33ab97f2b7c2"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/PROGRAM_1.json",
+          "keys": [
+            "cases",
+            1,
+            "actual_program"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/query-packet-DQ-long-card1-4514/PROGRAM_1.json",
+          "sha256": "6c0984b17bd1e1ebfd0c988128ec162f074a1a6578072ff89d7b16c3c58ed7c5"
+        }
+      ],
+      "sha256": "da99a4f4ec55a121b0df6acf2068a85f9f761cb027d98bb51942503b06d8bb10"
+    },
+    "modular-compiled-training-20261028-001/raw-input-layout-tool-3102/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/raw-input-layout-tool-3102/rewrite_fp32_input_layouts",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/raw-input-layout-tool-3102/rewrite_fp32_input_layouts",
+          "sha256": "7afe9885053cec1a0396cd2625701431856ff88ee8c4f39a6786f62651685468"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "schema"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "asset": "rewrite_fp32_input_layouts_3103.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/rewrite_fp32_input_layouts_3103.cpp",
+          "sha256": "94b31c8b2a8520e6d0fc92ae8f1d8e3fa7c886f6fbb70cb2f0cecaba9b343385"
+        },
+        {
+          "asset": "modular_raw_vector_override_3102.h",
+          "keys": [
+            "raw_clone"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular_raw_vector_override_3102.h",
+          "sha256": "cb62f06fc72129566a5e9fc6b0a453ffbd8658b8a655e5bb4b2e8685c8457ef4"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        },
+        {
+          "asset": "build_raw_input_layout_tool_3102.py",
+          "keys": [
+            "producer"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/build_raw_input_layout_tool_3102.py",
+          "sha256": "71dfd94895190ac3c0930671ce6bc2b6d07cef6073c2674c36f6df6295852c43"
+        }
+      ],
+      "sha256": "20506b6257f690a2e3e9c5217a9b9f970ac3bd7160434cce391f6bef235660f7"
+    },
+    "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-component-card1-3278/RESULT.json",
+          "keys": [
+            "component"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-component-card1-3278/RESULT.json",
+          "sha256": "cf1a0f4289e42eae3f8350e33de04550c3f495ad5a81e173a33c898a107c8d94"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-component-card1-3278/EXECUTION.json",
+          "keys": [
+            "execution"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-component-card1-3278/EXECUTION.json",
+          "sha256": "392549eac859de76c076dc10f2deb5bd9f45abd073755c96b1408f1d97e0f5c8"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-component-card1-3278/CONTRACT.json",
+          "keys": [
+            "source_contract"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-component-card1-3278/CONTRACT.json",
+          "sha256": "8111886510a43cdedd7180a3b6e103e51a0ac24d7d34dcab7498fd4937acd7aa"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-full-ports.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-full-ports.ttnn",
+          "sha256": "3b3710f52fa0ee549ab81685e732d5765bcd3b38c67fb7f2d175e0ac88d6b7a0"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-full-ports.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-full-ports.json",
+          "sha256": "5c9576d7b9461348480a87b54b4b07ffc8bc2425f2f23221709557c7831f0465"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-bridge-proof.json",
+          "keys": [
+            "cases",
+            0,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/0-bridge-proof.json",
+          "sha256": "e5d2f12c42e9db008f90bc887563dd44f401be8d42a802ff1a142f651153ddbc"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-full-ports.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-full-ports.ttnn",
+          "sha256": "7611ae6f41deeb85f9140356a9e94f659bfc7d1c0d180f49918dbde0c81e1fa3"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-full-ports.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-full-ports.json",
+          "sha256": "4988c542626b55aef70f982831e7ef5eda03e73a4061ea902f88925d628a82a7"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-bridge-proof.json",
+          "keys": [
+            "cases",
+            1,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/1-bridge-proof.json",
+          "sha256": "8636cd6fbd21e079e19b0ea3b020e30ce49bf2ad812516083dc042b0fbbaa13a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-full-ports.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-full-ports.ttnn",
+          "sha256": "5ecc6fc40e4132cb8b5dff352cae8ec78b8c05b045b174338861a4524ec1afd0"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-full-ports.json",
+          "keys": [
+            "cases",
+            2,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-full-ports.json",
+          "sha256": "29adb9fa0a7b5d798d88408c8c653cd581bb26134a08c270db27af63b40c87ad"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-bridge-proof.json",
+          "keys": [
+            "cases",
+            2,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/2-bridge-proof.json",
+          "sha256": "1162e361cfff5f3f59c1bc7b4fe58a727ad20ed175785cfff44687bda7c6d17b"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-full-ports.ttnn",
+          "keys": [
+            "cases",
+            3,
+            "full_ports",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-full-ports.ttnn",
+          "sha256": "d34876af162af83a7074fd536355f999a4bd756f9e1f733792e9f42d9b725ace"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-full-ports.json",
+          "keys": [
+            "cases",
+            3,
+            "full_ports",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-full-ports.json",
+          "sha256": "6f971376bfeead60c7046e9aba429c2fb51a02182177e6cc7ea8796bc809d4b6"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-bridge-proof.json",
+          "keys": [
+            "cases",
+            3,
+            "full_ports",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-kv-compiled-regions-3280/3-bridge-proof.json",
+          "sha256": "f75248a983f90b86643b4791fa91fbed6efff848eaabf4ba4fadf6e8da288d87"
+        }
+      ],
+      "sha256": "8f815438903dfad46075dfeee092be6418f9aee4d4d348456ca0895edf57e62e"
+    },
+    "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "compiled",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.ttnn",
+          "sha256": "3add5822ba86b70d8c0a5807292223684776f8a0eb41d285a2961b2d2b0b725a"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.json",
+          "keys": [
+            "cases",
+            0,
+            "compiled",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-0.json",
+          "sha256": "dc81dd838442d31828674e895e1beb1490683bc00e1f2b4d9bfa8918fb1860c8"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "compiled",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.ttnn",
+          "sha256": "af50130df1e6ffeca5dfe9c2709371641f8b9ca6318e9e8513b46a84aab86bc0"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.json",
+          "keys": [
+            "cases",
+            1,
+            "compiled",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-1.json",
+          "sha256": "abab49f5e90be2c6cacdb79f8860c2228e638c1af98e3b04ac7c307eb67039ab"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "compiled",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.ttnn",
+          "sha256": "d76a65113f15ad66f5493cea560fed4a823dd4136d67585fb0b0f142cc3beb06"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.json",
+          "keys": [
+            "cases",
+            2,
+            "compiled",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/resident-region-actual-compiled-3165/region-2.json",
+          "sha256": "f65f5ffbedab0b002f222afc415d498bef4c1d5037300fc995f5be650a14efed"
+        }
+      ],
+      "sha256": "77e185bc835dc69912b361a816ceedcf4f1369964066f4e583808e90f23dedf9"
+    },
+    "modular-compiled-training-20261028-001/rng-program-overlay-6193/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "generic_rng_program_overlay_6192.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/generic_rng_program_overlay_6192.cpp",
+          "sha256": "1f98263abd5c23f1ca84932149137c23f457f7bec1d05de68790e3e13b9c12f5"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/rng-program-overlay-6193/rng_program_overlay",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/rng-program-overlay-6193/rng_program_overlay",
+          "sha256": "25ec3b865e4ca32bd5dcd25248dd4a20eb285226d1afa999e2839be1706c3f7d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "keys": [
+            "header"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema_ordered_002.h",
+          "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec"
+        }
+      ],
+      "sha256": "c7d4d87b36a74e84d2c0ea9ab2cf79c5c47a5d2b50513a0f563913442798783e"
+    },
+    "modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/BUILD.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/emit_tagged_prefix_pad",
+          "keys": [
+            "helper"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/tagged-prefix-native-pad-primitives-3073/emit_tagged_prefix_pad",
+          "sha256": "308d550fede9ee9b56e99ead86969977da386b2f58812ec118ad3ec89454349d"
+        },
+        {
+          "asset": "emit_tagged_prefix_pad_3073.cpp",
+          "keys": [
+            "source"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/emit_tagged_prefix_pad_3073.cpp",
+          "sha256": "83cfef1405b2b76d662556231713708ecbff8d5f83795015f783cdbd2b582e95"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/qwen25-output-rows-complete-CB-candidate-2975/binary-185.ttnn",
+          "keys": [
+            "seed"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/qwen25-output-rows-complete-CB-candidate-2975/binary-185.ttnn",
+          "sha256": "3d31693099aeff7e5c8f745e92d28bfc7160537d1cbe912006d588dcaadacffd"
+        }
+      ],
+      "sha256": "dc777f7c9322bedec0b7793a85f7a335350c0b104e5a9a48d6f49312f3ee99ff"
+    },
+    "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/SCHEMA_AND_INPUT_BINDING_001.json": {
+      "relocations": [
+        {
+          "asset": "dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-build-001/flatc",
+          "keys": [
+            "flatc"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/dense-performance-campaign-20261027-001/runtime-workspace-repair-source-001/flatbuffers-build-001/flatc",
+          "sha256": "f60930f69abfc8aedbe57ed3842cd12efff1fab32c338f2276d43870f70f87a3"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "keys": [
+            "raw_BFBS"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/ttnn-opaque-programs-001/qualified_schema.bfbs",
+          "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d"
+        },
+        {
+          "installed_sdk_runtime": true,
+          "keys": [
+            "runtime"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/tt-finetune-release/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64/libTTMLIRRuntime.so",
+          "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+        }
+      ],
+      "sha256": "fc53f0f8aaf79df56f52f8e18ff3894fe36031b147637bf07efed075c1a8985a"
+    },
+    "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/RESULT.json": {
+      "relocations": [
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-statistics_correction.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "statistics_correction",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-statistics_correction.ttnn",
+          "sha256": "7eab53399553bdadf759995ffe7f30409fddf6613ff4912fdd41faad026b3e1d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-statistics_correction.json",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "statistics_correction",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-statistics_correction.json",
+          "sha256": "1888968f379c707686bde084c8f77479fba4152891e6a30cbc05d5f9cbfb7d03"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq.ttnn",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq.ttnn",
+          "sha256": "f9fc568de46f56066f916abf639337fd4dd8a2a36365e53135da5ed5b5c40a98"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq.json",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq.json",
+          "sha256": "ddac5d633fb2894f2221624dc8d9f4318af23c92c39a762107de93d2bb7f3cf1"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq-proof.json",
+          "keys": [
+            "cases",
+            0,
+            "artifacts",
+            "dq",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/0-dq-proof.json",
+          "sha256": "302245f13ed263fe65095740a32d253a9fad957f9bca76c9f4e227fab5a7cc7d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-statistics_correction.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "statistics_correction",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-statistics_correction.ttnn",
+          "sha256": "21d8c156f4d02ed8c937565a53a69729a4cb47faeb56991d8a329f8f63549f98"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-statistics_correction.json",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "statistics_correction",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-statistics_correction.json",
+          "sha256": "2ffae250a197f29a21c1c85babf9679e8565f529948f240a94edbfa9ee33c9a1"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq.ttnn",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq.ttnn",
+          "sha256": "a1dfd672425c4fb005048f4807c52801c3d5c9b7e82971c59ca6ac1826dee33d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq.json",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq.json",
+          "sha256": "f54520e3d8314d004ba65090a373a115e2518e5d2762298001a3f1461b30ec62"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq-proof.json",
+          "keys": [
+            "cases",
+            1,
+            "artifacts",
+            "dq",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/1-dq-proof.json",
+          "sha256": "87170b8bec616e6ca471fe1eb866f1c98ddc5d871c301a8daec4a1029fa0d724"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-statistics_correction.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "statistics_correction",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-statistics_correction.ttnn",
+          "sha256": "ff4253a1d8572d072d4b03144fb52be9bb0fc8c38e120f0ab798c5b45c6d656c"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-statistics_correction.json",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "statistics_correction",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-statistics_correction.json",
+          "sha256": "4ccc1c28cfa7d7fbadde96ad5fe43c300cd5fe8ccd85e8f1133c1e0ca80389df"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq.ttnn",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dq",
+            "image"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq.ttnn",
+          "sha256": "7c55ac6db96bd263afca8068406a6863fb04acd8ccb6e0281c643b568c521a71"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq.json",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dq",
+            "metadata"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq.json",
+          "sha256": "5af458a375e93669a1207430f2fc77a20fce090ec096a0c45c5c134cb584d18d"
+        },
+        {
+          "asset": "modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq-proof.json",
+          "keys": [
+            "cases",
+            2,
+            "artifacts",
+            "dq",
+            "proof"
+          ],
+          "original_path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/whole-query-contiguous-ports-3223/2-dq-proof.json",
+          "sha256": "999e48e28886a41378ad36c53fbeb03d939885104c3e791d310b261e0aac0b01"
+        }
+      ],
+      "sha256": "0b054538af0b44b03b05fbc637d460fcce741a7fa478bd9e18f223cab67e3ada"
+    }
+  },
+  "schema": "EXACT_ORIGINAL_OPTIMIZER_PACKAGE_RESOURCES_V1",
+  "sdk_runtime_sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "CORRECTED_ENDPOINT_EXERCISED_SOURCE181_SCOPE_V1",
+  "state": "PENDING_MAIN_REVIEW_NOT_ACTIVATED",
+  "exercised_source_181_route": {
+    "numerical_contract": "architecture_safe_compiled_tt_affine_pre_norm_replay",
+    "output_class": "DenseCompiledAffineDeviceEdges",
+    "norm_class": "DenseCompiledAffineNorm",
+    "factory": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/dense_executor.py",
+      "sha256": "9aaa9465041d4a37dceed5031e07c417b0bb5a756e284bd492e6fdb0b59d767f"
+    },
+    "actual_output_binding_source": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source181-mixed-position-port-001/source/tt_finetune/runtime/dense_compiled_affine_causal_edges.py",
+      "sha256": "84313a872e23a957069b5311ecd237b0b673bce99a6437ba8cc0a4085950a153"
+    },
+    "executed_qualification": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-native-001/STRICT_SAVED_WORDS_001.json",
+      "sha256": "8ff120d9d69f9a1bdf5ec06ad04948fbb8a909055f257d2399fcd5200e67be11"
+    },
+    "metrics": {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/gpt-neo-125m-source181-compiler-first-native-001/train/training_metrics.json",
+      "sha256": "72c950671056dec69433256d42cddee18fa77fb10ed705385d50b5b513d7c3a3"
+    }
+  },
+  "plain_CausalLMDeviceEdges_layer_norm_NOT_proven_exercised_by_Source181": true,
+  "frozen_layer_norm_analytic_VJP_and_StableLN_source_AST_continuity_NOT_execution_qualification": true,
+  "v1_plain_layernorm_proposed_scope_SUPERSEDED_NOT_ACCEPTED": true,
+  "both_independently_scoped_RMS_branches_unchanged": true,
+  "required_next_relation": "Actual compiled-affine endpoint/frozen input slot relation, using separately identified exercised owner source; no equation rewrite or oracle rerun.",
+  "no_shared_or_hardware_changes": true
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "PARAMETERIZED_ORIGINAL_CONV1D_TRAINABLE_BIAS_SOURCE_PROOF_V1",
+  "created_utc": "2026-11-11T15:23:50.029783+00:00",
+  "state": "PROPOSED_REQUIRES_MAIN_RESOURCE_REVIEW",
+  "independent_numerical_evidence": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-typed-vector-adamw-and-fp32-bias-component-14022/RESULT.json",
+      "sha256": "68b1bf3e59bbfcb8bd836df8bc3a349a06746e5c5d2dec534037a5629f3243b8"
+    }
+  ],
+  "independent_scope": "ORIGINAL_FP32_2D_ROW_SUM_VIEW_BF16_CAST_VJP_ONLY",
+  "existing_base_projection_and_scale_evidence_are_separate": true,
+  "old_accepted_bias_owner": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-typed-vector-adamw-and-fp32-bias-component-14022/source/tt_finetune/runtime/dense_promoted_lora_projection.py",
+    "sha256": "35ea226ce60a070033d0abf44680ff1451df8b69ded2080b2acd7fa7385a884e"
+  },
+  "current_bias_owner": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_promoted_lora_projection.py",
+    "sha256": "35ea226ce60a070033d0abf44680ff1451df8b69ded2080b2acd7fa7385a884e"
+  },
+  "whole_backward_AST_exact_to_qualified14022": true,
+  "actual_current_source_graph": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/trainable-bias-source-graph/GRAPH.json",
+    "sha256": "4e0ce8d20d39e8ffeddf95f4104cadc51893bd27d5af975e07d3ec3ff4d2d2e5"
+  },
+  "grammar": "Unscaled original output_gradient: view(B*S,O), sum(axis=[0],keepdim=True), view(O), castBF16; adapter/source-first/base forward and input gradient unchanged",
+  "frozen_bias_rule_cannot_approve_trainable_bias": true,
+  "actual_source_parameter_binding_and_complete_typed_terminal_region_required": true,
+  "host_regression": {
+    "passed": 79,
+    "log": {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/main-integration-20261111-0353/trainable-bias-source-graph/HOST.log",
+      "sha256": "57e050a06f0b23d93f5ef776d320565cd0ee87f04c779a41dac81a227c84aba0"
+    }
+  },
+  "Source_transport_is_independent_numerical_reference": false,
+  "new_OriginalTT_or_model_or_installed_or_physical_acceptance": false
+}

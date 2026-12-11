@@ -1,0 +1,60 @@
+{
+  "actual_component_scope": {
+    "adapter_active": [
+      true,
+      false,
+      true
+    ],
+    "evolving_generations": 2,
+    "inputs": 128,
+    "no_fake_frozen_K_rank_lane": true,
+    "no_fallback": true,
+    "outputs": [
+      128,
+      64,
+      64
+    ],
+    "rank": 8,
+    "scale": 1.0,
+    "shared_LHS_widths": [
+      [
+        272,
+        272
+      ],
+      [
+        272,
+        8
+      ],
+      [
+        272,
+        272
+      ]
+    ],
+    "signed_forward_dX_dA_dB": true,
+    "tokens": 128
+  },
+  "actual_independent_component": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-partial-shared-LHS-original-control-14527/COMPARISON.json",
+    "sha256": "67363959040a0cfca4f526eca3dc140df0bf5f111a5c05eac6faed7bd9ffd6e0"
+  },
+  "all_active_branch_body_AST_sha256": "462c3c4db0cf5aad41b0843f750f37ffac9e359023604a19dbc553ea2f9c11bb",
+  "current_constructor": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "b5e5540a60d123bbc5c1c8e243dfe49bbeda7255960ab4e7c0f5babed0ae50d4"
+  },
+  "current_constructor_contains_real_frozen_siblings_in_original_common_LHS_group": true,
+  "current_constructor_requires_actual_BF16_W_A_B_out_in_no_other_source_owner": true,
+  "generic_relation": "Existing shared_lhs_projection_widths plus interleaved_matmul_k_phase over actual typed sibling roster; full actual program tables still independently required",
+  "historical_wrong_isolated_partial_K_phase_unwaived": true,
+  "new_reference_run_performed_by_this_review": false,
+  "numerical_kernels_unchanged": true,
+  "original_all_active_branch_test_and_entire_body_AST_exact": true,
+  "original_constructor": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-generic-dense-closure-20261111/PARTIAL_SHARED_LHS_FIX_v1/baseline/tt_finetune/runtime/dense_ordinary_layer.py",
+    "sha256": "2070ff3fbde8e980b783267becaaaa0da0b43b1f87a3cd806eb8ddc165f5577f"
+  },
+  "physical_peak": "UNKNOWN",
+  "schema": "DENSE_TYPED_PARTIAL_SHARED_LHS_CONSTRUCTOR_CONTINUITY_PROPOSAL_V1",
+  "state": "PENDING_EXPLICIT_MAIN_REVIEW_NOT_ACTIVATED",
+  "symbolic_shape_relation_is_NOT_a_blanket_Dense_parent_or_AdamW_or_lifecycle_grant": true
+}

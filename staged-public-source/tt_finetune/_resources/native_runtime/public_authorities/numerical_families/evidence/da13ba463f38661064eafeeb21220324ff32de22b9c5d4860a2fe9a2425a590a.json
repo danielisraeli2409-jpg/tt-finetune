@@ -1,0 +1,13 @@
+{
+  "all_other_historical_source_acceptance_scope_preserved": true,
+  "current_7B_regression": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/native-profiling-source556-001/QWEN25_7B_SOURCE556_STRICT5_PHYSICAL_001.json",
+    "sha256": "7d35be533d331a623bb07b95a7c59bbbd4f0f889ba8c29f93d602cab5a562e86"
+  },
+  "no_whole_library_new_numerical_or_full_lifecycle_acceptance": true,
+  "source": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source556-rmsnorm-cb-accounting-001/SOURCE_556_001.json",
+    "sha256": "73ff62515aee38c7821d9d87432c7653e885d545702e113bdc4e6b69b8520858"
+  },
+  "status": "METADATA_FIX_HOST_AND_CURRENT_DIRECT_STRICT5_ACTUAL_CB_ACCOUNTING_QUALIFIED"
+}

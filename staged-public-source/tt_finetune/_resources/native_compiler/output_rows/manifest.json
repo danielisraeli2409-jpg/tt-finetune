@@ -1,0 +1,32 @@
+{
+  "schema": "ORIGINAL_QUALIFIED_OUTPUT_ROW_SCHEDULER_V1",
+  "files": {
+    "flatc": {
+      "sha256": "f60930f69abfc8aedbe57ed3842cd12efff1fab32c338f2276d43870f70f87a3",
+      "bytes": 4200024
+    },
+    "qualified_schema.bfbs": {
+      "sha256": "225813188598825e90c898050b0f2bff462bbd734c2d7c4fef356bbf6862a33d",
+      "bytes": 108352
+    },
+    "original_owner.txt": {
+      "sha256": "34330ec2eb06346458ac80447d6ee6944fa0f146e1e33efe65e8c01e18cf7a70",
+      "bytes": 3126
+    },
+    "NATIVE24_REVIEW.json": {
+      "sha256": "3dc6c005b9ad704c9723d08c5f6fe95a0de2bb435d1613ed974a2815514fcf1b",
+      "bytes": 7378
+    }
+  },
+  "definitions": {
+    "tt_finetune/kernels/tt_lang_two_axis_output_schedule.py": "2010e22fa38b178c8cef1c05bbac82436facee504bc771e179615811570e2a6c",
+    "tt_finetune/kernels/tt_lang_two_axis_ordinal_mqa.py": "91eda507788d6b913c7b8b383ad604a9dae12db0dc6c76a4bc3c9fcbd1ea345e",
+    "tt_finetune/kernels/tt_lang_two_axis_flattened_mqa.py": "dbf0e3a5987e9dc177c5868bc315dc408eb0b02a0c0a18c7848d44c30b72d8f6"
+  },
+  "SDK_runtime_sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+  "original_helper": "/home/danielisraeli/model_zoo/reference-system-20261011/native_ordinal_output_rows_2223.py",
+  "qualification": "All24 Source losses and whole terminal adapter/AdamW/padding exact; existing per-instance Native transport and physical guards remain mandatory",
+  "model_name_dispatch": false,
+  "inner_reductions_changed": false,
+  "source_RNG_coordinates_changed": false
+}

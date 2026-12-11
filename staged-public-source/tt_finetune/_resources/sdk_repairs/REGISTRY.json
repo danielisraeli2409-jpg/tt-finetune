@@ -1,0 +1,172 @@
+{
+  "repairs": {
+    "compiler_statistics_local": {
+      "ELF": {
+        "ELF_class": "ELF64",
+        "cold_relocated_loading_NOT_qualified": true,
+        "exact_ELF_bytes_unchanged": true,
+        "machine": "Advanced Micro Devices X86-64",
+        "needed": [
+          "libTTMLIRCompiler.so",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "required_versions": [
+          "CXXABI_1.3",
+          "CXXABI_1.3.9",
+          "GLIBCXX_3.4.32",
+          "GLIBC_2.2.5",
+          "GLIBC_2.34"
+        ],
+        "runpath": [
+          "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/_runtime/site-packages/pjrt_plugin_tt/lib64"
+        ]
+      },
+      "acceptance": "EXPERIMENTAL_NOT_ACCEPTED",
+      "default_enabled": false,
+      "kind": "compiler_statistics_local",
+      "original_manifest": {
+        "path": "_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/ACTUAL_COMPILER_STATISTICS_CANDIDATE.original.json",
+        "root": "package",
+        "sha256": "bc4807dd5b1ef5b5415a5ac8386af26401c87b9df45be22ff01e84e2f24ab3f1"
+      },
+      "runtime": {
+        "compiler": {
+          "path": "lib64/libTTMLIRCompiler.so",
+          "root": "sdk",
+          "sha256": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1"
+        },
+        "host_proof": {
+          "path": "_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/host_proof.original.json",
+          "root": "package",
+          "sha256": "0537fe6a60026c75426d5b0662d4f5a27c7e6d6115dc1795dc610635fa66fa7a"
+        },
+        "loader_proof": {
+          "path": "_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/loader_proof.original.json",
+          "root": "package",
+          "sha256": "eaa1475e77ba12639bdca73debbed85e4b93e9129c9f6b520d74f41a8992c381"
+        },
+        "pass": {
+          "path": "_resources/sdk_repairs/compiler_statistics_local/0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a/libbn_statistics_cow_effects.so",
+          "root": "package",
+          "sha256": "0167af461719009a300e2496f3421d8c7ccf0d761535f4836b81b0a5c9e4dc0a"
+        }
+      }
+    },
+    "embedding_backward_descriptor": {
+      "ELF": {
+        "cold_relocated_loading_NOT_qualified": true,
+        "dynamic": "\nDynamic section at offset 0x3e918 contains 34 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [_ttnncpp.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libtt_metal.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libtt_stl.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]\n 0x000000000000001d (RUNPATH)            Library runpath: [/home/danielisraeli/tt-finetune-release-test.bTVwWx/public-packaging.bXK7Cr/portable-host.O78Y6Z/sdk-cache/82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c/site-packages/pjrt_plugin_tt/lib64]\n 0x000000000000000c (INIT)               0x2cc\n 0x000000000000000d (FINI)               0x2ab64\n 0x0000000000000019 (INIT_ARRAY)         0x3dde0\n 0x000000000000001b (INIT_ARRAYSZ)       24 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x3ddf8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x2b000\n 0x0000000000000005 (STRTAB)             0x2bcd0\n 0x0000000000000006 (SYMTAB)             0x2b040\n 0x000000000000000a (STRSZ)              5178 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x3fb78\n 0x0000000000000002 (PLTRELSZ)           2496 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x31db8\n 0x0000000000000007 (RELA)               0x2d378\n 0x0000000000000008 (RELASZ)             19008 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW\n 0x000000006ffffffe (VERNEED)            0x2d218\n 0x000000006fffffff (VERNEEDNUM)         4\n 0x000000006ffffff0 (VERSYM)             0x2d10a\n 0x000000006ffffff9 (RELACOUNT)          670\n 0x0000000000000000 (NULL)               0x0\n",
+        "exact_ELF_bytes_unchanged": false,
+        "versions": "\nVersion symbols section '.gnu.version' contains 134 entries:\n Addr: 0x000000000002d10a  Offset: 0x0002d10a  Link: 7 (.dynsym)\n  000:   0 (*local*)       0 (*local*)       0 (*local*)       2 (GLIBCXX_3.4.20) \n  004:   3 (GLIBCXX_3.4)   4 (CXXABI_1.3)    3 (GLIBCXX_3.4)   0 (*local*)    \n  008:   5 (GLIBC_2.14)    0 (*local*)       3 (GLIBCXX_3.4)   3 (GLIBCXX_3.4)\n  00c:   6 (GLIBCXX_3.4.26)    7 (CXXABI_1.3.9)   0 (*local*)       3 (GLIBCXX_3.4)\n  010:   8 (GLIBC_2.2.5)   8 (GLIBC_2.2.5)   8 (GLIBC_2.2.5)   9 (GLIBC_2.34) \n  014:   8 (GLIBC_2.2.5)   a (GLIBCXX_3.4.21)    8 (GLIBC_2.2.5)   0 (*local*)    \n  018:   3 (GLIBCXX_3.4)   0 (*local*)       0 (*local*)       8 (GLIBC_2.2.5)\n  01c:   a (GLIBCXX_3.4.21)    a (GLIBCXX_3.4.21)    0 (*local*)       8 (GLIBC_2.2.5)\n  020:   3 (GLIBCXX_3.4)   0 (*local*)       0 (*local*)       8 (GLIBC_2.2.5)\n  024:   b (GLIBCXX_3.4.11)    3 (GLIBCXX_3.4)   0 (*local*)       c (CXXABI_1.3.7)\n  028:   3 (GLIBCXX_3.4)   0 (*local*)       4 (CXXABI_1.3)    3 (GLIBCXX_3.4)\n  02c:   4 (CXXABI_1.3)    0 (*local*)       8 (GLIBC_2.2.5)   3 (GLIBCXX_3.4)\n  030:   b (GLIBCXX_3.4.11)    3 (GLIBCXX_3.4)   d (GLIBCXX_3.4.29)    3 (GLIBCXX_3.4)\n  034:   e (GLIBC_2.3)     8 (GLIBC_2.2.5)   a (GLIBCXX_3.4.21)    a (GLIBCXX_3.4.21) \n  038:   0 (*local*)       0 (*local*)       3 (GLIBCXX_3.4)   f (GCC_3.0)    \n  03c:   4 (CXXABI_1.3)    0 (*local*)       3 (GLIBCXX_3.4)   8 (GLIBC_2.2.5)\n  040:   b (GLIBCXX_3.4.11)    0 (*local*)       4 (CXXABI_1.3)    0 (*local*)    \n  044:   0 (*local*)       0 (*local*)       f (GCC_3.0)       0 (*local*)    \n  048:   0 (*local*)       0 (*local*)      10 (GLIBCXX_3.4.19)    3 (GLIBCXX_3.4)\n  04c:   0 (*local*)       a (GLIBCXX_3.4.21)    4 (CXXABI_1.3)    3 (GLIBCXX_3.4)\n  050:   8 (GLIBC_2.2.5)   0 (*local*)       a (GLIBCXX_3.4.21)    4 (CXXABI_1.3) \n  054:   0 (*local*)       a (GLIBCXX_3.4.21)    0 (*local*)       8 (GLIBC_2.2.5)\n  058:   4 (CXXABI_1.3)    3 (GLIBCXX_3.4)   0 (*local*)      11 (GLIBCXX_3.4.32) \n  05c:   8 (GLIBC_2.2.5)  12 (GLIBC_2.32)    0 (*local*)       4 (CXXABI_1.3) \n  060:   8 (GLIBC_2.2.5)   8 (GLIBC_2.2.5)   0 (*local*)       a (GLIBCXX_3.4.21) \n  064:   8 (GLIBC_2.2.5)   9 (GLIBC_2.34)    4 (CXXABI_1.3)    0 (*local*)    \n  068:   3 (GLIBCXX_3.4)   3 (GLIBCXX_3.4)   3 (GLIBCXX_3.4)   3 (GLIBCXX_3.4)\n  06c:  13 (GLIBCXX_3.4.18)    8 (GLIBC_2.2.5)   0 (*local*)       0 (*local*)    \n  070:   a (GLIBCXX_3.4.21)    0 (*local*)       0 (*local*)       3 (GLIBCXX_3.4)\n  074:   8 (GLIBC_2.2.5)   8 (GLIBC_2.2.5)   0 (*local*)       8 (GLIBC_2.2.5)\n  078:   3 (GLIBCXX_3.4)   3 (GLIBCXX_3.4)   a (GLIBCXX_3.4.21)    3 (GLIBCXX_3.4)\n  07c:   0 (*local*)       0 (*local*)       a (GLIBCXX_3.4.21)    1 (*global*)   \n  080:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  084:   1 (*global*)      1 (*global*)   \n\nVersion needs section '.gnu.version_r' contains 4 entries:\n Addr: 0x000000000002d218  Offset: 0x0002d218  Link: 8 (.dynstr)\n  000000: Version: 1  File: libgcc_s.so.1  Cnt: 1\n  0x0010:   Name: GCC_3.0  Flags: none  Version: 15\n  0x0020: Version: 1  File: ld-linux-x86-64.so.2  Cnt: 1\n  0x0030:   Name: GLIBC_2.3  Flags: none  Version: 14\n  0x0040: Version: 1  File: libc.so.6  Cnt: 4\n  0x0050:   Name: GLIBC_2.32  Flags: none  Version: 18\n  0x0060:   Name: GLIBC_2.34  Flags: none  Version: 9\n  0x0070:   Name: GLIBC_2.2.5  Flags: none  Version: 8\n  0x0080:   Name: GLIBC_2.14  Flags: none  Version: 5\n  0x0090: Version: 1  File: libstdc++.so.6  Cnt: 12\n  0x00a0:   Name: GLIBCXX_3.4.18  Flags: none  Version: 19\n  0x00b0:   Name: GLIBCXX_3.4.32  Flags: none  Version: 17\n  0x00c0:   Name: GLIBCXX_3.4.19  Flags: none  Version: 16\n  0x00d0:   Name: GLIBCXX_3.4.29  Flags: none  Version: 13\n  0x00e0:   Name: CXXABI_1.3.7  Flags: none  Version: 12\n  0x00f0:   Name: GLIBCXX_3.4.11  Flags: none  Version: 11\n  0x0100:   Name: GLIBCXX_3.4.21  Flags: none  Version: 10\n  0x0110:   Name: CXXABI_1.3.9  Flags: none  Version: 7\n  0x0120:   Name: GLIBCXX_3.4.26  Flags: none  Version: 6\n  0x0130:   Name: CXXABI_1.3  Flags: none  Version: 4\n  0x0140:   Name: GLIBCXX_3.4  Flags: none  Version: 3\n  0x0150:   Name: GLIBCXX_3.4.20  Flags: none  Version: 2\n"
+      },
+      "acceptance": "EXPERIMENTAL_NOT_ACCEPTED",
+      "build_sources_provenance_only": {
+        "capture_owner.hpp": {
+          "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/build-source/capture_owner.hpp",
+          "root": "package",
+          "sha256": "f56d4a1c8f910260aba9e033842a61ac085514078d664cd627d2444bd09ba695"
+        },
+        "descriptor.cpp": {
+          "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/build-source/descriptor.cpp",
+          "root": "package",
+          "sha256": "60ee793f1b8a7d07bd8baeaff5c818cc0198239d43334735079cd25654e8d3ab"
+        },
+        "exports.map": {
+          "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/build-source/exports.map",
+          "root": "package",
+          "sha256": "117b0671dc97624c7b992779dc1c6b19c91c7135e04d69953f1dd60545757052"
+        },
+        "repair_probe.cpp": {
+          "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/build-source/repair_probe.cpp",
+          "root": "package",
+          "sha256": "3e2ddca00f3886561ccd418e8b80ea8c53dd766a00e1fc10f4c6e6c6279b3a9c"
+        },
+        "repair_probe.hpp": {
+          "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/build-source/repair_probe.hpp",
+          "root": "package",
+          "sha256": "661418388d398c13f1bd31211d43f609c69305cabd6ccb0cd2fa84c6bba1c717"
+        }
+      },
+      "default_enabled": false,
+      "kind": "embedding_backward_descriptor",
+      "original_manifest": {
+        "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/REPAIR_BUILD.rebuilt.json",
+        "root": "package",
+        "sha256": "850072597b6dad82316c20d015bdfda0c1d912b6866dc1c5767580598214172d"
+      },
+      "runtime": {
+        "SDK__ttnncpp.so": {
+          "path": "lib64/_ttnncpp.so",
+          "root": "sdk",
+          "sha256": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6"
+        },
+        "SDK_libtt_metal.so": {
+          "path": "lib64/libtt_metal.so",
+          "root": "sdk",
+          "sha256": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3"
+        },
+        "SDK_libtt_stl.so": {
+          "path": "lib64/libtt_stl.so",
+          "root": "sdk",
+          "sha256": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9"
+        },
+        "dso": {
+          "path": "_resources/sdk_repairs/embedding_backward_descriptor/37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31/embedding_bw_repair.so",
+          "root": "package",
+          "sha256": "37e034097ea7a165f8e2cf8ad1dc1ee2b530e2734e38ebc1260c947458033e31"
+        }
+      },
+      "sdk_files": {
+        "lib64/_ttnncpp.so": {
+          "path": "lib64/_ttnncpp.so",
+          "root": "sdk",
+          "sha256": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6"
+        },
+        "lib64/libTTMLIRRuntime.so": {
+          "path": "lib64/libTTMLIRRuntime.so",
+          "root": "sdk",
+          "sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375"
+        },
+        "lib64/libtt_metal.so": {
+          "path": "lib64/libtt_metal.so",
+          "root": "sdk",
+          "sha256": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3"
+        },
+        "lib64/libtt_stl.so": {
+          "path": "lib64/libtt_stl.so",
+          "root": "sdk",
+          "sha256": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9"
+        },
+        "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation.hpp": {
+          "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation.hpp",
+          "root": "sdk",
+          "sha256": "7a3a782978a6ec6c6cfdb8dcee963fbc3efbc870e0595d6e794d385f34cb4c19"
+        },
+        "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation_types.hpp": {
+          "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_device_operation_types.hpp",
+          "root": "sdk",
+          "sha256": "9b8ba4b86423e5d07c131e55e3f5f60f37b2328d0a789f0971be02c4be0da265"
+        },
+        "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_program_descriptor.cpp": {
+          "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/embedding_backward_program_descriptor.cpp",
+          "root": "sdk",
+          "sha256": "ff6fc2c4d71525961db18a27117fecf592592eb80b346cf0b764f7b27bd647c5"
+        },
+        "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/compute/embedding_backward.cpp": {
+          "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/compute/embedding_backward.cpp",
+          "root": "sdk",
+          "sha256": "1fe9d7a210aca93e2d35db149f7a5e88f5e6193a7d76f77ce42526b44cd4521b"
+        },
+        "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/dataflow/reader_embedding_backward.cpp": {
+          "path": "tt-metal/ttnn/cpp/ttnn/operations/embedding_backward/device/kernels/dataflow/reader_embedding_backward.cpp",
+          "root": "sdk",
+          "sha256": "30ba32167505e6c234d2353b347a6692e6630e20a7d3d84c4b1defc05a74f5c3"
+        }
+      }
+    }
+  },
+  "schema": "TT_FINETUNE_PACKAGED_SDK_REPAIR_REGISTRY_V1"
+}

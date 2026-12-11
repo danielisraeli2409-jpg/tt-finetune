@@ -1,0 +1,28 @@
+{
+  "collapsed_input": [
+    65536,
+    128
+  ],
+  "collapsed_output": [
+    8192,
+    128
+  ],
+  "contract": "EXACT_DIRECT_FP32_GROUP_H_REDUCE_V1",
+  "input_id": 74,
+  "operation": 14,
+  "output_id": 75,
+  "selected_single_mesh_device": {
+    "chip_ids": [
+      0
+    ],
+    "global_id": 0,
+    "mesh": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0
+    ]
+  }
+}

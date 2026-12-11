@@ -1,0 +1,15 @@
+{
+  "schema": "RAW_ACCEPTED_REPAIR_EVIDENCE_IDENTITIES_V1",
+  "accepted_scope": "numerical_source_native",
+  "original_artifacts": [
+    {
+      "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/TTMLIR_BATCHNORM_COW_v1/COW_14331_POSTLOWERING_v1/REPAIRED_SOURCE_VS_LITERAL_SAVED.json",
+      "sha256": "f18e22e78e67993c053a8f853e6b8200a2998cd0e4ff60db06e23d56ce259b02"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-public-norm-local-native5-14355/RESULT.json",
+      "sha256": "b5b49bceb1f47580b2142cbcd0c7f84c06f7e6aee68fef3aa02b5f615591747b"
+    }
+  ],
+  "original_bytes_unchanged": true
+}

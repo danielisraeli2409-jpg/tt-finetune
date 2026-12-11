@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "metadata_recovery_negative_controls": "6 PASS",
+    "original_compact_saved_census": "25 GenericOps PASS; Source reruns0",
+    "position_and_diagnostic_HOST": "37 PASS"
+  },
+  "execution_source_fingerprint": "bdfb088ed02fc685ef9fe766bfb22cea994675737c3bd428941bab2c7810f893",
+  "inherited_full_OriginalTT_or_peak_or_all_feature_claim": false,
+  "numerical_execution_changed": false,
+  "original_authority_identity": {
+    "authority_path": "_resources/native_runtime/public_authorities/AUTHORITY.json",
+    "authority_sha256": "fc3dc92a312a2d80aa9b8beec90c89b56f2437509cf44f4f746df97fecd2d8da",
+    "index_sha256": "2017d74535469ba8856582b0bbf9f099454af089e07267792fa4005f19fc0d21"
+  },
+  "original_execution_source_fingerprint": "b743090f76d31d03c092d85068fe3acfee15823f7cc49fc0e9d67ad001a504fe",
+  "physical_and_numerical_instance_gates_preserved": true,
+  "review_scope": "Only source observation, typed admission and diagnostic ancestry metadata changed. All arithmetic kernels/classes, Native C++ runtime, SDK/compiler, RNG, physical owners and numerical thresholds unchanged. Reuse completed original captures under identical request/runtime contracts; no new capability grants.",
+  "schema": "REVIEWED_COMPLETED_SOURCE_METADATA_SUCCESSOR_V1",
+  "source_changes": {
+    "package:tt_finetune/runtime/native_capture_compatibility.py": {
+      "after": "83f330ba4f005c4503058a1ba8d29f46dc10d499959f447e8d71965443f0d697",
+      "before": null
+    },
+    "package:tt_finetune/runtime/native_capture_owner_families.py": {
+      "after": "c4f36e901fd31dfa76359225097b5e8cb8a8f324a6889184ccaefb8c3074b899",
+      "before": "171aa24470be9f43f4e7dba20df6d991247040529bdb730e43e74718d72bd569"
+    },
+    "package:tt_finetune/runtime/native_diagnostic_owner_scope.py": {
+      "after": "53c69365eae76af176a5bd79bdf9755879b8527dff9d3540f1e3e218ce18b6f2",
+      "before": "29225aeb6d0e42482fb78a5232e44908ad9255dffe03e3239c60dd4daad57b4b"
+    },
+    "package:tt_finetune/runtime/native_frozen_profile_family.py": {
+      "after": "352514db69a86e26164960cf7b01eb7185401f6111d24aa1cf04621682332940",
+      "before": "ddd693aaacace92f2098b8171e3ae1b7acd75b303567fa7e0e43382fbcd96901"
+    },
+    "package:tt_finetune/runtime/native_owner_families.py": {
+      "after": "63ebb0055c6d729660084f9373fd11324f0adec3a659dd323677f7412f78881f",
+      "before": "0a28716dbd885408f8177549d4afcf6a5f40d8683d35a66df3b97d1448121826"
+    },
+    "package:tt_finetune/runtime/native_parallel_attention_family.py": {
+      "after": "1ee1ae1ad05b57a9ea480ffd19f4f280752f6abf256511ae3888dd1ade98342a",
+      "before": "62a5e2ea83ee8736ad811cace0f8a1b033fb40fdb3687185b82e9ee3db34c0c3"
+    },
+    "package:tt_finetune/runtime/native_public_admission.py": {
+      "after": "0dacdaa73f2a80e832e93bd1c72ee4358a6398f865a6395b879d07067e126293",
+      "before": "40bce63d03de9844a8a85f8bcf6f70d8cd515e5fa3b1508ca3fbe2c1dc75afac"
+    },
+    "package:tt_finetune/runtime/native_scaled_rms_family.py": {
+      "after": "e05d9a83976fdb4f6cb0af602762a9f46cd4612e38f1fe6a2f85cc181041c487",
+      "before": null
+    }
+  },
+  "state": "MAIN_REVIEW_COMPLETED"
+}

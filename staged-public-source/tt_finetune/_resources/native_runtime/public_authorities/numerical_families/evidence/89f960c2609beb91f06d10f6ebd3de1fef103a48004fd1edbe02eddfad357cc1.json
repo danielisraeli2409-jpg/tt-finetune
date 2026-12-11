@@ -1,0 +1,130 @@
+{
+  "schema": "SOURCE311_337_338_PARALLEL_ATTENTION_SOURCE_COMPOSITION_V1",
+  "source338": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/SOURCE_338_001.json",
+    "sha256": "608b820cc21964d5cc40c5a147f1f248f93dce798e90309fa02a33a132e2348b"
+  },
+  "source560": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source560-phased-head-schedule-001/SOURCE_560_001.json",
+    "sha256": "1dcc40e03996656dd8b741b2da254b6aba5bf31f8aacff03b46311b13a6f5eab"
+  },
+  "exact_methods": [
+    {
+      "class_name": "FullWidthPartialRope",
+      "methods": [
+        "forward",
+        "backward",
+        "_permuted"
+      ],
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/source-qualified-001/tt_finetune/runtime/dense_position.py",
+        "sha256": "06ca3feebdf9250bae205e3a7ca92e1044a7eb909120a5b4f665b97b20ed6d41"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_position.py",
+        "sha256": "01c5fc66f722f1c910f32c061df26c2e9f97bc13a34bf2552b9f5e1d0e69cb41"
+      },
+      "FULL_AST_exact": true
+    },
+    {
+      "class_name": "DenseHeadPosition",
+      "methods": [
+        "forward",
+        "backward"
+      ],
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/source-qualified-001/tt_finetune/runtime/dense_head_position.py",
+        "sha256": "2381390323e2be93679b8de9a902670868b55c0e4c337cfa0638f66d9e48c82a"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_head_position.py",
+        "sha256": "96c85d02d96d95c634ecf935f30c655993edfcd1a7bbca659768f76f011345a7"
+      },
+      "FULL_AST_exact": true
+    },
+    {
+      "class_name": "DenseHeadTransport",
+      "methods": [
+        "pad",
+        "unpad"
+      ],
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/source-qualified-001/tt_finetune/runtime/dense_head_geometry.py",
+        "sha256": "c41066a852e9f589723144688ced1cd547a2b38fd178750333ebacbebd5cdcc1"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_head_geometry.py",
+        "sha256": "c41066a852e9f589723144688ced1cd547a2b38fd178750333ebacbebd5cdcc1"
+      },
+      "FULL_AST_exact": true
+    }
+  ],
+  "exact_current_owner": [
+    {
+      "path": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_compiled_fp32_attention.py",
+        "sha256": "a9292bd6baea562167f1fa879d1bd42bbaa8147b7e872fe20ea4e4386571ccd8"
+      },
+      "wholebytes_equal_source560": true
+    }
+  ],
+  "explicit_source_deltas": [
+    {
+      "source": "runtime/dense_two_axis_compiled_fp32_attention.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/source-qualified-001/tt_finetune/runtime/dense_two_axis_compiled_fp32_attention.py",
+        "sha256": "7609112a15443c99519ebe07e821a9279c6ca6a6b78b56113f2e92e50b962ef5"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_two_axis_compiled_fp32_attention.py",
+        "sha256": "a9292bd6baea562167f1fa879d1bd42bbaa8147b7e872fe20ea4e4386571ccd8"
+      },
+      "diff": "--- \n\n+++ \n\n@@ -19,8 +19,20 @@\n\n     FP32ProbabilityForwardPlan,FP32ProbabilityBackwardPlan,PHASES,\n     build_fp32_probability_forward,build_fp32_probability_backward)\n \n+from ..kernels.tt_lang_two_axis_output_schedule import output_scheduled_plan\n+\n POLICY_ENV='TT_FINETUNE_COMPILED_PARALLEL_ATTENTION_MEMORY_POLICY'\n CANDIDATE_POLICY='two_axis_native_loop_candidate'\n+\n+\n+def parallel_attention_selection_options(legacy_probability_bytes):\n+    if type(legacy_probability_bytes) is not int or legacy_probability_bytes<=0:\n+        raise ValueError('parallel selection needs its explicit legacy reservation identity')\n+    requested=os.environ.get(POLICY_ENV,'legacy')\n+    if requested not in ('legacy',CANDIDATE_POLICY):raise ValueError('unknown parallel-attention memory policy')\n+    selected=requested==CANDIDATE_POLICY\n+    return dict(probability_workspace_bytes=0 if selected else legacy_probability_bytes,\n+        attention_memory_policy=CANDIDATE_POLICY if selected else None)\n \n \n def parallel_attention_memory_owner_class(legacy):\n@@ -39,32 +51,58 @@\n\n             and query.logical_dimension==query.physical_dimension==key.physical_dimension\n             and query.logical_dimension in (64,128))\n \n-    def __init__(self,*,replay_position_contract='fp32_q_heads_k_tokens',\n+    def __init__(self,*,batch_size=1,replay_position_contract='fp32_q_heads_k_tokens',\n                  loss_forward_contract='compiled_tt_split_root_scale',**kwargs):\n         if (replay_position_contract not in ('bf16_heads','fp32_q_heads_k_tokens')\n                 or loss_forward_contract!='compiled_tt_split_root_scale'):\n             raise ValueError('two-axis parallel owner needs its observed split-root reported-forward contract')\n+        sequence=kwargs['tokens']\n+        if type(batch_size) is not int or batch_size<=0:\n+            raise ValueError('parallel attention requires actual positive batch geometry')\n+        if batch_size!=1:\n+            cosine,sine=kwargs['cosine'],kwargs['sine']\n+            if (cosine is None)!=(sine is None) or (cosine is not None and (\n+                    not isinstance(cosine,torch.Tensor) or cosine.shape[:2]!=(1,sequence)\n+                    or sine.shape!=cosine.shape)):\n+                raise ValueError('parallel batch position needs shared physical-S frozen tables')\n+            kwargs=dict(kwargs,tokens=batch_size*sequence,\n+                cosine=None if cosine is None else cosine.repeat(1,batch_size,1),\n+                sine=None if sine is None else sine.repeat(1,batch_size,1))\n         # Avoid the parent's full mask, full probability owner and resident\n         # scratch constructor. Existing position/scale transports are linear.\n         DenseLogicalHeadAttention.__init__(self,**kwargs)\n+        self.batch_size,self.sequence_length=batch_size,sequence\n+        if batch_size!=1:\n+            from .dense_batched_affine_gated_attention import BatchedHeadPosition\n+            if self.query_position is not None:\n+                self.query_position=BatchedHeadPosition(self.query_position,batch_size=batch_size,sequence_length=sequence)\n+                self.key_position=BatchedHeadPosition(self.key_position,batch_size=batch_size,sequence_length=sequence)\n+            from ..kernels.tt_lang_explicit_scale_sdpa import ExplicitScaleSDPAPlan\n+            self.plan=ExplicitScaleSDPAPlan(batch_size,self.query_geometry.heads,self.kv_geometry.heads,sequence,\n+                self.query_geometry.physical_dimension,self.scale)\n         qg,kg=self.query_geometry,self.kv_geometry\n         if (self.device.type!='xla' or kwargs.get('execution_contract') is None\n                 or not self._compact_head_geometry_matches(qg,kg) or self.scale!=qg.attention_scale):\n             raise ValueError('two-axis parallel owner requires its actual represented MHA head/scale contract')\n-        self.resident_terminal=compiled_mha_resident_l1_fits(tokens=self.tokens,dimension=qg.physical_dimension)\n+        self.resident_terminal=compiled_mha_resident_l1_fits(tokens=sequence,dimension=qg.physical_dimension)\n         self.replay_position_contract,self.loss_forward_contract=replay_position_contract,loss_forward_contract\n         self.loss_forward_scale=compiled_sdpa_loss_scale(self.scale,contract=loss_forward_contract)\n         self.root_scale=math.sqrt(self.scale)\n-        self.geometry=TwoAxisEagerPlan(1,qg.heads,self.tokens,qg.physical_dimension)\n-        self.native_forward_plan=FP32ProbabilityForwardPlan(self.geometry,'additive')\n-        self.native_backward_plans={n:FP32ProbabilityBackwardPlan(self.geometry,n,'additive') for n in PHASES}\n+        self.geometry=TwoAxisEagerPlan(batch_size,qg.heads,sequence,qg.physical_dimension)\n+        self.native_forward_plan=output_scheduled_plan(FP32ProbabilityForwardPlan(self.geometry,'additive'))\n+        self.native_backward_plans={n:output_scheduled_plan(FP32ProbabilityBackwardPlan(self.geometry,n,'additive')) for n in PHASES}\n         self.pending=None;self.forward_calls=self.backward_calls=0;self.compact_forward_calls=0\n+        from .dense_parallel_attention_memory import ParallelAttentionWorkspace\n+        self.memory_workspace=ParallelAttentionWorkspace.from_owner(self)\n \n     @property\n     def tensors(self):return DenseLogicalHeadAttention.tensors.fget(self)\n \n     def rebind(self,mapping):\n         DenseLogicalHeadAttention.rebind(self,mapping)\n+\n+    def boundary_scratch_names(self):\n+        return tuple(self.memory_workspace.destination_specs())\n \n     def _retire(self,*ts):\n         from .segmented_resident_engine import _device_data_leaves\n@@ -72,6 +110,22 @@\n\n \n     def _buffer(self,name,shape):\n         return self.destinations.buffer('two_axis_parallel_fp32.'+name,shape,torch.float32)\n+\n+    def _heads(self,matrix,transport,name):\n+        if self.batch_size==1:\n+            return DenseLogicalHeadAttention._heads(self,matrix,transport,name)\n+        g=transport.geometry\n+        return transport.pad(matrix,name=name).reshape(self.batch_size,self.sequence_length,\n+            g.heads,g.physical_dimension).transpose(1,2)\n+\n+    def _matrix(self,heads,transport,name):\n+        if self.batch_size==1:\n+            return DenseLogicalHeadAttention._matrix(self,heads,transport,name)\n+        g=transport.geometry\n+        if (heads.shape!=(self.batch_size,g.heads,self.sequence_length,g.physical_dimension)\n+                or heads.device!=self.device or heads.dtype!=torch.bfloat16):\n+            raise ValueError('parallel batch transport changed its actual BF16 B/H/S/D geometry')\n+        return transport.unpad(heads.transpose(1,2).reshape(self.tokens,g.physical_columns),name=name)\n \n     def _sdk_forward(self,q,k,v):\n         import tt_torch.custom_ops\n@@ -83,21 +137,22 @@\n\n             raise NotImplementedError('unrounded original position replay is a distinct numerical contract')\n         if self.pending is not None:raise RuntimeError('consume the parallel two-axis checkpoint lease before scratch reuse')\n         qg,kg=self.query_geometry,self.kv_geometry;g=self.geometry;p=self.native_forward_plan\n+        b,s,rows=g.batch_size,g.tokens,g.batch_size*g.tokens\n         training=getattr(context,'training',True);parallel=getattr(self,'_compiled_parallel_replay_phase',False)\n         if (type(training) is not bool or type(parallel) is not bool\n-                or query.shape!=(1,self.tokens,qg.heads,qg.logical_dimension)\n-                or key.shape!=(1,self.tokens,kg.heads,kg.logical_dimension)\n-                or value.shape!=(1,kg.heads,self.tokens,kg.logical_dimension) or scale!=self.scale\n+                or query.shape!=(b,s,qg.heads,qg.logical_dimension)\n+                or key.shape!=(b,s,kg.heads,kg.logical_dimension)\n+                or value.shape!=(b,kg.heads,s,kg.logical_dimension) or scale!=self.scale\n                 or any(t.dtype!=torch.bfloat16 or t.device!=self.device for t in (query,key,value))):\n             raise ValueError('parallel two-axis forward changed its actual BF16 projection ABI')\n         if parallel and not training:raise ValueError('parallel rematerialization requires its owned training checkpoint')\n-        qm=self.query_scale(query.reshape(self.tokens,qg.logical_columns))\n-        km=key.reshape(self.tokens,kg.logical_columns)\n+        qm=self.query_scale(query.reshape(rows,qg.logical_columns))\n+        km=key.reshape(rows,kg.logical_columns)\n         q=(self._heads(qm,self.query_transport,'q') if self.query_position is None\n             else self.query_position.forward(qm,name='q'))\n         k=(self._heads(km,self.kv_transport,'k') if self.key_position is None\n             else self.key_position.forward(km,name='k'))\n-        v=self._heads(value.transpose(1,2).reshape(self.tokens,kg.logical_columns),self.kv_transport,'v')\n+        v=self._heads(value.transpose(1,2).reshape(rows,kg.logical_columns),self.kv_transport,'v')\n         result=self._sdk_forward(q,k,v)\n         context.saved_tensors=()\n         if training:\n@@ -112,13 +167,14 @@\n\n             if parallel:result=out.reshape(g.vector_shape).bfloat16()\n         self.forward_calls+=1\n         logical=self._matrix(result,self.query_transport,'output')\n-        return logical.reshape(1,self.tokens,qg.heads,qg.logical_dimension).transpose(1,2)\n+        return logical.reshape(b,s,qg.heads,qg.logical_dimension).transpose(1,2)\n \n     @torch.no_grad()\n     def backward(self,context,gradient):\n         g=self.geometry;p=self.native_forward_plan;qg,kg=self.query_geometry,self.kv_geometry\n+        b,s,rows=g.batch_size,g.tokens,g.batch_size*g.tokens\n         if (self.pending is not context or len(context.saved_tensors)!=5\n-                or gradient.shape!=(1,qg.heads,self.tokens,qg.logical_dimension)\n+                or gradient.shape!=(b,qg.heads,s,qg.logical_dimension)\n                 or gradient.device!=self.device or gradient.dtype!=torch.bfloat16):\n             raise ValueError('parallel two-axis backward needs its current compact checkpoint')\n         qs,ks,v,maximum,inverse=context.saved_tensors\n@@ -126,7 +182,7 @@\n\n                 for t,dtype in zip((qs,ks,v),(torch.float32,torch.float32,torch.bfloat16),strict=True))\n                 or any(t.shape!=g.statistics_shape or t.dtype!=torch.float32 or t.device!=self.device for t in (maximum,inverse))):\n             raise ValueError('parallel two-axis checkpoint changed actual precision/geometry')\n-        do=self._heads(gradient.transpose(1,2).reshape(self.tokens,qg.logical_columns),self.query_transport,'do')\n+        do=self._heads(gradient.transpose(1,2).reshape(rows,qg.logical_columns),self.query_transport,'do')\n         common=self._retire(qs.reshape(p.vector_shape),ks.reshape(p.vector_shape),v.float().reshape(p.vector_shape),\n             do.float().reshape(p.vector_shape),maximum.reshape(p.statistics_shape),inverse.reshape(p.statistics_shape))\n         correction=self._buffer('row_correction',p.statistics_shape)\n@@ -152,15 +208,17 @@\n\n         qm=(self._matrix(dq,self.query_transport,'dq') if self.query_position is None else self.query_position.backward(dq,name='dq'))\n         km=(self._matrix(dk,self.kv_transport,'dk') if self.key_position is None else self.key_position.backward(dk,name='dk'))\n         vm=self._matrix(dv,self.kv_transport,'dv')\n-        result=self._retire(self.query_scale(qm,backward=True).reshape(1,self.tokens,qg.heads,qg.logical_dimension),\n-            km.reshape(1,self.tokens,kg.heads,kg.logical_dimension),vm.reshape(1,self.tokens,kg.heads,kg.logical_dimension).transpose(1,2))\n+        result=self._retire(self.query_scale(qm,backward=True).reshape(b,s,qg.heads,qg.logical_dimension),\n+            km.reshape(b,s,kg.heads,kg.logical_dimension),vm.reshape(b,s,kg.heads,kg.logical_dimension).transpose(1,2))\n         self.pending=None;context.saved_tensors=();self.backward_calls+=1\n         return result\n \n     def provenance(self):\n         return dict(owner_class=type(self).__module__+'.'+type(self).__qualname__,\n             configured_memory_policy=CANDIDATE_POLICY,logical_head_dimension=self.query_geometry.logical_dimension,\n-            query_heads=self.query_geometry.heads,kv_heads=self.kv_geometry.heads,physical_sequence=self.tokens,\n+            query_heads=self.query_geometry.heads,kv_heads=self.kv_geometry.heads,physical_sequence=self.sequence_length,\n+            **(dict(physical_batch_size=self.batch_size,projection_and_position_rows=self.tokens)\n+                if self.batch_size!=1 else {}),\n             score_scale=self.scale,root_scale=self.root_scale,loss_forward_contract=self.loss_forward_contract,\n             loss_forward_scale=self.loss_forward_scale,forward_owner='unchanged existing SDK causal Flash BF16',\n             saved_forward_contract='compact_FP32_root_Q_K_BF16_V_FP32_maximum_inverse_no_probability',\n@@ -176,6 +234,10 @@\n\n             position_owners=(None if self.query_position is None else {name:dict(\n                 owner_class=type(position.rope).__module__+'.'+type(position.rope).__qualname__,\n                 contract=_position_contract_provenance(position.rope)) for name,position in (('query',self.query_position),('key',self.key_position))}),\n+            owned_workspace=self.memory_workspace.provenance(),\n+            attention_core_grid=list(getattr(self.native_forward_plan,'core_grid',(1,1))),\n+            scheduling='complete_independent_output_rows_no_split_reductions',\n+            boundary_scratch_cache=self.destinations.boundary_release_provenance(),\n             no_query_times_S_or_S_times_key_attention_slice=True,no_full_mask_tensor=True,\n             reported_only_forward_retains_no_adjoint_checkpoint=True,\n             source_CB_bytes_per_phase=dict(forward=self.native_forward_plan.cb_bytes,",
+      "reviewed_scope": "batch axis is independent; original scale/cast/transpose terminal preserved; SDK location relocation; probe core grid must match unchanged original rendered program"
+    },
+    {
+      "source": "kernels/tt_lang_two_axis_fp32_probability.py",
+      "old": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/source-qualified-001/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+        "sha256": "e1f6e6fed5ef604735209487f2c20f488bb8049d316c778aa3f3311b78678229"
+      },
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/kernels/tt_lang_two_axis_fp32_probability.py",
+        "sha256": "f56ef40b0ae569adbb3708c8cba75677a2c67a6c4ee5aaa378231a05f3ae1b5c"
+      },
+      "diff": "--- \n\n+++ \n\n@@ -12,6 +12,7 @@\n\n import hashlib\n import json\n from pathlib import Path\n+from tt_finetune._runtime_bootstrap import bundled_site_packages\n \n import torch\n \n@@ -73,7 +74,7 @@\n\n \n \n def _identity(plan):\n-    sdk=ROOT.parent/'_runtime/site-packages/pjrt_plugin_tt/tt-metal'\n+    sdk=bundled_site_packages()/'pjrt_plugin_tt/tt-metal'\n     headers=['tt_metal/hw/inc/api/compute/'+n+'.h' for n in ('eltwise_binary_sfpu','transpose')]\n     value=dict(contract=CONTRACT,mask_operation=plan.mask_operation,geometry=vars(plan.geometry),program=plan.program(),\n         implementation_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n@@ -173,6 +174,13 @@\n\n def _build(plan):\n     if not isinstance(plan,(FP32ProbabilityForwardPlan,FP32ProbabilityBackwardPlan)):\n         raise ValueError('all-FP32 two-axis operation needs its typed plan')\n+    from .tt_lang_frozen_linear_lora import BLACKHOLE_P150A_GRID\n+    program=plan.program()\n+    first,last=program['core_range']['start'],program['core_range']['end']\n+    if (first!=[0,0] or len(last)!=2 or any(type(v) is not int or v<0 for v in last)\n+            or any(v>=limit for v,limit in zip(last,BLACKHOLE_P150A_GRID,strict=True))):\n+        raise ValueError('FP32 probability needs its actual represented origin-based core range')\n+    core_grid=tuple(v+1 for v in last)\n     global ttl,tt_lang_operation\n     if ttl is None or tt_lang_operation is None:\n         import ttl as ttl_module\n@@ -183,7 +191,7 @@\n\n     # Minimal compiler bootstrap, replaced by the physical native descriptor.\n     # Literal arities are essential: variadic registration advertises zero.\n     if isinstance(plan,FP32ProbabilityForwardPlan):\n-        @ttl.operation(grid=(1,1))\n+        @ttl.operation(grid=core_grid)\n         def probe(q,k,v,out,mx,iv):\n             src=ttl.make_dataflow_buffer_like(q,shape=(1,1));dst=ttl.make_dataflow_buffer_like(out,shape=(1,1))\n             ms=ttl.make_dataflow_buffer_like(mx,shape=(1,1));ins=ttl.make_dataflow_buffer_like(iv,shape=(1,1))\n@@ -204,7 +212,7 @@\n\n         shapes=[plan.vector_shape]*4+[plan.statistics_shape]*2\n         def entry(q,k,v,out,mx,iv):return invoke(q,k,v,out,mx,iv)\n     elif plan.phase=='row_correction':\n-        @ttl.operation(grid=(1,1))\n+        @ttl.operation(grid=core_grid)\n         def probe(q,k,v,dy,mx,iv,c):\n             src=ttl.make_dataflow_buffer_like(q,shape=(1,1));dst=ttl.make_dataflow_buffer_like(c,shape=(1,1))\n             @ttl.datamovement()\n@@ -219,7 +227,7 @@\n\n                 with dst.wait() as x:tx=ttl.copy(x,c[0:1,0:1]);tx.wait()\n         def entry(q,k,v,dy,mx,iv,c):return invoke(q,k,v,dy,mx,iv,c)\n     elif plan.phase=='dq':\n-        @ttl.operation(grid=(1,1))\n+        @ttl.operation(grid=core_grid)\n         def probe(q,k,v,dy,mx,iv,c,dq):\n             src=ttl.make_dataflow_buffer_like(q,shape=(1,1));dst=ttl.make_dataflow_buffer_like(dq,shape=(1,1))\n             @ttl.datamovement()\n@@ -234,7 +242,7 @@\n\n                 with dst.wait() as x:tx=ttl.copy(x,dq[0:1,0:1]);tx.wait()\n         def entry(q,k,v,dy,mx,iv,c,dq):return invoke(q,k,v,dy,mx,iv,c,dq)\n     else:\n-        @ttl.operation(grid=(1,1))\n+        @ttl.operation(grid=core_grid)\n         def probe(q,k,v,dy,mx,iv,c,dk,dv):\n             src=ttl.make_dataflow_buffer_like(q,shape=(1,1));a=ttl.make_dataflow_buffer_like(dk,shape=(1,1))\n             b=ttl.make_dataflow_buffer_like(dv,shape=(1,1))\n@@ -253,7 +261,7 @@\n\n         def entry(q,k,v,dy,mx,iv,c,dk,dv):return invoke(q,k,v,dy,mx,iv,c,dk,dv)\n     if isinstance(plan,FP32ProbabilityBackwardPlan):\n         shapes=[plan.vector_shape]*4+[plan.statistics_shape]*3+[plan.vector_shape]*(len(plan.arg_roles)-7)\n-    identity=plan.identity();program=plan.program()\n+    identity=plan.identity()\n     def invoke(*args):\n         _clear_ttl_compile_wrapper_cache(probe);result=probe(*args)\n         compiled=compiled_ttl_program(probe)",
+      "reviewed_scope": "batch axis is independent; original scale/cast/transpose terminal preserved; SDK location relocation; probe core grid must match unchanged original rendered program"
+    }
+  ],
+  "reference_repairs_remain_explicit": true,
+  "no_new_numerical_reference_or_hardware": true,
+  "independent_authorities": [
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source310-two-axis-fp32-fifo-modes-001/FP32_PROBABILITY_COMPONENT_REVIEW_001.json",
+      "sha256": "c9a0893d32bad25d899dd5a059496619346aab05edd1771facafdf7d6f24e005"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source311-two-axis-parallel-fp32-public-001/pythia410-r32-s512-native5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "57fc47a7148dca1fa3a8924fede7eaa1a1473460903f2c5f82bcfefc8fd9a063"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source337-short-parallel-terminal-001/pythia-410m-r32-s128-compact-native5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "27131cb822f08d35977c5525778ca9d9fdfdac3d3833acab048990f566ad3d9a"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/source338-padded-parallel-caller-001/pythia-2.8b-r8-s128-compact-native5-001/STRICT_5_REVIEW_001.json",
+      "sha256": "261347c90d89f95b7c845981fb7f27da73c1b32ed4719139a32d868fb0d67fec"
+    },
+    {
+      "path": "/home/danielisraeli/model_zoo/reference-system-20261011/batch-axis-20261023-001/pythia410-r32-b2-s128-source482/native-source483-003/STRICT_5_REVIEW_001.json",
+      "sha256": "a7a03f5dae41436de92b11af00d4244a8cc81341fd45787db4b0e499e081948f"
+    }
+  ],
+  "profile_boundaries": {
+    "short_terminal": "unchanged compiled_mha_resident_l1_fits planner; Source337",
+    "long_terminal": "original batched root-before-dK-transpose; Source311",
+    "padded": "logical80_physical96 scale from logical dimension; Source338",
+    "batch": "actual per-example B/H/S ownership Source483",
+    "unqualified": "aligned/promoted/dynamic position owners outside this fixed literal FullWidthPartialRope source contract remain separate"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "actual_projection_binding": "All three actual selected class/path/role/typed-shape bindings joined to reviewed actual Python observations. Their distinct math/table/parameter-layout relations remain mandatory.",
+  "actual_source_geometry": "N,H,I positive32-aligned; rows_per_chunk=(110*32//(I//32))*32>=32; each actual chunk forward and backward full table required",
+  "no_new_numerical_algorithm_kernel_reference_or_hardware": true,
+  "no_whole_model_physical_SourceNative_lifecycle_or_performance_acceptance": true,
+  "original_complete_child_table_proof": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/handoffs/parallel-trainables-20261110/SOURCE555_FIXED_CHILDREN_v1/SOURCE_PROOF.json",
+    "sha256": "33cc346c216e616e7f81677315dd6f10eacb148cd9a6dfb26949dddee133ea8f"
+  },
+  "preserved_numerical_source_relations": [
+    {
+      "classname": "DenseGatedMLP",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "e924f7c0231ea59c648c3a58b69e89f286cbe8daf754be83bc207479f5da0b94"
+      },
+      "full_AST_equal_methods": [
+        "forward",
+        "backward",
+        "refresh",
+        "boundary_tensors",
+        "rebind",
+        "rebind_leaves"
+      ],
+      "historical": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_gated_mlp.py",
+        "sha256": "0e75a3e82234240960d4d86fe33e08432fc370d8dcb88eaaa07f91de07519073"
+      },
+      "historical_transport_is_NOT_independent_math": true
+    },
+    {
+      "classname": "DenseOrdinaryLayer",
+      "current": {
+        "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "b5e5540a60d123bbc5c1c8e243dfe49bbeda7255960ab4e7c0f5babed0ae50d4"
+      },
+      "full_AST_equal_methods": [
+        "_add",
+        "_expression",
+        "_expression_adjoint"
+      ],
+      "historical": {
+        "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/source/tt_finetune/runtime/dense_ordinary_layer.py",
+        "sha256": "9aa94a17b86a5808d1cf4e213db898caa086db700d3df657795774a49cb9bbee"
+      },
+      "historical_transport_is_NOT_independent_math": true
+    }
+  ],
+  "preserved_saved_GenericDense_Source_result": {
+    "path": "/home/danielisraeli/model_zoo/reference-system-20261011/modular-compiled-training-20261028-001/next-unscaled-rms-ia3-source5-14090/capture/SOURCE_RESULT.json",
+    "sha256": "f8b46680e631a1729a8c8c59f5783f36804c249aa28eccafb006f38119037165"
+  },
+  "proof_activation": "PENDING_EXPLICIT_MAIN_REVIEW",
+  "residual_scope": "Only actual DenseOrdinaryLayer + unscaled sequential shared-residual contract, no replay/alternate numerical profile/dropout/postnorm; complete ordered trees preserved. Parent still owns VJP arrivals/shared identity.",
+  "saved_GenericDense_execution": {
+    "actual_executor": "resident_exact",
+    "architecture_semantics": {
+      "block_norm_placement": "sequential_pre_norm",
+      "gate_up_layout": "separate",
+      "mlp_activation": "silu",
+      "mlp_kind": "swiglu"
+    },
+    "geometry": {
+      "B": 1,
+      "H": 128,
+      "I": 256,
+      "S": 128
+    },
+    "source_bundle": "tt_finetune.runtime.dense_training_engine",
+    "source_capture_is_NOT_independent_numerical_reference": true
+  },
+  "schema": "DENSE_SWIGLU_RESIDUAL_ORIGINAL_SOURCE555_COMPOSITION_PROOF_V1",
+  "unchanged_original_kernel_sources": [
+    {
+      "path": "kernels/tt_lang_swiglu.py",
+      "sha256": "17b847528f7eaa5bcb6af77bd545c2f64cf4cd7cc85e88a33008d2981747a80f",
+      "source555_full_file_identical": true
+    },
+    {
+      "path": "kernels/tt_lang_exact_residual_add.py",
+      "sha256": "d0f0ccc64d3b46c7bd64331a47265d50a523bcd903b6b7dff908dc02fe5f023c",
+      "source555_full_file_identical": true
+    },
+    {
+      "path": "kernels/cpp/swiglu_exact_compute.cpp",
+      "sha256": "a208c182f1fa7277d4893e642b552a5ce16fa7e4b9171f7c471d6bdea3c990bf",
+      "source555_full_file_identical": true
+    },
+    {
+      "path": "kernels/cpp/swiglu_backward_exact_compute.cpp",
+      "sha256": "ffbde72fdbb7637caac96f6316493b7ba21f243b8486a4fff4548eefa6451eef",
+      "source555_full_file_identical": true
+    }
+  ],
+  "untouched_Source555_root_filter": {
+    "path": "/home/danielisraeli/model_zoo/tt-finetune-next/tt_finetune/runtime/native_source555_children_family.py",
+    "sha256": "ac6855af7cb7456aa8d87e7ef9d96b880c0641e32eed407f430e823a50941b6a"
+  },
+  "wrapper_backward": "down, exact per-chunk pair VJP, concatenate row halves, UP dX then GATE with accumulated UP (base/adapter arrival remains child contract)",
+  "wrapper_forward": "gate, up, exact per-chunk BF16 SiLU/multiply full_builtin, concatenate in row order, down"
+}
