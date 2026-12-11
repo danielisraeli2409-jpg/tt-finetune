@@ -32,8 +32,11 @@ trainer = SFTTrainer(
     train_dataset=[
         {"text": "A primary color is blue."},
         {"text": "Two plus two equals four."},
+        {"text": "Mars is a planet in our solar system."},
+        {"text": "Tokyo is the capital of Japan."},
+        {"text": "Python is a programming language."},
     ],
-    data_config=DataConfig(loss="causal", packing=False),
+    data_config=DataConfig(loss="causal", packing=False, sequence_bucketing=False),
     adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="all-linear"),
     args=TrainingArguments(
         output_dir="./qwen-lora-run",
