@@ -61,8 +61,20 @@ The first clean-clone build completed all five HOST tools, using the final
 verified SDK. Its initial comparison with the released binaries found 0/5
 byte-identical artifacts, 5/5 matching dynamic export sets, 4/5 matching
 dynamic import sets and 3/5 matching examined dynamic link contracts. That
-initial build omitted the historical wrapper's GNU TLS flag. The revised
-compiler command has not yet been validated by another complete build.
+initial build omitted the historical wrapper's GNU TLS flag. The next local
+build completed all five tools with the flag; all five matched the
+pre-relocation reference in size and examined dynamic import/export sets.
+Three matched the dynamic link contract; two link against the final SDK's
+renamed libraries. None was byte-identical. The log also confirmed embedded
+source path differences. No device qualification was performed.
+
+Use `--path-layout historical` with `build.sh host` to test the effect of
+mapping embedded source and SDK paths to the historical recorded layout
+without accessing those directories. For new builds, `--path-layout canonical`
+uses stable virtual paths under `/usr/src/tt-finetune`. The default `local`
+retains the previous behavior. Both optional layouts use GCC's
+`-ffile-prefix-map`; neither changes runtime linkage or historical acceptance.
+The path-mapped variants still require compilation and comparison tests.
 
 Compare a new candidate with the hash-pinned historical HOST tools from
 before final ELF relocation:
