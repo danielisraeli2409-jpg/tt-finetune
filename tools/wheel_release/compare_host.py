@@ -81,6 +81,7 @@ def main():
     if candidate.get("compiler_extra_flags") != pins["historical_host_compiler_wrapper"]["extra_flags"]:
         raise ValueError("Candidate does not use the recorded historical compiler flags")
     print("REFERENCE: historical PORTABLE stage, before final ELF relocation")
+    print("CANDIDATE SDK:", candidate.get("sdk_profile", "final"), candidate.get("sdk_bundle_id"))
     print("COMPILER FLAGS:", candidate["compiler_extra_flags"])
     print("PATH LAYOUT:", candidate.get("path_layout", "local"))
     print("PATH MAP FLAGS:", candidate.get("compiler_path_map_flags", []))
