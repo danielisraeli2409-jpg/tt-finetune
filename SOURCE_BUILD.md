@@ -1,0 +1,84 @@
+# Independent source-build development
+
+This is the first stage of replacing the historical release assembly with a
+clean, checkout-based build. It is not yet a complete source-to-12-wheels
+release builder. The frozen v0.3 packages and historical qualification
+authorities are not modified.
+
+## Check a fresh clone
+
+Requires CPython 3.12 on Linux x86-64 for compilation. The source-only check
+uses only the standard library.
+
+```bash
+git clone https://github.com/danielisraeli2409-jpg/tt-finetune.git
+cd tt-finetune
+bash build.sh check
+```
+
+The check validates the 202 pinned Native source files and the compiler helper
+source identities. It reports missing historical staging files separately
+from verified source inputs. The SDK and historical ELF authorities must not
+be inferred from filenames alone.
+
+## Compile local candidate HOST tools
+
+Use an idle, appropriately provisioned Linux x86-64 build host with CPython
+3.12, C++20-capable g++, and binutils. The build runs one compiler at a time,
+requires 26 GiB available memory before each compile, stops on loss of the
+10 GiB reserve, and requires at least 5 GiB free disk. It does not open a
+Blackhole device, modify the checkout, change the installed runtime or upload
+anything. Do not run it concurrently with training.
+
+Three creator/retention helpers can be compiled without a Tenstorrent SDK:
+
+```bash
+bash build.sh host --helpers-only --output "$HOME/ttf-helpers-candidate"
+```
+
+To compile the complete five-tool HOST roster, supply a locally available,
+authorized, exact SDK tree and its manifest:
+
+```bash
+bash build.sh host \
+  --sdk-root /absolute/path/to/verified-sdk-tree \
+  --sdk-manifest /absolute/path/to/SDK_MANIFEST.json \
+  --output "$HOME/ttf-host-candidate"
+```
+
+Both the SDK inventory and every pinned runtime input are verified before
+compilation. The candidate compiler uses the original command template with
+explicit checkout and SDK paths. The output includes the commands, compiler
+logs, ELF inspection and a new CANDIDATE_HOST_BUILD.json receipt. The receipt
+does not qualify the tools for use by the released engine. No historical
+hash or numerical acceptance record is changed.
+
+## Remaining source-to-wheel work
+
+The supplied 0.3 build evidence establishes the final sealed SDK identity
+and the predecessor audit, as summarized in
+[source-build-inputs.json](tools/wheel_release/source-build-inputs.json).
+The historical assembler still refers to the older SDK, wrapper version
+and prebuilt-tool qualification contract. In particular, the current
+portable loader checks an exact historical binary derivation and cannot
+admit a different compiler output just because its source matches.
+
+To complete the independent build:
+
+1. Establish a complete authorized SDK acquisition/build recipe, including
+   exact upstream revisions, patches, required license notices, and all
+   external compiler and host libraries.
+2. Rebuild and qualify the HOST tools and any required repair and metadata
+   binaries. Produce new source/SDK/ABI-bound receipts, not rewritten
+   historical hashes.
+3. Integrate a separate candidate-admission path and test positive and
+   corrupted-input cases. Preserve the published runtime's existing guards.
+4. Stage the correct source and SDK versions, build the twelve coordinated
+   components with a distinct candidate version, verify file ownership,
+   hashes and dependency resolution, then perform a clean installation.
+5. Run fresh device acceptance on a supported Blackhole host. Only after
+   technical and redistribution review should a new release be published.
+
+The source-build input summary is derived from historical maintainer records;
+it is not the full upstream build recipe or a redistribution grant. See the
+[open redistribution review](release_support/REDISTRIBUTION_REVIEW.md).
