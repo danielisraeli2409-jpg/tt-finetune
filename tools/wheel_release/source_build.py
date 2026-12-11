@@ -284,6 +284,11 @@ def build_host(args, contract):
         commands[name] = [str(compiler), "-std=c++20", optimization,
             "-I", str(includes["flatbuffers"]), "-I", str(includes["json"]),
             str(comp / "creators" / filename), "-o", str(output / name)]
+    # The historical portable-host compiler wrapper appended this exact flag.
+    # Apply it explicitly rather than relying on a development-local wrapper.
+    extra_flags = pins["historical_host_compiler_wrapper"]["extra_flags"]
+    require(extra_flags == ["-mtls-dialect=gnu"], "Unexpected historical compiler flags")
+    commands = {name: [*command, *extra_flags] for name, command in commands.items()}
     artifacts = {name: compile_one(command, output / name, environment)
                  for name, command in commands.items()}
     source_contract()
@@ -297,6 +302,8 @@ def build_host(args, contract):
                             "version": subprocess.check_output([str(compiler), "--version"],
                                                                text=True, env=environment).splitlines()[0]},
                "historical_compiler_matches": compiler_hash == pins["historical_compiler_sha256"],
+               "compiler_extra_flags": extra_flags,
+               "historical_wrapper_sha256": pins["historical_host_compiler_wrapper"]["sha256"],
                "artifacts": artifacts, "numerical_or_physical_acceptance": False,
                "published": False}
     with (output / "CANDIDATE_HOST_BUILD.json").open("x") as stream:
