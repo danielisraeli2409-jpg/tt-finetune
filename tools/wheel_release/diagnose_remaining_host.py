@@ -48,7 +48,10 @@ def metadata(contract, runtime, compiler, output, prior, env):
     document = read_json(ROOT / META / "receipts" / META_CASE / "PROGRAM_METADATA_BUILD_001.json")
     relative = f"{META}/originals/{META_CASE}/public_program_metadata_001.so"
     pin = derivation["rows"]["engine/" + relative]
-    reference = checked_file(ROOT, relative, pin["before"])
+    reference = ROOT / relative
+    if not reference.is_file() or sha256(reference) != pin["before"]:
+        original_reference = Path(document["helper"]["path"])
+        reference = checked_file(original_reference.parent, original_reference.name, pin["before"])
     if prior is not None:
         compare(reference, prior.resolve(strict=True))
     old_source = Path(document["source"]["path"])
