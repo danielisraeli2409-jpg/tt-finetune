@@ -211,10 +211,21 @@ pre-relocation SHA-256 still differs. The optional
 `--metadata-cc1plus` argument (metadata component only) permits a trusted
 historical GCC frontend to be selected from a private directory, without
 replacing the system compiler. The driver, headers, assembler and linker
-remain those of the current host in this diagnostic. The original frontend
-package has not yet been recovered or tested. Reproduction with the older
-compiler/toolchain remains a separate diagnostic, not a reason to rewrite
-the original ELF identity. No new device qualification is claimed.
+remain those of the current host in this diagnostic. The maintainer obtained the signed Fedora 44 `gcc-c++-16.2.1-2.fc44.x86_64`
+RPM, verified its package signature and digests, and selected its extracted
+`cc1plus` (SHA-256
+`59c2d552fcf1dac97ec1946b2d9c10da33b8c93e480470c264388ff906c15450`).
+Compilation succeeded but the historical pre-relocation SHA-256 still did
+not match (`f589f15e5feab4b41fe02b334d9b0173d9c820720bdd5b5c8a4f5be7f396b152`).
+The optional `--metadata-crt-dir` argument permits the two historical
+shared-object CRT inputs (`crtbeginS.o`, `crtendS.o`) to be selected from a
+separate directory alongside the historical frontend. Their observed hashes
+and actual selection are checked and recorded. The CRT experiment remains
+untested; availability of the original signed GCC package is not established.
+Neither experiment edits ELF identity metadata or replaces the host compiler.
+Reproduction with the older toolchain remains a separate diagnostic, not a
+reason to rewrite the original ELF identity. No new device qualification is
+claimed.
 
 ## Remaining source-to-wheel work
 
