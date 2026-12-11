@@ -122,8 +122,17 @@ def public_metadata(contract, runtime, compiler, output, environment):
     checked_file(runtime, "lib64/libTTMLIRRuntime.so", receipt["qualified_runtime"]["sha256"])
     roots = [(Path(manifest["source_provenance_root"]), native_root.resolve()),
              (old_runtime_file.parents[1], runtime.resolve())]
+    # GCC's STT_FILE symbol may retain the input basename even when a
+    # prefix map restores the historical __FILE__ string. Compile identical
+    # source bytes under the original filename in the private build directory.
+    staged_source = output.parent / old_source.name
+    require(not staged_source.exists() and not staged_source.is_symlink(),
+            "Historical source basename already exists in output directory")
+    with live_source.open("rb") as incoming, staged_source.open("xb") as outgoing:
+        shutil.copyfileobj(incoming, outgoing)
+    require(sha256(staged_source) == receipt["source"]["sha256"], "Staged source differs")
     command = render(receipt["command"], compiler, output, roots,
-                     {str(old_source): live_source.resolve()})
+                     {str(old_source): staged_source.resolve()})
     # The recovered source inventory stores generated FlatBuffer headers
     # separately from the old public-header include directory. Both roots
     # below are already used by the pinned Native runtime build command.
@@ -139,6 +148,7 @@ def public_metadata(contract, runtime, compiler, output, environment):
     result = compile_one(command, output, environment,
                          expected_paths=[str(old_runtime_file.parent)])
     checked_file(comp, "program_metadata.cpp", receipt["source"]["sha256"])
+    require(sha256(staged_source) == receipt["source"]["sha256"], "Staged source changed")
     result.update(expected_sha256=change["before"],
                   expected_release_sha256=change["after"],
                   exact=result["sha256"] == change["before"])
