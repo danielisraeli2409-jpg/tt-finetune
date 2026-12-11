@@ -1,0 +1,43 @@
+{
+  "schema": "tt-finetune-source-build-inputs-v1",
+  "scope": "Historical input identities for local candidate compilation, not a new release or redistribution approval.",
+  "release_version": "0.3",
+  "final_sdk_bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+  "final_sdk": {
+    "entries": 14173,
+    "files": 11467,
+    "unpacked_file_bytes": 2097644667,
+    "compressed_bytes": 500821471,
+    "parts": 6,
+    "manifest_sha256": "7168691d36558cd3d00684de207328a500d4da615aa19099b56baa9357493b04",
+    "sfpi_version": "7.71.0",
+    "sfpi_archive_sha256": "550304c067b198abe20020810f0f39d330f74ab28c92a21441cc1aa71eef4b0b"
+  },
+  "old_builder_sdk_bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+  "native_source_manifest_sha256": "f6089324e7655dac7aa4a873bbf4d1966225ae6669d0ef7a313b5876b3b20794",
+  "portable_derivation_sha256": "dfe4b71d12b4b7e44f2792a83e9e87fead6ab7eaa8896eaac2a9f36078183a89",
+  "native_source_files": 202,
+  "runtime_sdk_dependencies": 278,
+  "metadata_provenance_sha256": "83e9fe3027808736396fe29fa1ea4787e90d7040cb648dde6f5b2fa2f6c67ebb",
+  "creator_provenance_sha256": "92b4a135ed7a489a3c3a8ee98d1dc9a64d5777967c1a0657de162da4448a378c",
+  "retention_provenance_sha256": "eec62bcd806ac3073404768be45cd81e0da25935f1c5508ab39dc1e92d66b2b1",
+  "historical_compiler_sha256": "ca48a2d27d0796399adc3387225eec4be62974e26fa299710edfde0c1af5aa63",
+  "historical_predecessor": {
+    "abi_receipt_sha256": "13a0bce2536b8ec55e6613efcc4d43fb33451875cae5bc2014a7fb4bda3ee2c8",
+    "elf_images_checked": 153,
+    "elf_images_passed": 153,
+    "integrated_evidence_sha256": "0cdc3614ba810f70079fb655eb712f4c1eb1ae67adb3199d092c95ff2e6f8904",
+    "exact_input_frames": 5,
+    "exact_losses": 5,
+    "exact_physical_state_bytes": 49152,
+    "source_optimizer_updates": 0,
+    "full_manylinux_guarantee": false
+  },
+  "original_receipts": {
+    "release_0_3_manifest_sha256": "22c7b69763227e9ad50977f35b62e7ec9cb20676978dbe3429ecdc9e90a5d87b",
+    "predecessor_manifest_sha256": "8a7e6a6576a51e7119febd79c911bd25ad47b30775e72fed27d087f0c8ae2e09",
+    "beta8_build_receipt_sha256": "0193a47f1b2f319ad325822fefefb190ac68fb98f964e4f3bcd4bea04ef008fd",
+    "extra_host_provenance_verified_sha256": "2a611a24d7d10d9eb52e890956c95abfade3b72c5375fdc45a48dc5b93eb9c19"
+  },
+  "redistribution_clearance": false
+}
