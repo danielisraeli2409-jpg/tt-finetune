@@ -222,7 +222,7 @@ def available_memory():
     return available
 
 
-def compile_one(command, output, environment):
+def compile_one(command, output, environment, *, expected_paths=None):
     require(available_memory() >= 26 * GIB, "HOST build requires 16 GiB plus 10 GiB reserve")
     require(shutil.disk_usage(output.parent).free >= 5 * GIB, "HOST build requires 5 GiB free disk")
     log = output.with_suffix(output.suffix + ".build.log")
@@ -257,7 +257,9 @@ def compile_one(command, output, environment):
             f"Not an x86-64 ELF: {output}")
     paths = re.findall(r"\((?:RPATH|RUNPATH)\).*\[(.*?)\]", readelf)
     needed = re.findall(r"\(NEEDED\).*\[(.*?)\]", readelf)
-    require(paths == (["$ORIGIN"] if output.suffix == ".so" else [])
+    if expected_paths is None:
+        expected_paths = ["$ORIGIN"] if output.suffix == ".so" else []
+    require(paths == expected_paths
             and all(Path(name).name == name for name in needed),
             f"Nonportable loader dependency: {output.name}")
     output.with_suffix(output.suffix + ".elf.txt").write_text(readelf)
