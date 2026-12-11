@@ -82,6 +82,8 @@ def main():
         raise ValueError("Candidate does not use the recorded historical compiler flags")
     print("REFERENCE: historical PORTABLE stage, before final ELF relocation")
     print("COMPILER FLAGS:", candidate["compiler_extra_flags"])
+    print("PATH LAYOUT:", candidate.get("path_layout", "local"))
+    print("PATH MAP FLAGS:", candidate.get("compiler_path_map_flags", []))
     totals = dict(binary=0, text=0, rodata=0, imports=0, exports=0, links=0)
     for name, row in reference.items():
         a, b = args.reference / name, args.candidate / name
