@@ -203,9 +203,18 @@ contract match. The original GCC comment records Red Hat GCC 16.2.1-2
 (20260819), while the current compiler is 16.2.1-3 (20261029). The original
 source basename also differs from the recovered checkout name. The builder
 now stages the same verified source bytes using the original basename, in a
-private build directory. Reproduction with the older compiler/toolchain
-remains a separate diagnostic, not a reason to rewrite the original ELF
-identity. No new device qualification is claimed.
+private build directory. The subsequent maintainer comparison reported
+28/30 inspected sections identical; only `.comment` and
+`.note.gnu.build-id` differ. In particular, `.text`, `.rodata`, `.strtab`,
+`.symtab`, and the dynamic and relocation sections match. The full
+pre-relocation SHA-256 still differs. The optional
+`--metadata-cc1plus` argument (metadata component only) permits a trusted
+historical GCC frontend to be selected from a private directory, without
+replacing the system compiler. The driver, headers, assembler and linker
+remain those of the current host in this diagnostic. The original frontend
+package has not yet been recovered or tested. Reproduction with the older
+compiler/toolchain remains a separate diagnostic, not a reason to rewrite
+the original ELF identity. No new device qualification is claimed.
 
 ## Remaining source-to-wheel work
 
