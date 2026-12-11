@@ -1,6 +1,6 @@
 # Model coverage & training benchmarks
 
-[Back to TT-Finetune](README.md) · [Project website](https://tt-finetune.is-a.dev/)
+[Back to TT-Finetune](README.md)
 
 ## Coverage at a glance
 
