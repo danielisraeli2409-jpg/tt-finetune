@@ -227,6 +227,55 @@ Reproduction with the older toolchain remains a separate diagnostic, not a
 reason to rewrite the original ELF identity. No new device qualification is
 claimed.
 
+## Reassemble the frozen twelve-wheel release
+
+For the exact historical 0.3 release, the priority is now packaging rather
+than continuing to reconstruct the eighth ELF's GCC identity. The
+`bash build.sh reproduce-0.3` command uses seven hash-matching, previously
+source-built final ELF artifacts and the already committed, hash-pinned
+historical public-program metadata binary, applying its recorded final ELF
+relocation to a private copy. It resolves all first-party installed source
+members from the checkout or the frozen Git source commit
+`d3d3cdc8298b14d0d3e9245ac9df63f16f2b8581`. It checks the full sealed final
+SDK tree and its six compressed payload identities. If the original sealed
+SDK part files are missing, it attempts deterministic regeneration from the
+verified tree.
+
+The original twelve local wheel archives are required as verified,
+read-only packaging references. Their ZIP layout, dist-info metadata and
+notices, and the otherwise missing historical
+`native_prebuilt/manifest.before-portable.json` receipt are reused explicitly.
+All other wheel body members must be resolved from Git or verified external
+SDK/ELF inputs, never extracted from the reference wheels as build outputs.
+The resulting archives are written anew and checked against the frozen
+member digests, sizes, permissions, RECORD and complete wheel SHA-256s.
+Any missing code or resource is reported instead of silently copied from
+a wheel. No publication, installation or authority rewrite occurs.
+
+```bash
+bash build.sh reproduce-0.3 \
+  --reference-wheelhouse /path/to/verified-local-0.3-wheels \
+  --sdk-root /path/to/final-sdk \
+  --sdk-manifest /path/to/SDK_MANIFEST.json \
+  --sdk-parts /path/to/sealed-sdk-parts \
+  --host-dir /path/to/rebuilt-final-host \
+  --embedding /path/to/rebuilt-final/embedding_bw_repair.so \
+  --statistics /path/to/rebuilt-final/libbn_statistics_cow_effects.so \
+  --patchelf /path/to/patchelf-0.19.3 \
+  --output /path/to/new-output
+```
+
+The `REBUILD_REPORT.json` separates byte-identical wheel archives from
+identical installed member payloads with different ZIP bytes, and from
+missing inputs. This command is a **frozen-release reconstruction using
+explicit external inputs**, not a fully independent new source build;
+the exact reference metadata, one historical prebuilt, the previous
+source-build ELF outputs and the external SDK remain required. A
+synthetic offline CI test exercises archive equality and missing-source
+rejection. The complete twelve-wheel run still needs to be executed on
+the maintainer's build host. The original release's redistribution review
+remains open.
+
 ## Remaining source-to-wheel work
 
 The supplied 0.3 build evidence establishes the final sealed SDK identity
