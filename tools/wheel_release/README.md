@@ -12,7 +12,12 @@ Assembly checks that all twelve wheels use one version, each wheel stays below
 
 `build_local_wheels.py` and `runtime_resolver.py` come from
 `tt-finetune-next/handoffs/parallel-packaging-20261110`. The original SHA-256
-digests are preserved here.
+digests are preserved here for historical provenance. They describe the
+original handoff, not the current file hashes. The active wheel writer now
+uses the repository URL for future builds. The archived 0.3 packaging inputs
+and the already published wheel bytes are unchanged. The template's version
+and staging layout still need reconciliation as part of the independent
+source-build work; they are not a supported build-from-checkout procedure.
 
 | File | Original SHA-256 |
 | --- | --- |
