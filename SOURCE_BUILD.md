@@ -158,10 +158,19 @@ python3.12 tools/wheel_release/build_aux_host.py \
   --output /absolute/path/to/new-auxiliary-build
 ```
 
-The compiler-statistics interposer has a historical binary and receipts in the
-recovered tree, but its C++ build source and complete command have not yet been
-located. The auxiliary source build and its release relocations are still
-pending validation.
+The maintainer subsequently rebuilt the embedding-backward repair with the
+exact historical pre-relocation SHA-256. All 703 pinned compiler/header/link
+inputs matched before and after compilation. The public-program metadata
+helper failed to compile; its compiler log still needs investigation.
+The local handoff tree contains candidate compiler-statistics C++ sources,
+including `batch_norm_builder_cow_effects.cpp`, but the exact source identity
+and complete build recipe for the released interposer are not yet confirmed.
+
+The separate `replay_aux_relocation.py` diagnostic attempts to reconstruct the
+auxiliary ELF transformation on an exact pre-relocation input. It uses the
+hash-pinned original wheel only to inspect the target linkage and compare
+hashes, not as a source of candidate output bytes. The final auxiliary
+relocation has not yet been verified.
 
 ## Remaining source-to-wheel work
 
