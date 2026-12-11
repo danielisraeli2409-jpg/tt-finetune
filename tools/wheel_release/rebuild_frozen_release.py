@@ -2,7 +2,7 @@
 """Reassemble all 12 frozen v0.3 wheels from Git and verified local inputs.
 
 The original wheels supply the frozen ZIP layout, dist-info/NOTICE metadata,
-one missing historical provenance JSON, and expected member identities.
+three missing historical provenance JSON files, and expected member identities.
 No code, SDK payload, or ELF is taken from the reference wheel bodies.
 Seven engine ELFs are reused from the verified source-build outputs; the
 eighth is explicitly a relocated, hash-pinned historical Git binary.
@@ -34,7 +34,11 @@ FROZEN_SOURCE = "d3d3cdc8298b14d0d3e9245ac9df63f16f2b8581"
 METADATA_ELF = ("native_engine/resources/original-optimization/originals/"
                 "modular-compiled-training-20261028-001/public-program-metadata-001/"
                 "public_program_metadata_001.so")
-PROVENANCE_ONLY = {"tt_finetune/_resources/native_prebuilt/manifest.before-portable.json"}
+PROVENANCE_ONLY = {
+    "tt_finetune/_resources/native_prebuilt/manifest.before-portable.json",
+    "tt_finetune/_resources/sdk_repairs/qualifications/portable-embedding_backward_descriptor.json",
+    "tt_finetune/_resources/sdk_repairs/qualifications/portable-compiler_statistics_local.json",
+}
 BLOCK = 1024 * 1024
 
 
@@ -95,9 +99,10 @@ def verify_reference(directory, manifest):
 
 
 class GitInputs:
-    def __init__(self, output):
+    def __init__(self, output, *, resume=False):
         self.output = output
-        self.output.mkdir()
+        self.output.mkdir(exist_ok=resume)
+        require(not self.output.is_symlink(), "Git input directory must not be a symlink")
         self.tracked = set(self.git("ls-files", "-z").decode().split("\0"))
         self.frozen = set(self.git("ls-tree", "-r", "--name-only", "-z",
                                    FROZEN_SOURCE).decode().split("\0"))
@@ -202,11 +207,17 @@ def prepare_engine(args, derivation, references, output):
     # already in Git. Do not substitute the new GCC candidate or its digest.
     historical = checked_file(ROOT, METADATA_ELF,
                               derivation["rows"]["engine/" + METADATA_ELF]["before"])
-    require(run_replay(argparse.Namespace(candidate=historical, release_wheel=engine_ref,
-                                         patchelf=args.patchelf,
-                                         output=output / "historical-metadata")) == 0,
-            "Historical Git metadata ELF relocation differs")
-    files[METADATA_ELF] = output / "historical-metadata" / historical.name
+    relocated = output / "historical-metadata" / historical.name
+    if getattr(args, "resume", False) and relocated.is_file():
+        require(not relocated.is_symlink() and not relocated.parent.is_symlink()
+                and sha256(relocated) == derivation["rows"]["engine/" + METADATA_ELF]["after"],
+                "Previously relocated historical metadata differs")
+    else:
+        require(run_replay(argparse.Namespace(candidate=historical, release_wheel=engine_ref,
+                                             patchelf=args.patchelf,
+                                             output=output / "historical-metadata")) == 0,
+                "Historical Git metadata ELF relocation differs")
+    files[METADATA_ELF] = relocated
     print("PASS: seven exact source-built ELFs plus one exact relocated Git prebuilt", flush=True)
     return files
 
@@ -292,6 +303,8 @@ def main():
     for option in ("reference-wheelhouse", "sdk-root", "sdk-manifest", "sdk-parts",
                    "host-dir", "embedding", "statistics", "patchelf", "output"):
         parser.add_argument("--" + option, type=lambda s: Path(s).expanduser().resolve(), required=True)
+    parser.add_argument("--resume", action="store_true",
+                        help="Keep and reverify exact wheels already in an earlier replay directory")
     args = parser.parse_args()
     args.sdk_profile = "final"
     args.sdk_runtime_wheel = None
@@ -301,20 +314,32 @@ def main():
         output = args.output
         input_roots = (ROOT, args.reference_wheelhouse, args.sdk_root, args.sdk_parts,
                        args.host_dir, args.embedding.parent, args.statistics.parent)
-        require(not output.exists() and all(not output.is_relative_to(p) for p in input_roots),
-                "Use a fresh output directory outside all input trees")
-        require(shutil.disk_usage(output.parent).free >= 3 * GIB,
-                "Need at least 3 GiB free disk for local packaging")
+        require(all(not output.is_relative_to(p) for p in input_roots),
+                "Use an output directory outside all input trees")
+        require(output.is_dir() if args.resume else not output.exists(),
+                "Resume requires an existing replay directory; otherwise use a fresh path")
+        require(shutil.disk_usage(output.parent).free >= (GIB if args.resume else 3 * GIB),
+                "Insufficient free disk for local packaging")
         pins, native, derivation, *_ = source_contract()
         frozen = read_json(ROOT / "release_support/release-0.3-manifest.json")
         references = verify_reference(args.reference_wheelhouse, frozen)
         sdk, _ = sdk_contract(args, pins, native, derivation)
         manifest = read_json(args.sdk_manifest)
         require(len(manifest["parts"]) == 6, "Unexpected SDK payload roster")
-        output.mkdir(parents=True, exist_ok=False)
+        previous = None
+        if args.resume:
+            previous = read_json(output / "REBUILD_REPORT.json")
+            require(previous["status"] == "FROZEN_RELEASE_REPLAY"
+                    and previous["frozen_git_source"] == FROZEN_SOURCE
+                    and previous["sdk_bundle_id"] == pins["final_sdk_bundle_id"]
+                    and previous["expected_count"] == 12
+                    and not previous["published"], "Invalid prior replay report")
+        else:
+            output.mkdir(parents=True, exist_ok=False)
         directory = output / "wheels"
-        directory.mkdir()
-        git = GitInputs(output / "frozen-git-inputs")
+        directory.mkdir(exist_ok=args.resume)
+        require(not directory.is_symlink(), "Wheel output directory must not be a symlink")
+        git = GitInputs(output / "frozen-git-inputs", resume=args.resume)
         inputs = prepare_engine(args, derivation, references, output)
         inputs.update(prepare_sdk_parts(args, sdk, manifest, output))
         inputs["tt_finetune_runtime/_manifest.json"] = json_bytes(manifest)
@@ -332,7 +357,18 @@ def main():
                         key = payload_name(member)
                         require(key not in installed, "Conflicting installed file owner: " + key)
                         installed[key] = name
-                results[name] = assemble_wheel(references[name], row, directory, git, inputs)
+                existing = directory / name
+                if args.resume and existing.exists():
+                    require(not existing.is_symlink()
+                            and identity(existing) == (row["sha256"], row["bytes"]),
+                            "Existing output differs; use a fresh replay directory")
+                    old_result = previous["wheels"].get(name, {})
+                    results[name] = dict(old_result, status="EXACT",
+                                         sha256=row["sha256"], expected_sha256=row["sha256"],
+                                         bytes=row["bytes"], reverified_on_resume=True)
+                    print(f"REUSED VERIFIED EXACT: {name}", flush=True)
+                else:
+                    results[name] = assemble_wheel(references[name], row, directory, git, inputs)
             except (ValueError, KeyError, OSError, BadZipFile, subprocess.SubprocessError) as error:
                 results[name] = {"status": "ERROR", "error": str(error)}
                 print(f"ERROR: {name}: {error}", flush=True)
@@ -350,10 +386,23 @@ def main():
                   "reused_source_built_elf_count": 7,
                   "historical_git_prebuilt_elf": METADATA_ELF,
                   "reference_metadata_and_provenance_used": True,
-                  "wheels": results, "git_member_origins": git.used,
+                  "wheels": results, "git_member_origins": {
+                      **(previous.get("git_member_origins", {}) if previous else {}), **git.used},
+                  "resumed": args.resume,
                   "redistribution_clearance": False, "published": False,
                   "new_device_qualification": False}
-        (output / "REBUILD_REPORT.json").write_text(json.dumps(report, indent=2) + "\n")
+        if previous is not None:
+            prior_path = output / "REBUILD_REPORT.before-resume.json"
+            if not prior_path.exists():
+                with prior_path.open("x") as stream:
+                    json.dump(previous, stream, indent=2)
+                    stream.write("\n")
+        report_path = output / "REBUILD_REPORT.json"
+        pending = output / "REBUILD_REPORT.pending.json"
+        with pending.open("x") as stream:
+            json.dump(report, stream, indent=2)
+            stream.write("\n")
+        os.replace(pending, report_path)
         print(f"RESULT: {exact}/12 byte-identical wheels; {payload_exact}/12 identical member payloads",
               flush=True)
         print("OUTPUT:", output, flush=True)
