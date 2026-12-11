@@ -22,59 +22,59 @@ All reported accelerator runs use a single Blackhole P150a per training request.
 
 49 named checkpoint labels recovered from the canonical development journal. Each row records a completed 24-update comparison with matched evolving numerical state. The original campaign includes 50 baseline cases; a complete per-case identity ledger is not yet published.
 
-Most rows are baseline training geometries (R8/B1/S128 where recorded); the archived requests are authoritative for exact R/B/S, adapter targets, revision and precision. Times are reported steady training-update measurements, generally the mean of updates 5–24 after four warmups. They exclude cold preparation; the measurement scope column distinguishes isolated comparisons from development runs with different cards or concurrent activity. These are not performance guarantees or an apples-to-apples ranking.
+R / B / S denotes LoRA rank, physical batch size and requested sequence length in tokens. The baseline comparisons below use R8/B1/S128 with BF16 base weights. Times are recorded steady training-update measurements, generally the mean of updates 5–24 after four warmups, excluding cold preparation. Measurements include both isolated same-board comparisons and development runs on different cards or with concurrent activity. The archived requests are authoritative for exact checkpoint revisions, adapter topology and measurement conditions. These are not performance guarantees or an apples-to-apples ranking.
 
-| Family | Model | Recorded time / update | Updates | Measurement scope |
-| --- | --- | --- | --- | --- |
-| GPT-2 | GPT-2 124M | 121.047 ms | 24 | Development; different board |
-| GPT-2 | GPT-2 Medium | 267.365 ms | 24 | Development |
-| GPT-2 | GPT-2 XL | 809.409 ms | 24 | Same-board development |
-| GPT-Neo | GPT-Neo 125M | 84.649 ms | 24 | Frozen common-build |
-| GPT-Neo | GPT-Neo 1.3B | 300.872 ms | 24 | Development; different board |
-| GPT-Neo | GPT-Neo 2.7B | 477.684 ms | 24 | Frozen common-build |
-| GPT-NeoX / Pythia | Pythia 410M | 236.347 ms | 24 | Development; different board |
-| GPT-NeoX / Pythia | Pythia 2.8B | 700.632 ms | 24 | Same-board development |
-| GPT-NeoX / Pythia | Pythia 6.9B | 921.107 ms | 24 | Development; different board |
-| Qwen2.5 | Qwen2.5 0.5B | 175.964 ms | 24 | Frozen common-build |
-| Qwen2.5 | Qwen2.5 1.5B Instruct | 272.549 ms | 24 | Overlapping development |
-| Qwen2.5 | Qwen2.5 3B | 419.866 ms | 24 | Overlapping development |
-| Qwen2.5 | Qwen2.5 3B Instruct | 419.607 ms | 24 | Same-board development |
-| Qwen2.5 | Qwen2.5 7B | 682.493 ms | 24 | Isolated same-board |
-| Qwen2.5 | Qwen2.5 7B Instruct | 682.388 ms | 24 | Isolated same-board |
-| Qwen2.5-Coder | Qwen2.5-Coder 7B Instruct | 682.898 ms | 24 | Isolated same-board |
-| Qwen3 | Qwen3 0.6B | 209.012 ms | 24 | Development; different board |
-| Qwen3 | Qwen3 1.7B | 291.937 ms | 24 | Frozen common-build |
-| Qwen3 | Qwen3 4B | 550.861 ms | 24 | Same-board development |
-| Qwen3 | Qwen3 4B Instruct 2507 | 547.829 ms | 24 | Same-board development |
-| Qwen3 | Qwen3 8B | 728.308 ms | 24 | Isolated same-board |
-| BLOOM | BLOOM 560M | 192.215 ms | 24 | Frozen common-build |
-| BLOOM | BLOOM 3B | 431.278 ms | 24 | Development; different board, overlap |
-| BLOOM | BLOOM 7.1B | 647.833 ms | 24 | Isolated same-board |
-| XGLM | XGLM 564M | 301.687 ms | 24 | Non-isolated development |
-| XGLM | XGLM 2.9B | 742.906 ms | 24 | Development; different board |
-| XGLM | XGLM 7.5B | 863.802 ms | 24 | Isolated same-board |
-| OPT | OPT 350M | 191.593 ms | 24 | Same-board development |
-| OPT | OPT 2.7B | 538.445 ms | 24 | Both cards active; different board |
-| OPT | OPT 6.7B | 875.285 ms | 24 | Isolated same-board |
-| CodeGen | CodeGen 350M | 112.985 ms | 24 | Frozen common-build |
-| CodeGen | CodeGen 2B | 396.450 ms | 24 | Overlapping development; different board |
-| CodeGen | CodeGen 6B Mono | 501.929 ms | 24 | Isolated same-board |
-| StableLM | StableLM2 | 385.436 ms | 24 | Same-board development; peer permitted |
-| StableLM | StableLM 3B 4E1T | 633.865 ms | 24 | Same-board development |
-| StableLM | StableLM 7B | 1,016.423 ms | 24 | Isolated same-board |
-| Llama | Llama 3.2 1B Instruct | 190.373 ms | 24 | Development |
-| Llama | Llama 3.2 3B Instruct | 385.343 ms | 24 | Development |
-| Llama | Llama 3.1 8B | 673.676 ms | 24 | Same-board development; transfer active |
-| OLMo | OLMo 1B | 268.474 ms | 24 | Same-board development |
-| OLMo 2 | OLMo 2 1B | 282.849 ms | 24 | Same-board development |
-| SmolLM3 | SmolLM3 3B | 418.571 ms | 24 | Development; different board |
-| MiniCPM | MiniCPM 1B | 582.582 ms | 24 | Frozen common-build |
-| SantaCoder | SantaCoder | 733.524 ms | 24 | Frozen common-build |
-| OpenELM | OpenELM 450M | 178.585 ms | 24 | Frozen common-build |
-| Gemma 2 | Gemma 2 2B | 802.294 ms | 24 | Development; different board |
-| Cohere | Cohere Command R7B | 945.998 ms | 24 | Same-board development |
-| Phi | Phi-2 | 1.139 s | 24 | Both cards active |
-| Nemotron | Nemotron Mini 4B | 492.824 ms | 24 | Same-board development |
+| Family | Model | R / B / S | Recorded time / update | Updates |
+| --- | --- | --- | ---: | ---: |
+| GPT-2 | GPT-2 124M | 8 / 1 / 128 | 121.047 ms | 24 |
+| GPT-2 | GPT-2 Medium | 8 / 1 / 128 | 267.365 ms | 24 |
+| GPT-2 | GPT-2 XL | 8 / 1 / 128 | 809.409 ms | 24 |
+| GPT-Neo | GPT-Neo 125M | 8 / 1 / 128 | 84.649 ms | 24 |
+| GPT-Neo | GPT-Neo 1.3B | 8 / 1 / 128 | 300.872 ms | 24 |
+| GPT-Neo | GPT-Neo 2.7B | 8 / 1 / 128 | 477.684 ms | 24 |
+| GPT-NeoX / Pythia | Pythia 410M | 8 / 1 / 128 | 236.347 ms | 24 |
+| GPT-NeoX / Pythia | Pythia 2.8B | 8 / 1 / 128 | 700.632 ms | 24 |
+| GPT-NeoX / Pythia | Pythia 6.9B | 8 / 1 / 128 | 921.107 ms | 24 |
+| Qwen2.5 | Qwen2.5 0.5B | 8 / 1 / 128 | 175.964 ms | 24 |
+| Qwen2.5 | Qwen2.5 1.5B Instruct | 8 / 1 / 128 | 272.549 ms | 24 |
+| Qwen2.5 | Qwen2.5 3B | 8 / 1 / 128 | 419.866 ms | 24 |
+| Qwen2.5 | Qwen2.5 3B Instruct | 8 / 1 / 128 | 419.607 ms | 24 |
+| Qwen2.5 | Qwen2.5 7B | 8 / 1 / 128 | 682.493 ms | 24 |
+| Qwen2.5 | Qwen2.5 7B Instruct | 8 / 1 / 128 | 682.388 ms | 24 |
+| Qwen2.5-Coder | Qwen2.5-Coder 7B Instruct | 8 / 1 / 128 | 682.898 ms | 24 |
+| Qwen3 | Qwen3 0.6B | 8 / 1 / 128 | 209.012 ms | 24 |
+| Qwen3 | Qwen3 1.7B | 8 / 1 / 128 | 291.937 ms | 24 |
+| Qwen3 | Qwen3 4B | 8 / 1 / 128 | 550.861 ms | 24 |
+| Qwen3 | Qwen3 4B Instruct 2507 | 8 / 1 / 128 | 547.829 ms | 24 |
+| Qwen3 | Qwen3 8B | 8 / 1 / 128 | 728.308 ms | 24 |
+| BLOOM | BLOOM 560M | 8 / 1 / 128 | 192.215 ms | 24 |
+| BLOOM | BLOOM 3B | 8 / 1 / 128 | 431.278 ms | 24 |
+| BLOOM | BLOOM 7.1B | 8 / 1 / 128 | 647.833 ms | 24 |
+| XGLM | XGLM 564M | 8 / 1 / 128 | 301.687 ms | 24 |
+| XGLM | XGLM 2.9B | 8 / 1 / 128 | 742.906 ms | 24 |
+| XGLM | XGLM 7.5B | 8 / 1 / 128 | 863.802 ms | 24 |
+| OPT | OPT 350M | 8 / 1 / 128 | 191.593 ms | 24 |
+| OPT | OPT 2.7B | 8 / 1 / 128 | 538.445 ms | 24 |
+| OPT | OPT 6.7B | 8 / 1 / 128 | 875.285 ms | 24 |
+| CodeGen | CodeGen 350M | 8 / 1 / 128 | 112.985 ms | 24 |
+| CodeGen | CodeGen 2B | 8 / 1 / 128 | 396.450 ms | 24 |
+| CodeGen | CodeGen 6B Mono | 8 / 1 / 128 | 501.929 ms | 24 |
+| StableLM | StableLM2 | 8 / 1 / 128 | 385.436 ms | 24 |
+| StableLM | StableLM 3B 4E1T | 8 / 1 / 128 | 633.865 ms | 24 |
+| StableLM | StableLM 7B | 8 / 1 / 128 | 1,016.423 ms | 24 |
+| Llama | Llama 3.2 1B Instruct | 8 / 1 / 128 | 190.373 ms | 24 |
+| Llama | Llama 3.2 3B Instruct | 8 / 1 / 128 | 385.343 ms | 24 |
+| Llama | Llama 3.1 8B | 8 / 1 / 128 | 673.676 ms | 24 |
+| OLMo | OLMo 1B | 8 / 1 / 128 | 268.474 ms | 24 |
+| OLMo 2 | OLMo 2 1B | 8 / 1 / 128 | 282.849 ms | 24 |
+| SmolLM3 | SmolLM3 3B | 8 / 1 / 128 | 418.571 ms | 24 |
+| MiniCPM | MiniCPM 1B | 8 / 1 / 128 | 582.582 ms | 24 |
+| SantaCoder | SantaCoder | 8 / 1 / 128 | 733.524 ms | 24 |
+| OpenELM | OpenELM 450M | 8 / 1 / 128 | 178.585 ms | 24 |
+| Gemma 2 | Gemma 2 2B | 8 / 1 / 128 | 802.294 ms | 24 |
+| Cohere | Cohere Command R7B | 8 / 1 / 128 | 945.998 ms | 24 |
+| Phi | Phi-2 | 8 / 1 / 128 | 1.139 s | 24 |
+| Nemotron | Nemotron Mini 4B | 8 / 1 / 128 | 492.824 ms | 24 |
 
 
 ## Larger and irregular geometries
