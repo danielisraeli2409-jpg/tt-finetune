@@ -116,8 +116,11 @@ match the published identities. The diagnostic replay helper verifies the
 five pre-relocation hashes and the original patchelf 0.19.3 executable hash,
 patches only copies in a fresh directory, checks the text section and dynamic
 linkage, and compares all five outputs with the pinned final 0.3 hashes.
-The replay command is an attempt to reconstruct the original transformation;
-its success must be established by the resulting hashes, not assumed.
+The maintainer subsequently ran the replay on the source-built tools and
+reported **5/5 exact final-release HOST binaries** (5,392,762 bytes). This
+reproduces the two shared-object relocations as well as the unchanged helper
+executables. It does not independently rebuild the SDK or qualify a new
+installed training run.
 
 ```bash
 python3.12 tools/wheel_release/replay_host_relocation.py \
@@ -134,6 +137,31 @@ and diagnostic source-path strings. The historical pre-relocation artifacts
 were linked against a predecessor SDK, so different library names or other
 relocation-related differences may remain. A source match, identical exports,
 or even identical selected sections is not a new numerical qualification.
+
+## Auxiliary engine ELF inputs
+
+Three additional ELF derivations are outside the five-tool HOST roster:
+the historical public-program metadata helper, embedding-backward repair,
+and compiler-statistics interposer. Their original binary identities are
+recorded in the portable derivation. The first two have source and recorded
+build commands in the checkout. The separate diagnostic builder attempts to
+recompile them from those recipes using the verified historical SDK and
+checks the embedding repair's pinned compiler/header dependencies. It checks
+the output hashes against the historical pre-relocation identities. These
+outputs retain the historical absolute RUNPATH for comparison only; they must
+not be loaded or installed.
+
+```bash
+python3.12 tools/wheel_release/build_aux_host.py \
+  --sdk-root /absolute/path/to/verified-historical-sdk \
+  --sdk-runtime-wheel /absolute/path/to/original-runtime.whl \
+  --output /absolute/path/to/new-auxiliary-build
+```
+
+The compiler-statistics interposer has a historical binary and receipts in the
+recovered tree, but its C++ build source and complete command have not yet been
+located. The auxiliary source build and its release relocations are still
+pending validation.
 
 ## Remaining source-to-wheel work
 
