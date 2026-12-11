@@ -32,13 +32,24 @@ pip install -r https://raw.githubusercontent.com/danielisraeli2409-jpg/tt-finetu
 
 This version-specific requirements file selects the coordinated release wheels, records their expected SHA-256 hashes, and includes the required CPU PyTorch wheel. It targets CPython 3.12 on Linux x86-64. A clean installation from these assets has passed dependency checks, package-version checks, public API imports and CLI startup; device training qualification is separate.
 
-For accelerator training, use:
+## System requirements
 
-- Linux x86-64 and CPython 3.12.
-- A Tenstorrent Blackhole P150a with a compatible kernel driver and firmware.
-- Configured hugepages and access to `/dev/tenstorrent`.
-- A compatible host runtime. The platform wheels use the `manylinux_2_39_x86_64` tag, so a compatible glibc 2.39-or-newer environment is required for normal wheel selection.
-- `bubblewrap`, `fuser` (usually from `psmisc`), and a C++20 compiler for applicable on-demand linking paths.
+| Component | Requirements and recommendations |
+| --- | --- |
+| Accelerator | Tenstorrent Blackhole P150a; one card per training run |
+| CPU | Modern Intel or AMD x86-64 processor; 8 or more CPU cores and strong single-thread performance recommended for compilation |
+| System memory | **64 GB minimum; DDR5 recommended.** 128 GB or more recommended for larger workloads or concurrent independent runs |
+| PCIe | **PCIe 5.0 x16 recommended** (electrical link width). Older generations or narrower links may work, with reduced bandwidth and workload-dependent performance |
+| Storage | NVMe SSD recommended; at least 100 GB free as a starting point, with a 2 TB or larger SSD recommended for models, compiler caches and checkpoints |
+| Operating system | Linux x86-64; developed on Fedora Linux. Ubuntu 24.04 LTS is Tenstorrent's recommended distribution and the preferred Ubuntu target for these wheels |
+| Python | CPython 3.12 |
+| Host ABI | glibc 2.39 or newer for the published `manylinux_2_39_x86_64` wheels; compatible `libstdc++.so.6` |
+| Tenstorrent runtime | Compatible kernel driver and firmware, configured hugepages, and read/write access to `/dev/tenstorrent` |
+| Host tools | `bubblewrap`, `fuser` (typically `psmisc`), and a C++20-capable `g++` for on-demand linking where needed |
+
+Tenstorrent also supports Ubuntu 22.04 LTS for its own software, but its stock glibc 2.35 does not meet the TT-Finetune 0.3 wheel ABI. Other Linux distributions may work if they meet the ABI and driver requirements; Fedora is the project's development environment, not an officially supported Tenstorrent distribution. Ubuntu 24.04 compatibility for TT-Finetune still requires release-specific testing. Windows, WSL and macOS are not supported for accelerator training.
+
+The CPU core count, DDR5, NVMe and larger RAM recommendations are TT-Finetune guidance, not hard software admission thresholds. Required free memory and disk space depend on the model and training geometry. Follow [Tenstorrent's Blackhole host hardware guide](https://docs.tenstorrent.com/aibs/blackhole/host-hardware.html) and [software installation requirements](https://docs.tenstorrent.com/getting-started/README.html) for the hardware and driver setup.
 
 Check your environment:
 
