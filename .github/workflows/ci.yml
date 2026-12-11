@@ -56,6 +56,8 @@ jobs:
               compile(Path(name).read_bytes(), name, "exec")
           print(f"PASS: syntax of {len(files)} tracked Python source files")
           PY
+      - name: Verify independent build source inputs
+        run: bash build.sh check
       - name: Verify frozen release metadata
         run: python verification/check_release_manifest.py
       - name: Test source API and data
