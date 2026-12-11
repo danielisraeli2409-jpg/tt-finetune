@@ -145,6 +145,9 @@ The guides below cover installation, configuration, and training directly in thi
 | [Evaluation and epochs](staged-public-source/tt_finetune/docs/EVALUATION_AND_EPOCHS.md) | Training and validation lifecycle |
 | [Known limitations](staged-public-source/tt_finetune/docs/LIMITATIONS.md) | Current scope and unsupported workloads |
 | [Model coverage & benchmarks](MODEL_COVERAGE.md) | Model families, training geometries and measured historical results |
+| [Release acceptance](ACCEPTANCE.md) | Verified installation and exact 0.3 qualification boundaries |
+| [Contributing](CONTRIBUTING.md) | Development and CPU regression checks |
+| [Security](SECURITY.md) | Private reporting and dependency trust |
 | [Extended usage](staged-public-source/tt_finetune/README.md) | Detailed examples and feature descriptions |
 
 ## Repository structure
@@ -169,4 +172,4 @@ This beta focuses on single-device BF16 adapter training. Multi-device training,
 
 Original TT-Finetune code is licensed under the [Apache License 2.0](LICENSE-tt-finetune.txt). Third-party components retain their respective license terms; see [NOTICE](NOTICE-tt-finetune.txt).
 
-The [0.3 release manifest](release_support/release-0.3-manifest.json) records package hashes and release provenance. Redistribution clearance is not established in that manifest.
+The [0.3 release manifest](release_support/release-0.3-manifest.json) records package hashes and release provenance. Redistribution clearance is not established in that manifest. See the [open third-party redistribution review](release_support/REDISTRIBUTION_REVIEW.md).
