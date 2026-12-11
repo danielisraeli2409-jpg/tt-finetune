@@ -99,6 +99,36 @@ the default `final` profile retains the final SDK checks. Historical-profile
 outputs are diagnostic candidates and must not be installed or published as
 final-SDK artifacts.
 
+### Verified historical HOST reconstruction
+
+The maintainer's subsequent clean-checkout build using the verified original
+SDK, GNU TLS flag, and historical path layout reproduced **all five original
+pre-relocation HOST binaries byte for byte** (4,825,904 bytes total).
+The comparison reported 5/5 exact full-file hashes, executable text, read-only
+data, dynamic import and export sets, and dynamic link contracts. All 202
+pinned Native source files and SDK input identities passed before and after
+the build. This is local maintainer-reported evidence, not independent CI
+compilation or new hardware qualification.
+
+The next separate gate is relocation of the two shared objects to the final
+SDK's private SONAMEs and relative RUNPATH. The other three tools already
+match the published identities. The diagnostic replay helper verifies the
+five pre-relocation hashes and the original patchelf 0.19.3 executable hash,
+patches only copies in a fresh directory, checks the text section and dynamic
+linkage, and compares all five outputs with the pinned final 0.3 hashes.
+The replay command is an attempt to reconstruct the original transformation;
+its success must be established by the resulting hashes, not assumed.
+
+```bash
+python3.12 tools/wheel_release/replay_host_relocation.py \
+  --candidate /absolute/path/to/bit-exact-historical-host \
+  --patchelf /absolute/path/to/original/patchelf-0.19.3 \
+  --output /absolute/path/to/new-relocated-host
+```
+
+Even a 5/5 final HOST match would not establish independent construction of
+the full SDK or all twelve wheels, nor grant redistribution clearance.
+
 The comparison examines ELF section bytes, dynamic symbols, dependencies,
 and diagnostic source-path strings. The historical pre-relocation artifacts
 were linked against a predecessor SDK, so different library names or other
