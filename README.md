@@ -16,6 +16,16 @@ pip install tt-finetune
 
 The 0.3 distribution is being published as coordinated PyPI packages. Installation requires all matching components to be available; during the rollout, dependency resolution may fail until publication is complete.
 
+### GitHub Release alternative
+
+Once the `v0.3` [GitHub Release](https://github.com/danielisraeli2409-jpg/tt-finetune/releases) is published with all 12 wheels, install directly from its assets instead of waiting for the matching PyPI components:
+
+```bash
+pip install -r https://raw.githubusercontent.com/danielisraeli2409-jpg/tt-finetune/22dde55c3019e563f3cc7e0798033324b0f7e2bf/requirements-github-0.3.txt
+```
+
+This version-specific requirements file selects the coordinated release wheels, records their expected SHA-256 hashes, and includes the required CPU PyTorch wheel. It targets CPython 3.12 on Linux x86-64. The command is usable only after the release assets are public.
+
 For accelerator training, use:
 
 - Linux x86-64 and CPython 3.12.
