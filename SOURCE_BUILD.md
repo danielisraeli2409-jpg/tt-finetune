@@ -244,7 +244,11 @@ verified tree.
 The original twelve local wheel archives are required as verified,
 read-only packaging references. Their ZIP layout, dist-info metadata and
 notices, and the otherwise missing historical
-`native_prebuilt/manifest.before-portable.json` receipt are reused explicitly.
+`native_prebuilt/manifest.before-portable.json` and two portable repair
+qualification JSON receipts are reused explicitly. The helper
+`restore_frozen_receipts.py` restores these three exact published JSON files
+into the Git source-patch tree, after checking the complete original engine
+wheel hash and each member identity. No acceptance claim is regenerated.
 All other wheel body members must be resolved from Git or verified external
 SDK/ELF inputs, never extracted from the reference wheels as build outputs.
 The resulting archives are written anew and checked against the frozen
@@ -272,8 +276,12 @@ explicit external inputs**, not a fully independent new source build;
 the exact reference metadata, one historical prebuilt, the previous
 source-build ELF outputs and the external SDK remain required. A
 synthetic offline CI test exercises archive equality and missing-source
-rejection. The complete twelve-wheel run still needs to be executed on
-the maintainer's build host. The original release's redistribution review
+rejection. The maintainer's first complete replay produced 11/12 byte-identical
+wheel archives and relocated the historical eighth ELF exactly. The engine
+wheel was blocked only by two missing historical qualification JSON files.
+The `--resume` option revalidates and retains the existing exact archives,
+rebuilding only missing wheels. This continuation still requires a successful
+local run to establish 12/12. The original release's redistribution review
 remains open.
 
 ## Remaining source-to-wheel work
