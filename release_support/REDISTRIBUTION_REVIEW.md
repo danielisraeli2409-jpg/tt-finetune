@@ -8,7 +8,7 @@ Before further public publication or redistribution, obtain and document review 
 
 - Identify the exact TT-Metal, TTNN, TT-XLA/PJRT, SDK and SFPI components, versions, binaries, incorporated sources and license terms.
 - Confirm permission for redistribution of those precise versions and binary forms on GitHub and PyPI.
-- Inventory all other third-party libraries and their license notices, attribution, corresponding-source and other obligations. The historical packaging review recorded an unresolved exact libzstd source-retrieval task; check the retained records and resolve it where required.
+- Inventory all other third-party libraries and their license notices, attribution, corresponding-source and other obligations. The later maintainer-provided provenance record reports that the exact libzstd, ncurses and xz-utils source archives were downloaded and their checksums verified. Publication, upstream SDK dependency provenance and the full license review remain open. See [recorded input identities](../tools/wheel_release/source-build-inputs.json).
 - Include all required notices and source/provenance materials in an approved distribution.
 - Review the status of already published assets with the rights holders and take any required corrective action.
 - Preserve the original manifest and evidence. Record clearance, scope, reviewer and applicable release hashes in a separate dated decision document; never change a historical `false` into `true` without evidence.
