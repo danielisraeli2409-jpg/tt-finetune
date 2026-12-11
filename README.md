@@ -30,7 +30,7 @@ The `v0.3` [GitHub Release](https://github.com/danielisraeli2409-jpg/tt-finetune
 pip install -r https://raw.githubusercontent.com/danielisraeli2409-jpg/tt-finetune/22dde55c3019e563f3cc7e0798033324b0f7e2bf/requirements-github-0.3.txt
 ```
 
-This version-specific requirements file selects the coordinated release wheels, records their expected SHA-256 hashes, and includes the required CPU PyTorch wheel. It targets CPython 3.12 on Linux x86-64. A clean installation from these assets has passed dependency checks, package-version checks, public API imports and CLI startup; device training qualification is separate.
+This version-specific requirements file selects the coordinated release wheels, records their expected SHA-256 hashes, and includes the required CPU PyTorch wheel. It targets CPython 3.12 on Linux x86-64. A clean installation from these assets has passed dependency checks, package-version checks, public API imports and CLI startup.
 
 ## System requirements
 
