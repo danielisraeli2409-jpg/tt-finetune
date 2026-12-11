@@ -39,5 +39,38 @@
     "beta8_build_receipt_sha256": "0193a47f1b2f319ad325822fefefb190ac68fb98f964e4f3bcd4bea04ef008fd",
     "extra_host_provenance_verified_sha256": "2a611a24d7d10d9eb52e890956c95abfade3b72c5375fdc45a48dc5b93eb9c19"
   },
-  "redistribution_clearance": false
+  "redistribution_clearance": false,
+  "historical_host_compiler_wrapper": {
+    "sha256": "41fa583d4d105de4a6e32837974ba1019379dc5c99c93d7ae5325adeb1f35150",
+    "extra_flags": [
+      "-mtls-dialect=gnu"
+    ],
+    "scope": "Portable host build wrapper observed in maintainer's original build directory. Its SHA-256 is not the hash of the GCC executable."
+  },
+  "historical_compiler_scope": "Real GCC executable pin from the earlier beta.8 build evidence; not the wrapper digest.",
+  "pre_relocation_host_reference": {
+    "scope": "Maintainer-reported PORTABLE stage before final ELF relocation; not newly compiled acceptance. Reference files must match these identities.",
+    "files": {
+      "unified_native.so": {
+        "bytes": 3793664,
+        "sha256": "285407cf47d64d3685db7ac9f2607d573ae84a6044d4343966480aefb5b6549f"
+      },
+      "metadata.so": {
+        "bytes": 28944,
+        "sha256": "b8e3ec77b11ed3cbcff36d0c9f0adcdb8866cea632271422bd2dfafe1214895c"
+      },
+      "source-creator-ports": {
+        "bytes": 375496,
+        "sha256": "ebff031f4754dfacad74ae8418d01a98aa6b04097eba7b1e5015eebc79382080"
+      },
+      "decoder_retained_ports": {
+        "bytes": 387304,
+        "sha256": "f59b332639a9a26cd9b2930b4f91dcf3fd829c501f4ed4a6e5dfc8474779d335"
+      },
+      "literal_numeric_attributes": {
+        "bytes": 240496,
+        "sha256": "2e0dc383bfbf861d1618352d3b32ee305fad00cbce59350a87fa8d0c14303b50"
+      }
+    }
+  }
 }
