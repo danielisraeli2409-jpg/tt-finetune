@@ -110,7 +110,7 @@ def embedding(contract, runtime, compiler, output, environment):
     return result
 
 
-def public_metadata(contract, runtime, compiler, output, environment):
+def public_metadata(contract, runtime, compiler, output, environment, *, cc1plus=None):
     pins, manifest, derivation, native_root, comp, _ = contract
     receipt = read_json(ROOT / META / "receipts" / META_CASE / "PROGRAM_METADATA_BUILD_001.json")
     key = f"engine/{META}/originals/{META_CASE}/public_program_metadata_001.so"
@@ -145,8 +145,28 @@ def public_metadata(contract, runtime, compiler, output, environment):
                     and row["path"].startswith(directory.relative_to(native_root).as_posix() + "/")
                     for row in manifest["files"]), "Generated headers lack source authority")
         command.extend(["-I", str(directory.resolve())])
+    frontend_sha256 = None
+    if cc1plus is not None:
+        # Diagnostic only: use a separately obtained frontend, never replace
+        # the system compiler or edit ELF identity metadata after linking.
+        frontend = cc1plus.resolve(strict=True)
+        require(frontend.name == "cc1plus" and frontend.is_file()
+                and os.access(frontend, os.X_OK)
+                and set(frontend.parent.iterdir()) == {frontend},
+                "Use a dedicated directory containing only the trusted cc1plus")
+        frontend_sha256 = sha256(frontend)
+        flag = "-B" + str(frontend.parent) + "/"
+        selected = subprocess.check_output(
+            [str(compiler), flag, "-print-prog-name=cc1plus"],
+            text=True, env=environment).strip()
+        require(Path(selected).resolve() == frontend, "GCC did not select the requested frontend")
+        command.insert(1, flag)
+        print("Isolated cc1plus SHA256:", frontend_sha256, flush=True)
     result = compile_one(command, output, environment,
                          expected_paths=[str(old_runtime_file.parent)])
+    if cc1plus is not None:
+        require(sha256(frontend) == frontend_sha256, "Isolated frontend changed")
+    result["isolated_cc1plus_sha256"] = frontend_sha256
     checked_file(comp, "program_metadata.cpp", receipt["source"]["sha256"])
     require(sha256(staged_source) == receipt["source"]["sha256"], "Staged source changed")
     result.update(expected_sha256=change["before"],
@@ -161,7 +181,11 @@ def main():
     parser.add_argument("--sdk-runtime-wheel", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--component", choices=("both", "metadata", "embedding"), default="both")
+    parser.add_argument("--metadata-cc1plus", type=Path,
+                        help="Trusted, isolated historical GCC frontend; diagnostic only")
     args = parser.parse_args()
+    if args.metadata_cc1plus is not None and args.component != "metadata":
+        parser.error("--metadata-cc1plus requires --component metadata")
     args.sdk_profile = "historical"
     args.sdk_manifest = None
     try:
@@ -191,7 +215,11 @@ def main():
             if args.component not in ("both", component):
                 continue
             try:
-                result = build(contract, runtime, compiler, output / name, environment)
+                if component == "metadata":
+                    result = build(contract, runtime, compiler, output / name, environment,
+                                   cc1plus=args.metadata_cc1plus)
+                else:
+                    result = build(contract, runtime, compiler, output / name, environment)
                 results[name] = result
                 print(f"{name}: {'EXACT' if result['exact'] else 'DIFFERENT'}", flush=True)
                 print("  actual:", result["sha256"])
