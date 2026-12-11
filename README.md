@@ -163,7 +163,7 @@ The guides below cover installation, configuration, and training directly in thi
 
 See [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) and [DEVELOPMENT.md](DEVELOPMENT.md) for development context.
 
-The repository contains a recovered 0.3 source snapshot. The [source-build preflight and candidate HOST compiler](SOURCE_BUILD.md) are available. A complete independent source-to-wheel build has not yet been established; some historical release and verification scripts still depend on the original development environment. Use the packaged installation path for ordinary usage once publication is complete.
+The repository contains the 0.3 source. The [source-build preflight and candidate HOST compiler](SOURCE_BUILD.md) are available. A complete independent source-to-wheel build is still in progress; some release and verification scripts may still depend on the original development environment. For normal use, install the packaged wheels.
 
 ## Scope and release status
 
