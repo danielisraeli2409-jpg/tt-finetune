@@ -8,12 +8,20 @@
 | CPU | Modern Intel or AMD x86-64 processor; 8 or more CPU cores and strong single-thread performance recommended for compilation |
 | System memory | **64 GB minimum; DDR5 recommended.** 128 GB or more recommended for larger workloads or concurrent independent runs |
 | PCIe | **PCIe 5.0 x16 recommended** (electrical link width). Older generations or narrower links may work, with reduced bandwidth and workload-dependent performance |
+| Power supply (PSU) | ATX 3.1 certified or newer, sized for the total system load; see the power safety warning below |
 | Storage | NVMe SSD recommended; at least 100 GB free as a starting point, with a 2 TB or larger SSD recommended for models, compiler caches and checkpoints |
 | Operating system | Linux x86-64; developed on Fedora Linux. Ubuntu 24.04 LTS is Tenstorrent's recommended distribution and the preferred Ubuntu target for these wheels |
 | Python | CPython 3.12 |
 | Host ABI | glibc 2.39 or newer for the published `manylinux_2_39_x86_64` wheels; compatible `libstdc++.so.6` |
 | Tenstorrent runtime | Compatible kernel driver and firmware, configured hugepages, and read/write access to `/dev/tenstorrent` |
 | Host tools | `bubblewrap`, `fuser` (typically `psmisc`), and a C++20-capable `g++` for on-demand linking where needed |
+
+> [!WARNING]
+> **Power supply and abnormal power readings.** The Blackhole P150a is officially rated for up to 300 W of total board power. During TT-Finetune development, TT-SMI monitoring reported brief readings above 500 W on a single P150a, including a recorded 507 W sample. These readings have not been independently confirmed as actual electrical power; the telemetry field and transient duration were not established.
+>
+> Use a power supply that meets Tenstorrent's requirements. An undersized or non-compliant PSU may cause instability or damage. Do not treat these reported readings as a supported operating power or assume that a higher-wattage PSU makes operation above the card's rating safe. If abnormal power readings occur, stop the workload and contact Tenstorrent support before resuming.
+>
+> See [official Blackhole hardware specifications](https://docs.tenstorrent.com/aibs/blackhole/index.html) and the [host hardware guide](https://docs.tenstorrent.com/aibs/blackhole/host-hardware.html).
 
 Tenstorrent also supports Ubuntu 22.04 LTS for its own software, but its stock glibc 2.35 does not meet the TT-Finetune 0.3 wheel ABI. Other Linux distributions may work if they meet the ABI and driver requirements; Fedora is the project's development environment, not an officially supported Tenstorrent distribution. Ubuntu 24.04 compatibility for TT-Finetune still requires release-specific testing. Windows, WSL and macOS are not supported for accelerator training.
 
