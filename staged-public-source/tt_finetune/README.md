@@ -20,7 +20,7 @@ Bounded Resident or Layerwise execution. [Project documentation](https://tt-fine
 ## Quick start
 
 ```python
-from tt_finetune import FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
+from tt_finetune import DataConfig, FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
 
 model = FastTTModel.from_pretrained(
     "Qwen/Qwen2.5-0.5B",
@@ -30,10 +30,11 @@ model = FastTTModel.from_pretrained(
 trainer = SFTTrainer(
     model=model,
     train_dataset=[
-        {"prompt": "Name a primary color.", "response": "Blue."},
-        {"prompt": "What is 2 + 2?", "response": "4"},
+        {"text": "A primary color is blue."},
+        {"text": "Two plus two equals four."},
     ],
-    adapter_config=LoRAConfig(r=8, lora_alpha=16),
+    data_config=DataConfig(loss="causal", packing=False),
+    adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="all-linear"),
     args=TrainingArguments(
         output_dir="./qwen-lora-run",
         max_steps=5,
@@ -49,6 +50,14 @@ trainer.save_pretrained("./qwen-adapter")
 The trainer accepts the documented adapter configurations. Execution depends
 on the model and the selected strategy's numerical contract.
 
+For all-linear LoRA training, explicitly set `target_modules="all-linear"` as
+shown above. The automatic policy can select a subset of projections that is
+not represented by the Native numerical owners of some models. Choose a
+compatible target set for the intended topology; changing it changes the
+trainable parameter set, memory requirements and resume contract. Plain-text
+causal data needs no chat template; structured conversations or prompt/response
+data require a compatible tokenizer or explicit template.
+
 Before compiling a new geometry, query the public static planner:
 
 ```python
@@ -57,6 +66,7 @@ support = SFTTrainer.supports(
     rank=16,
     batch_size=1,
     sequence_length=2048,
+    target_modules="all-linear",
 )
 print(support.to_dict())
 ```
