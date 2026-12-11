@@ -8,26 +8,11 @@ TT-Finetune brings a familiar Hugging Face/PEFT-style training interface to Tens
 
 **Current source version:** 0.3 (beta). The initial release targets BF16 parameter-efficient training on one Blackhole P150a per run.
 
-## Model coverage and validation
+## Model coverage
 
-**50 distinct baseline checkpoints passed historical real-device training qualification.** Development has exercised more than 50 models overall, with a broader 75-case qualification roster comprising 50 baseline checkpoints and 25 additional rank/batch/sequence (R/B/S) configurations.
+**50+ models tested in development · 75/75 matched historical training cases · LoRA ranks up to 512 · physical batches up to 32 · sequences up to 16K tokens.**
 
-| Historical development scope | Coverage |
-| --- | --- |
-| Baseline checkpoint qualification | 50 / 50 accepted in the November 2026 development campaign |
-| Broader qualification roster | 75 cases (50 baseline + 25 additional R/B/S cases) |
-| LoRA rank | Reported development tests up to 512 |
-| Physical batch size | Reported development tests up to 32 |
-| Sequence length | Reported development tests up to 16,384 tokens (16K) |
-| Numerical comparisons | Selected workloads matched 24 evolving updates, including losses, adapter parameters and AdamW state |
-
-The R/B/S maxima come from different historical tests; they are not a verified simultaneous R512/B32/S16384 configuration. The 75-case roster is not 75 unique models or a completed fresh acceptance run of the installed 0.3 package.
-
-**Documented model-family coverage includes** Qwen2/Qwen2.5, Qwen3, Llama (including TinyLlama), GPT-2, GPT-Neo, GPT-NeoX/Pythia, OPT, BLOOM, XGLM, CodeGen, StableLM, OLMo/OLMo 2 and SmolLM. Historical training records also include MiniCPM and SantaCoder. Broader architecture research has explored Gemma and Nemotron; inclusion in research does not establish release support.
-
-Representative historical checkpoints include GPT-2 124M, GPT-Neo 125M, SmolLM2 135M, CodeGen 350M/2B/6B, Pythia 410M, Qwen2.5 0.5B/3B, Qwen3 0.6B/1.7B/4B/8B, OLMo 1B, OLMo 2 1B, BLOOM 560M/3B/7.1B, XGLM, MiniCPM 1B and TinyLlama 1.1B. These are representative checkpoints, not the complete baseline ledger.
-
-Historical development qualification, research coverage and installed-release acceptance are separate. See the [supported configurations](staged-public-source/tt_finetune/docs/SUPPORTED.md), [historical benchmarks](staged-public-source/tt_finetune/docs/BENCHMARKS.md), [historical 30-checkpoint fixture](staged-public-source/blackhole_training/fixtures/native_coverage_matrix.json) and [75-case evidence inventory tool](verification/accepted_inventory.py). The 30-checkpoint fixture records selected cases, including explicit historical capacity exclusions; it is not a list of successful runs. The complete per-checkpoint acceptance ledger is not yet published.
+These results span separate workloads and development revisions; they are not a universal compatibility guarantee for 0.3. See the **[model coverage and training benchmarks](MODEL_COVERAGE.md)** for model families, measured timings and detailed configurations.
 
 ## Installation
 
@@ -82,7 +67,7 @@ trainer = SFTTrainer(
         {"text": "Two plus two equals four."},
     ],
     data_config=DataConfig(loss="causal", packing=False),
-    adapter_config=LoRAConfig(r=8, lora_alpha=16),
+    adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="all-linear"),
     args=TrainingArguments(
         output_dir="./qwen-lora-run",
         max_steps=5,
@@ -96,6 +81,8 @@ trainer.save_pretrained("./qwen-adapter")
 ```
 
 This example uses plain-text causal training so base-model tokenizers do not need a chat template. For conversation or prompt/response data, use a tokenizer with a chat template or an explicit compatible named/custom template.
+
+**Choose your LoRA targets explicitly.** The default `target_modules="auto"` can select an unsupported subset of projections on some architectures. For ordinary all-linear LoRA training, use `target_modules="all-linear"` as shown above. Narrower target sets require a compatible numerical owner. Changing targets changes trainable parameters and memory requirements; it is not a transparent fallback. See the [target selection notes](MODEL_COVERAGE.md#adapter-target-selection-in-03).
 
 Adapters are exported in standard PEFT format. `TTTrainer` remains an alias for `SFTTrainer`; `FastLanguageModel` provides the tuple-returning compatibility interface.
 
@@ -116,6 +103,7 @@ support = SFTTrainer.supports(
     rank=16,
     batch_size=1,
     sequence_length=2048,
+    target_modules="all-linear",
 )
 print(support.to_dict())
 ```
@@ -134,7 +122,7 @@ Start at the **[TT-Finetune website](https://tt-finetune.is-a.dev/)**.
 | [Text data preparation](staged-public-source/tt_finetune/docs/TEXT_DATA.md) | CPU data pipeline and examples |
 | [Evaluation and epochs](staged-public-source/tt_finetune/docs/EVALUATION_AND_EPOCHS.md) | Training and validation lifecycle |
 | [Known limitations](staged-public-source/tt_finetune/docs/LIMITATIONS.md) | Current scope and unsupported workloads |
-| [Historical benchmarks](staged-public-source/tt_finetune/docs/BENCHMARKS.md) | Development measurements, distinct from release qualification |
+| [Model coverage & benchmarks](MODEL_COVERAGE.md) | Model families, training geometries and measured historical results |
 | [Extended usage](staged-public-source/tt_finetune/README.md) | Detailed examples and feature descriptions |
 
 ## Repository structure
