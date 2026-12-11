@@ -147,6 +147,7 @@ The guides below cover installation, configuration, and training directly in thi
 | [Model coverage & benchmarks](MODEL_COVERAGE.md) | Model families, training geometries and measured historical results |
 | [Release acceptance](ACCEPTANCE.md) | Verified installation and exact 0.3 qualification boundaries |
 | [Contributing](CONTRIBUTING.md) | Development and CPU regression checks |
+| [Source build development](SOURCE_BUILD.md) | Source verification and isolated HOST candidate compilation |
 | [Security](SECURITY.md) | Private reporting and dependency trust |
 | [Extended usage](staged-public-source/tt_finetune/README.md) | Detailed examples and feature descriptions |
 
@@ -162,7 +163,7 @@ The guides below cover installation, configuration, and training directly in thi
 
 See [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md) and [DEVELOPMENT.md](DEVELOPMENT.md) for development context.
 
-The repository contains a recovered 0.3 source snapshot. An independent source build has not yet been established; some historical release and verification scripts still depend on the original development environment. Use the packaged installation path for ordinary usage once publication is complete.
+The repository contains a recovered 0.3 source snapshot. The [source-build preflight and candidate HOST compiler](SOURCE_BUILD.md) are available. A complete independent source-to-wheel build has not yet been established; some historical release and verification scripts still depend on the original development environment. Use the packaged installation path for ordinary usage once publication is complete.
 
 ## Scope and release status
 
