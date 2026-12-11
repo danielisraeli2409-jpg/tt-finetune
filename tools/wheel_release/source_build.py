@@ -235,6 +235,38 @@ def compile_one(command, output, environment):
     return {"sha256": sha256(output), "bytes": output.stat().st_size, "needed": needed}
 
 
+def prefix_map_flags(layout, sdk, pins):
+    """Diagnostic historical path mapping or stable paths for new candidates."""
+    if layout == "local":
+        return []
+    if layout == "historical":
+        # Only use the recorded path strings. Do not read from or build into
+        # the original maintainer's workspace.
+        original = read_json(PATCH / "_resources/native_prebuilt/manifest.json")
+        require(original["runtime_build"]["source_manifest_sha256"]
+                == pins["native_source_manifest_sha256"]
+                and original["runtime_build"]["compiler"]["sha256"]
+                == pins["historical_host_compiler_wrapper"]["sha256"],
+                "Historical build recipe identity differs")
+        roots = original["runtime_recipe"]["recorded_roots"]
+        old_source = Path(roots["native_source"])
+        old_runtime = Path(roots["runtime_root"])
+        require(old_source.is_absolute() and old_runtime.is_absolute()
+                and old_source.parts[-4:] == ("tt_finetune", "_resources", "native_runtime", "source")
+                and old_runtime.parts[-2:] == ("site-packages", "pjrt_plugin_tt"),
+                "Unexpected historical path layout")
+        package_target = old_source.parents[2]
+        runtime_target = old_runtime
+    else:
+        require(layout == "canonical", "Unknown path layout")
+        package_target = Path("/usr/src/tt-finetune/tt_finetune")
+        runtime_target = Path("/usr/src/tt-finetune/sdk/site-packages/pjrt_plugin_tt")
+    mappings = [(PACKAGE.resolve(), package_target)]
+    if sdk:
+        mappings.append((sdk[1].resolve(), runtime_target))
+    return [f"-ffile-prefix-map={source}={target}" for source, target in mappings]
+
+
 def build_host(args, contract):
     pins, manifest, derivation, native_root, comp, includes = contract
     require(sys.platform == "linux" and os.uname().machine == "x86_64", "Linux x86-64 required")
@@ -288,7 +320,8 @@ def build_host(args, contract):
     # Apply it explicitly rather than relying on a development-local wrapper.
     extra_flags = pins["historical_host_compiler_wrapper"]["extra_flags"]
     require(extra_flags == ["-mtls-dialect=gnu"], "Unexpected historical compiler flags")
-    commands = {name: [*command, *extra_flags] for name, command in commands.items()}
+    path_flags = prefix_map_flags(args.path_layout, sdk, pins)
+    commands = {name: [*command, *path_flags, *extra_flags] for name, command in commands.items()}
     artifacts = {name: compile_one(command, output / name, environment)
                  for name, command in commands.items()}
     source_contract()
@@ -303,6 +336,8 @@ def build_host(args, contract):
                                                                text=True, env=environment).splitlines()[0]},
                "historical_compiler_matches": compiler_hash == pins["historical_compiler_sha256"],
                "compiler_extra_flags": extra_flags,
+               "path_layout": args.path_layout,
+               "compiler_path_map_flags": path_flags,
                "historical_wrapper_sha256": pins["historical_host_compiler_wrapper"]["sha256"],
                "artifacts": artifacts, "numerical_or_physical_acceptance": False,
                "published": False}
@@ -322,6 +357,8 @@ def main():
         if action == "host":
             command.add_argument("--output", type=Path, required=True)
             command.add_argument("--helpers-only", action="store_true")
+            command.add_argument("--path-layout", choices=("local", "historical", "canonical"),
+                                 default="local", help="Map embedded source paths for comparison or repeatability")
     args = parser.parse_args()
     try:
         contract = source_contract()
