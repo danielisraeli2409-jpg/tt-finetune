@@ -4,9 +4,21 @@
 [![CPU checks](https://github.com/danielisraeli2409-jpg/tt-finetune/actions/workflows/ci.yml/badge.svg)](https://github.com/danielisraeli2409-jpg/tt-finetune/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3572a5)](#system-requirements)
 
-**Fine-tune language models on a Tenstorrent Blackhole P150a.** Use `SFTTrainer` to train BF16 adapters, evaluate a held-out dataset, resume a checkpoint and export PEFT weights. The engine compiles the training program, plans memory and selects a compatible Full Resident, Bounded Resident or Layerwise strategy.
+Fine-tune language models with BF16 adapters on a **Tenstorrent Blackhole P150a**. Use `SFTTrainer` to train, evaluate, resume from a checkpoint and export PEFT adapters. TT-Finetune handles compilation, memory planning and execution automatically.
 
 [0.3.1 release](https://github.com/danielisraeli2409-jpg/tt-finetune/releases/tag/v0.3.1) · [API reference](staged-public-source/tt_finetune/docs/PUBLIC_API_REFERENCE.md) · [Model coverage](MODEL_COVERAGE.md) · [Validation results](ACCEPTANCE.md) · [Issues](https://github.com/danielisraeli2409-jpg/tt-finetune/issues)
+
+## Tested on 105 distinct model checkpoints
+
+**99.0% training success across development versions** · 104 of 105 distinct checkpoints completed training, including fixes and retests. Tests included Llama, Qwen, Gemma, Mistral, StarCoder2 and BLOOM. Each run used a single Blackhole P150a.
+
+| What we tested | Result |
+| --- | --- |
+| [First attempts on 25 new models](release_support/generality-0.3.1.csv) | **96% succeeded** · 24 of 25 completed training on the first try |
+| [105 training configurations on 80 models](release_support/qualification-0.3.1.csv) | **105 of 105 completed** · 1,950 optimizer updates |
+| Training speed against previous results | **80 were as fast or faster** · 24 took less than 1% longer. One had no comparable timing. |
+
+The model count combines 80 checkpoints from the configuration tests and 25 additional checkpoints from the first-attempt tests. See [model coverage and benchmarks](MODEL_COVERAGE.md) for the full results and [installation tests](ACCEPTANCE.md) for the checks run on the published package.
 
 ## Installation
 
@@ -20,7 +32,7 @@ pip check
 tt-finetune doctor
 ```
 
-To reproduce this release, install `tt-finetune==0.3.1`. pip resolves all 13 TT-Finetune packages. The seventh runtime payload contains the SDK components for deferred memory planning. Model weights and datasets are separate.
+To install this exact version, use `pip install tt-finetune==0.3.1`. pip installs the required packages automatically. Model weights and datasets are separate.
 
 <details>
 <summary>Install from GitHub with CPU PyTorch</summary>
@@ -38,25 +50,55 @@ pip checks SHA-256 for the 13 GitHub wheels and CPU PyTorch. Other dependencies 
 
 ## Quick start
 
-The [tested Python example](tools/wheel_release/release_bundle/examples/train.py) trains Qwen2.5-0.5B for five updates with LoRA rank 8, batch size 1, sequence length 128 and one microbatch per update. Run it in a new directory. It downloads the pinned checkpoint on first use if needed.
+Train a LoRA adapter for **Qwen2.5-0.5B** in five optimizer steps. Save the example as `train.py` in a new directory and run `python train.py`. The first run downloads the pinned model if needed.
 
-```bash
-curl -fL https://raw.githubusercontent.com/danielisraeli2409-jpg/tt-finetune/v0.3.1/tools/wheel_release/release_bundle/examples/train.py -o train.py
-python train.py --write-config-only
-python train.py
+```python
+from tt_finetune import DataConfig, FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
+
+model = FastTTModel.from_pretrained(
+    "Qwen/Qwen2.5-0.5B",
+    revision="060db6499f32faf8b98477b0a26969ef7d8b9987",
+    max_seq_length=128,
+    dtype="bfloat16",
+)
+
+records = [
+    {"prompt": "What is 2 + 2?", "response": "4."},
+    {"prompt": "Name a planet in our solar system.", "response": "Mars."},
+    {"prompt": "What is the capital of Japan?", "response": "Tokyo."},
+    {"prompt": "Name a programming language.", "response": "Python."},
+    {"prompt": "What day comes after Friday?", "response": "Saturday."},
+]
+
+trainer = SFTTrainer(
+    model=model,
+    train_dataset=records,
+    adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="auto"),
+    data_config=DataConfig(
+        format="prompt_response",
+        packing=False,
+        sequence_bucketing=False,
+        max_seq_length=128,
+    ),
+    args=TrainingArguments(
+        output_dir="qwen-lora-run",
+        max_steps=5,
+        per_device_train_batch_size=1,
+        learning_rate=2e-4,
+        logging_steps=1,
+        save_strategy="steps",
+        save_steps=2,
+        save_optimizer_state=True,
+    ),
+)
+
+trainer.train()
+trainer.save_pretrained("qwen-adapter")
 ```
 
-The first command after download writes `training.yaml` without opening the device. The training run writes resumable checkpoints under `qwen-lora-run/` and exports the adapter to `qwen-adapter/`. To try continuation in a separate empty run directory, use `python train.py --stop-after 2` followed by `python train.py --resume` with the same model and data.
+Use `qwen-adapter/` to load the trained adapter with PEFT. To continue training with the optimizer state intact, resume from a checkpoint in `qwen-lora-run/`.
 
-### What training looks like
-
-![Final terminal frame from four Layerwise Llama updates with held-out loss at step 3](docs/images/terminal.png)
-
-This separate Llama-3.2-1B-Instruct run used evaluation and two sequence widths. The first two steps include first-use preparation. [Read the text transcript](docs/terminal.txt) or [compare the hardware controls](ACCEPTANCE.md). Automatic smoke updates are off by default. Explicit diagnostics remain available.
-
-## Model coverage
-
-The [105-case ledger](release_support/qualification-0.3.1.csv) records 75 qualification requests and 30 additional requests across multiple builds. Of these, 104 have matched timing evidence. XGLM-564M has functional and numerical evidence only. The [coverage guide](MODEL_COVERAGE.md) distinguishes those results from the final package checks and the [25 first-attempt trials](release_support/generality-0.3.1.csv).
+The [full example](tools/wheel_release/release_bundle/examples/train.py) also supports saving a YAML configuration, stopping after a chosen step and resuming training.
 
 ## System requirements
 
