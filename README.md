@@ -36,14 +36,13 @@ pip checks SHA-256 for the 13 GitHub wheels and CPU PyTorch. Other dependencies 
 
 ## Training example
 
-Train a LoRA adapter for **Qwen2.5-0.5B** in five optimizer steps. Save the example as `train.py` in a new directory and run `python train.py`. The first run downloads the pinned model if needed.
+Train a LoRA adapter for **Qwen2.5-0.5B** in five optimizer steps. Save the example as `train.py` in a new directory and run `python train.py`. The first run downloads the model if needed.
 
 ```python
 from tt_finetune import DataConfig, FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
 
 model = FastTTModel.from_pretrained(
     "Qwen/Qwen2.5-0.5B",
-    revision="060db6499f32faf8b98477b0a26969ef7d8b9987",
     max_seq_length=128,
     dtype="bfloat16",
 )
