@@ -169,14 +169,21 @@ class DenseGatedMLP:
         return result
 
     @torch.no_grad()
-    def backward(self, gradient, *, residual=None):
+    def backward(self, gradient, *, residual=None, adapter_gradient_first=False):
+        if type(adapter_gradient_first) is not bool:
+            raise ValueError('gated branch arrival selection must be an explicit Boolean')
+        if adapter_gradient_first and self.activation_contract is not None:
+            raise ValueError('original adapter-first arrivals require the qualified SiLU owner')
         if residual is not None:
+            if adapter_gradient_first:
+                raise ValueError('the original residual replay already owns its branch arrivals')
             from .dense_compiled_replay import backward_residual_mlp
             return backward_residual_mlp(self, gradient, residual=residual)
         if self.pending is None or self.pending[2] != self.generation:
             raise RuntimeError('gated MLP backward requires its unchanged saved forward')
         gate, up, _ = self.pending[:3]
-        product_gradient, down_gradients = self.projections['down'].backward(gradient)
+        options = {'adapter_gradient_first': True} if adapter_gradient_first else {}
+        product_gradient, down_gradients = self.projections['down'].backward(gradient, **options)
         if self.activation_contract is not None:
             activation_saved,activated = self.pending[3:]
             gate_gradient = self.activation_contract.expression.backward(activation_saved,
@@ -197,10 +204,12 @@ class DenseGatedMLP:
                 gate_parts.append(pair[:stop-start])
                 up_parts.append(pair[stop-start:])
             gate_gradient, up_gradient = torch.cat(gate_parts), torch.cat(up_parts)
-        # Preserve branch-arrival BF16 additions from the established gated
-        # backward owner: UP first, then accumulated GATE base, then adapter.
-        up_dx, up_gradients = self.projections['up'].backward(up_gradient)
-        dx, gate_gradients = self.projections['gate'].backward(gate_gradient,accumulated=up_dx)
+        # Preserve each BF16 arrival at the shared normalized input. The
+        # original pre-norm profile places the adapter before the base in both
+        # branches. Other callers keep the established base-first order.
+        up_dx, up_gradients = self.projections['up'].backward(up_gradient, **options)
+        dx, gate_gradients = self.projections['gate'].backward(gate_gradient,
+            accumulated=up_dx, **options)
         self.pending = None
         return dx,{**down_gradients,**up_gradients,**gate_gradients}
 

@@ -79,6 +79,10 @@ def plan_streamed_public_candidate(model,config,*,declines=None):
         projection = model.get_submodule(path)
         try:
             adapter = _active_adapter(projection)
+            # The packed projection ABI only binds A and B. A DoRA vector
+            # must reach the dense expression owner before stack selection.
+            if bool(getattr(projection, "use_dora", {}).get(adapter, False)):
+                return decline(f"active adapter at {path} requires a DoRA magnitude vector")
             if (projection.lora_A[adapter].weight.shape[0] != int(config.lora_r)
                 or projection.lora_B[adapter].weight.shape[1] != int(config.lora_r)):
                 return decline(f"active adapter at {path} does not match the requested rank")

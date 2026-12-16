@@ -11,6 +11,8 @@ from .dense_ordinary_layer import DenseOrdinaryLayer
 
 
 class DenseLayerChain:
+    collect_parameter_views = False
+
     def __init__(self,packed,*,model,device,cosine,sine,seed_namespace=0,shared_frozen_from=None,
                  dropout_controller=None,external_mask_observations=None,frozen_block_inputs=None,global_edges=None,
                  numerical_contract=None,raw_affine_norm_profile=None,four_norm_profile=None,
@@ -21,6 +23,18 @@ class DenseLayerChain:
                 'architecture_safe_compiled_tt_affine_pre_norm_replay',
                 'architecture_safe_compiled_tt_parallel_affine_replay'):
             raise ValueError('unknown dense chain numerical contract')
+        frames = getattr(model, "_tt_layer_frame_owner", None)
+        if frames is not None:
+            from .dense_frame_layerwise import FrameOwner
+            if (not isinstance(frames, FrameOwner) or frames.packed is not packed or frames.model is not model
+                    or frames.device != torch.device(device) or shared_frozen_from is not None
+                    or any(x is not None for x in (numerical_contract, global_edges, frozen_block_inputs,
+                                                  dropout_controller, external_mask_observations))):
+                raise ValueError("Frame-owned layers cannot replace an existing numerical, dropout or storage owner")
+            self.packed, self.device, self.global_edges = packed, frames.device, None
+            self.layers = frames.bind_layers(self._boundary)
+            self._pending = self._failed = self.track_completed_bucket_scratch = False
+            return
         if numerical_contract is not None and (global_edges is not None or frozen_block_inputs is not None):
             raise NotImplementedError('compiled branch replay does not own frozen/global decoder semantics')
         selection = ({'numerical_contract': numerical_contract} if numerical_contract is not None else {})
@@ -100,6 +114,13 @@ class DenseLayerChain:
             from .dense_batch_geometry import projected_postnorm_batch_candidate
             from .dense_dropout import DenseDropoutController
             from .dense_global_causal_edges import DenseGlobalCausalDeviceEdges
+            from .dense_phased_dropout import FunctionalForwardDropoutPlan, PhasedDropoutController
+            functional_forward=(type(dropout_controller) is PhasedDropoutController
+                and type(dropout_controller.frame().plan) is FunctionalForwardDropoutPlan)
+            if functional_forward and (numerical_contract is not None or global_edges is not None
+                    or frozen_block_inputs is not None or not isinstance(external_mask_observations,dict)
+                    or set(external_mask_observations)!=set(range(packed.shape.layers))):
+                raise ValueError('functional forward chain needs its fixed complete original mask observations')
             postnorm_batch_profile=(numerical_contract is None
                 and projected_postnorm_batch_candidate(packed.canonical,packed.shape.batch_size)
                 and isinstance(global_edges,DenseGlobalCausalDeviceEdges)
@@ -108,7 +129,7 @@ class DenseLayerChain:
             if numerical_contract not in ('architecture_safe_compiled_tt_affine_pre_norm_replay',
                     'original_compiled_tt_pre_norm_replay',
                     'original_compiled_tt_branch_replay','original_tt_safe_streamed_branch_reported_checkpoints_v1',
-                    'architecture_safe_compiled_tt_parallel_affine_replay') and affine_gated_selection is None and scaled_rms_selection is None and unscaled_rms_batch_selection is None and not raw_batch_profile and not four_norm_batch_profile and not centered_batch_profile and not frozen_batch_profile and not shared_batch_profile and not module_batch_profile and not prenorm_batch_profile and not postnorm_batch_profile:
+                    'architecture_safe_compiled_tt_parallel_affine_replay') and affine_gated_selection is None and scaled_rms_selection is None and unscaled_rms_batch_selection is None and not raw_batch_profile and not four_norm_batch_profile and not centered_batch_profile and not frozen_batch_profile and not shared_batch_profile and not module_batch_profile and not prenorm_batch_profile and not postnorm_batch_profile and not functional_forward:
                 raise ValueError('dense batch chain needs its actual affine/eager or bounded branch owner')
             selection['batch_size'] = packed.shape.batch_size
             if shared_batch_profile:
@@ -250,13 +271,24 @@ class DenseLayerChain:
         try:
             hidden,current_parameters = self._boundary((hidden,current_parameters))
             logical = self.packed.logical_state(current_parameters)
+            # A slice is a lazy XLA view. Binding each layer separately converts
+            # the entire current AdamW parameter plane to tiles once per layer.
+            # Join all slices at the first existing refresh boundary. The layer
+            # owner validates and deduplicates roots, including its own A and B.
+            # Only the current forward owns this mapping, never the next update.
+            collect = save_backward and self.collect_parameter_views and len(self.layers) > 1
             for owner in self.layers:
                 owner.refresh(logical)
                 from .dense_source_modules import source_module_norm_owners
                 for norm in source_module_norm_owners(owner):
                     norm.refresh(logical)
                     norm._source_save_backward=save_backward
-                owner.rebind(self._boundary)
+                if collect:
+                    leaves = owner.rebind(self._boundary, tuple(logical.values()))
+                    logical = dict(zip(logical, leaves, strict=True))
+                    collect = False
+                else:
+                    owner.rebind(self._boundary)
                 lifetime=getattr(getattr(owner,'compiled_replay_owner',None),'joint_checkpoint_lifetime',None)
                 joint_input = hidden if lifetime is not None and save_backward else None
                 forward_input = hidden if forward_lifetime is not None else None

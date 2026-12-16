@@ -1,0 +1,57 @@
+--- a/tt_metal/impl/allocator/allocator.cpp
++++ b/tt_metal/impl/allocator/allocator.cpp
+@@ -134,4 +134,7 @@
+     struct Owner {
+         ApprovedInterval row;
++        // FreeListOpt aligns every allocation to the BankManager allocation
++        // quantum, even when the logical L1 page alignment is smaller.
++        uint64_t reserved_per_bank;
+         const Buffer* live = nullptr;
+         bool retired = false;
+@@ -203,5 +206,5 @@
+         TT_FATAL(row.birth < row.death && row.bytes && row.page_bytes && row.bytes % row.page_bytes == 0 &&
+                  row.alignment == get_alignment(row.pool) && row.address % row.alignment == 0 &&
+-                 row.address % granularity == 0 && row.bytes_per_bank && row.bytes_per_bank % granularity == 0 &&
++                 row.address % granularity == 0 && row.bytes_per_bank &&
+                  row.address <= UINT32_MAX && row.bytes_per_bank <= uint64_t(UINT32_MAX) + 1 - row.address,
+                  "Unrepresentable allocation extent or lifetime");
+@@ -212,11 +215,16 @@
+                      pages * aligned_page, aligned_page, get_num_banks(row.pool), row.alignment),
+                  "Approved page and bank geometries disagree");
++        // Keep row.bytes_per_bank as the exact tensor ABI. Range proofs
++        // and physical counters must include the backing allocator's padding.
++        const uint64_t reserved = tt::round_up(uint64_t(row.bytes_per_bank), uint64_t(granularity));
++        TT_FATAL(reserved >= row.bytes_per_bank && reserved <= uint64_t(UINT32_MAX)+1-row.address,
++                 "Unrepresentable allocator footprint");
+         const auto& ranges = row.pool == BufferType::DRAM ? dram_ranges : l1_ranges;
+         TT_FATAL((row.pool != BufferType::L1 || (!row.bottom_up && row.address >= static_l1_end)) &&
+                  std::any_of(ranges.begin(), ranges.end(), [&](const auto& span) {
+                      return span.first <= row.address && row.address < span.second &&
+-                            row.bytes_per_bank <= span.second - row.address;
++                            reserved <= span.second - row.address;
+                  }), "Approved address is outside current free extents");
+-        TT_FATAL(candidate->owners.emplace(row.generation, ActivePlacement::Owner{row}).second,
++        TT_FATAL(candidate->owners.emplace(row.generation, ActivePlacement::Owner{row, reserved}).second,
+                  "Duplicate approved generation");
+         events.emplace_back(row.birth, true, row.generation);
+@@ -231,5 +239,5 @@
+         if (birth) {
+             auto pos = pool.lower_bound(row.address);
+-            const auto end = row.address + row.bytes_per_bank;
++            const auto end = row.address + candidate->owners.at(id).reserved_per_bank;
+             TT_FATAL((pos == pool.end() || end <= pos->first) &&
+                      (pos == pool.begin() || std::prev(pos)->second <= row.address),
+@@ -436,5 +444,5 @@
+         }
+         ++scope.report.allocated;
+-        scope.live[ActivePlacement::index(buffer_type)] += planned->row.bytes_per_bank;
++        scope.live[ActivePlacement::index(buffer_type)] += planned->reserved_per_bank;
+         scope.sample(buffer_type, (buffer_type == BufferType::DRAM ? dram_manager_ : l1_manager_)
+                                       ->get_statistics().total_allocated_bytes);
+@@ -466,5 +474,5 @@
+             owner.retired = true;
+             ++scope.report.retired;
+-            scope.live[ActivePlacement::index(buffer_type)] -= owner.row.bytes_per_bank;
++            scope.live[ActivePlacement::index(buffer_type)] -= owner.reserved_per_bank;
+         }
+     }

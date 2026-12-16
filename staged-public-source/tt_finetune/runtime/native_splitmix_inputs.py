@@ -322,7 +322,16 @@ def _verify_probability_input(binary, metadata, index, port, rows, cache):
     cache.add(key)
 
 
-def verify_direct_splitmix_inputs(identity, order, geometry, width, *, compiled, updates, probability=()):
+def _frame_roles(fields, accumulation):
+    from .native_update_contract import split_microbatch_role
+    labels = [index for index, field in map(split_microbatch_role, fields) if field == "labels"]
+    if not 1 <= len(labels) <= accumulation or labels != list(range(len(labels))):
+        raise ValueError("SplitMix requires ordered labels for each real microbatch")
+    return range(len(labels))
+
+
+def verify_direct_splitmix_inputs(identity, order, geometry, width, *, compiled, updates,
+                                  probability=(), accumulation=1):
     """Prove stochastic consumers using current compiler bindings."""
     sites, shape, matrix_rows = _direct_shape(identity, order, geometry, width, probability)
     names = [f"{PREFIX}{index:06d}" for index in range(len(order))]
@@ -332,17 +341,20 @@ def verify_direct_splitmix_inputs(identity, order, geometry, width, *, compiled,
         raise ValueError("Direct SplitMix proof needs its compiled update bodies")
     for update in updates:
         fields = update["update_inputs"]
-        if [role for role in fields if role.startswith(PREFIX)] != names:
-            raise ValueError("Direct SplitMix changed the ordered compiler inputs")
-        roles = {fields[name]: site_index for name, (site_index, _) in zip(names, order, strict=True)}
-        if [role for role in fields if role.startswith(PROBABILITY_PREFIX)] != metadata_names:
-            raise ValueError("Direct SplitMix changed ordered probability metadata inputs")
-        probability_roles = {fields[name]: rows
-                             for name, (_, rows, _) in zip(metadata_names, probability, strict=True)}
-        if len(roles) != len(names):
-            raise ValueError("Direct SplitMix mask inputs overlap")
-        if len(probability_roles) != len(metadata_names) or roles.keys() & probability_roles.keys():
-            raise ValueError("Direct SplitMix probability inputs overlap")
+        from .native_update_contract import microbatch_role, split_microbatch_role
+        frames = _frame_roles(fields, accumulation)
+        masks = {microbatch_role(frame, name): site for frame in frames
+                 for name, (site, _) in zip(names, order, strict=True)}
+        metadata = {microbatch_role(frame, name): rows for frame in frames
+                    for name, (_, rows, _) in zip(metadata_names, probability, strict=True)}
+        for prefix, ports in ((PREFIX, masks), (PROBABILITY_PREFIX, metadata)):
+            if [key for key in fields if split_microbatch_role(key)[1].startswith(prefix)] != list(ports):
+                raise ValueError("Direct SplitMix changed the ordered compiler inputs")
+        roles = {fields[name]: site for name, site in masks.items()}
+        probability_roles = {fields[name]: rows for name, rows in metadata.items()}
+        if (len(roles) != len(masks) or len(probability_roles) != len(metadata)
+                or roles.keys() & probability_roles.keys()):
+            raise ValueError("Direct SplitMix stochastic inputs overlap")
         seen, metadata_seen = set(), set()
         for region_name in update["regions"]:
             region = compiled[region_name]
@@ -378,9 +390,21 @@ def verify_direct_splitmix_inputs(identity, order, geometry, width, *, compiled,
                     bytes_per_update=len(names) * shape[0] * shape[1] * 2 + len(probability)*_METADATA_SPEC["bytes"],
                     verified_compiled_updates=len(updates), generated_during_prelaunch=True,
                     input_tape_uses_saved_mask_as_value=False)
+    if accumulation > 1:
+        document.update(accumulation=accumulation, frame_clock="completed_microbatches",
+                        bytes_per_frame=document.pop("bytes_per_update"))
     if probability:
         document["ordered_probability_metadata"] = [list(row) for row in probability]
     return document
+
+
+def _frame_bytes(document, maximum):
+    if maximum == 1 and "accumulation" not in document:
+        return document["bytes_per_update"]
+    if (type(maximum) is not int or maximum <= 1 or document.get("accumulation") != maximum
+            or document.get("frame_clock") != "completed_microbatches" or "bytes_per_update" in document):
+        raise ValueError("SplitMix clock changed from its verified update windows")
+    return document["bytes_per_frame"]
 
 
 def verify_direct_program(program):
@@ -392,12 +416,19 @@ def verify_direct_program(program):
     sites, shape, expected_rows = _direct_shape(
         document["identity"], order, program["geometry"], width, probability)
     specs = direct_splitmix_port_specs(document)
-    if (matrix_rows != expected_rows or document["bytes_per_update"] != sum(spec["bytes"] for spec in specs.values())
+    from .native_update_contract import microbatch_role, split_microbatch_role
+    maximum = program.get("gradient_accumulation_steps", 1)
+    if (matrix_rows != expected_rows or _frame_bytes(document, maximum) != sum(spec["bytes"] for spec in specs.values())
             or type(document["verified_compiled_updates"]) is not int
             or document["verified_compiled_updates"] < 2):
         raise ValueError("A direct SplitMix program lost its compiled proof")
-    if [port for port in program["ports"] if port["role"].startswith(DIRECT_PREFIXES)] != [
-            dict(role=name, **spec) for name, spec in specs.items()]:
+    def base(role):
+        return split_microbatch_role(role)[1]
+
+    ports = program["ports"]
+    frames = _frame_roles((p["role"] for p in ports), maximum)
+    if [p for p in ports if base(p["role"]).startswith(DIRECT_PREFIXES)] != [
+            dict(role=microbatch_role(i, name), **spec) for i in frames for name, spec in specs.items()]:
         raise ValueError("A direct SplitMix program changed its declared stochastic ports")
     variant = program.get("variant_schedule")
     blocks = ["first", "body"] if variant is None else [
@@ -407,23 +438,26 @@ def verify_direct_program(program):
     cache, metadata_cache = set(), set()
     for name in blocks:
         operations = program["blocks"][name]
+        dynamic = [op["dynamic_role"] for op in operations if op.get("dynamic_role")]
+        frames = _frame_roles(dynamic, maximum)
         events = [dict(op, call_id=index) for index, op in enumerate(operations)
-                  if op["kind"] in ("toLayout", "submit") or op.get("dynamic_role", "").startswith(DIRECT_PREFIXES)]
-        creators = {op["dynamic_role"]: op for op in events if op.get("dynamic_role", "").startswith(DIRECT_PREFIXES)}
+                  if op["kind"] in ("toLayout", "submit") or base(op.get("dynamic_role", "")).startswith(DIRECT_PREFIXES)]
+        creators = {op["dynamic_role"]: op for op in events if base(op.get("dynamic_role", "")).startswith(DIRECT_PREFIXES)}
         for prefix in DIRECT_PREFIXES:
-            if [op["dynamic_role"] for op in events if op.get("dynamic_role", "").startswith(prefix)] != [
-                    role for role in specs if role.startswith(prefix)]:
+            if [op["dynamic_role"] for op in events if base(op.get("dynamic_role", "")).startswith(prefix)] != [
+                    microbatch_role(i, role) for i in frames for role in specs if role.startswith(prefix)]:
                 raise ValueError("A direct SplitMix body changed the order or multiplicity of its input creators")
         uses = _consumers(events)
         for role, op in creators.items():
             if (op["kind"] not in ("create_borrowed_host", "create_owned_host")
                     or op["inputs"] or len(op["outputs"]) != 1
-                    or any(op[key] != value for key, value in specs[role].items())):
+                    or any(op[key] != value for key, value in specs[base(role)].items())):
                 raise ValueError("A direct SplitMix body changed the physical stochastic creator")
-        for op, (index, _) in zip((op for role, op in creators.items() if role.startswith(PREFIX)), order, strict=True):
+        for op, (index, _) in zip((op for role, op in creators.items() if base(role).startswith(PREFIX)),
+                                   (x for _ in frames for x in order), strict=True):
             _verify_consumer(op, sites[index], shape, uses, images, metadata, cache)
-        for op, (_, rows, _) in zip((op for role, op in creators.items() if role.startswith(PROBABILITY_PREFIX)),
-                                  probability, strict=True):
+        for op, (_, rows, _) in zip((op for role, op in creators.items() if base(role).startswith(PROBABILITY_PREFIX)),
+                                  (x for _ in frames for x in probability), strict=True):
             wrapper, = op["outputs"]
             pending = [(op["call_id"], wrapper)]
             verified_readers = 0
@@ -449,6 +483,7 @@ def verify_direct_program(program):
 
 def attach_auxiliary(program, ordinary):
     """Reuse the original generator once per source slice, before device launch."""
+    maximum = program.get("gradient_accumulation_steps", 1)
     document = program.get("original_splitmix_inputs")
     if document is None:
         return ordinary
@@ -467,11 +502,11 @@ def attach_auxiliary(program, ordinary):
         if (type(document["verified_compiled_updates"]) is not int
                 or document["verified_compiled_updates"] <= 0
                 or matrix_rows != expected_rows
-                or document["bytes_per_update"] != sum(spec["bytes"] for spec in specs.values())):
+                or _frame_bytes(document, maximum) != sum(spec["bytes"] for spec in specs.values())):
             raise ValueError("Direct SplitMix changed its compiled input proof")
     else:
         item = document["source_result"]
-        if (document["contract"] != CONTRACT or not document["original_source_words_verified"]
+        if (document["contract"] != CONTRACT or maximum != 1 or not document["original_source_words_verified"]
                 or digest(item["path"]) != item["sha256"] or batch != 1 or sequence != matrix_rows
                 or probability):
             raise ValueError("Original SplitMix source proof changed")
@@ -487,9 +522,11 @@ def attach_auxiliary(program, ordinary):
     probability_tiles = tuple((index, SplitMixTileGeometry((rows, columns)))
                               for index, rows, columns in probability)
 
-    def for_update(batch, active, *, optimizer_update, microbatch_index):
-        if (type(optimizer_update) is not int or optimizer_update < 0 or microbatch_index != 0):
-            raise ValueError("Original SplitMix tape requires its absolute update clock")
+    def for_microbatch(batch, active, *, optimizer_update, microbatch_index, completed_microbatches):
+        if (type(optimizer_update) is not int or optimizer_update < 0 or type(microbatch_index) is not int
+                or not 0 <= microbatch_index < maximum or type(completed_microbatches) is not int
+                or not optimizer_update <= completed_microbatches - microbatch_index <= optimizer_update * maximum):
+            raise ValueError("Original SplitMix tape requires its actual microbatch clock")
         if program["geometry"]["B"] != 1 and (active.batch_size,active.sequence_length)!=(
                 program["geometry"]["B"],sequence):
             raise ValueError("Direct batched SplitMix tape geometry changed")
@@ -506,7 +543,7 @@ def attach_auxiliary(program, ordinary):
                           if hasattr(ordinary, "for_contract") else ordinary(batch))
         if ports.keys() & values.keys():
             raise ValueError("Two producers own an original SplitMix port")
-        frame = DenseDropoutFrame(identity["seed"], optimizer_update)
+        frame = DenseDropoutFrame(identity["seed"], completed_microbatches)
         cache = {}
         for ordinal, (index, start) in enumerate(order):
             role = f"{PREFIX}{ordinal:06d}"
@@ -523,5 +560,11 @@ def attach_auxiliary(program, ordinary):
     def prepare(batch):
         raise ValueError("Original SplitMix tape requires its exact update clock")
 
-    prepare.for_update = for_update
+    if maximum > 1:
+        prepare.for_microbatch = for_microbatch
+    else:
+        def for_update(batch, active, *, optimizer_update, microbatch_index):
+            return for_microbatch(batch, active, optimizer_update=optimizer_update,
+                                  microbatch_index=microbatch_index, completed_microbatches=optimizer_update)
+        prepare.for_update = for_update
     return prepare

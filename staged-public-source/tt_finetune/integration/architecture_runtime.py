@@ -27,7 +27,7 @@ from .streamed_attention import (
     StreamedAttentionInstallReport,
     install_streamed_attention,
 )
-from .stable_layer_norm import install_stable_layer_norm
+from .stable_layer_norm import _install_planned_normalization
 from .sparse_moe import SparseMoEInstallReport, install_sparse_moe
 
 
@@ -157,11 +157,9 @@ def plan_and_install_architecture(
     plan.require_admitted()
 
     attention = plan.selection("attention")
-    normalization = plan.selection("normalization")
     attention_install = None
     moe_install = None
-    if normalization.implementation == "safe_explicit_layer_norm":
-        install_stable_layer_norm(model)
+    _install_planned_normalization(model, plan)
     if requested_attention_backend == "native" and attention.implementation != "native_streamed_causal":
         raise ValueError(
             "native streamed attention was requested outside its qualified "

@@ -44,9 +44,12 @@ def _reference(item,*,package,sdk):
     base=package if root=="package"else sdk
     path=base.joinpath(*PurePosixPath(name).parts)
     actual=path.resolve(strict=True)
-    if not actual.is_relative_to(base)or _sha(actual)!=item["sha256"]:
+    from .native_portable_elf import engine_pin, sdk_pin
+    expected = (sdk_pin(name, item["sha256"]) if root == "sdk"
+                else engine_pin("tt_finetune/" + name, item["sha256"]))
+    if not actual.is_relative_to(base) or _sha(actual) != expected:
         raise ValueError("Repair relative resource escaped or changed")
-    return dict(path=str(actual),sha256=item["sha256"])
+    return dict(path=str(actual),sha256=expected)
 
 
 def _registry(package,expected=None):
@@ -68,18 +71,7 @@ def _resolved(name,*,package,sdk,expected_registry=None):
         raise ValueError("Packaged repair cannot silently acquire numerical/physical/default acceptance")
     original=_reference(row["original_manifest"],package=package,sdk=sdk)
     raw=json.loads(_pin(original).read_text())
-    from .native_portable_elf_derivation import sdk_pin, engine_pin, identity
-    derivation = identity(package)
-    if row["kind"] == "compiler_statistics_local" and os.environ.get("TT_FINETUNE_PORTABLE_COMPILER_PROBE") != "1":
-        from .native_portable_release_policy import compiler_admitted
-        compiler_admitted(package)
-    def live(item):
-        if item["root"] == "sdk":
-            return sdk_pin(sdk, item["path"], item["sha256"], package=package)
-        if item["root"] == "package":
-            return engine_pin(package, "tt_finetune/" + item["path"], item["sha256"])
-        raise ValueError("Unknown portable repair reference root")
-    runtime={key:live(item)for key,item in row["runtime"].items()}
+    runtime={key:_reference(item,package=package,sdk=sdk)for key,item in row["runtime"].items()}
     if not runtime or row.get("kind")not in("embedding_backward_descriptor","compiler_statistics_local"):
         raise ValueError("Packaged repair runtime kind/closure is incomplete")
     result=deepcopy(raw)
@@ -95,7 +87,7 @@ def _resolved(name,*,package,sdk,expected_registry=None):
         result={key:raw[key]for key in fields if key in raw}
         result["original_build_provenance"]=original
         result["dso"]=runtime["dso"]
-        result["sdk_files"]={key:live(item)for key,item in row["sdk_files"].items()}
+        result["sdk_files"]={key:_reference(item,package=package,sdk=sdk)for key,item in row["sdk_files"].items()}
         if set(result["sdk_files"])!=set(raw["sdk_files"])or any(row["sdk_files"][key]["sha256"]!=item["sha256"]for key,item in raw["sdk_files"].items()):
             raise ValueError("Relocation changed descriptor SDK ABI authorities")
     else:
@@ -106,15 +98,15 @@ def _resolved(name,*,package,sdk,expected_registry=None):
     closure={registry_identity["path"]:registry_identity["sha256"],original["path"]:original["sha256"]}
     for item in(*runtime.values(),*result.get("sdk_files",{}).values()):
         closure[item["path"]]=item["sha256"]
+    from .native_portable_elf import RELOCATION_SHA256
     result["_packaged_relocation"]=dict(schema=RELOCATION,repair=name,kind=row["kind"],
         package_root=str(package),sdk_root=str(sdk),registry=registry_identity,
         original_manifest=original,runtime_closure=closure,
         build_inputs_are_provenance_only=True,original_manifest_bytes_unchanged=True,
         numerical_or_physical_acceptance=False,default_enabled=False,
-        stale_ELF_runpath_NOT_rewritten=False,cold_relocated_ELF_loading_qualification_required=True,
-        portable_derivation=derivation)
-    from .native_portable_elf_derivation import DERIVATION, DERIVATION_SHA256
-    closure[str(package/DERIVATION)] = DERIVATION_SHA256
+        stale_ELF_runpath_NOT_rewritten=RELOCATION_SHA256 is None,cold_relocated_ELF_loading_qualification_required=True)
+    if RELOCATION_SHA256:
+        result["_packaged_relocation"]["elf_bindings_sha256"] = RELOCATION_SHA256
     return result
 
 
@@ -133,17 +125,12 @@ def read_relocated_document(document):
 
 
 def relocated_loader_identity(document,loader):
-    """Raw proof names original path; identical relocated DSO retains authority."""
+    """Authenticate the original proof separately from the installed loader binding."""
     document=read_relocated_document(document)
     receipt=document["_packaged_relocation"]
     original=json.loads(_pin(receipt["original_manifest"]).read_text())
-    from .native_portable_release_policy import compiler_admitted
     return (loader.get("candidate")==original["pass"]["path"]
-        and loader.get("candidate_sha256")==original["pass"]["sha256"]
-        and (document["pass"]["sha256"]==original["pass"]["sha256"]
-             or (receipt.get("portable_derivation") is not None
-                 and (os.environ.get("TT_FINETUNE_PORTABLE_COMPILER_PROBE")=="1"
-                      or compiler_admitted(receipt["package_root"])))))
+        and loader.get("candidate_sha256")==original["pass"]["sha256"])
 
 
 def relocation_closure(document):

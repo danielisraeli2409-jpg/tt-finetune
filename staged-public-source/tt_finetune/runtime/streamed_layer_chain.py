@@ -156,7 +156,7 @@ class StreamedLayerChain:
 
     def __init__(self, packed, *, device, tensor_power_norms=("q","k"),
                  shared_frozen_from=None, seed_namespace=0, numerical_contract=None,
-                 placed_frozen=None, seed_input=None, placed_rotary=None):
+                 placed_frozen=None, seed_input=None, placed_rotary=None, share_bucket_trainables=False):
         if packed.abi_version != "streamed_v2":
             raise ValueError("streamed layer chain requires streamed_v2 state")
         self.packed = packed
@@ -170,6 +170,8 @@ class StreamedLayerChain:
 
             if not building_symbolic_streamed_graph() or len(placed_rotary) != packed.shape.layers:
                 raise ValueError("Placed rotary inputs must cover the isolated symbolic decoder")
+        if share_bucket_trainables and shared_frozen_from is None:
+            raise ValueError("A shared trainable bank requires its canonical frozen chain")
         if shared_frozen_from is not None:
             other = shared_frozen_from
             if (other.device != self.device or other._failed or other._pending or
@@ -199,9 +201,11 @@ class StreamedLayerChain:
             seed = None if seed_input is None else (
                 lambda name, shape, dtype, prefix, layer=index: seed_input(layer, name, shape, dtype, prefix)
             )
+            bank = ({'trainable_bank_owner':shared_frozen_from.layers[index].state}
+                    if share_bucket_trainables else {})
             owner = StreamedLayerForward(packed, layer=index, device=device,
                 shared_frozen=shared,seed_namespace=seed_namespace,seed_input=seed,
-                placed_rotary=None if placed_rotary is None else placed_rotary[index], **selection)
+                placed_rotary=None if placed_rotary is None else placed_rotary[index], **selection, **bank)
             if shared is None:
                 owner.state.load_frozen(frozen)
             rebind_streamed_layer(owner, self._boundary)

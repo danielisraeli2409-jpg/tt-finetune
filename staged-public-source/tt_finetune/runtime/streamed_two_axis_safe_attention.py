@@ -173,6 +173,11 @@ class TwoAxisSafeStreamedFP32Adjoint:
 
     @torch.no_grad()
     def __call__(self,q,k,v,dy):
+        from ..kernels.original_ordered_attention.selection import width_scope
+        with width_scope(q.shape[2] if q.ndim == 4 else None):
+            return self._execute(q,k,v,dy)
+
+    def _execute(self,q,k,v,dy):
         if (q.ndim!=4 or k.shape!=v.shape or q.shape[0]!=1 or q.shape[2:]!=k.shape[2:]
                 or q.shape!=dy.shape or q.shape[1]%k.shape[1] or q.shape[2]%32 or q.shape[3]%32
                 or q.device!=self.destinations.device

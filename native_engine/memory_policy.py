@@ -268,7 +268,8 @@ def original_workspace_handoff(*, failure, report, words, worker_log, template, 
                 alternate_physical_fit_verified=False)
 
 
-def retire_full_memory_decline(*, job, output, binding, lane, data_plan, loss_only=False):
+def retire_full_memory_decline(*, job, output, binding, lane, data_plan, loss_only=False,
+                               stock_public_loss_only=False):
     """Preserve a clean prelaunch decline before the same Fit can select Layerwise."""
     report = output / "execution" / "native_program_metrics.json"
     words = report.with_name("NATIVE_STEP_WORDS.bin")
@@ -294,6 +295,16 @@ def retire_full_memory_decline(*, job, output, binding, lane, data_plan, loss_on
     if manifest.get("execution_scope") != "full_step_resident" or words.stat().st_size:
         return
     capacity = None if loss_only else arena_capacity_receipt(failure)
+    if stock_public_loss_only:
+        from .original_optimizer_loader import original_scope
+        from .stock_metadata_workspace import public_bf16_loss_capacity_pressure
+
+        if capacity is None or capacity.get("snapshot") is None:
+            return
+        candidate = read(program)
+        with original_scope(candidate.get("original_optimizer_resources")):
+            if public_bf16_loss_capacity_pressure(candidate, failure, capacity) is None:
+                return
     receipt = original_workspace_handoff(failure=failure, report=report, words=words,
         worker_log=pin(job / "runtime.log"), template=manifest["template"],
         runtime=manifest["runtime"], lane=lane, capacity=capacity, allow_fragmentation=True)

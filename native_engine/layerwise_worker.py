@@ -6,6 +6,29 @@ import os
 from pathlib import Path
 
 
+def bind_gradient_window(config, memory, accumulation):
+    """Validate the worker clock against the actual selected memory owner."""
+    mixed = memory.get("mixed_layerwise")
+    streamed = mixed is None and memory.get("dense_layerwise") is None
+    reserved_window = memory.get("gradient_window", {}).get("max_microbatches", 1)
+    if accumulation != config.gradient_accumulation_steps or accumulation != reserved_window:
+        raise ValueError("Layerwise accumulation windows differ from their admitted memory plan")
+    if accumulation > 1:
+        if not streamed:
+            reserve = memory["gradient_window"]
+            size = reserve["reserve_bytes"]
+            if (size <= 0 or size != sum(reserve["storage"].values())
+                    or size >= memory["guarded_dram_bytes"]):
+                raise ValueError("Dense accumulation workspace is inconsistent")
+            config._tt_native_dense_gradient_window = reserve
+            if mixed is not None:
+                config._tt_native_mixed_layerwise_budget_bytes -= size
+            elif memory["estimated_peak_bytes"] + size > memory["dense_layerwise"]["guarded_dram_bytes"]:
+                raise ValueError("Dense gradient window exceeds its available memory")
+        config._tt_native_accumulation_candidate = True
+        config._tt_native_layerwise_gradient_accumulation_steps = accumulation
+
+
 def prepared_dataset_factory(selection, original):
     import torch
     from tt_finetune.runtime.native_input_tape import digest
@@ -84,7 +107,9 @@ def main():
     from tt_finetune.runtime.streamed_norm_seed import streamed_norm_seed_scope
     from tt_finetune.runtime.streamed_phase_attribution import phase_attribution
     from tt_finetune.runtime.streamed_checkpoint_retention import checkpoint_retention_scope
-    from tt_finetune.runtime.streamed_memory_admission import plan_layerwise_phase_owners
+    from tt_finetune.runtime.streamed_memory_admission import (
+        plan_layerwise_phase_owners, streamed_layerwise_causal_edge_scope,
+    )
     from tt_finetune.kernels.tt_lang_query_chunk_execution import (
         QueryChunkExecutionPolicy, query_chunk_execution_scope,
     )
@@ -181,8 +206,9 @@ def main():
 
             if (options["require_streamed_memory_contract"]
                     or options["expected_streamed_numerical_contract"] is not None
-                    or config.batch_size != 1 or config.do_eval or selection["resume"] is not None
-                    or accumulation != 1 or dense_buckets["physical_sequences"] != selection["physical_sequences"]
+                    or config.batch_size != (dense_buckets["batch_size"] if dense_buckets.get("explicit_mask") else 1)
+                    or config.batch_size != selection["loss"]["batch"] or config.do_eval or selection["resume"] is not None
+                    or dense_buckets["physical_sequences"] != selection["physical_sequences"]
                     or dense_buckets["guarded_dram_bytes"] != selection["memory"]["guarded_dram_bytes"]):
                 raise ValueError("Dense Layerwise worker does not match the selected bucket contract")
             config._tt_native_dense_layerwise = dense_buckets
@@ -210,12 +236,7 @@ def main():
             options["startup_output"] = startup_output
         if "tail_geometries" in selection:
             config._tt_native_layerwise_tail_geometries = tuple(map(tuple, selection["tail_geometries"]))
-        reserved_window = selection["memory"].get("gradient_window", {}).get("max_microbatches", 1)
-        if accumulation != config.gradient_accumulation_steps or accumulation != reserved_window:
-            raise ValueError("Layerwise accumulation windows differ from their admitted memory plan")
-        if accumulation > 1:
-            config._tt_native_accumulation_candidate = True
-            config._tt_native_layerwise_gradient_accumulation_steps = accumulation
+        bind_gradient_window(config, selection["memory"], accumulation)
         scheduled = "scheduled_optimizer" in selection["memory"]
         if scheduled_optimizer_requested(config) != scheduled:
             raise ValueError("Layerwise optimizer schedule differs from its admitted memory plan")
@@ -244,6 +265,10 @@ def main():
                     transport_usage = scopes.enter_context(batch_attention_grouped_transport_scope(batch_transport))
                     checkpoint_usage = scopes.enter_context(checkpoint_retention_scope(retention))
                     scopes.enter_context(layerwise_vjp_budget_scope())
+                    if selection["memory"].get("host_lookup_only_causal_edges") is True:
+                        scopes.enter_context(streamed_layerwise_causal_edge_scope(admitted=True,
+                            shared_trainables=bool(selection["memory"].get("shared_bucket_trainable_bank")),
+                            reuse_initial_state=bool(selection["memory"].get("initial_state_rotation"))))
                 layer_timing = scopes.enter_context(phase_attribution(options["profile_phases"]))
                 scopes.enter_context(grouped_clip_l1_scope(clip_budget))
                 scopes.enter_context(bound_options(torch_xla, selection["compiler_options"], calls))
@@ -293,4 +318,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "TT_FINETUNE_PJRT_PLACEMENT" in os.environ:
+        from .pjrt_placement import CONTEXT, run_scope
+        run_scope(main, os.environ[CONTEXT])
+    else:
+        main()

@@ -9,6 +9,7 @@ import os
 
 from .dense_compiled_dropout import (
     CompiledTTDropoutController, CompiledTTDropoutSchedule, POSTNORM_NUMERICAL_PROFILE)
+from .dense_attention_semantics import observe_original_torch_functions
 from .dense_dropout import DenseDropoutController
 
 ENVIRONMENT = 'TT_FINETUNE_DENSE_COMPILED_DROPOUT_SCHEDULE'
@@ -89,10 +90,118 @@ def observe_compiled_dropout_controller(model, canonical, *, seed, schedule, seq
         numerical_profile=POSTNORM_NUMERICAL_PROFILE,linear_bases=tuple(linear_bases))
 
 
+def functional_forward_topology(d, batch_size):
+    return (batch_size>1 and d.block_norm_placement=='sequential_pre_norm'
+            and d.norm_kind=='layer_norm' and d.mlp_kind=='ordinary'
+            and d.qkv_projection_layout=='separate' and d.attention_qk_norm is None
+            and not d.layer_geometries
+            and d.rope.uses_rope and d.rope.rotary_dimension==d.head_dimension
+            and d.attention_heads>d.kv_heads>0 and d.attention_heads%d.kv_heads==0)
+
+
+def functional_forward_geometry(canonical, batch_size):
+    return (functional_forward_topology(canonical.architecture,batch_size)
+            and not canonical.global_projections and canonical.final_norm is not None
+            and all({p.role for p in layer.projections}=={'q','k','v','o','mlp_up','mlp_down'}
+                    for layer in canonical.layers))
+
+
+def promoted_functional_ordinal_topology(d, batch_size):
+    return (batch_size > 1 and d.norm_kind == 'layer_norm'
+            and d.block_norm_placement == 'sequential_pre_norm' and d.mlp_kind == 'ordinary'
+            and d.qkv_projection_layout == 'fused_linear' and not d.rope.uses_rope
+            and d.attention_heads >= d.kv_heads > 0 and d.attention_heads % d.kv_heads == 0
+            and d.head_dimension % 32 == 0 and d.hidden_size == d.attention_heads*d.head_dimension
+            and d.attention_qk_norm is None and not d.layer_geometries and d.moe is None
+            and not d.local_attention_layers and d.attention_window is None
+            and d.causal and d.decoder_only)
+
+
+def functional_forward_schedule(args):
+    return (type(args.gradient_accumulation_steps) is int and args.gradient_accumulation_steps > 0
+            and args.max_grad_norm is not None
+            and args.max_grad_norm>0 and args.save_strategy=='none' and not args.gradient_checkpointing)
+
+
+def verify_functional_forward_geometry(controller, canonical, batch_size, sequence_length):
+    from .dense_phased_dropout import FunctionalForwardDropoutPlan, PhasedDropoutController
+
+    if controller is None:
+        return False
+    if type(controller) is not PhasedDropoutController:
+        raise ValueError('functional forward needs its verified original clock')
+    plan=controller.frame().plan
+    if (type(plan) is not FunctionalForwardDropoutPlan or not functional_forward_geometry(canonical,batch_size)
+            or plan.sites[0].shape!=(batch_size,sequence_length,canonical.architecture.hidden_size)
+            or len(plan.sites)!=1+3*len(canonical.layers)):
+        raise ValueError('functional forward clock differs from the loaded dense geometry')
+    return True
+
+
+@observe_original_torch_functions()
+def observe_functional_forward_dropout_controller(model,canonical,*,seed,root_seed,batch_size,sequence_length):
+    """Bind the existing frozen-input, probability and projection-output observers."""
+    import torch
+    from .dense_external_mask import observe_dense_external_masks
+    from .dense_input_edges import observe_dense_input_edges
+    from .dense_output_dropout import observe_dense_output_dropout
+    from .dense_phased_dropout import (
+        FunctionalForwardDropoutPlan,PhasedDropoutController,PhasedDropoutSite,SeedPhase,
+    )
+
+    if (type(batch_size) is not int or batch_size<=1 or type(sequence_length) is not int
+            or sequence_length<=0 or sequence_length%32):
+        raise ValueError('functional forward observation needs one actual tiled true-batch geometry')
+    masks=observe_dense_external_masks(model,canonical,tokens=sequence_length,
+        batch_size=batch_size,split_functional=True)
+    input_plan=observe_dense_input_edges(model,canonical,sequence_length=sequence_length,
+        dropout_namespace='decoder.input',batch_size=batch_size)
+    if len(input_plan.dropout_sites)!=1:
+        raise ValueError('functional forward needs the single observed embedding site')
+    sites=[]
+
+    def add(site,shape):
+        if site is None or site.dtype!=torch.bfloat16:
+            raise ValueError('functional forward has an unowned stochastic precision or boundary')
+        sites.append(PhasedDropoutSite(site.identity,'forward',len(sites),site.probability,shape,
+            'bf16','functional_dropout'))
+
+    def observe_output(mapping,module_path,output_role,projections,descriptor,namespace,**options):
+        if not module_path or not projections or any(not p.path.startswith(module_path+'.') for p in projections):
+            raise ValueError('functional forward dropout needs its actual distinct nested module')
+        observed=observe_dense_output_dropout(model.get_submodule(module_path),
+            projection_attributes={p.role:p.path.removeprefix(module_path+'.') for p in projections},
+            projection_widths={p.role:p.output_features for p in projections},
+            output_role=output_role,hidden_features=descriptor.hidden_size,
+            namespace=f'decoder.layer.{mapping.index}.{namespace}',batch_size=batch_size,**options)
+        if len(observed.sites)!=1:
+            raise ValueError('functional forward needs one observed dropout per projection output')
+        return observed.sites[0]
+
+    residual=(batch_size,sequence_length,canonical.architecture.hidden_size)
+    add(input_plan.dropout_sites[0],residual)
+    attention_roles={'q','k','v','o'}
+    for mapping in canonical.mapping.layers:
+        descriptor=canonical.architecture.for_layer(mapping.index)
+        execution,_mask=masks[mapping.index]
+        probability=execution.probability_dropout
+        add(probability,(batch_size,descriptor.attention_heads,sequence_length,sequence_length))
+        attention=tuple(p for p in mapping.projections if p.role in attention_roles)
+        mlp=tuple(p for p in mapping.projections if p.role not in attention_roles)
+        add(observe_output(mapping,mapping.attention_path,'o',attention,descriptor,'attention',
+            rotary_dimension=descriptor.rope.rotary_dimension,probability_site=probability),residual)
+        add(observe_output(mapping,mapping.mlp_path,'mlp_down',mlp,descriptor,'mlp'),residual)
+    plan=FunctionalForwardDropoutPlan(root_seed,3,(SeedPhase('forward',1),),tuple(sites))
+    return PhasedDropoutController(plan,model_seed=seed),masks
+
+
 def apply_owned_dropout(owner, value, frame, *, backward=False):
     from .dense_compiled_dropout import CompiledTTDropoutOwner
     if isinstance(owner,CompiledTTDropoutOwner):
         method = owner.apply_backward if backward else owner.apply
         return method(value,frame,logical_shape=owner.logical_shape or (1,*tuple(value.shape)))
+    from .dense_phased_dropout import PhasedDropoutOwner
+    if backward and isinstance(owner,PhasedDropoutOwner) and owner.flattened:
+        return owner.replay_functional_adjoint(value,saved_frame=frame)
     # Historical SplitMix/BF16-mask-div math and call order are unchanged.
     return owner.apply(value,frame)

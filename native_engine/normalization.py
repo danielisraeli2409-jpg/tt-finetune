@@ -423,7 +423,7 @@ def direct_packed_phi_snapshot_cells(program, *, initialized_owners=None):
     return cells
 
 
-def _original_packed_state_reader_ports(program, *, frozen_compaction=False):
+def _original_packed_state_reader_ports(program, *, frozen_compaction=False, initialized_reader=False):
     """Match the original private reader of the actual initialized state."""
     if (not program.get("original_finite_streamed_reset_horizon")
             or program.get("initial_optimizer_step", 0)
@@ -440,7 +440,7 @@ def _original_packed_state_reader_ports(program, *, frozen_compaction=False):
     layouts = {row["label"]: row for row in program["layouts"]}
     modules = {row["image"]["binary_id"]: row["metadata"] for row in program["modules"]}
     initial_descriptor = None
-    if frozen_compaction and program.get("original_frozen_static_upload_order") is True:
+    if initialized_reader or (frozen_compaction and program.get("original_frozen_static_upload_order") is True):
         writers = [op for op in program["blocks"]["initialization"] if initial in op["outputs"]]
         if len(writers) == 1 and writers[0]["kind"] == "submit":
             writer, = writers
@@ -464,7 +464,15 @@ def _original_packed_state_reader_ports(program, *, frozen_compaction=False):
         expected = original_ports.get(original_private_input_contract(document), ())
         rows, _ = select(document)
         actual = [row["port"] for row in rows]
-        if port["port"] in expected and actual == expected:
+        if initialized_reader:
+            # Recover only the input which consumes this initialized bank. Other
+            # ports on the same binary still need the global caller proof.
+            if initial_descriptor is not None and any(
+                    row["port"] == port["port"] and row["target"]["desc"] == initial_descriptor for row in rows):
+                ports = selected.setdefault(port["binary_id"], [])
+                if port["port"] not in ports:
+                    ports.append(port["port"])
+        elif port["port"] in expected and actual == expected:
             selected[port["binary_id"]] = expected
         elif initial_descriptor is not None and any(
                 row["port"] == port["port"] and row["target"]["desc"] == initial_descriptor for row in rows):
@@ -487,7 +495,8 @@ def has_original_packed_state_reader(program):
             raise ValueError("Original packed reader parent changed")
         before = read(parent["path"])
         scope = _original_packed_state_reader_ports(
-            before, frozen_compaction="original_loss_compaction_ports" in proof)
+            before, frozen_compaction="original_loss_compaction_ports" in proof,
+            initialized_reader="initialized_reader_extension" in proof)
         current = {m["image"]["binary_id"]: m for m in program["modules"] if m["image"]["binary_id"] in scope}
         expected = {m["image"]["binary_id"]: m for m in normalized["modules"] if m["image"]["binary_id"] in scope}
         if not scope or current != expected:
@@ -496,10 +505,15 @@ def has_original_packed_state_reader(program):
     return bool(_original_packed_state_reader_ports(program))
 
 
-def _bind_packed_reader_snapshot_pool(program, metal_root, *, loss_ports=None):
+def _bind_packed_reader_snapshot_pool(program, metal_root, *, loss_ports=None, full_prefix=None):
     """Pair the lossless ABI with the original explicitly owned phi snapshots."""
     loss_ports = loss_ports or {}
-    selected = _original_packed_state_reader_ports(program, frozen_compaction=bool(loss_ports))
+    selected = _original_packed_state_reader_ports(
+        program, frozen_compaction=bool(loss_ports), initialized_reader=full_prefix is not None)
+    if full_prefix is not None:
+        selected = {bid: [p for p in ports if p not in full_prefix.get(bid, ())]
+                    for bid, ports in selected.items()}
+        selected = {bid: ports for bid, ports in selected.items() if ports}
     forward = program["experimental_owned_forward"]
     if not selected or selected.keys() & loss_ports.keys() or forward.get("preallocate_persistent_state_phi_snapshots"):
         return program, {}
@@ -509,6 +523,17 @@ def _bind_packed_reader_snapshot_pool(program, metal_root, *, loss_ports=None):
     from .ownership import reserve_fixed_optimizer_snapshots
 
     reserve_fixed_optimizer_snapshots(candidate)
+    if full_prefix is not None:
+        if not candidate["experimental_owned_forward"].get("preallocate_persistent_state_phi_snapshots"):
+            return program, {}
+        # Re-run every shared wrapper and mutation check with the two reserved
+        # snapshots. Require every existing selection, plus only these readers.
+        checked = _postlink_ports(candidate, metal_root)
+        def ports(mapping):
+            return {(bid, port) for bid, ids in mapping.items() for port in ids}
+        if ports(checked) != ports(full_prefix) | ports(selected):
+            return program, {}
+        return candidate, checked
     combined = {**loss_ports, **selected}
     if (candidate["experimental_owned_forward"].get("preallocate_persistent_state_phi_snapshots") is not True
             or _postlink_ports(candidate, metal_root, binaries=combined) != combined):
@@ -857,12 +882,19 @@ def prepare_postlink_private_prefix(program, *, directory, profile):
         # A completed normalization can compose with a disjoint concat
         # prefix. Other cases still use their original single-prefix path.
         return program
+    extended_reader = False
     if loss_ports:
         selected = {**loss_ports, **packed_ports}
         independent = _independent_frozen_ports(program, metal_root, selected=selected)
         selected.update(independent)
     else:
         selected = packed_ports or _postlink_ports(program, metal_root, binaries=concat_scope)
+        if selected and not packed_ports and concat_scope is None and existing_abi is None:
+            program, packed_ports = _bind_packed_reader_snapshot_pool(
+                program, metal_root, full_prefix=selected)
+            if packed_ports:
+                selected = packed_ports
+                extended_reader = True
     if not selected:
         return program
     existing_guards = set(program.get("incoming_BF16_guard_layout_labels", ()))
@@ -891,6 +923,8 @@ def prepare_postlink_private_prefix(program, *, directory, profile):
             "selected": {str(binary): ports for binary, ports in activation.items()},
             "sources": [pin(bf16_activation_layout.__file__), pin(compiled_tensor_effects.__file__)],
         }
+    if extended_reader:
+        proof["initialized_reader_extension"] = True
     if packed_ports:
         proof["packed_state_reader_snapshot_cells"] = program["experimental_owned_forward"][DIRECT_PHI_SNAPSHOT_CELLS]
     if loss_ports:
@@ -971,6 +1005,10 @@ def verify_postlink_private_prefix(program):
         if {str(key): ports for key, ports in loss_ports.items()} != proof["original_loss_compaction_ports"]:
             raise ValueError("Original vocabulary compaction ownership changed")
     packed_snapshots = proof.get("packed_state_reader_snapshot_cells")
+    extended_reader = "initialized_reader_extension" in proof
+    if extended_reader and (proof["initialized_reader_extension"] is not True or not packed_snapshots
+                            or loss_ports or binaries is not None):
+        raise ValueError("Invalid initialized reader snapshot scope")
     if packed_snapshots is not None:
         before = dict(parent, experimental_owned_forward=dict(parent["experimental_owned_forward"]))
         for key, value in (
@@ -979,7 +1017,8 @@ def verify_postlink_private_prefix(program):
             if before["experimental_owned_forward"].pop(key) != value:
                 raise ValueError("Original packed reader snapshot pool changed")
         candidate, packed_ports = _bind_packed_reader_snapshot_pool(
-            before, proof["metal_root"], loss_ports=loss_ports)
+            before, proof["metal_root"], loss_ports=loss_ports,
+            full_prefix=_postlink_ports(before, proof["metal_root"]) if extended_reader else None)
         if not packed_ports or candidate != parent:
             raise ValueError("Original packed reader snapshot pool no longer applies")
         selected = {**loss_ports, **packed_ports}

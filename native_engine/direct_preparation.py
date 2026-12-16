@@ -108,7 +108,7 @@ def _compile_dense(model, descriptor, args, geometry, directory, *,
                    report, config, plugin, tools, options, runtime_digest, model_started, allocator,
                    initial_step, optimizer_state, evaluation=False, learning_rates=None, microbatch_counts=None,
                    evaluation_record_after=None, initial_microstep=0, initial_evaluation=False,
-                   softcap_workspace_pressure=None):
+                   softcap_workspace_pressure=None, public_bf16_loss_pressure=None):
     import torch_xla
     from tt_finetune.runtime.native_execution_policy import compile_options
     from tt_finetune.runtime.native_l1_plan import normal_l1_cb_scope
@@ -151,6 +151,7 @@ def _compile_dense(model, descriptor, args, geometry, directory, *,
         rotary_options = compile_options(worker_policy["options"], config)
         timings["original_frozen_rotary_worker_options"] = dict(rotary_options)
     phased = getattr(model, "_tt_dense_phased_sequential_owned", False)
+    promoted_functional = getattr(model, "_tt_dense_promoted_functional", False)
     restore_phased_input = (phased and args.gradient_accumulation_steps == 1 and microbatch_counts is None
             and args.save_strategy == "none" and args.eval_strategy == "none"
             and not (initial_step or evaluation or initial_evaluation))
@@ -172,7 +173,7 @@ def _compile_dense(model, descriptor, args, geometry, directory, *,
         for target in report.plan.lora_targets)
     with (public_native_attention_memory_scope(config), allocator_driven_training_scope(),
           normal_l1_cb_scope(normal_pool_required=normal_pool_required) as normal_cb_budget,
-          source_unit_loss_scope(args.gradient_accumulation_steps) if phased else nullcontext(),
+          source_unit_loss_scope(args.gradient_accumulation_steps) if phased or promoted_functional else nullcontext(),
           source_dense_unscaled_batch_scope(source_numerical_policy(frames), frames),
           original_frozen_loss_scope(config, geometry, source_norm_kind=descriptor.norm_kind,
                                      source_descriptor=descriptor.to_dict(), symbolic=True) as frozen_loss,
@@ -188,6 +189,7 @@ def _compile_dense(model, descriptor, args, geometry, directory, *,
             microbatch_counts=microbatch_counts, initial_microstep=initial_microstep,
             lora_dropout=config.lora_dropout > 0, initial_evaluation=initial_evaluation,
             restore_phased_input=restore_phased_input, softcap_workspace_pressure=softcap_workspace_pressure,
+            public_bf16_loss_pressure=public_bf16_loss_pressure,
             raw_gqa_initialization=partial(materialize_raw_gqa_for_graph,
                                            checkpoint=config.model_name, job=directory.parent),
             affine_gated_position_materializer=partial(materialize_affine_gated_for_graph,
@@ -252,10 +254,10 @@ def _compile_dense(model, descriptor, args, geometry, directory, *,
 def _configure_dense_source_inputs(config):
     from blacksmith.models.torch.huggingface.hf_models import _source_capture_lora_input_dropout_candidate
 
-    typed_scales = config.adapter_type == "ia3"
+    typed_scales = config.adapter_type == "ia3" or bool(config.lora_use_dora)
     trainable_modules = config.adapter_type == "token_rows" or bool(config.lora_modules_to_save)
     dropout = _source_capture_lora_input_dropout_candidate(config)
-    if typed_scales or config.lora_use_dora:
+    if typed_scales:
         config._tt_native_projection_expression_candidate = True
     if dropout:
         config._tt_native_lora_input_dropout_candidate = True
@@ -272,7 +274,7 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
                    optimizer_state=None, evaluation=False, learning_rates=None, microbatch_counts=None,
                    evaluation_record_after=None, initial_microstep=0, selected_adapter=None,
                    initial_evaluation=False, bounded_loss=None, plain_batched=False,
-                   softcap_workspace_pressure=None):
+                   softcap_workspace_pressure=None, public_bf16_loss_pressure=None):
     import torch
     from blacksmith.models.torch.huggingface.hf_models import get_model
     from blacksmith.tools.reproducibility_manager import ReproducibilityManager
@@ -305,6 +307,12 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
     started = monotonic()
     ReproducibilityManager(config).setup()
     typed_scales, trainable_modules, dropout = _configure_dense_source_inputs(config)
+    from tt_finetune.runtime.dense_compiled_dropout_selection import functional_forward_schedule
+
+    if (not (initial_step or initial_microstep or evaluation or initial_evaluation or dropout or trainable_modules
+             or config.lora_use_dora or learning_rates is not None)
+            and functional_forward_schedule(args)):
+        config._tt_direct_observe_functional_forward = True
     frames = ((geometry["B"], geometry["S"]),)
     if selected_adapter is not None:
         verify_selected_adapter_identity(selected_adapter)
@@ -362,7 +370,9 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
                 or bounded_loss != bounded_batched_streamed_loss(descriptor, geometry)):
             raise ValueError("Direct batched streamed graph lost its actual original model or loss owner")
         actual_plan = report.plan
-        backend = bounded_loss_reference_backend(actual_plan, "auto", prefer_original_safe=bounded_loss is not None)
+        use_safe = bounded_loss is not None or (plain_batched and actual_plan.batch_size > 1
+                    and actual_plan.selection("attention").fallback == "safe_streamed_causal")
+        backend = bounded_loss_reference_backend(actual_plan, "auto", prefer_original_safe=use_safe)
         expected_contract = expected_streamed_contract(actual_plan, requested_backend=backend)
         family = original_attention_family_for_plan(actual_plan, requested_backend=backend)
         targets = [target.role + "_proj" for target in actual_plan.lora_targets
@@ -386,10 +396,14 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
             if paged_options and paged_projection_scale(config, descriptor.to_dict(), geometry,
                     bounded_loss, resolved_targets=targets):
                 projection_scope = geometry
-    # An observed packed owner can keep the fixed single-batch graph path.
-    # Dense-only lifecycle contracts still go through the dense validator.
+    # A loaded single-batch stack has the same ordered gradient window as
+    # a directly packed stack. A verified cadence must not turn it into a
+    # dense stack. Keep dense-only lifecycle and actual-batch contracts.
+    streamed_window = (geometry["B"] == 1 and microbatch_counts is not None
+                       and getattr(config, "_tt_native_accumulation_candidate", False) is True)
     if (config.use_tt and bounded_loss is None and not plain_batched
-            and (stack_owner != STREAMED_IMPLEMENTATION or args.gradient_accumulation_steps != 1
+            and (stack_owner != STREAMED_IMPLEMENTATION
+                 or (args.gradient_accumulation_steps != 1 and not streamed_window)
                  or evaluation or initial_evaluation or learning_rates is not None or optimizer_state is not None)):
         if report is None:
             from tt_finetune.errors import TTUnsupportedGeometryError
@@ -402,7 +416,6 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
                 + (f". Owner decisions: {detail}" if detail else ""))
         from .original_frozen_loss import loss_pressure
 
-        config = config.model_copy(update={"gradient_accumulation_steps": args.gradient_accumulation_steps})
         frozen_loss = loss_pressure(config, geometry, source_norm_kind=descriptor.norm_kind,
                                     source_descriptor=descriptor.to_dict())
         if frozen_loss is not None and "original_wide_frozen_compiler_options" in frozen_loss:
@@ -414,9 +427,12 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
             optimizer_state=optimizer_state, evaluation=evaluation, learning_rates=learning_rates,
             microbatch_counts=microbatch_counts, evaluation_record_after=evaluation_record_after,
             initial_microstep=initial_microstep, initial_evaluation=initial_evaluation,
-            softcap_workspace_pressure=softcap_workspace_pressure)
+            softcap_workspace_pressure=softcap_workspace_pressure,
+            public_bf16_loss_pressure=public_bf16_loss_pressure)
     if softcap_workspace_pressure is not None:
         raise ValueError("The observed softcap loss workspace requires the original dense compiler owner")
+    if public_bf16_loss_pressure is not None:
+        raise ValueError("Stock BF16 loss workspace pressure requires its actual dense head owner")
     if evaluation or initial_evaluation:
         raise ValueError("Direct held-out graph preparation needs the dense compiler owner")
     if original_retention:
@@ -508,7 +524,8 @@ def _compile_graph(config, args, geometry, directory, *, plugin, tools, allocato
                 additional_reserved_bytes=selection.additional_reserved_bytes,
                 layerwise_local_replay=selection.layerwise_local_replay,
                 replay_memory_schedule=selection.replay_memory_schedule,
-                public_loss_contract="public_logits", batched_loss_policy=loss_policy)
+                public_loss_contract="public_logits", batched_loss_policy=loss_policy,
+                gradient_accumulation_steps=args.gradient_accumulation_steps)
             packed_memory = memory.to_dict()
             if not memory.admitted:
                 from .request import CandidateDeclined
@@ -647,7 +664,7 @@ def _bind_graph(compiled, initializers, exports, updates, *, embedding, head_wei
     if splitmix_inputs is not None:
         from tt_finetune.runtime.native_splitmix_inputs import verify_direct_splitmix_inputs
 
-        splitmix_inputs = verify_direct_splitmix_inputs(**splitmix_inputs, geometry=geometry,
+        splitmix_inputs = verify_direct_splitmix_inputs(**splitmix_inputs, geometry=geometry, accumulation=accumulation,
                                                        compiled=compiled, updates=updates)
     selected_regions, normalization = normalize_direct_instances(selected_regions)
     phase_timings["recurrence_inference_and_region_normalization_seconds"] = monotonic() - started
@@ -679,7 +696,7 @@ def _bind_graph(compiled, initializers, exports, updates, *, embedding, head_wei
     fragment["experimental_cache_free_instance_normalization"] = normalization
     phase_timings["compiled_graph_port_binding_seconds"] = monotonic() - started
     started = monotonic()
-    roles = ("initial_hidden", "input_ids", "labels")
+    roles = ("initial_hidden", "input_ids", "labels", "attention_context")
     if optimizer_schedule is not None:
         from tt_finetune.runtime.native_optimizer_inputs import ROLES
 
@@ -734,9 +751,8 @@ def _bind_graph(compiled, initializers, exports, updates, *, embedding, head_wei
     return sealed, selected, selected_regions, losses, recurrence
 
 
-def checked_softcap_workspace_pressure(identity):
+def checked_loss_workspace_failure(identity):
     """Recover the allocator witness from the ended invocation's pinned artifacts."""
-    from .memory_policy import original_softcap_loss_workspace_pressure
     from .structural import pin, read
 
     def checked(item):
@@ -757,7 +773,7 @@ def checked_softcap_workspace_pressure(identity):
             or supervision["device"] != request["context"]["device"]
             or supervision["inherited_lease_descriptors"] != request["context"]["lease_descriptors"]
             or request["resume"] or checked(request["inputs"])["initial_state"]["data_plan"] != receipt["data_plan"]):
-        raise ValueError("Softcap workspace reconsideration requires a zero-update drained invocation")
+        raise ValueError("Loss workspace reconsideration requires a zero-update drained invocation")
     program = checked(receipt["failed_program"])
     failure = checked(receipt["report"])
     executed = failure["prepared_program_worker"]
@@ -765,11 +781,33 @@ def checked_softcap_workspace_pressure(identity):
             or executed["program"]["template"] != receipt["template"]
             or failure["device_close_failure_owners_quarantined"] is not False
             or executed["runtime"]["sha256"] != checked(request["binding"])["runtime"]["sha256"]):
-        raise ValueError("Softcap workspace reconsideration lost its executed program")
+        raise ValueError("Loss workspace reconsideration lost its executed program")
     observed = receipt["workspace_capacity"]["snapshot"]
     if failure["allocator_failure_snapshot"]["sha256"] != observed["sha256"]:
-        raise ValueError("Softcap workspace snapshot changed")
-    return original_softcap_loss_workspace_pressure(program, dict(failure, allocator_failure_snapshot=observed))
+        raise ValueError("Loss workspace snapshot changed")
+    return program, dict(failure, allocator_failure_snapshot=observed), receipt["workspace_capacity"]
+
+
+def checked_softcap_workspace_pressure(identity):
+    from .memory_policy import original_softcap_loss_workspace_pressure
+
+    failure = checked_loss_workspace_failure(identity)
+    return None if failure is None else original_softcap_loss_workspace_pressure(*failure[:2])
+
+
+def checked_public_bf16_loss_pressure(identity):
+    from .memory_policy import arena_capacity_receipt
+    from .original_optimizer_loader import original_scope
+    from .stock_metadata_workspace import public_bf16_loss_capacity_pressure
+
+    failure = checked_loss_workspace_failure(identity)
+    if failure is None:
+        return None
+    program, failure, capacity = failure
+    if arena_capacity_receipt(failure) != capacity:
+        raise ValueError("Stock BF16 loss capacity receipt differs from its pinned allocator evidence")
+    with original_scope(program.get("original_optimizer_resources")):
+        return public_bf16_loss_capacity_pressure(program, failure, capacity)
 
 
 def _prepare_numerical_graph(request, directory, args):
@@ -823,16 +861,13 @@ def _prepare_numerical_graph(request, directory, args):
             use_dora=config.lora_use_dora, lora_plus_ratio=config.lora_plus_lr_ratio,
             lora_dropout=config.lora_dropout, trainable_modules=config.lora_modules_to_save):
         rates = [args.learning_rate] * args.max_steps
-    from .direct_inputs import optimizer_microbatch_prefix, update_window_counts
+    from .direct_inputs import bind_update_cadence, optimizer_microbatch_prefix
 
-    counts, windows = None, (1,)
+    counts = None
+    windows = bind_update_cadence(config, request.get("update_cadence"), accumulation, geometry, args.max_steps)
     if accumulation > 1:
         from math import lcm
 
-        windows = update_window_counts(request.get("update_cadence"), accumulation, geometry,
-                                       finite_horizon=args.max_steps)
-        if not windows:
-            raise ValueError("Direct accumulation needs proven optimizer windows for the invocation")
         period = len(windows) if rates is not None else lcm(len(windows), 2)
         variable = len(set(windows)) > 1
         minimum = len(windows) + 2 if evaluation else period + 2
@@ -873,6 +908,11 @@ def _prepare_numerical_graph(request, directory, args):
         softcap_workspace_pressure = checked_softcap_workspace_pressure(request["softcap_workspace_retry"])
         if softcap_workspace_pressure is None:
             raise ValueError("The original softcap memory alternative lost its allocator evidence")
+    public_bf16_loss_pressure = None
+    if "public_bf16_loss_retry" in request:
+        public_bf16_loss_pressure = checked_public_bf16_loss_pressure(request["public_bf16_loss_retry"])
+        if public_bf16_loss_pressure is None:
+            raise ValueError("Stock BF16 loss reconsideration lost its allocator evidence")
     with scope:
         (embedding, head_weight, norm_weight, packed, architecture, compiled, initializers,
          exports, updates, timing, backing, head_role) = _compile_graph(
@@ -886,7 +926,7 @@ def _prepare_numerical_graph(request, directory, args):
             selected_adapter=request.get("selected_adapter"), initial_evaluation=initial_evaluation,
             bounded_loss=request.get("bounded_loss"),
             plain_batched=request.get("plain_batched_public_logits", False),
-            softcap_workspace_pressure=softcap_workspace_pressure)
+            softcap_workspace_pressure=softcap_workspace_pressure, public_bf16_loss_pressure=public_bf16_loss_pressure)
     evaluations = {name: exports[name] for name in ("initial_heldout", "heldout") if name in exports}
     if evaluations:
         private_regions = {region for item in evaluations.values() for region in item["regions"]}
@@ -1306,6 +1346,44 @@ def emit_repriced_graph(request_path, evidence_path):
         return _emit_repriced_graph(request_path, evidence_path)
 
 
+def _verify_retention_runtime(request, worker, evidence, actual, steps):
+    """Bind the allocator observation to the same controller selected at launch."""
+    from .deferred_sdk import FIELD, worker_builds
+    from .optimization import checked_reference
+    from .structural import pin, read
+
+    profile = request["profile"]
+    expected = request["runtime_contract"]["runtime"]
+    manifest = read(checked_reference(worker["binding"])["path"])
+    if manifest["runtime"] != expected:
+        raise ValueError("Retention binding differs from the requested base runtime")
+    builds = worker_builds(profile, manifest, worker)
+    approval = None
+    if builds is not None:
+        launch = dict(path=profile["profile_path"], sha256=profile["profile_sha256"])
+        if worker["launch_profile"] != launch or read(checked_reference(launch)["path"])[FIELD] != profile[FIELD]:
+            raise ValueError("Retention worker selected a different recording group")
+        output = Path(worker["output"])
+        decision = read(output / "recording" / "DECISION.json")
+        recording = decision["recording"]
+        expected = builds["physical"]["runtime"]
+        if (Path(evidence["observation"]["path"]) != output / "execution" / "native_program_metrics.json"
+                or decision["builds"] != profile[FIELD]
+                or decision["request_sha256"] != evidence["request"]["sha256"]
+                or decision["steps"] != steps or decision["program"] != actual["program"]
+                or recording["inputs_sha256"] != worker["inputs"]["sha256"]
+                or recording["controller_sha256"] != expected["sha256"]
+                or pin(output / "recording" / "bound" / "APPROVED.json") != checked_reference(recording)):
+            raise ValueError("Retention recording does not match its verified invocation")
+        approval = read(recording["path"])
+        if (approval["program_sha256"] != actual["program"]["sha256"]
+                or approval["inputs_sha256"] != recording["inputs_sha256"] or approval["steps"] != steps):
+            raise ValueError("Retention workspace approval differs from the calibration program")
+    if actual["runtime"] != expected:
+        raise ValueError("Retention observation used a different physical runtime")
+    return approval
+
+
 def _emit_repriced_graph(request_path, evidence_path):
     from tt_finetune.text_data.core import write_json
     from .direct_placement import prepare_direct_owners
@@ -1334,8 +1412,8 @@ def _emit_repriced_graph(request_path, evidence_path):
     actual = observation["prepared_program_worker"]
     device = worker["context"]["device"]
     allocator = read_allocator_observation(request["allocator"])
+    approval = _verify_retention_runtime(request, worker, evidence, actual, steps)
     if (allocator["device_identity"][1] != Path(device).name
-            or actual["runtime"] != request["runtime_contract"]["runtime"]
             or actual["program"]["template"] != prepared["template"]
             or actual["prepared_input_frames"] != steps
             or actual["retained_python_input_frames_after_runtime_return"] != 0
@@ -1351,7 +1429,7 @@ def _emit_repriced_graph(request_path, evidence_path):
     proof = read(checked_reference(component["proof"])["path"])
     logical = read(checked_reference(proof["input"])["path"])
     selected, forecast = reprice_retention(observation, bound, logical, component,
-                                          binding_identity=actual["program"]["sha256"])
+                                          binding_identity=actual["program"]["sha256"], approval=approval)
     directory = job / "selected-retention"
     directory.mkdir()
     selection = directory / "RETENTION_PLACEMENT.json"

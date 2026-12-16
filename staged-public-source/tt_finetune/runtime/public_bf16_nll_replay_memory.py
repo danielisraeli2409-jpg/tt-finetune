@@ -96,6 +96,19 @@ def require_bound_streamed_replay_loss_memory(memory,binding):
     expected=HEAD_RMS_SAFE_STREAMED_CONTRACT if g['qk_norm'] else SAFE_STREAMED_CONTRACT
     if identity['head_replay_identity']['numerical_contract']!=expected:
         raise RuntimeError('selected streamed replay-loss memory changed its numerical replay contract')
+    if memory.get('host_lookup_only_causal_edges') is True:
+        from .causal_lm import CausalLMDeviceEdges
+
+        edges = binding.edges
+        lookup = edges.embedding_weight_host
+        if (type(edges) is not CausalLMDeviceEdges or edges is not binding.target
+                or edges.lm_head_weight is not binding.head
+                or edges.embedding_weight is not None or edges.lm_head_weight_t is not None
+                or lookup is None or lookup.device.type != 'cpu' or lookup.dtype != torch.bfloat16
+                or tuple(lookup.shape) != tuple(binding.head.shape)):
+            raise RuntimeError('Selected streamed causal-edge storage lost its HOST lookup or canonical head')
+    if memory.get('shared_bucket_trainable_bank'):
+        binding.engine.verify_shared_trainable_bank()
     rows={int(s):w for s,w in selected['physical_bucket_workspaces'].items()}
     if set(rows)!=set(memory['physical_sequences']) or not set(rows)<=set(binding.geometries):
         raise RuntimeError('selected streamed replay-loss memory changed its admitted physical buckets')
@@ -105,6 +118,6 @@ def require_bound_streamed_replay_loss_memory(memory,binding):
         if row!=expected or actual.batch_size!=g['batch_size'] or actual.sequence_length!=sequence:
             raise RuntimeError('selected streamed replay-loss memory changed its head/physical geometry/reservation')
     binding.validate_idle()
-    binding.engine.validate_checkpoint_boundary()
+    binding.engine.validate_geometry_boundary()
     binding._selected_replay_memory=dict(contract=CONTRACT,policy=HANDOFF_POLICY,
         physical_sequences=sorted(rows),source='actual_preupload_streamed_packing_and_actual_installed_output_owner')

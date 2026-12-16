@@ -655,9 +655,17 @@ def completed_input_io_observations(report):
         device_owned_between_explicit_input_IO=ring.get('device_owned_between_explicit_input_IO',False),
         input_IO_is_not_numerical_operation_dispatch=True)
 
-def _verify_worker_runtime_preload(manifest):
+def _verify_worker_runtime_preload(manifest, *, recording=None):
     """Require the exact runtime and its explicitly authorized dependencies."""
     expected = manifest["runtime"]["path"]
+    if recording is not None:
+        from .deferred_sdk import verify_group, verify_mapped
+        from .worker import loaded_file_paths
+        build = verify_group(recording["receipts"])["physical"]
+        if build["runtime"] != recording["runtime"]:
+            raise ValueError("Deferred physical build changed before admission")
+        verify_mapped(build, loaded_file_paths())
+        expected = build["runtime"]["path"]
     from tt_finetune.runtime.native_qualified_sdk_repairs import descriptor_for_container,verify_worker_environment
     verify_worker_environment(manifest)
     repair = descriptor_for_container(manifest) or manifest.get('request', {}).get('experimental_sdk_descriptor_repair')
@@ -674,7 +682,7 @@ def _verify_worker_runtime_preload(manifest):
     expected, _ = diagnostic_preload(expected, manifest["status"], os.environ)
     if os.environ.get("LD_PRELOAD") != expected:
         raise RuntimeError("Native worker must preload its exact runtime before SDK initialization")
-    return expected
+    return build["sdk_libraries"] if recording is not None else None
 
 
 def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
@@ -703,7 +711,9 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
     for name, expected in required.items():
         if os.environ.get(name) != expected:
             raise RuntimeError("Prepared Native worker runtime environment changed: " + name)
-    _verify_worker_runtime_preload(manifest)
+    worker_context=json.loads(os.environ.get('TT_FINETUNE_NATIVE_WORKER_CONTEXT','{}'))
+    recording = worker_context.get("recording_request")
+    sdk_contract = _verify_worker_runtime_preload(manifest, recording=recording)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     from tt_finetune.runtime.native_optional_diagnostics import enable_native_memory_reports
@@ -711,7 +721,6 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
         runtime_mode=getattr(args,'runtime_mode','isolated'))
     audit_metrics={}
     progress=None
-    worker_context=json.loads(os.environ.get('TT_FINETUNE_NATIVE_WORKER_CONTEXT','{}'))
     preparation_clocks = worker_context.get('source_free_worker_clocks')
     if preparation_clocks is not None:
         preparation_clocks["worker_binding_verified"] = binding_verified_ns
@@ -752,14 +761,21 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
         input_window_size = input_window_for_invocation(input_policy, steps=steps)
     retry = worker_context.get("observed_workspace_retry")
     runtime_contract = None
-    if retry is not None and manifest.get("runtime_build") is not None:
+    if manifest.get("runtime_build") is not None:
         from tt_finetune.runtime.native_runtime_artifact import NativeRuntimeSource
         from .memory_policy import runtime_capabilities
 
         source = NativeRuntimeSource.packaged()
+        source_manifest = source.manifest()
+        from .stock_metadata_workspace import RESHAPE_CACHE_LIBRARIES
+
         runtime_contract = dict(runtime=manifest["runtime"], candidate_admitted=True,
-            runtime_capabilities=runtime_capabilities(source.manifest(),
-                manifest["runtime_build"]["source_manifest_sha256"]))
+            runtime_capabilities=runtime_capabilities(source_manifest,
+                manifest["runtime_build"]["source_manifest_sha256"]),
+            sdk_libraries={row["path"]: row["sha256"] for row in source_manifest["files"]
+                if row["root"] == "runtime_root" and row["path"] in RESHAPE_CACHE_LIBRARIES})
+        if recording is not None:
+            runtime_contract.update(runtime=recording["runtime"], sdk_libraries=sdk_contract)
     program_identity = prepare_training_program(
         manifest["template"], steps=steps, output=output / "PROGRAM.json",
         committed_progress=progress,
@@ -778,6 +794,27 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
     )
     if preparation_clocks is not None:
         preparation_clocks["worker_invocation_program_prepared"] = time.monotonic_ns()
+    approved = None
+    runtime = manifest["runtime"]
+    if recording is not None:
+        from .recording_preparation import prepare_recording
+        from tt_finetune.runtime.native_input_tape import NativeInputTape
+        from tt_finetune.runtime.native_runtime_artifact import require_inherited_native_lease
+        require_inherited_native_lease(lease_descriptors, lease_paths)
+        if (not real_training or runtime_contract is None or retry is not None
+                or not isinstance(prepared_data, NativeInputTape)
+                or prepared_data.metadata != NativeInputTape(recording["inputs"]).metadata):
+            raise ValueError("Deferred recording requires the invocation's verified finite tape")
+        runtime = recording["runtime"]
+        program_identity, approved = prepare_recording(
+            directory=output / "recording", receipts=recording["receipts"], lane_root=recording["lane_root"],
+            inputs=recording["inputs"], program=program_identity, steps=steps,
+            input_semantics=manifest["input_semantics"], request_sha256=recording["request_sha256"])
+        binding.verify()
+        if prepared_data.metadata != NativeInputTape(recording["inputs"]).metadata:
+            raise ValueError("Prepared input data changed during resource admission")
+        if preparation_clocks is not None:
+            preparation_clocks["worker_recording_verified"] = time.monotonic_ns()
     program = json.loads(Path(program_identity["path"]).read_text())
     contract = NativeDataContract.from_program(program, **manifest["input_semantics"])
     # This declared port remains for the literal numerical input ABI. The
@@ -786,7 +823,6 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
     from tt_finetune.runtime.native_input_tape import NativeInputTape, auxiliary_input_preparer
     isolated_tape = isinstance(prepared_data, NativeInputTape)
     prepare_auxiliary=auxiliary_input_preparer(program,contract)
-    runtime = manifest["runtime"]
     library = ctypes.CDLL(runtime["path"], mode=os.RTLD_NOW | os.RTLD_LOCAL)
     checkpoint_publisher=None
     if 'checkpoint_schedule'in program:
@@ -815,6 +851,7 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
                 output_dir=output / "execution", lease_descriptors=lease_descriptors,
                 lease_paths=lease_paths,
                 checkpoint_publisher=checkpoint_publisher,
+                approved_recording=approved, recording_libraries=sdk_contract,
                 observe_prelaunch_allocations=observe_prelaunch_allocations,
             )
 
@@ -849,6 +886,9 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
                          all_evolving_updates_complete=True,
                          selected_adapter=manifest["request"]["model"].get("selected_adapter_identity"))
         execution.update(completed_input_io_observations(result))
+        if approved is not None:
+            execution["approved_recording"] = approved
+            execution["recording_placement"] = result["recording_placement"]
         if program.get("device_schedule", {}).get("command_storage_policy") == "HOST_STAGED_SINGLE_REGION_COMMANDS":
             from .memory_policy import paged_execution_receipt
 
@@ -869,7 +909,17 @@ def execute_prepared_training(*, binding, model, args, prepared_data, tokenizer,
                 initial_state_directory=output / "execution")
         # The checkpoint writer already made this payload. Do not retain its
         # additional state copies during the separate standard PEFT export.
-        del checkpoint_payload
+        del checkpoint_payload, state
+    if approved is not None:
+        # The complete workspace history is durable in native_program_metrics.
+        # It has been verified and no evaluation or exporter consumes it.
+        # Avoid holding the SDK's allocation history and decoded module graph
+        # while the isolated PEFT exporter opens the base weights.
+        result.pop("physical_workspace", None)
+        if "terminal_evaluation" not in program and "evaluation_schedule" not in program:
+            program = {k: program[k] for k in ("native_gradient_checkpointing",) if k in program}
+        from .deferred_sdk import release_preparation_heap
+        release_preparation_heap()
     if real_training:
         adapter_directory = "token_rows" if model.adapter_config.adapter_type == "token_rows" else "peft_adapter"
         _export(model, tokenizer, checkpoint, output / adapter_directory, output / "export.log",
@@ -1024,17 +1074,25 @@ def _result(backend, binding, metrics, *, initial, maximum, log_path, write_repo
         with preflight.open("x") as stream:
             json.dump(binding.manifest, stream, indent=2)
             stream.write("\n")
+    from tt_finetune._terminal import current
+    display = current()
     timings = metrics.get("step_seconds", [])
     if show_training_progress is None:show_training_progress=show_progress
     for step, loss in enumerate(metrics["train_losses"], initial + 1):
         if show_training_progress and (step % backend.args.logging_steps == 0 or step == maximum):
             elapsed = timings[step - initial - 1] if timings else None
+            if display is not None:
+                display.update(step, maximum, loss, elapsed)
+                continue
             text = f"tt-finetune step {step}/{maximum} | loss {loss:.6f}"
             if elapsed is not None:
                 text += f" | {elapsed * 1000:.1f}ms"
             print(text + " | Native", flush=True)
     if show_progress:
         for event in metrics.get('evaluation_events',()):
+            if display is not None:
+                display.eval(event["step"], event["loss"], event.get("seconds"))
+                continue
             print(f"tt-finetune eval | step {event['step']} | loss {event['loss']:.6f} | "
                   f"{event['supervised_tokens']} targets | Native",flush=True)
     return TTTrainResult(

@@ -180,6 +180,11 @@ class DenseDropoutOwner:
 
             output = stream_initialized_input(
                 'dense.dropout.output_zero', torch.zeros(value.shape, dtype=value.dtype), self.device)
+        # A lazy projection sliced into N separate mask submissions otherwise
+        # executes its complete upstream graph N times. Keep a single device
+        # root. Every mask still uses its original row offset and frame.
+        if self.device.type == 'xla' and rows > 32:
+            value, = self._retire(value)
         output, = self._retire(output)
         for start in range(0, rows, 32):
             count = min(32, rows-start)

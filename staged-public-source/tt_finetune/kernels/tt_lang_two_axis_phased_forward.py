@@ -5,7 +5,7 @@ ThreeFry uses the complete logical site's coordinates and runtime key/counter.
 Only linear vectors/statistics and one fixed metadata tile reach DRAM.
 Not model accuracy, routing, physical-peak or whole-engine acceptance.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from functools import lru_cache,wraps
 import hashlib
 import json
@@ -19,7 +19,8 @@ from tt_finetune.kernels import tt_lang_two_axis_bf16_score as bf16
 from tt_finetune.kernels import tt_lang_two_axis_fp32_probability as fp32
 from tt_finetune.kernels.tt_lang_two_axis_typed_attention import once
 from .tt_lang_threefry_random_access import ThreeFryTilePlan
-from .tt_lang_phased_dropout_boundary import dropout_fragment
+from .tt_lang_phased_dropout_boundary import dropout_fragment, functional_fp32_gain_bits
+from .tt_lang_two_axis_canonical_score import CanonicalScorePhases, _post_mask_scalar_score, _scalar_fifo
 from .tt_lang_two_axis_finite_floor import maximum_to_score
 
 ttl=None
@@ -30,12 +31,19 @@ tt_lang_operation=None
 class MixedLoopForwardPlan(NativeLoopForwardPlan):
     qkv_dtype:torch.dtype=torch.bfloat16
     probability:float=.1
+    functional_fp32:bool=field(default=False,kw_only=True)
+    score_phases:CanonicalScorePhases|None=field(default=None,kw_only=True)
     actual_batch_owned=False
 
     def __post_init__(self):
         super().__post_init__();g=self.geometry
-        if ((g.batch_size!=1 and not self.actual_batch_owned) or not g.causal or g.window is not None
-                or g.mask_fill!=torch.finfo(torch.bfloat16).min
+        if ((g.batch_size!=1 and not (self.actual_batch_owned or self.functional_fp32))
+                or type(self.functional_fp32) is not bool
+                or (self.functional_fp32 and self.qkv_dtype != torch.float32)
+                or not g.causal or g.window is not None
+                or (self.score_phases is None and g.mask_fill!=torch.finfo(torch.bfloat16).min)
+                or (self.score_phases is not None and (type(self.score_phases) is not CanonicalScorePhases
+                    or self.qkv_dtype!=torch.float32 or not math.isfinite(g.mask_fill)))
                 or self.qkv_dtype not in (torch.bfloat16,torch.float32)
                 or type(self.probability) is not float or not math.isfinite(self.probability)
                 or not 0.<self.probability<1.):
@@ -47,6 +55,14 @@ class MixedLoopForwardPlan(NativeLoopForwardPlan):
         g=self.geometry
         shape=(g.heads,g.tokens,g.tokens) if g.batch_size==1 else (g.batch_size,g.heads,g.tokens,g.tokens)
         return ThreeFryTilePlan(shape,23)
+
+    @property
+    def arg_roles(self):
+        return ('in',)*4+('out',)*3
+
+    @property
+    def mask_word(self):
+        return format(struct.unpack('<I',struct.pack('<f',self.geometry.mask_fill))[0],'#x')
 
     def cbs(self):
         rows=NativeLoopForwardPlan.cbs(self)
@@ -62,11 +78,12 @@ class MixedLoopForwardPlan(NativeLoopForwardPlan):
         body=once(body,f'_offset<4,{offset}>()',f'_offset<5,{offset}>()')
         body=once(body,f'_offset<5,{offset}>(),4>()',f'_offset<6,{offset}>(),4>()')
         if self.qkv_dtype==torch.bfloat16:body=bf16._reader(body)
-        else:body=once(body,'bits[i]=permitted?0x3f800000u:0u;','bits[i]=permitted?0u:0xff7f0000u;')
+        else:body=once(body,'bits[i]=permitted?0x3f800000u:0u;',f'bits[i]=permitted?0u:{self.mask_word}u;')
         # Preserve the already-proven full-site integer RNG helpers unchanged.
         rng=self.rng_plan;random_source=rng.program()['kernels'][0]['cpp_source']
         helpers=random_source[random_source.index('static inline uint32_t rotate_left('):random_source.index('\nvoid kernel_main()')]
         keep_bits=struct.unpack('<I',struct.pack('<f',1.-self.probability))[0]
+        gain_bits=functional_fp32_gain_bits(self.probability) if self.functional_fp32 else 0x3f800000
         mask_function=f'''
 void prepare_dropout(CircularBuffer& keep,uint32_t k0,uint32_t k1,uint64_t base,uint32_t head,uint32_t qi,uint32_t ki){{
     keep.reserve_back(1);
@@ -80,7 +97,7 @@ void prepare_dropout(CircularBuffer& keep,uint32_t k0,uint32_t k1,uint64_t base,
         uint32_t a,b;threefry(k0,k1,uint32_t(counter),uint32_t(counter>>32),a,b);
         const uint32_t uniform=uniform_f32_bits((coordinate&1u)?b:a);
         const uint32_t face=(r/16)*512+(c/16)*256+(r%16)*16+c%16;
-        words[face]=uniform<{keep_bits}u?0x3f800000u:0u;
+        words[face]=uniform<{keep_bits}u?{gain_bits:#x}u:0u;
     }}
     keep.push_back(1);
 }}
@@ -104,7 +121,16 @@ void prepare_dropout(CircularBuffer& keep,uint32_t k0,uint32_t k1,uint64_t base,
         writer['cpp_source']=once(writer['cpp_source'].replace('2048','4096'),f'_offset<3,{offset}>()',f'_offset<4,{offset}>()')
         writer['tensor_indices']=[4]
         compute=p['kernels'][1];body=compute['cpp_source']
-        if self.qkv_dtype==torch.bfloat16:
+        if self.score_phases is not None:
+            body=fp32._mask_score(body,'additive')
+            start=body.index('    // Distinct actual FP32 ADD mask boundary.')
+            end=body.index('template <PoolType kind',start)
+            split=self.score_phases.mask_after_phase
+            before=''.join(_scalar_fifo(3,phase) for phase in self.score_phases.operations[:split])
+            after=self.score_phases.operations[split:]
+            add=_post_mask_scalar_score(after) if after else body[start:end]
+            body=body[:start]+before+add+body[end:]
+        elif self.qkv_dtype==torch.bfloat16:
             body=bf16._score_helpers(body)
             start=body.index('    // The explicit BF16 pack above');end=body.index('template <PoolType kind',start)
         else:
@@ -118,12 +144,18 @@ void prepare_dropout(CircularBuffer& keep,uint32_t k0,uint32_t k1,uint64_t base,
             body=body[:start]+fragment+body[end:]
             end=body.index('template <PoolType kind',start)
             start=body.index('}\n',start)
-        # The actual ADD terminal pack precedes the separate FP32 maximum.
-        body=body[:start]+maximum_to_score(21)+body[end:]
+        if self.score_phases is None:
+            # The legacy ADD terminal pack precedes the separate FP32 maximum.
+            body=body[:start]+maximum_to_score(21)+body[end:]
         body=fp32._fp32_probability(body,casts=1)
         start=body.index('void probability_tile() {');end=body.index('void value_tile(',start)
         fragment=body[start:end];close=fragment.rfind('}')
-        fragment=fragment[:close]+dropout_fragment(13,22,23,24,self.probability)+fragment[close:]
+        if self.functional_fp32:
+            from .tt_lang_two_axis_ordinal_mqa import coefficient_product
+            dropout=coefficient_product(13,22,24)
+        else:
+            dropout=dropout_fragment(13,22,23,24,self.probability)
+        fragment=fragment[:close]+dropout+fragment[close:]
         body=body[:start]+fragment+body[end:]
         start=body.index('void value_tile(');end=body.index('} // namespace',start)
         fragment=body[start:end].replace('(13,','(24,').replace(',13,',',24,')

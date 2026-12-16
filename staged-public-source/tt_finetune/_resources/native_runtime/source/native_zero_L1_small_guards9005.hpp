@@ -30,13 +30,26 @@ namespace native_zero_l1_small {
 inline void require(bool okay,const char* message){if(!okay)throw std::runtime_error(message);}
 
 inline std::shared_ptr<tt::tt_metal::distributed::MeshBuffer> reserve(
-        tt::tt_metal::distributed::MeshDevice* mesh,uint32_t banks) {
+        tt::tt_metal::distributed::MeshDevice* mesh,uint32_t banks,bool interleaved=false) {
     using namespace tt::tt_metal;
     using namespace tt::tt_metal::distributed;
     require(mesh&&banks>0,"small guard requires actual mesh and banks");
     const auto grid=mesh->compute_with_storage_grid_size();
     require(uint64_t(grid.x)*grid.y==banks&&banks<=UINT32_MAX/32,
         "small guard must cover every actual compute L1 bank");
+    if(interleaved) {
+        require(Allocator(mesh->allocator_impl().get()).get_num_banks(BufferType::L1)==banks,
+            "interleaved guard bank geometry differs");
+        DeviceLocalBufferConfig local;
+        local.page_size=4096;
+        local.buffer_type=BufferType::L1;
+        auto root=MeshBuffer::create(ReplicatedBufferConfig{.size=uint64_t(banks)*4096},local,mesh);
+        auto* raw=root->get_reference_buffer();
+        require(raw->buffer_type()==BufferType::L1&&raw->buffer_layout()==TensorMemoryLayout::INTERLEAVED&&
+            raw->page_size()==4096&&raw->aligned_size_per_bank()==4096&&raw->size()==uint64_t(banks)*4096,
+            "interleaved guard must own exactly one page per core");
+        return root;
+    }
     require(Allocator(mesh->allocator_impl().get()).get_num_banks(BufferType::L1_SMALL)==banks,
         "normal and small L1 bank geometries differ");
     const CoreRangeSet cores(std::set<CoreRange>{CoreRange({0,0},{grid.x-1,grid.y-1})});

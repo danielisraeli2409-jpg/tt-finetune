@@ -6,7 +6,7 @@ import torch
 from safetensors.torch import save_file
 from tokenizers import Tokenizer
 from tokenizers.models import WordLevel
-from transformers import LlamaConfig, PreTrainedTokenizerFast, Qwen2Config
+from transformers import LlamaConfig, PreTrainedTokenizerFast, Qwen2Config, Starcoder2Config
 
 from native_engine.direct_fit import direct_request
 from native_engine.request import RequestContext, TrainingRequest, prepare_context_data, selected_layerwise, training_checkpoint
@@ -403,6 +403,29 @@ def test_explicit_bf16_uses_same_direct_candidate_as_default(checkpoint):
     assert explicit[1]["memory_mode"] == "bf16"
     assert {key: value for key, value in explicit[1].items() if key != "memory_mode"} == default[1]
     assert explicit[2:] == default[2:]
+
+
+def test_ordinary_padded_grouped_dropout_reaches_loaded_direct_observation(checkpoint, tmp_path):
+    snapshot, revision = checkpoint
+    Starcoder2Config(hidden_size=512, intermediate_size=896, num_hidden_layers=3,
+        num_attention_heads=8, num_key_value_heads=2, attention_dropout=0.1,
+        residual_dropout=0.1, embedding_dropout=0.1).save_pretrained(snapshot)
+    rows = [{"input_ids": [2] * length, "labels": [2] * length} for length in (183, 193)]
+    arguments = dict(output_dir=str(tmp_path / "output"), max_steps=1, max_grad_norm=1.0,
+        max_seq_length=193, per_device_train_batch_size=2, save_strategy="none")
+    options = dict(model=str(snapshot), revision=revision, train_dataset=rows,
+        adapter_config=dict(r=17, lora_alpha=17, target_modules=["all-linear"]),
+        data_config=dict(format="pretokenized", pad_to_multiple_of=32, padding="fixed",
+            append_eos_token=False, tokenization_workers=0, dataloader_workers=0))
+    context = RequestContext(TrainingRequest(args=arguments, **options))
+    selected = direct_request(context, prepare_context_data(context), resume=False)
+    assert selected is not None
+    assert selected[1]["lora_backend"] == "native_experimental"
+    assert selected[2] == {"R": 17, "B": 2, "S": 224}
+    assert selected[3] == revision
+
+    context = RequestContext(TrainingRequest(args=dict(arguments, max_grad_norm=None), **options))
+    assert direct_request(context, prepare_context_data(context), resume=False) is None
 
 
 def test_public_ia3_default_uses_existing_native_candidate(streamed_checkpoint, tmp_path):

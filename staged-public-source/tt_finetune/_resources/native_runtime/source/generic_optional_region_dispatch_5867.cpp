@@ -4,6 +4,7 @@
 #include <tt-metalium/tt_metal.hpp>
 #include <map>
 #include <set>
+extern "C" bool tt_owned_phase_distinct_symbolic_owners(tt::tt_metal::Buffer*,tt::tt_metal::Buffer*);
 extern "C" uint64_t tt_owned_phase_source_allocation_generation(tt::tt_metal::Buffer*);
 extern "C" uint64_t tt_owned_phase_source_allocation_cursor();
 
@@ -50,7 +51,8 @@ void protect(Buffer* target,RuntimeTensor other){
   need(b->device()==target->device(),"mixed device in literal region");
   const uint64_t lo=target->address(),n=target->aligned_size_per_bank();
   const uint64_t other_lo=b->address(),other_n=b->aligned_size_per_bank();
-  need(!(lo<other_lo+other_n && other_lo<lo+n),"explicit output overlaps another live bank allocation");
+  if(lo<other_lo+other_n && other_lo<lo+n)
+    need(tt_owned_phase_distinct_symbolic_owners(target,b),"explicit output overlaps another live bank allocation");
 }
 }
 

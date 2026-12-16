@@ -115,4 +115,11 @@ def install_stable_layer_norm(model: nn.Module) -> tuple[str, ...]:
     return tuple(path for path, _replacement in replacements)
 
 
+def _install_planned_normalization(model, plan):
+    """Apply the selected affine norm to the modules used for forward and replay."""
+    if plan.selection("normalization").implementation == "safe_explicit_layer_norm":
+        return install_stable_layer_norm(model)
+    return ()
+
+
 __all__ = ["StableLayerNorm", "install_stable_layer_norm"]

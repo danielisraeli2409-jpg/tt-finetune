@@ -155,12 +155,20 @@ def observe_promoted_eager_attention(model, canonical, *, layer):
     return contract, mask
 
 
-def observe_ordinal_dropout_sites(model, canonical, *, tokens, batch_size=1):
+def observe_ordinal_dropout_sites(model, canonical, *, tokens, batch_size=1,functional_sites=None):
     if (type(tokens) is not int or tokens <= 0 or tokens % 32
             or type(batch_size) is not int or batch_size <= 0):
         raise ValueError('promoted consumers need actual tiled physical tokens')
     if any(parameter.device.type != 'cpu' for parameter in model.parameters()):
         raise ValueError('promoted consumer observation requires the host model')
+    if functional_sites is not None:
+        from .dense_phased_dropout import PhasedDropoutSite
+        if (not isinstance(functional_sites,dict) or set(functional_sites)!=set(range(len(canonical.layers)))
+                or any(type(site) is not PhasedDropoutSite or site.api!='functional_dropout'
+                    or site.torch_dtype!=torch.float32 or site.ordinal!=index
+                    or site.shape!=(batch_size,canonical.architecture.for_layer(index).attention_heads,tokens,tokens)
+                    for index,site in functional_sites.items())):
+            raise ValueError('lifted runtime needs one distinct typed functional probability owner per layer')
     from torch._subclasses.fake_tensor import FakeTensorMode
     view = _isolated_modules(model)
     view.eval()
@@ -236,8 +244,8 @@ def observe_ordinal_dropout_sites(model, canonical, *, tokens, batch_size=1):
         rows.append(dict(row, layer=layer, role=role, elements=elements, packed_start=offset,
             coefficient_dtype='torch.float32'))
         offset += elements
-    expected = {(None, 'input')} | {(index, role) for index in range(len(canonical.layers))
-        for role in ('probability', 'attention_output', 'mlp_output')}
+    roles=('probability','attention_output','mlp_output') if functional_sites is None else ('attention_output','mlp_output')
+    expected = {(None, 'input')} | {(index, role) for index in range(len(canonical.layers)) for role in roles}
     if len(outer) != 1 or assigned != expected:
         raise ValueError('promoted profile does not own the complete actual stochastic stack')
     return tuple(rows)

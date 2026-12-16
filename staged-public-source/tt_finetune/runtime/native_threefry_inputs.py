@@ -9,23 +9,28 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+from .dense_phased_dropout import FUNCTIONAL_FORWARD_CONTRACT, PROMOTED_PROBABILITY_CONTRACT
 
 CONTRACT = 'ORIGINAL_COMPILED_THREEFRY_TYPED_INPUTS_V1'
 DIRECT_CONTRACT = 'DIRECT_COMPILED_PHASED_THREEFRY_TYPED_INPUTS_V1'
 DIRECT_SINGLE_PHASE_CONTRACT = 'DIRECT_COMPILED_SINGLE_PHASE_THREEFRY_TYPED_INPUTS_V1'
+DIRECT_FUNCTIONAL_FORWARD_CONTRACT = 'DIRECT_ORIGINAL_WHOLE_FORWARD_THREEFRY_TYPED_INPUTS_V1'
+DIRECT_PROMOTED_PROBABILITY_CONTRACT = 'DIRECT_ORIGINAL_PROMOTED_PROBABILITY_THREEFRY_TYPED_INPUTS_V1'
 DIRECT_ROLE_PREFIX = 'threefry_state_'
 FIXED_PHASED_CONTRACT = 'compiled_tt_typed_phased_stochastic_native_candidate_v1'
 REGIME_PHASED_CONTRACT = 'compiled_tt_typed_phased_stochastic_regime_native_candidate_v1'
 PHASED_CONTRACTS = {
     FIXED_PHASED_CONTRACT,
     REGIME_PHASED_CONTRACT,
+    FUNCTIONAL_FORWARD_CONTRACT,
+    PROMOTED_PROBABILITY_CONTRACT,
 }
 
 
 def _phased_controller_from_identity(identity):
     from .dense_phased_dropout import (
         PhasedDropoutController, PhasedDropoutSite, SeedPhase, PhasedSeedRegime,
-        PhasedDropoutPlan, RegimePhasedDropoutPlan)
+        PhasedDropoutPlan, RegimePhasedDropoutPlan, FunctionalForwardDropoutPlan,PromotedProbabilityDropoutPlan)
     value = identity['plan']
     sites = tuple(PhasedDropoutSite(**dict(row, shape=tuple(row['shape']))) for row in value['sites'])
     phases = tuple(SeedPhase(**row) for row in value['phases'])
@@ -35,6 +40,10 @@ def _phased_controller_from_identity(identity):
             tuple(SeedPhase(p['identity'], p['markers_before']) for p in row['phases']),
             tuple(p['reservations_before'] for p in row['phases'])) for row in value['regimes'])
         plan = RegimePhasedDropoutPlan(*args, regimes)
+    elif identity.get('contract') == FUNCTIONAL_FORWARD_CONTRACT:
+        plan = FunctionalForwardDropoutPlan(*args)
+    elif identity.get('contract') == PROMOTED_PROBABILITY_CONTRACT:
+        plan = PromotedProbabilityDropoutPlan(*args)
     else:
         plan = PhasedDropoutPlan(*args)
     controller = PhasedDropoutController(plan, model_seed=identity['model_seed'])
@@ -73,6 +82,8 @@ def controller_from_identity(identity):
 def fixed_phased_identity(identity):
     """Bind the original fixed clock while preserving the observed RNG sites."""
     controller_from_identity(identity)
+    if identity.get('contract') in (FUNCTIONAL_FORWARD_CONTRACT,PROMOTED_PROBABILITY_CONTRACT):
+        return identity
     return dict(identity, contract=FIXED_PHASED_CONTRACT,
                 plan={k:v for k,v in identity['plan'].items() if k != 'regimes'})
 
@@ -138,6 +149,16 @@ def _validate_phased_batch_identity(identity, *, batch, sequence):
 
 def validate_compiled_batch_identity(identity, *, batch, sequence):
     """Bind scalar keys to the exact operand ABI observed by the source owner."""
+    if identity.get('contract') == FUNCTIONAL_FORWARD_CONTRACT:
+        plan=_phased_controller_from_identity(identity).frame().plan
+        if type(batch) is not int or type(sequence) is not int or plan.sites[0].shape[:2]!=(batch,sequence):
+            raise ValueError('whole-forward ThreeFry differs from its observed physical B/S')
+        return
+    if identity.get('contract') == PROMOTED_PROBABILITY_CONTRACT:
+        plan=_phased_controller_from_identity(identity).frame().plan
+        if type(batch) is not int or type(sequence) is not int or (batch,sequence)!=plan.sites[0].shape[::2]:
+            raise ValueError('promoted probability ThreeFry differs from its observed physical B/S')
+        return
     if batch == 1 and 'observed_dropout_operand_shapes' not in identity:
         return
     if identity.get('contract') in PHASED_CONTRACTS:
@@ -265,17 +286,38 @@ def direct_threefry_inputs(identity, port_sites, geometry):
     names = {site.identity for site in sites}
     if not port_sites or set(port_sites) != names:
         raise ValueError('Direct ThreeFry changed its observed stochastic site roster')
-    return dict(contract=DIRECT_CONTRACT if phased else DIRECT_SINGLE_PHASE_CONTRACT,
+    contract=DIRECT_CONTRACT if phased else DIRECT_SINGLE_PHASE_CONTRACT
+    if identity.get('contract') in (FUNCTIONAL_FORWARD_CONTRACT,PROMOTED_PROBABILITY_CONTRACT):
+        if tuple(dict.fromkeys(port_sites))!=tuple(site.identity for site in sites):
+            raise ValueError('Direct whole-forward ThreeFry changed the original first-consumption order')
+        contract=(DIRECT_FUNCTIONAL_FORWARD_CONTRACT if identity['contract']==FUNCTIONAL_FORWARD_CONTRACT
+            else DIRECT_PROMOTED_PROBABILITY_CONTRACT)
+    return dict(contract=contract,
                 identity=identity, port_sites=list(port_sites),
                 geometry=dict(geometry), scalar_key_metadata_only=True,
                 masks_generated_by_original_device_kernels=True)
+
+
+# Each Direct producer proves the typed key generation and exact site
+# order from its identity. Captured tapes have only an update clock.
+DIRECT_FRAME_CONTRACTS = (DIRECT_CONTRACT, DIRECT_SINGLE_PHASE_CONTRACT,
+                          DIRECT_FUNCTIONAL_FORWARD_CONTRACT, DIRECT_PROMOTED_PROBABILITY_CONTRACT)
 
 
 def attach_threefry_auxiliary(program, ordinary, contract):
     document = program.get('original_compiled_threefry_inputs')
     if document is None:
         return ordinary
-    if document['contract'] in (DIRECT_CONTRACT, DIRECT_SINGLE_PHASE_CONTRACT):
+    if document['contract']==DIRECT_PROMOTED_PROBABILITY_CONTRACT:
+        ordinal=program.get('experimental_device_original_ordinal_rng',{})
+        bodies=ordinal.get('body_ports',{})
+        if ('ordinal_inputs' not in program or ordinal.get('contract')!='SOURCE_LINEAR_ORDINAL_DEVICE_WORDS_V1'
+                or ordinal.get('clock',{}).get('initial_completed_microsteps')!=0
+                or not bodies.get('first')
+                or any(row['config_seed']!=document['identity']['model_seed']
+                    for rows in bodies.values() for row in rows)):
+            raise ValueError('Promoted probability needs its original lifted module producer and fresh update frontier')
+    if document['contract'] in DIRECT_FRAME_CONTRACTS:
         if document != direct_threefry_inputs(document['identity'], document['port_sites'], program['geometry']):
             raise ValueError('Direct ThreeFry consumer or physical input proof changed')
     elif document['contract'] != CONTRACT or document['source_words_exact'] is not True:
@@ -289,10 +331,20 @@ def attach_threefry_auxiliary(program, ordinary, contract):
     if not names or any(name not in by_name for name in names):
         raise ValueError('ThreeFry port does not name an actual observed source site')
 
-    def for_update(batch, active, *, optimizer_update, microbatch_index):
+    from .native_update_contract import NativeUpdateContracts
+    windowed = isinstance(contract, NativeUpdateContracts)
+    if windowed and document['contract'] not in DIRECT_FRAME_CONTRACTS:
+        raise ValueError('Windowed ThreeFry transport requires a verified Direct frame clock')
+
+    def for_microbatch(batch, active, *, optimizer_update, microbatch_index, completed_microbatches):
         if (type(optimizer_update) is not int or optimizer_update < 0
-                or microbatch_index != 0):
-            raise ValueError('ThreeFry transport requires its actual completed-update clock')
+                or type(microbatch_index) is not int or microbatch_index < 0
+                or type(completed_microbatches) is not int
+                or completed_microbatches < optimizer_update + microbatch_index
+                or (windowed and (microbatch_index >= contract.accumulation
+                    or completed_microbatches > optimizer_update * contract.accumulation + microbatch_index))
+                or (not windowed and (microbatch_index or completed_microbatches != optimizer_update))):
+            raise ValueError('ThreeFry transport requires its actual prepared microbatch clock')
         validate_compiled_batch_identity(document['identity'], batch=active.batch_size,
                                          sequence=active.sequence_length)
         if hasattr(ordinary, 'for_update'):
@@ -307,7 +359,7 @@ def attach_threefry_auxiliary(program, ordinary, contract):
                 (code,width,tuple(shape),tuple(stride),size) != (12,4,(32,32),(32,1),4096)
                 for code,width,shape,stride,size in ports.values())):
             raise ValueError('ThreeFry transport changed the actual source port ABI')
-        controller.set_microstep(optimizer_update)
+        controller.set_microstep(completed_microbatches)
         frame = controller.frame(training=True)
         generated = {role:pack_threefry_state(frame.key(by_name[name]))
                      for role,name in expected.items()}
@@ -317,5 +369,11 @@ def attach_threefry_auxiliary(program, ordinary, contract):
 
     def prepare(batch):
         raise ValueError('ThreeFry input preparation needs the explicit update clock')
-    prepare.for_update = for_update
+    if windowed:
+        prepare.for_microbatch = for_microbatch
+    else:
+        def for_update(batch, active, *, optimizer_update, microbatch_index):
+            return for_microbatch(batch, active, optimizer_update=optimizer_update,
+                                  microbatch_index=microbatch_index, completed_microbatches=optimizer_update)
+        prepare.for_update = for_update
     return prepare

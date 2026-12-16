@@ -10,13 +10,39 @@ from pathlib import Path
 
 def main() -> None:
     import sys
+    from ._diagnostics import describe
+    from ._terminal import Console
 
-    if len(sys.argv) > 1 and sys.argv[1] == "data":
+    argv = sys.argv[1:]
+    debug = "--debug" in argv
+    if debug:
+        argv.remove("--debug")
+    console = Console()
+    try:
+        _run(argv)
+    except KeyboardInterrupt:
+        console.write("TT-Finetune interrupted. Check the last saved checkpoint before resuming.\n")
+        raise SystemExit(130) from None
+    except Exception as error:
+        if debug:
+            raise
+        notes = getattr(error, "__notes__", ())
+        message = next((n for n in reversed(notes) if n.startswith("TT-Finetune  |  ")), None)
+        message = message or describe(error, command=argv[0] if argv else None)
+        title, _, body = message.partition("\n")
+        console.write(console.paint("✗ " + title, "error") + "\n" + body +
+                      "\n  Traceback     Repeat the command with --debug for full details.\n")
+        raise SystemExit(1) from None
+
+
+def _run(argv):
+    if argv and argv[0] == "data":
         from .text_data.cli import main as data_main
 
-        data_main(sys.argv[2:])
+        data_main(argv[1:])
         return
     parser = argparse.ArgumentParser(prog="tt-finetune")
+    parser.add_argument("--debug", action="store_true", help="show full Python tracebacks")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser(
         "data", help="prepare, inspect and validate text datasets on CPU"
@@ -88,7 +114,7 @@ def main() -> None:
     merge.add_argument("path", type=Path)
     merge.add_argument("--base-model", required=True)
     merge.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.command == "doctor":
         from .environment import RuntimeEnvironment, host_data_dependencies
@@ -221,7 +247,12 @@ def main() -> None:
     if args.dry_run:
         print(json.dumps(trainer.data_plan(max_records=args.limit), indent=2))
         return
-    result = trainer.train(resume_from_checkpoint=args.resume)
+    import sys
+    from contextlib import redirect_stdout
+
+    # Keep the CLI result on stdout even with verbose backend logging.
+    with redirect_stdout(sys.stderr):
+        result = trainer.train(resume_from_checkpoint=args.resume)
     print(
         json.dumps(
             {

@@ -6,9 +6,9 @@ geometry fits one P150a.
 
 The coverage described here includes historical development evidence. The
 release bundle's acceptance record lists workloads verified through the
-installed beta.
+installed release.
 
-## Qualified dense semantics
+## Dense operations covered by historical tests
 
 - RMSNorm and LayerNorm
 - MHA, GQA, and MQA
@@ -25,18 +25,6 @@ Qwen3, Llama-compatible models, Pythia/GPT-NeoX, GPT-Neo, OPT, BLOOM, XGLM,
 CodeGen, StableLM, and GPT-2. Qualification applies to the listed checkpoint
 and geometry evidence, not automatically to every model published under those
 family names.
-
-## Adapter target selection
-
-Model and R/B/S support also depend on adapter topology. For intended all-linear
-LoRA workloads, explicitly use `LoRAConfig(..., target_modules="all-linear")`.
-The default `auto` policy can select a narrower attention projection subset
-for which some Native numerical owners cannot represent the remaining frozen
-projections. Explicit all-linear targeting allowed the observed GPT-2 request
-to proceed into compilation; training completion is separate evidence. This
-is not a guarantee for every model or geometry. Use the same `target_modules`
-in `SFTTrainer.supports(...)` and actual training. Do not substitute a new target
-set silently when continuing an existing adapter or checkpoint.
 
 ## Sparse MoE
 

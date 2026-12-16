@@ -50,7 +50,8 @@ class DenseScaledPreNormLayer(DenseOrdinaryLayer):
     @classmethod
     def from_model(cls, model, canonical, *, layer, tokens, device, cosine, sine,
                    namespace=0, shared_frozen_from=None, dropout_controller=None,
-                   batch_size=1,scaled_rms_batch_selection=None, **kwargs):
+                   batch_size=1,scaled_rms_batch_selection=None, original_mask_inputs=None,
+                   attention_mask=None, **kwargs):
         d, mapping = canonical.architecture.for_layer(layer), canonical.mapping.layers[layer]
         if ((cosine is None) != (sine is None) or dropout_controller is not None
                 or d.norm_kind != 'rms_norm' or d.block_norm_placement != 'sequential_pre_norm'
@@ -69,14 +70,27 @@ class DenseScaledPreNormLayer(DenseOrdinaryLayer):
         else:
             cosine, sine, position, producer = observe_indexed_layer_tables(model, mapping,
                 tokens=tokens, hidden_features=d.hidden_size, head_dimension=d.head_dimension)
+        if (original_mask_inputs is None) != (attention_mask is None):
+            raise ValueError('Prepared SDPA needs its block observation and original input frame together')
+        options={}
+        if original_mask_inputs is not None:
+            from .dense_frozen_block_inputs import DenseFrozenBlockInputPlan, _producer_identity
+            if (not isinstance(original_mask_inputs,DenseFrozenBlockInputPlan) or not shared_position
+                    or original_mask_inputs.tokens!=tokens or original_mask_inputs.batch_size!=batch_size
+                    or original_mask_inputs.producer_sha256!=_producer_identity(model,canonical)):
+                raise ValueError('Explicit-mask scaled RMS needs actual shared position and physical-frame geometry')
+            actual=original_mask_inputs.argument(layer,'attention_mask',attention_mask=attention_mask)
+            if actual is None or actual.ndim!=4:
+                raise ValueError('The requested scaled RMS consumer did not receive a physical attention mask')
+            options=dict(probe_attention_mask=actual[...,:2,:2].contiguous(),require_original_boolean_mask=True)
         contract = observe_attention_execution_contract(attention,
             projection_attributes={role: mapping.projection(role).path.removeprefix(mapping.attention_path + '.')
                 for role in ('q','k','v')}, query_heads=d.attention_heads, kv_heads=d.kv_heads,
-            head_dimension=d.head_dimension, hidden_dimension=d.hidden_size, rotary_dimension=d.rope.rotary_dimension)
+            head_dimension=d.head_dimension, hidden_dimension=d.hidden_size, rotary_dimension=d.rope.rotary_dimension, **options)
         contract.requires_streamed_sdpa()
         if contract.query_scale_operations:
             raise ValueError('scaled RMS position does not own additional pre-position query phases')
-        if shared_position:
+        if shared_position and original_mask_inputs is None:
             call = dict(contract.sdpa_source_call)
             if not (call.get('is_causal') is True and call.get('mask_is_none') is True):
                 raise ValueError('shared split position requires observed mask-free causal SDPA')
@@ -99,5 +113,21 @@ class DenseScaledPreNormLayer(DenseOrdinaryLayer):
             # bounded profile will execute attention, with actual B and S.
             owner.logical_head_attention.batch_size=batch_size
             owner.logical_head_attention.sequence_length=tokens
+        if original_mask_inputs is not None:
+            owner.bind_original_attention_frame(original_mask_inputs,attention_mask=attention_mask)
         owner.rotary_producer_sha256 = producer
         return owner
+
+    def bind_original_attention_frame(self, observation, *, attention_mask):
+        """Bind each actual training or evaluation generation before its first layer call."""
+        from .dense_masked_module_sdpa import MaskedModuleFrame,MaskedModuleGeometry
+        head=self.logical_head_attention
+        if head is None or not head.requires_masked_frame or self.pending is not None:
+            raise ValueError('A new attention frame requires its admitted owner at a clean layer boundary')
+        call=dict(head.execution_contract.sdpa_source_call)
+        mask=observation.argument(self.layer.index,'attention_mask',attention_mask=attention_mask)
+        geometry=MaskedModuleGeometry(head.plan.batch,self.query_heads,self.kv_heads,head.tokens,
+            self.head_dimension,mask.shape[1],call['observed_kv_mode'])
+        frame=MaskedModuleFrame.from_block_inputs(observation,frame=attention_mask,layer=self.layer.index,
+            geometry=geometry,execution_contract=head.execution_contract,device=self.device)
+        head.bind_original_masked_frame(frame)

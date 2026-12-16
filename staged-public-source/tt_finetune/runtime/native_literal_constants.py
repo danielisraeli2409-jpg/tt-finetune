@@ -343,9 +343,13 @@ def verify_creation_handler_contract():
     from .native_runtime_artifact import NativeRuntimeSource
     source = NativeRuntimeSource.packaged()
     rows = []
+    from .native_portable_elf import sdk_pin
     for name, expected in CREATION_HANDLER_ELFS.items():
-        from .native_portable_elf_derivation import sdk_pin
-        rows.append(sdk_pin(source.runtime_root, name, expected))
+        expected = sdk_pin(name, expected)
+        path = source.runtime_root/name
+        if digest(path) != expected:
+            raise ValueError("Creator HOST/device effects need qualification for the actual SDK: "+name)
+        rows.append(dict(path=str(path),sha256=expected))
     return rows
 
 

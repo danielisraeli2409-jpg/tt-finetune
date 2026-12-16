@@ -85,38 +85,6 @@ class OrdinalAttentionCheckpoint:
     context_version: int | None = None
 
 
-def _compact_context_key(value):
-    if not isinstance(value,torch.Tensor)or value.requires_grad:
-        raise ValueError('Completed ordinal context requires its immutable actual input root')
-    return (value._version,tuple(value.shape),value.dtype,value.device,tuple(value.stride()),value.requires_grad)
-
-
-@dataclass(frozen=True)
-class CompletedOrdinalAttentionContext:
-    """Exact completed input object, never a value-based alias substitute."""
-    owner: object
-    value: object
-    key: object
-
-    def require_current(self):
-        owner=self.owner
-        if (getattr(owner,'_compact_context_input_pin',None)is not self
-                or not owner._compact_context_input_lease
-                or getattr(owner,'batch_attention_context',None)is not self.value
-                or self.value is not None and _compact_context_key(self.value)!=self.key):
-            raise RuntimeError('Completed ordinal context was rebound/substituted/mutated')
-        if self.value is not None:
-            expected=(owner.plan.batch_size*owner.plan.tokens,32)
-            if (self.value.device!=owner.device or self.value.dtype!=torch.float32
-                    or tuple(self.value.shape)!=expected or not self.value.is_contiguous()):
-                raise ValueError('Completed ordinal context lost its original typed B/S input')
-            if owner.device.type=='xla':
-                import torch_xla
-                from .segmented_resident_engine import _is_single_device_data_root
-                if not _is_single_device_data_root(torch_xla._XLAC._get_xla_tensors_text([self.value])):
-                    raise RuntimeError('Completed ordinal context is no longer actual device DATA')
-
-
 class DenseOrdinalMQAAttention(DenseFlattenedMQATwoAxisAttention):
     plan_type = OrdinalMQAPlan
 
@@ -140,6 +108,11 @@ class DenseOrdinalMQAAttention(DenseFlattenedMQATwoAxisAttention):
         context=getattr(self,'batch_attention_context',None)if p is None else p.attention_context
         return base+(()if context is None else(context,))
 
+    def _operation_arguments(self, args):
+        # Ordinal forward, replay and adjoints bind any mask before their
+        # output operands. Only the phased ABI takes an extra trailing mask.
+        return args
+
     def _compact_plan(self,parent):
         from ..kernels.tt_lang_compact_ordinal_attention_mask import CompactOrdinalAttentionMaskPlan
         return CompactOrdinalAttentionMaskPlan(parent,self.plan.batch_size,self.plan.heads)
@@ -160,45 +133,6 @@ class DenseOrdinalMQAAttention(DenseFlattenedMQATwoAxisAttention):
     def bind_attention_context(self,value):
         self.validate_attention_context(value)
         self.batch_attention_context=value
-
-    def retain_completed_attention_context(self,*,completed_boundary):
-        if (completed_boundary is not True or self.failed or self.pending is None
-                or getattr(self,'_compact_context_input_lease',False)
-                or getattr(self,'_compact_context_input_pin',None)is not None):
-            raise RuntimeError('Retain ordinal context only at its completed actual forward boundary')
-        value=self._require_context(self.pending)
-        if getattr(self,'batch_attention_context',None)is not value:
-            raise RuntimeError('Ordinal context differs from its original completed checkpoint input')
-        pin=CompletedOrdinalAttentionContext(self,value,None if value is None else _compact_context_key(value))
-        self._compact_context_input_lease=True;self._compact_context_input_pin=pin
-        try:pin.require_current()
-        except BaseException:
-            self._compact_context_input_lease=False;self._compact_context_input_pin=None
-            raise
-        return pin
-
-    def release_completed_attention_context(self,pin,*,completed_boundary):
-        if (completed_boundary is not True or pin is not getattr(self,'_compact_context_input_pin',None)
-                or self.pending is not None):
-            raise RuntimeError('Release ordinal context only after its completed actual backward')
-        pin.require_current()
-        self._compact_context_input_lease=False;self._compact_context_input_pin=None
-
-    def _require_completed_context_pin(self):
-        pin=getattr(self,'_compact_context_input_pin',None)
-        if getattr(self,'_compact_context_input_lease',False):
-            if type(pin)is not CompletedOrdinalAttentionContext:
-                raise RuntimeError('Ordinal input context lease lost its exact completed pin')
-            pin.require_current()
-        elif pin is not None:
-            raise RuntimeError('Ordinal context retained an inactive pin')
-        return pin
-
-    def _require_context(self,checkpoint):
-        value=checkpoint.attention_context
-        if value is not None and value._version!=checkpoint.context_version:
-            raise RuntimeError('Original ordinal saved compact mask changed in place')
-        return value
 
     def rebind(self, mapping):
         pin=self._require_completed_context_pin()

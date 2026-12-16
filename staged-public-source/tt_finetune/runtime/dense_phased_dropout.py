@@ -16,6 +16,8 @@ from tt_finetune.kernels.tt_lang_threefry_logical_uniform import (
 from tt_finetune.kernels.tt_lang_threefry_random_access import ThreeFryTilePlan
 
 CONTRACT = 'compiled_tt_typed_phased_stochastic_native_candidate_v1'
+FUNCTIONAL_FORWARD_CONTRACT = 'original_tt_whole_forward_bf16_functional_dropout_v1'
+PROMOTED_PROBABILITY_CONTRACT = 'original_tt_promoted_functional_probability_v1'
 
 
 def _integer(value, name, maximum=2**63 - 1):
@@ -51,8 +53,7 @@ class PhasedDropoutSite:
         if (isinstance(self.probability, bool) or not isinstance(self.probability, (int, float))
                 or not math.isfinite(self.probability) or not 0 < self.probability < 1
                 or self.dtype not in ('bf16', 'f32')
-                or self.api not in ('native_dropout', 'functional_dropout')
-                or (self.api == 'functional_dropout' and self.dtype != 'bf16')):
+                or self.api not in ('native_dropout', 'functional_dropout')):
             raise ValueError('phased site has unrepresented probability, dtype or API semantics')
         # A site identifies the complete logical RNG address space, not an
         # allocation. Tiled attention consumes this identity without ever
@@ -81,7 +82,10 @@ class PhasedDropoutSite:
 
     @property
     def uniform_bits(self):
-        return 7 if self.api == 'functional_dropout' else 23
+        return 7 if self.api == 'functional_dropout' and self.dtype == 'bf16' else 23
+
+    def provenance(self):
+        return dict(asdict(self), uniform_bits=self.uniform_bits)
 
 
 @dataclass(frozen=True)
@@ -121,6 +125,52 @@ class PhasedDropoutPlan:
         root = affine_seed_advance(self.root_seed, multiplier=7012063, increment=1012031,
             count=self.markers_per_microstep * microstep + phase.markers_before)
         return affine_seed_advance(root, multiplier=214013, increment=2531011, count=site.ordinal + 1)
+
+
+@dataclass(frozen=True)
+class FunctionalForwardDropoutPlan(PhasedDropoutPlan):
+    """One observed forward graph with dropout before, inside, and after attention."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        if (self.phases!=(SeedPhase('forward',1),) or self.markers_per_microstep!=3
+                or any(s.api!='functional_dropout' or s.dtype!='bf16' for s in self.sites)):
+            raise ValueError('whole forward requires its original unfused BF16 functional phase')
+        embedding,*decoder=self.sites
+        if (embedding.identity!='decoder.input.dropout.0' or len(embedding.shape)!=3
+                or embedding.shape[0]<2 or not decoder or len(decoder)%3):
+            raise ValueError('whole forward requires the actual batched embedding and decoder sites')
+        batch,sequence,hidden=embedding.shape
+        for index in range(len(decoder)//3):
+            probability,attention,mlp=decoder[3*index:3*index+3]
+            layer=f'decoder.layer.{index}'
+            if ((probability.identity,attention.identity,mlp.identity)!=(
+                    layer+'.attention.probability',layer+'.attention.output.0',layer+'.mlp.output.0')
+                    or len(probability.shape)!=4 or probability.shape[0]!=batch
+                    or probability.shape[2:]!=(sequence,sequence)
+                    or hidden%probability.shape[1]
+                    or attention.shape!=embedding.shape or mlp.shape!=embedding.shape):
+                raise ValueError('whole forward changed a probability or projection-output site')
+        for site in self.sites:
+            if len(site.shape)==3:
+                site.bounded_uniform_shapes()
+
+
+@dataclass(frozen=True)
+class PromotedProbabilityDropoutPlan(PhasedDropoutPlan):
+    """Original functional sites; lifted module masks use their own RNG."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.phases!=(SeedPhase('forward',1),) or self.markers_per_microstep!=3:
+            raise ValueError('promoted probability needs the observed unfused forward clock')
+        shape=self.sites[0].shape
+        if (len(shape)!=4 or shape[0]<2 or shape[2]!=shape[3]
+                or any(site.api!='functional_dropout' or site.dtype!='f32'
+                    or site.identity!=f'decoder.layer.{index}.attention.probability'
+                    or len(site.shape)!=4 or site.shape[::2]!=shape[::2] or site.shape[-1]!=shape[-1]
+                    for index,site in enumerate(self.sites))):
+            raise ValueError('promoted probability needs each original typed full-rank consumer')
 
 
 @dataclass(frozen=True)
@@ -242,6 +292,10 @@ class PhasedDropoutController:
         if isinstance(plan, RegimePhasedDropoutPlan):
             identity['regimes'] = [r.provenance() for r in plan.regimes]
             contract = 'compiled_tt_typed_phased_stochastic_regime_native_candidate_v1'
+        if type(plan) is FunctionalForwardDropoutPlan:
+            contract=FUNCTIONAL_FORWARD_CONTRACT
+        if type(plan) is PromotedProbabilityDropoutPlan:
+            contract=PROMOTED_PROBABILITY_CONTRACT
         return dict(contract=contract, model_seed=self.model_seed, plan=identity,
             word_transport=LOGICAL_TRANSPORT, host_work='scalar full64 seed metadata only; no masks or evolving tensors',
             retirement='caller_owned_no_added_value_fence', public_or_model_accuracy_NOT_accepted=True)
@@ -259,10 +313,10 @@ class PhasedDropoutController:
     def load_state_dict(self, state):
         self.set_microstep(self.validate_state_dict(state).microstep)
 
-    def owner(self, site, *, device, destinations):
+    def owner(self, site, *, device, destinations, flattened=False):
         if site not in self._frame.plan.sites:
             raise ValueError('owner site differs from its shared phased step authority')
-        return PhasedDropoutOwner(site, device=device, destinations=destinations)
+        return PhasedDropoutOwner(site, device=device, destinations=destinations, flattened=flattened)
 
 
 def phased_dropout_boundary(value, mask, site, *, backward=False):
@@ -275,6 +329,10 @@ def phased_dropout_boundary(value, mask, site, *, backward=False):
     if site.api == 'functional_dropout':
         if backward:
             raise ValueError('functional frozen-input derivative is not represented by this owner')
+        if site.dtype == 'f32':
+            # The same typed scalar is both the high-23 comparison threshold
+            # and the divisor. Preserve the coefficient before multiplying.
+            keep = torch.tensor(keep, dtype=torch.float32, device=value.device)
         return value * (mask.float() / keep).to(value.dtype)
     if backward:
         return torch.ops.aten.native_dropout_backward.default(value, mask, 1.0 / keep)
@@ -282,11 +340,15 @@ def phased_dropout_boundary(value, mask, site, *, backward=False):
 
 
 class PhasedDropoutOwner:
-    def __init__(self, site, *, device, destinations):
+    def __init__(self, site, *, device, destinations, flattened=False):
         self.device = torch.device(device)
         if (not isinstance(site, PhasedDropoutSite) or self.device.type != 'xla'
                 or destinations is None or destinations.device != self.device):
             raise ValueError('phased dropout needs explicit XLA native destination ownership')
+        if (type(flattened) is not bool or flattened and
+                (site.api != 'functional_dropout' or site.dtype != 'bf16' or len(site.shape) != 3)):
+            raise ValueError('flattened dropout requires its original BF16 example-major residual shape')
+        self.flattened=flattened
         self.uniform_shapes = site.bounded_uniform_shapes()
         self.site, self.destinations = site, destinations
 
@@ -331,7 +393,19 @@ class PhasedDropoutOwner:
         return phased_dropout_boundary(value, mask, site, backward=backward)
 
     def apply(self, value, frame):
-        return self._apply(value, frame, backward=False)
+        if not self.flattened:
+            return self._apply(value, frame, backward=False)
+        batch,sequence,width=self.site.shape
+        if tuple(value.shape)!=(batch*sequence,width):
+            raise ValueError('functional residual dropout changed its flattened input size')
+        return self._apply(value.reshape(self.site.shape),frame,backward=False).reshape(value.shape)
 
     def apply_backward(self, value, frame):
         return self._apply(value, frame, backward=True)
+
+    def replay_functional_adjoint(self, value, *, saved_frame):
+        """Use the original narrowed coefficient and the consumed forward seed."""
+        if (self.site.api != 'functional_dropout' or type(saved_frame) is not PhasedDropoutFrame
+                or not saved_frame.training):
+            raise ValueError('functional dropout adjoint needs its saved BF16 training frame')
+        return self.apply(value,saved_frame)

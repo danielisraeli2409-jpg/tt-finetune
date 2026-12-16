@@ -1,0 +1,176 @@
+--- a/runtime/lib/ttnn/operations/generic/generic_op.cpp
++++ b/runtime/lib/ttnn/operations/generic/generic_op.cpp
+@@ -17,6 +17,7 @@
+ #include <tt-metalium/program_descriptors.hpp>
+ #include <tt-metalium/tensor_accessor_args.hpp>
+ 
++#include <type_traits>
+ #include <unordered_map>
+ #include <vector>
+ 
+@@ -161,14 +162,15 @@
+ // ``Buffer*`` the runtime owns, so the kernel's compile-time args
+ // match the buffer it will be launched against; no synthesizer / no
+ // metadata duplication / no Python in this path.
+-static std::vector<uint32_t>
++template <typename ArgList>
++static ArgList
+ createKernelArgs(const ::tt::target::ttnn::KernelCoreArgs &args,
+                  const std::vector<::ttnn::Tensor> &ioTensors,
+                  std::vector<const void *> &argRefs,
+                  const ProgramTensorPool &tensorPool,
+                  ProgramGlobalSemaphorePool &globalSemaphorePool) {
+   auto size = args.args()->size();
+-  std::vector<uint32_t> coreArgs;
++  ArgList coreArgs;
+   coreArgs.reserve(size);
+   for (unsigned int i = 0; i < size; i++) {
+     const auto *kernelArg = args.args()->Get(i);
+@@ -188,13 +190,16 @@
+       LOG_ASSERT(operandIndex < argRefs.size(),
+                  "KernelArgBufferAddressOfTensor operand_index out of bounds: ",
+                  operandIndex, " >= ", argRefs.size());
+-      coreArgs.push_back(
+-          tensorPool
+-              .getTTNNTensorAndValidate(
+-                  reinterpret_cast<const target::ttnn::TensorRef *>(
+-                      argRefs[operandIndex]))
+-              .buffer()
+-              ->address());
++      auto *buffer = tensorPool.getTTNNTensorAndValidate(
++          reinterpret_cast<const target::ttnn::TensorRef *>(argRefs[operandIndex])).buffer();
++      if constexpr (std::is_same_v<ArgList, ::tt::tt_metal::KernelDescriptor::RTArgList>) {
++        // Preserve the existing tensor-address provenance until physical binding.
++        // The SDK builder owns the unresolved-slot representation and guards.
++        coreArgs.push_back(buffer);
++      } else {
++        // A compile-time address genuinely needs placement; retain its guard.
++        coreArgs.push_back(buffer->address());
++      }
+       break;
+     }
+     case ::tt::target::ttnn::KernelArgType::KernelArgSemaphoreAt: {
+@@ -231,7 +236,11 @@
+                  operandIndex, "] has no backing buffer.");
+       auto cta =
+           ::tt::tt_metal::TensorAccessorArgs(buffer).get_compile_time_args();
+-      coreArgs.insert(coreArgs.end(), cta.begin(), cta.end());
++      if constexpr (std::is_same_v<ArgList, ::tt::tt_metal::KernelDescriptor::RTArgList>) {
++        coreArgs.append(cta);
++      } else {
++        coreArgs.insert(coreArgs.end(), cta.begin(), cta.end());
++      }
+       break;
+     }
+     case ::tt::target::ttnn::KernelArgType::KernelArgScalar: {
+@@ -254,24 +263,36 @@
+   return coreArgs;
+ }
+ 
+-static ::tt::tt_metal::KernelDescriptor::RuntimeArgs createRuntimeArgs(
+-    const flatbuffers::Vector<
+-        flatbuffers::Offset<::tt::target::ttnn::CoreRuntimeArgs>> *rtArgs,
++static void setRuntimeArgs(
++    const flatbuffers::Vector<flatbuffers::Offset<::tt::target::ttnn::CoreRuntimeArgs>> *rtArgs,
+     const std::vector<::ttnn::Tensor> &ioTensors,
+     std::vector<const void *> &argRefs, ProgramTensorPool &tensorPool,
+-    ProgramGlobalSemaphorePool &globalSemaphorePool) {
+-  ::tt::tt_metal::KernelDescriptor::RuntimeArgs runtimeArgs;
++    ProgramGlobalSemaphorePool &globalSemaphorePool,
++    ::tt::tt_metal::KernelDescriptor &descriptor) {
++  descriptor.runtime_args.clear();
++  descriptor.buffer_bindings.clear();
+   if (rtArgs) {
+     for (const auto *coreRtArgs : *rtArgs) {
+       const auto *coreCoord = coreRtArgs->core_coord();
+-      ::tt::tt_metal::CoreCoord coord(coreCoord->x(), coreCoord->y());
+-      ::tt::tt_metal::KernelDescriptor::CoreRuntimeArgs coreArgs =
+-          createKernelArgs(*coreRtArgs->args(), ioTensors, argRefs, tensorPool,
+-                           globalSemaphorePool);
+-      runtimeArgs.emplace_back(coord, std::move(coreArgs));
+-    }
+-  }
+-  return runtimeArgs;
++      const ::tt::tt_metal::CoreCoord coord(coreCoord->x(), coreCoord->y());
++      const auto coreArgs = createKernelArgs<::tt::tt_metal::KernelDescriptor::RTArgList>(
++          *coreRtArgs->args(), ioTensors, argRefs, tensorPool, globalSemaphorePool);
++      descriptor.emplace_runtime_args(coord, coreArgs);
++    }
++  }
++}
++
++static void setCommonRuntimeArgs(
++    const ::tt::target::ttnn::KernelCoreArgs &args,
++    const std::vector<::ttnn::Tensor> &ioTensors,
++    std::vector<const void *> &argRefs, ProgramTensorPool &tensorPool,
++    ProgramGlobalSemaphorePool &globalSemaphorePool,
++    ::tt::tt_metal::KernelDescriptor &descriptor) {
++  descriptor.common_runtime_args.clear();
++  descriptor.common_buffer_bindings.clear();
++  descriptor.emplace_common_runtime_args(
++      createKernelArgs<::tt::tt_metal::KernelDescriptor::RTArgList>(
++          args, ioTensors, argRefs, tensorPool, globalSemaphorePool));
+ }
+ 
+ static ::tt::tt_metal::KernelDescriptor
+@@ -283,15 +304,12 @@
+   std::string kernelSource = kernelDesc.source()->str();
+   tt::tt_metal::CoreRangeSet coreRanges =
+       tt::runtime::ttnn::utils::toTTNNCoreRangeSet(*kernelDesc.core_ranges());
+-  ::tt::tt_metal::KernelDescriptor::CommonRuntimeArgs commonRuntimeArgs =
+-      createKernelArgs(*kernelDesc.common_rt_args(), ioTensors, argRefs,
+-                       tensorPool, globalSemaphorePool);
++  const auto commonRuntimeArgs =
++      createKernelArgs<::tt::tt_metal::KernelDescriptor::RTArgList>(
++          *kernelDesc.common_rt_args(), ioTensors, argRefs, tensorPool, globalSemaphorePool);
+   ::tt::tt_metal::KernelDescriptor::CompileTimeArgs compileTimeArgs =
+-      createKernelArgs(*kernelDesc.ct_args(), ioTensors, argRefs, tensorPool,
+-                       globalSemaphorePool);
+-  ::tt::tt_metal::KernelDescriptor::RuntimeArgs runtimeArgs =
+-      createRuntimeArgs(kernelDesc.rt_args(), ioTensors, argRefs, tensorPool,
+-                        globalSemaphorePool);
++      createKernelArgs<std::vector<uint32_t>>(*kernelDesc.ct_args(), ioTensors, argRefs,
++                                            tensorPool, globalSemaphorePool);
+ 
+   ::tt::tt_metal::KernelDescriptor kernelDescriptor = {
+       .kernel_source = kernelSource,
+@@ -300,13 +318,16 @@
+       .compile_time_args = compileTimeArgs,
+       .named_compile_time_args = {},
+       .defines = {},
+-      .runtime_args = runtimeArgs,
+-      .common_runtime_args = commonRuntimeArgs,
++      .runtime_args = {},
++      .common_runtime_args = {},
+       .config = createKernelConfigDescriptor(kernelDesc),
+       .compiler_include_paths = {},
+       .buffer_bindings = {},
+       .common_buffer_bindings = {}};
+ 
++  setRuntimeArgs(kernelDesc.rt_args(), ioTensors, argRefs, tensorPool,
++                 globalSemaphorePool, kernelDescriptor);
++  kernelDescriptor.emplace_common_runtime_args(commonRuntimeArgs);
+   return kernelDescriptor;
+ }
+ 
+@@ -438,14 +459,12 @@
+     const auto *kernelDesc = programDesc->kernels()->Get(i);
+     auto &kernel = programDescriptor->kernels[i];
+     kernel.compile_time_args =
+-        createKernelArgs(*kernelDesc->ct_args(), ioTensors, argRefs, tensorPool,
+-                         globalSemaphorePool);
+-    kernel.common_runtime_args =
+-        createKernelArgs(*kernelDesc->common_rt_args(), ioTensors, argRefs,
+-                         tensorPool, globalSemaphorePool);
+-    kernel.runtime_args =
+-        createRuntimeArgs(kernelDesc->rt_args(), ioTensors, argRefs, tensorPool,
+-                          globalSemaphorePool);
++        createKernelArgs<std::vector<uint32_t>>(*kernelDesc->ct_args(), ioTensors, argRefs,
++                                              tensorPool, globalSemaphorePool);
++    setCommonRuntimeArgs(*kernelDesc->common_rt_args(), ioTensors, argRefs, tensorPool,
++                         globalSemaphorePool, kernel);
++    setRuntimeArgs(kernelDesc->rt_args(), ioTensors, argRefs, tensorPool,
++                   globalSemaphorePool, kernel);
+   }
+   for (size_t i = 0; i < programDescriptor->cbs.size(); ++i) {
+     const auto *cbDesc = programDesc->cbs()->Get(i);

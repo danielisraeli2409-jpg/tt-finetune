@@ -134,7 +134,7 @@ def select_for_model(model, config, canonical, *, module_trainables=False):
     batch_size = int(config.batch_size)
     if (os.environ.get('TT_FINETUNE_STREAMED_NUMERICAL_FAMILY', 'auto') != 'original_tt'
             or module_trainables or getattr(config, 'adapter_type', 'lora') != 'lora'
-            or int(config.gradient_accumulation_steps) != 1
+            or (int(config.gradient_accumulation_steps) != 1 and getattr(config, "_tt_native_accumulation_candidate", False) is not True)
             or getattr(config, '_tt_native_lora_input_dropout_candidate', False)):
         return
     phased_batch = False

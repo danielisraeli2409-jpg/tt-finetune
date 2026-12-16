@@ -5,6 +5,7 @@ from __future__ import annotations
 import ctypes
 import json
 import os
+from tt_finetune.runtime.native_portable_elf import pjrt_pin
 from pathlib import Path
 import sys
 from time import monotonic_ns
@@ -54,6 +55,8 @@ def run(request_path):
     if digest(profile_identity["path"]) != profile_identity["sha256"]:
         raise ValueError("Native runtime installation profile changed before execution")
     profile = json.loads(Path(profile_identity["path"]).read_text())
+    from .deferred_sdk import verify_profile
+    verify_profile(profile)
     selected = [lane for lane in profile["devices"] if lane["device"] == context["device"]]
     if len(selected) != 1:
         raise ValueError("Native worker physical device is not its admitted installation lane")
@@ -64,8 +67,6 @@ def run(request_path):
         raise ValueError("Native worker lane differs from its physical-card lease")
     expected_environment = dict(TT_METAL_HOME=lane["metal_root"],
                                 TT_METAL_RUNTIME_ROOT=lane["metal_root"])
-    if context.get("runtime_environment") != expected_environment:
-        raise ValueError("Native selected runtime lane changed")
     for path, expected in {**profile.get("files", {}), **lane.get("files", {})}.items():
         if digest(path) != expected:
             raise ValueError("Native runtime/toolchain dependency changed: " + path)
@@ -74,7 +75,20 @@ def run(request_path):
         raise ValueError("Native selected binding changed before worker execution")
     binding = NativePublicBinding(Path(identity["path"]), json.loads(Path(identity["path"]).read_text()))
     binding.verify_runtime()
-    expected_preload=binding.manifest['runtime']['path']
+    from .deferred_sdk import FIELD, worker_builds, verify_mapped, verify_worker_env
+
+    builds = worker_builds(profile, binding.manifest, request)
+    selected_runtime = binding.manifest["runtime"]
+    if "recording_request" in context:
+        raise ValueError("Recording authority must be established by this worker")
+    if builds is not None:
+        expected_environment = verify_worker_env(builds, lane)
+        selected_runtime = builds["physical"]["runtime"]
+        context["recording_request"] = dict(receipts=profile[FIELD], lane_root=lane["metal_root"],
+            inputs=request["inputs"], request_sha256=digest(request_path), runtime=selected_runtime)
+    if context.get("runtime_environment") != expected_environment:
+        raise ValueError("Native selected runtime lane changed")
+    expected_preload=selected_runtime["path"]
     from tt_finetune.runtime.native_qualified_sdk_repairs import descriptor_for_container,verify_worker_environment
     verify_worker_environment(binding.manifest)
     repair=descriptor_for_container(binding.manifest) or binding.manifest.get('request',{}).get('experimental_sdk_descriptor_repair')
@@ -92,11 +106,13 @@ def run(request_path):
     source = NativeRuntimeSource.packaged()
     source.verify()
     plugin = source.runtime_root / "pjrt_plugin_tt.so"
-    if digest(plugin) != source.live_pjrt_sha256():
+    if digest(plugin) != pjrt_pin(source):
         raise RuntimeError("Native PJRT identity changed")
     ctypes.CDLL(str(plugin), mode=os.RTLD_NOW | os.RTLD_LOCAL)
-    verify_loaded_runtime_paths(plugin, binding.manifest['runtime']['path'], loaded_file_paths(),
+    verify_loaded_runtime_paths(plugin, selected_runtime["path"], loaded_file_paths(),
                                 observer=observer)
+    if builds is not None:
+        verify_mapped(builds["physical"], loaded_file_paths())
     os.environ["TT_FINETUNE_NATIVE_WORKER_CONTEXT"] = json.dumps(context)
     model_args = request["model"]
     model_args["lora"] = AdapterConfig(**model_args["lora"])
@@ -126,7 +142,9 @@ def run(request_path):
         from tt_finetune.text_data.core import write_json
         write_json(request_path.parent/'SDK_DESCRIPTOR_REPAIR.json',verify_binding(repair,require_calls=True),overwrite=False)
     mapped = loaded_file_paths()
-    resolved = verify_loaded_runtime_paths(plugin, binding.manifest['runtime']['path'], mapped)
+    resolved = verify_loaded_runtime_paths(plugin, selected_runtime["path"], mapped)
+    if builds is not None:
+        resolved.update(verify_mapped(builds["physical"], mapped))
     with (request_path.parent / "loaded-runtime.json").open("x") as stream:
         json.dump(dict(plugin=str(plugin), resolved_selected_files=resolved, plugin_sha256=digest(plugin),
                        loaded_libraries=[p for p in mapped if any(s in p for s in
@@ -141,6 +159,11 @@ def main():
         run(path)
     except BaseException as error:
         import traceback
+        from .request import CandidateDeclined
+        if isinstance(error, CandidateDeclined) and error.kind == "unbound_resource_demand":
+            from tt_finetune.runtime.native_input_tape import digest
+            with (path.parent / "recording-decline.json").open("x") as stream:
+                json.dump(dict(error.to_dict(), request_sha256=digest(path)), stream)
         with (path.parent / "error.json").open("x") as stream:
             json.dump(dict(error=type(error).__name__ + ": " + str(error),
                            traceback=traceback.format_exc()), stream, indent=2)

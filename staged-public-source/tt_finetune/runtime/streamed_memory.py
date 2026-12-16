@@ -30,6 +30,47 @@ def _destination_dram_bytes(shape, dtype):
         bank_count=8, alignment_bytes=64)
 
 
+def _fold_storage(arena, matrices, scratch):
+    return dict(
+        previous_accumulator=arena,
+        unpacked_previous_and_current_matrices=2 * matrices,
+        logical_fold_result=matrices,
+        repack_padded_and_transposed_matrices=2 * matrices,
+        repack_scratch_seed=_destination_dram_bytes((scratch * 32, 32), "bfloat16") if scratch else 0,
+        concatenated_and_materialized_accumulator=2 * arena,
+    )
+
+def dense_gradient_window(shapes, maximum):
+    """The dense LoRA ABI pads each A/B separately, with zero prefix pages."""
+    if type(maximum) is not int or maximum < 2:
+        raise ValueError("Dense accumulation requires a positive multi-frame bound")
+    from collections import Counter
+    tiles = Counter(tuple((d + 31) // 32 * 32 for d in shape) for shape in shapes)
+    if not tiles or any(min(shape) <= 0 for shape in tiles):
+        raise ValueError("Missing dense gradient matrix geometry")
+    pages = sum(rows * cols // 1024 * n for (rows, cols), n in tiles.items())
+    matrices = sum(n * _destination_dram_bytes(shape, "bfloat16") for shape, n in tiles.items())
+    storage = _fold_storage(_destination_dram_bytes((pages * 32, 32), "bfloat16"), matrices, 0)
+    return dict(max_microbatches=maximum, phase="gradient_window_fold", storage=storage,
+                padded_matrices=sorted([*shape, count] for shape, count in tiles.items()),
+                reserve_bytes=sum(storage.values()))
+
+
+def verify_dense_gradient_window(model, packed):
+    """Bind the preflight matrix census to the actual packed owner before device use."""
+    reservation = getattr(model, "_tt_native_dense_gradient_window", None)
+    if reservation is None:
+        return
+    import torch
+    if (packed.abi_version != "dense_adapters_v1" or packed.trainable_pages.dtype != torch.bfloat16
+            or packed.gradient_plan.scratch_pages or packed.gradient_plan.row_norm_indices):
+        raise ValueError("Dense Layerwise accumulation requires a packed BF16 matrix owner")
+    actual = dense_gradient_window((s.logical_shape for s in packed.gradient_plan.slices),
+                                   reservation["max_microbatches"])
+    if actual != reservation:
+        raise ValueError("Packed Layerwise gradients differ from the admitted window")
+
+
 def reported_replay_survivor_bytes(geometry):
     """Conservative actual reported inputs/final-hidden handoff reservation.
 
@@ -193,15 +234,7 @@ class StreamedStorageGeometry:
             for outputs, inputs in self.projection_shapes().values()
             for shape in ((self.physical_rank, inputs), (outputs, self.physical_rank))
         )
-        scratch = plan.scratch_pages
-        return dict(
-            previous_accumulator=arena,
-            unpacked_previous_and_current_matrices=2 * matrices,
-            logical_fold_result=matrices,
-            repack_padded_and_transposed_matrices=2 * matrices,
-            repack_scratch_seed=_destination_dram_bytes((scratch * 32, 32), "bfloat16") if scratch else 0,
-            concatenated_and_materialized_accumulator=2 * arena,
-        )
+        return _fold_storage(arena, matrices, plan.scratch_pages)
 
     def scheduled_optimizer_workspace(self) -> dict[str, int]:
         """Reserve the visible operands of the original scheduled BF16 owner."""
@@ -411,14 +444,17 @@ class StreamedOperandPhaseLedger:
     Constructor bulk frozen upload and optimizer layout staging do not happen
     concurrently in StreamedTrainingEngine. Neither can be treated as zero.
     The canonical gradient arena is sized by the initial packed bucket, not
-    independently rebuilt for every bucket. Frozen device weights are shared;
-    trainable/DPS/rotary destinations are private to each constructed bucket.
+    independently rebuilt for every bucket. Frozen device weights are shared.
+    The admitted serial adapter bank can also share trainable destinations.
+    Rotary operands and other geometry-specific destinations remain private.
     """
 
     initial: StreamedStorageGeometry
     physical_sequences: tuple[int, ...]
     vocabulary_size: int
     embedding_head_tied: bool
+    host_lookup_only_causal_edges: bool = False
+    share_bucket_trainables: bool = False
 
     def __post_init__(self):
         if (type(self.physical_sequences) is not tuple or not self.physical_sequences
@@ -429,15 +465,34 @@ class StreamedOperandPhaseLedger:
         if (type(self.vocabulary_size) is not int or self.vocabulary_size <= 0
                 or self.vocabulary_size % 32 or type(self.embedding_head_tied) is not bool):
             raise ValueError("phase ledger requires represented tiled causal-edge geometry and observed tying")
+        if type(self.host_lookup_only_causal_edges) is not bool:
+            raise ValueError("Causal-edge storage selection must be boolean")
+        if type(self.share_bucket_trainables) is not bool or (self.share_bucket_trainables and (
+                not self.host_lookup_only_causal_edges or self.initial.batch_size != 1
+                or len(self.physical_sequences) < 2)):
+            raise ValueError("Shared streamed adapter bank requires an admitted variable-width B1 chain")
         if self.initial.norm_kind != "rms_norm":
             raise ValueError("phase ledger does not represent centered normalization")
 
     @property
     def causal_edge_bytes(self) -> int:
-        # HostEdges.to shares tied embedding/head, but ALWAYS uploads the
-        # explicit contiguous head transpose as another immutable operand.
         matrix = self.vocabulary_size * self.initial.hidden_features * 2
+        if self.host_lookup_only_causal_edges:
+            # Public Layerwise gathers from the HOST table and its original
+            # head replay consumes the canonical LM-head weight.
+            return matrix + 2 * self.initial.hidden_features
         return (2 if self.embedding_head_tied else 3) * matrix + 2 * self.initial.hidden_features
+
+    def bucket_persistent_bytes(self) -> int:
+        from dataclasses import replace
+
+        total = 0
+        for sequence in self.physical_sequences:
+            parts = replace(self.initial, sequence_length=sequence).bucket_initial_components()
+            if self.share_bucket_trainables and sequence != self.initial.sequence_length:
+                parts.pop('trainable_operand_destinations')
+            total += sum(parts.values())
+        return total
 
     def phase_components(self) -> dict[str, dict[str, int]]:
         from dataclasses import replace
@@ -446,13 +501,13 @@ class StreamedOperandPhaseLedger:
         initial_bucket = g.bucket_initial_components()
         update = sum(g.optimizer_initial_components().values())
         views = [replace(g, sequence_length=s) for s in self.physical_sequences]
-        # Frozen/trainable/rotary/seed operands persist in every constructed
-        # bucket. Completed training AND inference retire their FW cache
+        # Count every constructed persistent operand according to its owner.
+        # Completed training AND inference retire their FW cache
         # roots; checkpoints and named gradients belong to ONE active bucket.
         # Keep the whole active bank, all saved operands and all-layer named
         # gradients, plus one completed-layer BW scratch upper bound. Do not
         # claim alias credit or multiply serial buckets' activation banks.
-        persistent = sum(sum(v.bucket_initial_components().values()) for v in views)
+        persistent = self.bucket_persistent_bytes()
         active = max(sum(v.bucket_evolved_components().values())
             - sum(v.bucket_initial_components().values()) for v in views)
         evolved_buckets = persistent + active

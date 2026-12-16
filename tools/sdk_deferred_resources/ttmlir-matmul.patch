@@ -1,0 +1,115 @@
+--- a/runtime/lib/ttnn/operations/matmul/matmul.cpp
++++ b/runtime/lib/ttnn/operations/matmul/matmul.cpp
+@@ -9,6 +9,7 @@
+ 
+ #include "tt/runtime/detail/ttnn/operations/utils.h"
+ #include "tt/runtime/detail/ttnn/utils.h"
++#include "ttnn/operations/matmul/device/config/matmul_program_config.hpp"
+ 
+ #include <algorithm>
+ #include <optional>
+@@ -61,8 +62,12 @@
+   std::optional<::ttnn::operations::matmul::MatmulProgramConfig>
+       matmulProgramConfig = utils::createMatmulProgramConfigIfNeeded(op);
+ 
++  const bool referenceDramSchedule =
++      op->activation() &&
++      op->activation()->str() == "__tt_reference_dram_schedule";
+   std::optional<std::string> activation;
+-  if (op->activation() && !programCarriesFusedActivation(matmulProgramConfig)) {
++  if (op->activation() && !referenceDramSchedule &&
++      !programCarriesFusedActivation(matmulProgramConfig)) {
+     activation = op->activation()->str();
+   }
+ 
+@@ -71,13 +76,28 @@
+     computeConfig =
+         utils::createDeviceComputeKernelConfig(op->compute_config());
+   }
++
++  if (referenceDramSchedule) {
++    LOG_ASSERT(!matmulProgramConfig,
++               "reference DRAM schedule marker cannot be combined with an explicit matmul program config");
++    matmulProgramConfig =
++        ::ttnn::operations::matmul::get_reference_dram_program_config(
++            lhs, rhs, op->transpose_a(), op->transpose_b(), 0, computeConfig,
++            outputDataType);
++  }
++
++  std::optional<::ttnn::Tensor> optionalOutputTensor =
++      op->optional_output_tensor()
++          ? std::make_optional(tensorPool.getTTNNTensorAndValidate(
++                op->optional_output_tensor()))
++          : std::nullopt;
+ 
+   ::ttnn::Tensor output = ::ttnn::matmul(
+       lhs, rhs, op->transpose_a(), op->transpose_b(), outputMemoryConfig,
+       outputDataType, matmulProgramConfig,
+       /*activation=*/activation, /*compute_kernel_config=*/computeConfig,
+       /*core_grid=*/std::nullopt, /*output_tile=*/std::nullopt,
+-      /* optional_output_tensor=*/std::nullopt);
++      /* optional_output_tensor=*/optionalOutputTensor);
+ 
+   tensorPool.insertTTNNTensorAndValidate(op->out(), output);
+ }
+@@ -109,17 +129,40 @@
+ 
+   auto programConfig = utils::createMatmulProgramConfigIfNeeded(op);
+ 
++  const bool referenceDramSchedule =
++      op->activation() &&
++      op->activation()->str() == "__tt_reference_dram_schedule";
+   std::optional<std::string> activation;
+-  if (op->activation() && !programCarriesFusedActivation(programConfig)) {
++  if (op->activation() && !referenceDramSchedule &&
++      !programCarriesFusedActivation(programConfig)) {
+     activation = op->activation()->str();
+   }
++
++  if (referenceDramSchedule) {
++    LOG_ASSERT(!programConfig,
++               "reference DRAM schedule marker cannot be combined with an explicit linear program config");
++    const uint32_t biasSingleTileSize =
++        bias ? ::tt::tile_size(::tt::tt_metal::datatype_to_dataformat_converter(
++                   bias->dtype()))
++             : 0;
++    programConfig =
++        ::ttnn::operations::matmul::get_reference_dram_program_config(
++            lhs, rhs, op->transpose_a(), op->transpose_b(), biasSingleTileSize,
++            computeConfig, outputDataType);
++  }
++
++  std::optional<::ttnn::Tensor> optionalOutputTensor =
++      op->optional_output_tensor()
++          ? std::make_optional(tensorPool.getTTNNTensorAndValidate(
++                op->optional_output_tensor()))
++          : std::nullopt;
+ 
+   ::ttnn::Tensor output = ::ttnn::linear(
+       lhs, rhs, bias, op->transpose_a(), op->transpose_b(), outputMemoryConfig,
+       outputDataType, programConfig,
+       /*activation=*/activation, /*compute_kernel_config=*/computeConfig,
+       /*core_grid=*/std::nullopt, /*output_tile=*/std::nullopt,
+-      /* optional_output_tensor=*/std::nullopt);
++      /* optional_output_tensor=*/optionalOutputTensor);
+ 
+   tensorPool.insertTTNNTensorAndValidate(op->out(), output);
+ }
+--- a/include/ttmlir/Target/TTNN/operations/matmul.fbs
++++ b/include/ttmlir/Target/TTNN/operations/matmul.fbs
+@@ -65,6 +65,7 @@
+   a: tt.target.ttnn.TensorRef;
+   b: tt.target.ttnn.TensorRef;
+   out: tt.target.ttnn.TensorRef;
++  optional_output_tensor: tt.target.ttnn.TensorRef;
+   transpose_a: bool;
+   transpose_b: bool;
+   matmul_program_config: tt.target.ttnn.MatmulProgramConfig;
+@@ -78,6 +79,7 @@
+   b: tt.target.ttnn.TensorRef;
+   bias: tt.target.ttnn.TensorRef;
+   out: tt.target.ttnn.TensorRef;
++  optional_output_tensor: tt.target.ttnn.TensorRef;
+   transpose_a: bool;
+   transpose_b: bool;
+   matmul_program_config: tt.target.ttnn.MatmulProgramConfig;

@@ -1,0 +1,30 @@
+{
+  "activation": "ISOLATED_RECONSTRUCTED_ORIGINAL_MATMUL_COMPONENT",
+  "default_engine_unchanged": true,
+  "upstream_commit": "9f06802f5494f41ccdce4d3f725462f7ce13cdc1",
+  "changes": [
+    {
+      "path": "runtime/lib/ttnn/operations/matmul/matmul.cpp",
+      "original_sha256": "04a9649bd1d86da63667b9387dc51e490c1dfe4c465459975ef7ecc8a036cb7b",
+      "patched_sha256": "eaeba4aac5bebfdc4a03f60158229eae73f7b9c02eba4f9f5525849442bd222f"
+    },
+    {
+      "path": "include/ttmlir/Target/TTNN/operations/matmul.fbs",
+      "original_sha256": "5f39045bacc4aa453975ae5b3bf495fd4ee41e845ad8dded5e1b2ee1b41488f1",
+      "patched_sha256": "2798725b9c3f7d7c0fee8a45c437e9ed0a84d10018b105979fbf003e96ff275a"
+    }
+  ],
+  "qualified_schema": {
+    "relative_to_engine": "staged-public-source/tt_finetune/_resources/native_compiler/creators/qualified_schema_ordered_002.h",
+    "sha256": "dafc795dc360aa539b444dac6be0f00ab33e13742e1e0a05ba73f94b8b02e5ec",
+    "matmul_activation_vtable": 20,
+    "linear_activation_vtable": 22,
+    "matmul_optional_output_vtable": 10,
+    "linear_optional_output_vtable": 12
+  },
+  "baseline_runtime_sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+  "marker": "__tt_reference_dram_schedule",
+  "authority": "Original binary MatmulOp/LinearOp branches and current qualified schema; new source reconstructed with explicit user approval, not recovered historical source.",
+  "preserved": "Original SDK matmul/linear and reference-selector methods; original activation fusion, arithmetic and runtime tensor validation. SparseMatmul body unchanged.",
+  "scope": "Marker/config/optional-output argument integration; not full numerical or physical training qualification."
+}

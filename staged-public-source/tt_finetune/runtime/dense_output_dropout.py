@@ -23,8 +23,10 @@ class DenseOutputDropoutContract:
     sites: tuple
 
     def __post_init__(self):
+        from .dense_promoted_dropout import PromotedProbabilityDropoutSite
+
         if (self.output_role not in ('o','mlp_down','down') or not isinstance(self.sites,tuple)
-                or any(not isinstance(site,DenseDropoutSite) for site in self.sites)
+                or any(not isinstance(site,(DenseDropoutSite,PromotedProbabilityDropoutSite)) for site in self.sites)
                 or len({site.identity for site in self.sites})!=len(self.sites)):
             raise ValueError('output dropout needs unique typed sites on an actual output projection')
 
@@ -57,24 +59,26 @@ class _OutputTrace(TorchDispatchMode):
 
 
 class _Projection(nn.Module):
-    def __init__(self,width,role,output_role,trace):
+    def __init__(self,width,role,output_role,trace,dtype=torch.bfloat16):
         super().__init__()
         self.width,self.role,self.output_role,self.trace=width,role,output_role,trace
+        self.dtype=dtype
 
     def forward(self,hidden):
-        result=torch.ones((*hidden.shape[:-1],self.width),dtype=torch.bfloat16)
+        result=torch.ones((*hidden.shape[:-1],self.width),dtype=self.dtype)
         if self.role==self.output_role:
             self.trace.tag(result,('projection_output',))
         return result
 
 
 class _Dropouts(TorchFunctionMode):
-    def __init__(self,trace,namespace,probability_site,expected_sites=None):
+    def __init__(self,trace,namespace,probability_site,expected_sites=None,site_factory=DenseDropoutSite):
         super().__init__()
         self.trace,self.namespace,self.probability_site=trace,namespace,probability_site
         self.sites=[]
         self.probability_calls=0
         self.expected_sites=expected_sites
+        self.site_factory=site_factory
 
     def __torch_function__(self,function,types,args=(),kwargs=None):
         kwargs=kwargs or {}
@@ -89,7 +93,8 @@ class _Dropouts(TorchFunctionMode):
                     raise ValueError('output dropout does not own in-place state')
                 if tree==('probability',):
                     expected=self.probability_site
-                    if (expected is None or expected.probability!=probability or expected.dtype!=source.dtype
+                    if (expected is None or expected.probability!=probability
+                            or getattr(expected,'torch_dtype',expected.dtype)!=source.dtype
                             or self.probability_calls):
                         raise ValueError('output probe probability dropout differs from actual attention contract')
                     self.probability_calls+=1
@@ -101,7 +106,7 @@ class _Dropouts(TorchFunctionMode):
                     raise ValueError('dropout before output projection or after unknown arithmetic is not represented')
                 identity=f'{self.namespace}.output.{len(self.sites)}'
                 if self.expected_sites is None:
-                    site=DenseDropoutSite(identity,probability,source.dtype)
+                    site=self.site_factory(identity,probability,source.dtype)
                 else:
                     # Replay a PREVALIDATED typed site. Its static keep-scale
                     # check must not issue a helper scalar read inside the
@@ -118,9 +123,10 @@ class _Dropouts(TorchFunctionMode):
 
 def observe_dense_output_dropout(module,*,projection_attributes,projection_widths,
                                  output_role,hidden_features,namespace,rotary_dimension=0,
-                                 probability_site=None,batch_size=1):
+                                 probability_site=None,batch_size=1,projection_dtype=torch.bfloat16):
     if (output_role not in projection_attributes or projection_attributes.keys()!=projection_widths.keys()
             or not isinstance(namespace,str) or not namespace or type(batch_size) is not int or batch_size<=0
+            or projection_dtype not in (torch.bfloat16,torch.float32)
             or any(type(width) is not int or width<=0 for width in projection_widths.values())):
         raise ValueError('output observation requires actual mapped projection geometry and semantic identity')
     trace=_OutputTrace()
@@ -133,7 +139,7 @@ def observe_dense_output_dropout(module,*,projection_attributes,projection_width
             owner=owner.get_submodule(part)
         if not path or components[-1] not in owner._modules:
             raise ValueError('output projection path is not an actual module')
-        owner._modules[components[-1]]=_Projection(projection_widths[role],role,output_role,trace)
+        owner._modules[components[-1]]=_Projection(projection_widths[role],role,output_role,trace,projection_dtype)
     values=dict(hidden_states=torch.zeros(batch_size,2,hidden_features,dtype=torch.bfloat16),
         x=torch.zeros(batch_size,2,hidden_features,dtype=torch.bfloat16),
         attention_mask=None,head_mask=None,layer_head_mask=None,layer_past=None,past_key_value=None,
@@ -147,7 +153,12 @@ def observe_dense_output_dropout(module,*,projection_attributes,projection_width
         and name not in values]
     if missing:
         raise ValueError(f'unrepresented required output-probe inputs: {missing}')
-    dropouts=_Dropouts(trace,namespace,probability_site)
+    site_factory=DenseDropoutSite
+    if projection_dtype==torch.float32:
+        from .dense_promoted_dropout import PromotedProbabilityDropoutSite
+
+        site_factory=PromotedProbabilityDropoutSite
+    dropouts=_Dropouts(trace,namespace,probability_site,site_factory=site_factory)
     with torch.random.fork_rng(devices=[]),torch.no_grad(),trace,dropouts:
         output=view(**{name:values[name] for name in signature.parameters if name in values})
     output=output[0] if isinstance(output,tuple) else output
@@ -157,7 +168,7 @@ def observe_dense_output_dropout(module,*,projection_attributes,projection_width
         used.append(tree[1])
         tree=tree[2]
     if (tree!=('projection_output',) or list(reversed(used))!=[site.identity for site in dropouts.sites]
-            or output.dtype!=torch.bfloat16 or tuple(output.shape)!=(batch_size,2,projection_widths[output_role])
+            or output.dtype!=projection_dtype or tuple(output.shape)!=(batch_size,2,projection_widths[output_role])
             or dropouts.probability_calls!=int(probability_site is not None)):
         raise ValueError('actual output does not retain precisely its observed projection/dropout boundaries')
     return DenseOutputDropoutContract(output_role,tuple(dropouts.sites))

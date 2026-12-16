@@ -1,44 +1,53 @@
-# Rebuild this TT-Finetune release
+# Rebuild TT-Finetune @DISTRIBUTION_VERSION@
 
-Installing and training use the wheels in this directory. Rebuilding uses
-the exact Git source and tool inputs under [build-inputs](build-inputs/source.bundle).
-The [wheel build manifest](WHEEL_BUILD.json) pins that source, the original
-SDK archives, the compatible prebuilt HOST tools, and the wheel hashes. The
-[dependency manifest](DEPENDENCY_WHEELS.json) pins the offline Python archives.
-The build needs CPython 3.12, Git, and the [qualified HOST ABI](HOST_ABI.json).
+The offline build uses the [Git bundle](build-inputs/source.bundle), the
+source kit under `build-inputs/source-kit/` and the Python archives under
+`dependencies/`. Keep this material separate from the wheels used to train.
+Only install wheels from a trusted source. Check the external release digest
+before extracting the bundle.
 
-Use a fresh checkout and output directory. Set `TT_FINETUNE_INPUT_BUNDLE`
-to the absolute path of this release bundle.
+## Build host
 
-```sh
+Use x86-64 Linux, CPython 3.12 with venv, Git, bubblewrap with user namespaces,
+GNU tar, zstd, xz, bzip2, GNU Make, binutils, CMake, Ninja, Clang and LLD 20,
+and the host GNU C++ toolchain. The host needs development headers, coreutils
+and a working native build environment. Check the exact compiler paths and
+SHA-256 values in `tools/release_sdk/inputs.json` after checkout. The firmware
+compiler is pinned at `/opt/tenstorrent/sfpi/compiler/bin/riscv-tt-elf-g++`.
+The SDK build verifies these tools before compilation. Provide at least
+32 GiB of free disk and keep more than 10 GiB of HOST memory available beyond
+the active build. The build runs without access to a card or the network.
+
+## Clean rebuild
+
+Set `TT_FINETUNE_INPUT_BUNDLE` to the extracted release directory. Use an
+empty working directory with space for both the source and build output.
+
+```bash
+set -euo pipefail
 export TT_FINETUNE_INPUT_BUNDLE=/absolute/path/to/tt-finetune-release
-export TT_FINETUNE_BUILD_OUTPUT="$PWD/rebuilt-tt-finetune"
-export TT_FINETUNE_SOURCE_CHECKOUT="$PWD/tt-finetune-source"
-
-git init "$TT_FINETUNE_SOURCE_CHECKOUT"
-git -C "$TT_FINETUNE_SOURCE_CHECKOUT" fetch \
-  "$TT_FINETUNE_INPUT_BUNDLE/build-inputs/source.bundle" HEAD
-git -C "$TT_FINETUNE_SOURCE_CHECKOUT" checkout --detach FETCH_HEAD
-
-TT_FINETUNE_RELEASE_REVISION=$(python3.12 -c \
-  'import json, sys; print(json.load(open(sys.argv[1]))["canonical_commit"])' \
-  "$TT_FINETUNE_INPUT_BUNDLE/WHEEL_BUILD.json")
-test "$(git -C "$TT_FINETUNE_SOURCE_CHECKOUT" rev-parse HEAD)" = "$TT_FINETUNE_RELEASE_REVISION"
-
-cd "$TT_FINETUNE_SOURCE_CHECKOUT"
-python3.12 -B tools/wheel_release/build_release.py assemble \
-  --revision "$TT_FINETUNE_RELEASE_REVISION" \
-  --sdk-wheelhouse "$TT_FINETUNE_INPUT_BUNDLE/build-inputs/sdk-wheels" \
-  --dependencies "$TT_FINETUNE_INPUT_BUNDLE/dependencies" \
-  --prebuilt "$TT_FINETUNE_INPUT_BUNDLE/build-inputs/native-host-prebuilt" \
-  --host-abi "$TT_FINETUNE_INPUT_BUNDLE/HOST_ABI.json" \
-  --work "$TT_FINETUNE_BUILD_OUTPUT/assembly" \
-  --output "$TT_FINETUNE_BUILD_OUTPUT/wheelhouse"
+B="$TT_FINETUNE_INPUT_BUNDLE"
+OUT="$PWD/rebuilt-tt-finetune"
+git init tt-finetune-source
+git -C tt-finetune-source fetch "$B/build-inputs/source.bundle" HEAD
+git -C tt-finetune-source checkout --detach FETCH_HEAD
+REV=$(python3.12 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["canonical_commit"])' "$B/WHEEL_BUILD.json")
+test "$(git -C tt-finetune-source rev-parse HEAD)" = "$REV"
+cd tt-finetune-source
+python3.12 -I -B tools/release_sdk/offline.py \
+  "$B/build-inputs/source-kit" "$B/dependencies" "$OUT" --jobs 5
+test -s "$OUT/product/OFFLINE_BUILD.json"
 ```
 
-The SDK inputs are the original build archives. The retagged SDK wheels in
-`wheelhouse/` are the installed distribution components. The builder checks
-the matching native tool manifests and installs its tooling offline. It verifies
-the new versioned wheel set, the locked dependencies, the documentation links,
-and the shipped example. The standalone install test is a separate acceptance
-step for any rebuilt bundle.
+The input lock in `tools/release_sdk/distribution-inputs.json` covers the
+SDK sources, tool inputs, original binary dependencies and Python wheels.
+The build regenerates the modified TT-Metal and TTNN libraries, native
+controllers, workers and host helpers. It consumes pinned vendor components
+for TT-XLA/PJRT, the compiler and firmware tools. It checks the generated
+headers, role dependencies and toolchain before sealing the result.
+
+Use `product/WHEEL_BUILD.json`, `product/OFFLINE_BUILD.json` and the build
+logs to audit the output. The [original build manifest](WHEEL_BUILD.json)
+records the source revision and wheel hashes. Rebuilt wheels need their own
+installed numerical and hardware verification. See [installation](README.md)
+and the [original acceptance record](ACCEPTANCE.md).

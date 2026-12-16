@@ -49,7 +49,7 @@ def verify_prelaunch_allocation_observation(result, *, steps, device, committed_
 def run_prepared_native_program(
     *, library, runtime_identity, program_identity, provider, device, output_dir,
     lease_descriptors, lease_paths, data_inputs=None, checkpoint_publisher=None,
-    observe_prelaunch_allocations=False,
+    observe_prelaunch_allocations=False, approved_recording=None, recording_libraries=None,
 ) -> dict:
     """Execute an already prepared program through the existing Native runtime.
 
@@ -94,10 +94,20 @@ def run_prepared_native_program(
                     or (data_inputs is not None and 'original_deferred-phi_retirement_retry' in program))
     if (bounded_phi or deferred_phi or fixed_offsets) and not __debug__:
         raise RuntimeError("Original Native physical verification requires Python assertions")
-    if bounded_phi:
-        from .original_bounded_state_transfer import verify_prepared_policy
-
-        verify_prepared_policy(program)
+    if "deferred_activation_replay" in program:
+        from .activation_lifetime_replay import verify
+        if not __debug__ or approved_recording is None:
+            raise ValueError("Literal activation replay requires an approved physical resource scope")
+        verify(program)
+    if bounded_phi or "finite_mask_reset_storage" in program:
+        from .original_bounded_state_transfer import DEFERRED_PAIR, verify_prepared_policy
+        if "finite_mask_reset_storage" in program or program.get(BOUNDED_PHI, {}).get(DEFERRED_PAIR):
+            from .recording_retirement import verify_deferred_owners
+            if not __debug__ or approved_recording is None:
+                raise ValueError("Deferred reset and optimizer owners require a bound resource plan")
+            verify_deferred_owners(program)
+        else:
+            verify_prepared_policy(program)
     if fixed_offsets:
         from .interval_workspace import fixed_workspace_plan, verify_actual_fixed_workspace
 
@@ -118,6 +128,28 @@ def run_prepared_native_program(
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=False)
     words = output / "NATIVE_STEP_WORDS.bin"
+    if approved_recording is not None:
+        identity = approved_recording
+        payload = Path(identity["path"]).read_bytes()
+        if hashlib.sha256(payload).hexdigest()!=identity["sha256"]:
+            raise ValueError("Approved storage plan changed before binding")
+        resource_plan = json.loads(payload)
+        if (resource_plan["contract"]!="INTERLEAVED_RECORDING_PLACEMENT_V1"
+                or resource_plan["program_sha256"]!=program_identity["sha256"]
+                or resource_plan["inputs_sha256"]!=identity["inputs_sha256"]
+                or resource_plan["steps"]!=provider.steps
+                or runtime_identity["sha256"]!=identity["controller_sha256"]
+                or resource_plan["physical_admission"] is not False):
+            raise ValueError("Storage plan belongs to a different controller, input tape or numerical program")
+        with Path(str(words)+".approved.json").open("xb") as out:
+            out.write(payload)
+        # The native controller reads the sealed bytes. Only the comparison
+        # fields are needed here after the SDK returns.
+        expected_roots = len(resource_plan["roots"])
+        expected_workspace = len(resource_plan["workspace"]["requests"])
+        expected_commands = resource_plan["commands"]
+        expected_peak = resource_plan["peak_per_bank"]
+        del resource_plan, payload
     result = {}
     fit_placement = data_inputs is not None
     placement_key = "TT_FINETUNE_EXPERIMENTAL_WORKSPACE_PLACEMENT"
@@ -134,13 +166,19 @@ def run_prepared_native_program(
             os.environ.pop(placement_key, None)
         literal = ()
         if any(key in program for key in ('original_head_loss_owned_region', 'original_head_loss_owned_regions')):
-            from .original_head_loss_owner import configure_runtime, recipes_for_program, validate_recipe_observation
+            from .original_head_loss_owner import configure_runtime, recipes_for_program, recipe_observation
 
-            literal = configure_runtime(library, recipes_for_program(program))
+            if (approved_recording is None) != (recording_libraries is None):
+                raise ValueError("Literal execution requires its approved recording SDK")
+            literal = configure_runtime(library, recipes_for_program(program),
+                                        recording_libraries=recording_libraries)
         from .original_frozen_lookup import POLICY as FROZEN_POLICY, PROOF as FROZEN_PROOF, verify_physical_sharing
 
         frozen_sharing = {key: program[key] for key in (FROZEN_POLICY, FROZEN_PROOF) if key in program}
         del program
+        if approved_recording is not None:
+            from .deferred_sdk import release_preparation_heap
+            release_preparation_heap()
         arguments=(os.fsencode(program_identity['path']),provider.steps,os.fsencode(device),
                    os.fsencode(words),2 if observe_prelaunch_allocations else 0,provider.callback,None)
         if checkpoint_publisher is None:
@@ -158,6 +196,17 @@ def run_prepared_native_program(
             if checkpoint_publisher is not None and checkpoint_publisher.error is not None:
                 raise RuntimeError('Native checkpoint publication failed; previous checkpoints preserved')from checkpoint_publisher.error
             raise RuntimeError(f"Native program failed: {result}")
+        if approved_recording is not None:
+            receipt=json.loads(Path(str(words)+".placement.json").read_bytes())
+            finished=receipt["before_close"]
+            if (finished["unexpected"] or receipt["child"]["unexpected"] or receipt["child"]["allocated"]
+                    or finished["allocated"]!=expected_roots
+                    or finished["allocated"]!=finished["retired"]+finished["remaining_at_close"]
+                    or receipt["workspace_requests"]!=expected_workspace
+                    or receipt["commands"]!=expected_commands
+                    or finished["peak_per_bank"]!=expected_peak):
+                raise ValueError("Device controller did not honor the verified allocation scope")
+            result["recording_placement"]=receipt
         if observe_prelaunch_allocations:
             verify_prelaunch_allocation_observation(result, steps=provider.steps, device=device,
                                                     committed_bytes=words.stat().st_size)
@@ -165,20 +214,7 @@ def run_prepared_native_program(
             result["worker_status"] = "allocation_observed"
             return result
         if literal:
-            observation = json.loads(library.tt_literal_regions_report())
-            if len(literal) == 1:
-                (binding, recipe, configuration), = literal
-                validate_recipe_observation(observation, recipe, binding["binary_id"])
-                result["original_head_loss_owner_observation"] = dict(configuration, actual=observation)
-            else:
-                observations = observation["recipe_results"]
-                expected = [binding["binary_id"] for binding, _, _ in literal]
-                if [entry["target_binary"] for entry in observations] != expected:
-                    raise ValueError("Original literal loss dispatcher did not report each bound image")
-                for observed, (binding, recipe, _) in zip(observations, literal, strict=True):
-                    validate_recipe_observation(observed, recipe, binding["binary_id"])
-                result["original_head_loss_owner_observation"] = dict(
-                    configurations=[configuration for _, _, configuration in literal], actual=observation)
+            result["original_head_loss_owner_observation"] = recipe_observation(library, literal)
         if bounded_phi or deferred_phi:
             _verify_physical_state_transfer(result, bounded_phi=bounded_phi,
                                             direct_phi_schedule=direct_phi_schedule,

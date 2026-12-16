@@ -25,6 +25,16 @@ class DenseMappedActivationObservation:
     intermediate_features: int
     expression: DenseActivationExpression
 
+    def direct_gelu_kind(self):
+        nodes=self.expression.forward_nodes
+        if len(nodes)!=1 or nodes[0].operator!='aten.gelu.default':
+            raise ValueError('actual unary MLP caller is not one literal GELU operation')
+        options=dict(nodes[0].kwargs)
+        approximate=options.get('approximate',('literal','none'))
+        if approximate not in (('literal','none'),('literal','tanh')) or options.keys()-{'approximate'}:
+            raise ValueError('actual unary GELU uses an unrepresented approximation')
+        return 'gelu' if approximate[1]=='none' else 'gelu_pytorch_tanh'
+
     def provenance(self):
         return dict(contract='actual_mapped_unary_mlp_consumer_v1', mlp_path=self.mlp_path,
             up_path=self.up_path, down_path=self.down_path, activation_path=self.activation_path,

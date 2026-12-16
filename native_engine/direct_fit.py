@@ -21,6 +21,9 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
     from tt_finetune.runtime.dense_batch_geometry import (
         compiled_centered_replay_topology, projected_postnorm_batch_topology,
     )
+    from tt_finetune.runtime.dense_compiled_dropout_selection import (
+        functional_forward_schedule, functional_forward_topology, promoted_functional_ordinal_topology,
+    )
     from tt_finetune.runtime.native_execution_policy import NativeExecutionPolicy
     from tt_finetune.runtime.native_optimizer_inputs import direct_optimizer_uses_typed_inputs
     from tt_finetune.runtime.native_prepared_data import observed_fixed_padded_sequence
@@ -150,15 +153,17 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
     batched_loss = None
     plain_batched = False
     if streamed and plan.batch_size > 1:
-        if (not resume and evaluation is None and plan.accumulation == 1 and not scheduled
+        if (not resume and evaluation is None and not scheduled
                 and not model.trust_remote_code and adapter.layers_to_transform is None):
             original_batched_loss = bounded_batched_streamed_loss(descriptor, geometry)
-            if padded_sequence is None:
+            # The bounded loss owns a single backward. Ordinary public logits
+            # instead bind an explicit divisor for each observed window.
+            if padded_sequence is None and plan.accumulation == 1:
                 batched_loss = original_batched_loss
             # The ordinary public-logit owner consumes the physical bucket.
             # Prepared inputs separately prove the right-padded causal mask.
             if original_batched_loss is None and args.eval_strategy in ("auto", "none"):
-                _, family = original_streamed_plan(descriptor, geometry)
+                _, family = original_streamed_plan(descriptor, geometry, batched_logits=True)
                 plain_batched = (family == "safe_streamed"
                     and not declares_scaled_rms_source(checkpoint, descriptor.hidden_size))
         streamed = batched_loss is not None or plain_batched
@@ -181,7 +186,7 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
              and model.attn_implementation in (None, "sdpa")
              and lora and not adapter.use_rslora and adapter.lora_alpha == adapter.r
              and adapter.layers_to_transform is None)
-    postnorm_residual_masks = (not resume and evaluation is None and plan.accumulation == 1
+    postnorm_residual_masks = (not resume and evaluation is None
              and not scheduled
              and not model.trust_remote_code and lora and not (dropout or dora or trainable_modules)
              and descriptor.block_norm_placement == "post_norm"
@@ -197,14 +202,25 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
                  and 128 < sequence <= config.max_position_embeddings)))))
     # Centered replay later checks the actual norm callers, mask consumers,
     # projections and selected frozen-position owner in the dense executor.
-    dense_centered = (not resume and evaluation is None and plan.accumulation == 1
+    dense_centered = (not resume and evaluation is None
              and padded_sequence is None and not scheduled and not model.trust_remote_code
              and lora and not (dropout or dora or trainable_modules or adapter.use_rslora)
              and adapter.layers_to_transform is None and adapter.lora_alpha == adapter.r
              and compiled_centered_replay_topology(descriptor)
              and not config_has_training_dropout(config))
-    dense = (ia3 or token_rows or bool(dropout) or trainable_modules or dense_affine or dense_variable
-             or postnorm_residual_masks or dense_centered)
+    # Config-level candidacy reaches the same loaded consumer observation.
+    # The actual projection, mask and RNG contracts are still required there.
+    dense_functional_forward = (not resume and evaluation is None and not scheduled
+             and lora and not (dropout or dora or trainable_modules)
+             and not model.trust_remote_code and config_has_training_dropout(config)
+             and functional_forward_schedule(args)
+             and (functional_forward_topology(descriptor, plan.batch_size)
+                  or promoted_functional_ordinal_topology(descriptor, plan.batch_size)))
+    # DoRA's trainable magnitude vectors belong to the existing dense
+    # projection-expression owner. The loaded model must still prove the
+    # individual module, precision, gradient and optimizer contracts.
+    dense = (ia3 or token_rows or dora or bool(dropout) or trainable_modules or dense_affine or dense_variable
+             or postnorm_residual_masks or dense_centered or dense_functional_forward)
     if not (streamed or dense):
         from math import isfinite
         from tt_finetune.runtime.dense_affine_gated_profile import affine_gated_topology
@@ -246,7 +262,7 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
                  or descriptor.block_norm_placement == "sequential_pre_norm"
                  and all(type(value) in (int, float) and isfinite(value) and value > 0
                          for value in softcaps)))
-        if four_norm_candidate and (not resume and evaluation is None and plan.accumulation == 1
+        if four_norm_candidate and (not resume and evaluation is None
                                     and not scheduled and not config_has_training_dropout(config)):
             dense = True
         # Legacy config dialects declare multiquery without the normalized
@@ -255,12 +271,12 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
             and (getattr(config, 'attention_head_type', None) == 'multiquery'
                  or descriptor.qkv_projection_layout == 'q_plus_fused_kv' and descriptor.kv_heads == 1)
             and config_has_training_dropout(config) and not resume and evaluation is None
-            and plan.accumulation == 1 and not scheduled and not (ia3 or dropout or dora or trainable_modules))
+            and not scheduled and not (ia3 or dropout or dora or trainable_modules))
         dense = dense or partial_stochastic
         # The loaded RMS owner sees the actual batch and source callers.
         # Aligned scaled RMS can use the same owner while the original loss
         # pressure check still excludes geometries that need bounded logits.
-        dense = dense or (not resume and evaluation is None and plan.accumulation == 1
+        dense = dense or (not resume and evaluation is None
                  and not scheduled and not config_has_training_dropout(config)
                  and (fixed_layer_norm_candidate
                       or (plan.batch_size > 1 and compiled_sequential_rms_batch_topology(descriptor)
@@ -269,14 +285,14 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
                               and bounded_batched_streamed_loss(descriptor, geometry) is None)))))
         # The original compact affine/SwiGLU profile also owns true batches.
         # The loaded norm, projections and attention still prove that owner.
-        dense = dense or (not resume and evaluation is None and plan.accumulation == 1
+        dense = dense or (not resume and evaluation is None
                          and not scheduled and not model.trust_remote_code and not config_has_training_dropout(config)
                          and affine_gated_topology(descriptor)
                          and affine_gated_sequence_matches((sequence,), batch_size=plan.batch_size,
                                                          policy=OWNER_POLICY_DEFAULTS[POLICY_ENV]))
         # Some configs omit parallel shared-norm metadata. The already
         # authorized loader and dense observer verify the actual callers.
-        dense = dense or (not resume and evaluation is None and plan.accumulation == 1
+        dense = dense or (not resume and evaluation is None
                          and not scheduled and padded_sequence is None
                          and adapter.lora_alpha == adapter.r and not adapter.use_rslora
                          and not config_has_training_dropout(config)
@@ -311,7 +327,8 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
             for frame in evaluation["frames"])):
         return None
     if streamed:
-        _, family = original_streamed_plan(descriptor, geometry, bounded_loss=batched_loss is not None)
+        _, family = original_streamed_plan(descriptor, geometry, bounded_loss=batched_loss is not None,
+                                           batched_logits=plain_batched)
         if batched_loss is not None and family != "safe_streamed":
             return None
         if (family == "safe_streamed" and model.trust_remote_code
@@ -367,6 +384,11 @@ def direct_request(context, plan, *, resume, allow_terminal_evaluation=False, de
             model_config.update(optimizer_layout=optimizer_policy.optimizer_layout,
                                 optimizer_pack_bytes=optimizer_policy.optimizer_pack_bytes,
                                 optimizer_packing_strategy=optimizer_policy.optimizer_packing_strategy)
+    # The window changes the update, never the arithmetic of a single
+    # deterministic invocation. The compiler rechecks the cadence before
+    # loading a stack and binds each backward to its actual loss divisor.
+    if plan.accumulation > 1:
+        model_config["gradient_accumulation_steps"] = plan.accumulation
     if plain_batched:
         from blacksmith.experiments.torch.qwen.configs import TrainingConfig
         from .compile_context import direct_plain_batched_public_logits
@@ -508,6 +530,9 @@ def _measure_first_update(fit_started_ns, launch_clocks, metrics, report, phases
                      after_CQ_completion=old["after_terminal_CQ_completion"],
                      updates=metrics["invocation_steps"])
     ready_ns = batch["before_ready_publication"]
+    from tt_finetune._terminal import current
+    if (display := current()) is not None and ready_ns >= fit_started_ns:
+        display.timing = (ready_ns - fit_started_ns) / 1e9
     handoff = launch_clocks["launch_handoff"]
     views = report.get("absolute_allocator_views_outside_execution_window", ())
     first_allocator = min((row["start_monotonic_ns"] for row in views), default=None)
@@ -576,7 +601,7 @@ def _finish_original_retention(backend, *, directory, profile, lease, resume=Fal
 
 @contextmanager
 def prepare_direct_fit(context, plan, selection, *, fit_started_ns, resume=False, stop_after=None,
-                       loss_workspace=None, softcap_workspace_retry=None):
+                       loss_workspace=None, softcap_workspace_retry=None, public_bf16_loss_retry=None):
     """Prepare the same binding for training, compilation and inspection."""
     from tt_finetune.text_data.core import write_json
     from tt_finetune.runtime.native_optimizer_inputs import direct_optimizer_uses_typed_inputs
@@ -590,6 +615,8 @@ def prepare_direct_fit(context, plan, selection, *, fit_started_ns, resume=False
     )
 
     profile, model_config, geometry, revision, descriptor, batched_loss, plain_batched, planned_steps = selection
+    from tt_finetune._terminal import current, stage
+    stage("Preparing compiler and weights")
     public_args, model = context.args, context.model
     args = replace(public_args, max_steps=planned_steps) if public_args.max_steps is None else public_args
     root = cache_root(args).resolve() / "native" / "compilations"
@@ -666,6 +693,8 @@ def prepare_direct_fit(context, plan, selection, *, fit_started_ns, resume=False
         compilation = ownership.enter_context(ExitStack())
         lease = compilation.enter_context(preparation_lease)
         lane, descriptors, paths = lease
+        if (display := current()) is not None:
+            display.on_device(lane)
         now = monotonic()
         allocator = observe_for_fit(profile=profile, lane=lane, descriptors=descriptors, paths=paths,
             runtime=runtime, directory=directory / "allocator", compiler_descriptor=True)
@@ -687,6 +716,10 @@ def prepare_direct_fit(context, plan, selection, *, fit_started_ns, resume=False
             compile_request["softcap_workspace_retry"] = softcap_workspace_retry
             if numerical_contract is not None:
                 numerical_contract["softcap_workspace_retry"] = softcap_workspace_retry
+        if public_bf16_loss_retry is not None:
+            compile_request["public_bf16_loss_retry"] = public_bf16_loss_retry
+            if numerical_contract is not None:
+                numerical_contract["public_bf16_loss_retry"] = public_bf16_loss_retry
         if batched_loss is not None:
             compile_request["bounded_loss"] = batched_loss
             if numerical_contract is not None:
@@ -742,6 +775,7 @@ def prepare_direct_fit(context, plan, selection, *, fit_started_ns, resume=False
                 numerical_contract["input_geometry"] = compile_request["input_geometry"]
         if retention_tools is not None:
             compile_request["retention_tools"] = retention_tools
+        stage("Compiling and planning training program")
         graph, clocks = _prepare_graph(compile_request,
             profile=profile, lease=lease, directory=directory, sdk=sdk, args=args,
             numerical_contract=numerical_contract)
@@ -808,14 +842,22 @@ def run_direct_fit(context, plan, selection, *, fit_started_ns, resume=False, st
     alternate_softcap = (not resume
                          and context.args.runtime_mode == "isolated"
                          and compiled_four_norm_geometry(selection[4]))
+    alternate_public_loss = (not resume and context.args.runtime_mode == "isolated"
+                             and context.args.dtype == "bfloat16" and context.args.eval_strategy == "none")
     softcap_retry = None
+    public_bf16_loss_retry = None
     prior = None
     while True:
         try:
             with prepare_direct_fit(context, plan, selection, fit_started_ns=fit_started_ns, resume=resume,
                                     stop_after=stop_after, loss_workspace=loss_workspace,
-                                    softcap_workspace_retry=softcap_retry) as (backend, lease, session, phases):
+                                    softcap_workspace_retry=softcap_retry,
+                                    public_bf16_loss_retry=public_bf16_loss_retry) as (backend, lease, session, phases):
+                from tt_finetune._terminal import current
                 binding = backend.binding
+                if (display := current()) is not None:
+                    display.binding(binding.manifest)
+                    display.stage("Binding inputs and verifying program")
                 launch_clocks = {}
 
                 def launch(*, inherited_lease=lease, **request):
@@ -826,7 +868,8 @@ def run_direct_fit(context, plan, selection, *, fit_started_ns, resume=False, st
                     return launch_training(**request, inherited_lease=lease, reserved_session=session,
                         preparation_timing=launch_clocks,
                         allow_memory_handoff=(layerwise_alternate is not None
-                            or (alternate_softcap and softcap_retry is None)))
+                            or (alternate_softcap and softcap_retry is None)),
+                        allow_public_bf16_loss_handoff=(alternate_public_loss and public_bf16_loss_retry is None))
 
                 request = dict(binding=binding, prepared_data=plan, tokenizer=backend.tokenizer,
                                resume=resume, stop_after=stop_after, launch=launch)
@@ -842,23 +885,31 @@ def run_direct_fit(context, plan, selection, *, fit_started_ns, resume=False, st
             if layerwise_alternate is not None:
                 decline.preparation_phases = phases
                 raise
-            if not alternate_softcap or softcap_retry is not None:
-                raise
-            from .direct_preparation import checked_softcap_workspace_pressure
+            from .direct_preparation import checked_public_bf16_loss_pressure, checked_softcap_workspace_pressure
             from .structural import pin
 
             receipt = Path(decline.receipt["invocation_request"]["path"]).with_name("FULL_RESIDENT_WORKSPACE_ADMISSION.json")
             identity = pin(receipt)
-            if read(receipt) != decline.receipt or checked_softcap_workspace_pressure(identity) is None:
+            if read(receipt) != decline.receipt:
                 raise
-            softcap_retry = identity
-            print("tt-finetune | reconsidering original softcap loss storage for verified simultaneous workspace pressure",
-                  flush=True)
+            if alternate_softcap and softcap_retry is None and checked_softcap_workspace_pressure(identity) is not None:
+                softcap_retry = identity
+                print("tt-finetune | reconsidering original softcap loss storage for verified simultaneous workspace pressure",
+                      flush=True)
+            elif (alternate_public_loss and public_bf16_loss_retry is None
+                  and checked_public_bf16_loss_pressure(identity) is not None):
+                public_bf16_loss_retry = identity
+                print("tt-finetune | reconsidering existing private BF16 loss storage for verified compile/load pressure",
+                      flush=True)
+            else:
+                raise
             continue
         break
     if prior is not None:
         receipt = Path(result.output_dir) / "FULL_RESIDENT_WORKSPACE_ADMISSION.json"
-        write_json(receipt, dict(prior, reconsidered_softcap_workspace=softcap_retry), overwrite=False)
+        outcome = (dict(reconsidered_softcap_workspace=softcap_retry) if public_bf16_loss_retry is None
+                   else dict(reconsidered_public_bf16_loss_workspace=public_bf16_loss_retry))
+        write_json(receipt, dict(prior, **outcome), overwrite=False)
         result.artifacts["full_resident_workspace_admission"] = str(receipt)
     metrics = read(result.metrics_path)
     report = read(metrics["native_runtime_report"])

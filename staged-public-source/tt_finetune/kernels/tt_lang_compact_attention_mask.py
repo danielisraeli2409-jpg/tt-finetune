@@ -9,10 +9,10 @@ from functools import lru_cache, wraps
 import hashlib
 import json
 from pathlib import Path
-import re
 
 import torch
 
+from .tt_lang_program_composition import _ACCESSOR
 from .tt_lang_two_axis_native_forward import NativeLoopForwardPlan
 from .tt_lang_two_axis_native_backward import NativeLoopBackwardPlan
 from .tt_lang_two_axis_canonical_backward import CanonicalFP32BackwardPlan
@@ -21,6 +21,8 @@ from .tt_lang_two_axis_canonical_dropout import CanonicalDropoutAttentionPlan
 from .tt_lang_two_axis_canonical_flattened_mqa import CanonicalFlattenedMQAAttentionPlan
 from .tt_lang_two_axis_canonical_bf16_softmax import CanonicalBF16SoftmaxAttentionPlan
 from .tt_lang_two_axis_plain_bf16_softmax import PlainBF16SoftmaxAttentionPlan
+from .tt_lang_two_axis_phased_forward import MixedLoopForwardPlan
+from .tt_lang_two_axis_phased_backward import MixedLoopBackwardPlan
 
 ttl=None
 
@@ -97,10 +99,19 @@ def extend_compact_reader(program, *, index, example, combine_predicate=True):
         """
         # TT-Lang's DPS ABI requires every input before every output. Move
         # only tensor references, preserving each kernel's local argument map.
+        def shift_accessor(match):
+            tensor = int(match[1])
+            if tensor < index:
+                return match[0]
+            # Rebased children can use whitespace or a named CTA base.
+            # Preserve those source bytes and edit only the shifted tensor ID.
+            start, end = match.span(1)
+            origin = match.start()
+            return match[0][:start-origin] + str(tensor + 1) + match[0][end-origin:]
+
         for kernel in program['kernels']:
             kernel['tensor_indices']=[v+(v>=index) for v in kernel['tensor_indices']]
-            kernel['cpp_source']=re.sub(r'get_tensor_accessor_args_cta_offset<(\d+),(\d+)>',
-                lambda m:f'get_tensor_accessor_args_cta_offset<{int(m[1])+(int(m[1])>=index)},{m[2]}>',kernel['cpp_source'])
+            kernel['cpp_source']=_ACCESSOR.sub(shift_accessor,kernel['cpp_source'])
         reader=program['kernels'][0]
         if reader['kernel_config']['type']!='ReaderKernelConfig':
             raise ValueError('Compact attention requires the actual NoC reader')
@@ -145,6 +156,8 @@ def extend_compact_reader(program, *, index, example, combine_predicate=True):
         if combine_predicate:
             source=_once(source,causal,causal+' && compact_key_live[col%32]!=0u && '
                 'compact_query_segment[row%32]==compact_key_segment[col%32]')
+            from .tt_lang_compact_bf16_tiles import specialize_bf16_mask
+            source=specialize_bf16_mask(source)
         reader['cpp_source']=source
         reader['tensor_indices'].append(index)
         program['num_tensors']+=1
@@ -155,7 +168,8 @@ def extend_compact_reader(program, *, index, example, combine_predicate=True):
 def build_compact_attention_mask(plan):
     if not isinstance(plan,CompactAttentionMaskPlan):
         raise ValueError('Compact attention needs its typed numerical parent')
-    if isinstance(plan.parent,(CanonicalDropoutAttentionPlan,CanonicalFlattenedMQAAttentionPlan,CanonicalBF16SoftmaxAttentionPlan)):
+    if isinstance(plan.parent,(CanonicalDropoutAttentionPlan,CanonicalFlattenedMQAAttentionPlan,
+                                CanonicalBF16SoftmaxAttentionPlan,MixedLoopForwardPlan,MixedLoopBackwardPlan)):
         from .tt_lang_compact_stochastic_mask import build_compact_stochastic_mask
         return build_compact_stochastic_mask(plan)
     from .tt_lang_two_axis_head_parallel_canonical import native_attention_core_grid

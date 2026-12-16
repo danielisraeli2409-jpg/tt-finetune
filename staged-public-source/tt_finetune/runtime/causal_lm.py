@@ -64,7 +64,7 @@ class CausalLMHostEdges:
     embedding_weight: torch.Tensor
     final_norm_weight: torch.Tensor
     lm_head_weight: torch.Tensor
-    lm_head_weight_t: torch.Tensor
+    lm_head_weight_t: torch.Tensor | None
     final_norm_epsilon: float
     ignored_index: int = -100
     final_norm_kind: str = "rms_norm"
@@ -72,8 +72,10 @@ class CausalLMHostEdges:
 
     @classmethod
     def from_model(
-        cls, model: nn.Module, *, ignored_index: int = -100,
+        cls, model: nn.Module, *, ignored_index: int = -100, host_lookup_only: bool = False,
     ) -> "CausalLMHostEdges":
+        if type(host_lookup_only) is not bool:
+            raise ValueError("Causal-edge HOST lookup selection must be boolean")
         decoder = _decoder(model)
         input_embedding = model.get_input_embeddings()
         output_embedding = model.get_output_embeddings()
@@ -118,17 +120,25 @@ class CausalLMHostEdges:
             embedding_weight=embedding_weight,
             final_norm_weight=final_norm_weight.cpu().contiguous(),
             lm_head_weight=lm_head_weight,
-            lm_head_weight_t=lm_head_weight.transpose(0, 1).contiguous(),
+            lm_head_weight_t=None if host_lookup_only else lm_head_weight.transpose(0, 1).contiguous(),
             final_norm_epsilon=epsilon,
             ignored_index=ignored_index,
             final_norm_kind=norm_kind,
             final_norm_bias=norm_bias.detach().cpu().contiguous() if norm_bias is not None else None,
         )
 
-    def to(self, device: torch.device, *, include_transposed_head: bool = True) -> "CausalLMDeviceEdges":
+    def to(self, device: torch.device, *, include_transposed_head: bool = True,
+           host_lookup_only: bool = False) -> "CausalLMDeviceEdges":
         from .segmented_resident_engine import building_symbolic_streamed_graph, stream_initialized_input
 
         symbolic = building_symbolic_streamed_graph()
+        if type(host_lookup_only) is not bool:
+            raise ValueError("Causal-edge HOST lookup selection must be boolean")
+        if host_lookup_only and (symbolic or device.type != "xla" or self.final_norm_kind != "rms_norm"
+                                 or self.final_norm_bias is not None or self.lm_head_weight_t is not None):
+            raise ValueError("HOST lookup-only storage requires the actual streamed XLA RMS head")
+        if not host_lookup_only and include_transposed_head and self.lm_head_weight_t is None:
+            raise ValueError("Legacy full causal-edge upload requires its original transposed head")
         if type(include_transposed_head) is not bool or not (include_transposed_head or symbolic):
             raise ValueError("The saved-head symbolic upload must explicitly bind its head storage")
 
@@ -149,22 +159,24 @@ class CausalLMHostEdges:
             # values or physical consumer ABI.
             import torch_xla
 
-            host_values = [self.embedding_weight, self.final_norm_weight]
-            if not tied:
-                host_values.append(self.lm_head_weight)
-            host_values.append(self.lm_head_weight_t)
+            if host_lookup_only:
+                host_values = [self.final_norm_weight, self.lm_head_weight]
+            else:
+                host_values = [self.embedding_weight, self.final_norm_weight]
+                if not tied:
+                    host_values.append(self.lm_head_weight)
+                host_values.append(self.lm_head_weight_t)
             device_values = torch_xla._XLAC._xla_tensors_from_aten(
                 host_values,
                 [str(device)] * len(host_values),
             )
-            embedding = device_values[0]
-            final_norm = device_values[1]
-            if tied:
-                lm_head = embedding
-                lm_head_t = device_values[2]
+            if host_lookup_only:
+                final_norm, lm_head = device_values
+                embedding = lm_head_t = None
             else:
-                lm_head = device_values[2]
-                lm_head_t = device_values[3]
+                embedding, final_norm = device_values[:2]
+                lm_head = embedding if tied else device_values[2]
+                lm_head_t = device_values[-1]
         else:
             embedding = stream_initialized_input("causal.embedding", self.embedding_weight, device)
             final_norm = stream_initialized_input("causal.final_norm.weight", self.final_norm_weight, device)
@@ -190,11 +202,11 @@ class CausalLMHostEdges:
 class CausalLMDeviceEdges:
     """Frozen device tensors and the exact Hugging Face causal-loss spelling."""
 
-    embedding_weight: torch.Tensor
+    embedding_weight: torch.Tensor | None
     embedding_weight_host: torch.Tensor | None
     final_norm_weight: torch.Tensor
     lm_head_weight: torch.Tensor
-    lm_head_weight_t: torch.Tensor
+    lm_head_weight_t: torch.Tensor | None
     final_norm_epsilon: float
     ignored_index: int = -100
     final_norm_kind: str = "rms_norm"
@@ -209,6 +221,8 @@ class CausalLMDeviceEdges:
         return int(self.lm_head_weight.shape[1])
 
     def embed(self, input_ids: torch.Tensor) -> torch.Tensor:
+        if self.embedding_weight is None:
+            raise RuntimeError("This streamed Layerwise executor requires the admitted HOST row lookup")
         return F.embedding(input_ids, self.embedding_weight)
 
     def embed_host(self, input_ids: torch.Tensor) -> torch.Tensor:
@@ -504,6 +518,8 @@ class CausalLMDeviceEdges:
         replace these materialized tensors with distributed L1 shards.
         """
 
+        if self.lm_head_weight_t is None:
+            raise RuntimeError("Native bounded head requires the original transposed device head")
         from tt_finetune.kernels.tt_lang_frozen_linear_backward import (
             build_tt_lang_frozen_linear_backward_dx,
         )

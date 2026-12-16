@@ -33,6 +33,10 @@ def plan_public_native_candidate(model,config,*,declines=None):
     if getattr(config, 'weight_dtype_overrides', None) is not None:
         raise ValueError('This version preserves BF16 frozen weights; weight_dtype_overrides is not available')
     from tt_finetune.runtime.dense_trainable_bridge import requires_dense_module_state
+    physical = getattr(config, "_tt_native_dense_layerwise", None)
+    if physical and physical.get("explicit_mask"):
+        from ..runtime.dense_frame_layerwise import plan_frame_layers
+        return plan_frame_layers(model, config, physical)
     if requires_dense_module_state(model):
         return plan_dense_public_candidate(model,config,declines=declines)
     from tt_finetune.runtime.dense_compiled_dropout_selection import requested_compiled_dropout_schedule
@@ -65,6 +69,10 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
         delattr(model,'_tt_dense_mixed_parallel_owned')
     if hasattr(model,'_tt_dense_phased_sequential_owned'):
         delattr(model,'_tt_dense_phased_sequential_owned')
+    if hasattr(model,'_tt_dense_functional_forward'):
+        delattr(model,'_tt_dense_functional_forward')
+    if hasattr(model,'_tt_dense_promoted_functional'):
+        delattr(model,'_tt_dense_promoted_functional')
     from tt_finetune.runtime.physical_geometry import SequenceGeometry
     sequence_geometry = SequenceGeometry.from_training_config(config)
     adapter_kind=getattr(config,'adapter_type','lora')
@@ -134,9 +142,9 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
             import os
             if (os.environ.get('TT_FINETUNE_STREAMED_NUMERICAL_FAMILY')!='original_tt'
                     or compiled_dropout_schedule is not None or phased_schedule is not None
-                    or module_trainables or config.gradient_accumulation_steps!=1):
+                    or module_trainables or (config.gradient_accumulation_steps!=1 and getattr(config,"_tt_native_accumulation_candidate",False) is not True)):
                 return decline("projected post-norm true batch requires the original TT owner, "
-                               "one microbatch and no compiled dropout, phased or module-trainable owner")
+                               "a verified window and no compiled dropout, phased or module-trainable owner")
         if (compiled_stochastic_prenorm_batch_candidate(canonical, int(config.batch_size))
                 and not compiled_prenorm_batch):
             return decline("stochastic pre-norm true batch lacks its observed compiled dropout schedule")
@@ -216,13 +224,42 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
                 return decline("ordinal attention dropout lacks its original TT compact stochastic owner")
         frozen_structural=(int(config.batch_size)!=1 and compiled_frozen_batch_candidate(canonical,int(config.batch_size)))
         frozen_batch=frozen_structural and observes_frozen_baddbmm_stack(model,canonical)
+        functional_forward=None
+        promoted_functional=None
         if not projected_postnorm_batch and not compiled_dense_batch_candidate(canonical, int(config.batch_size),
                 allow_phased_candidate=phased_schedule is not None,
                 **(dict(allow_frozen_candidate=frozen_batch) if frozen_structural else {})):
-            return decline(f"no compiled dense true-batch owner for B{config.batch_size}: "
-                           f"{descriptor.block_norm_placement}, {descriptor.norm_kind}, "
-                           f"Q{descriptor.attention_heads}/KV{descriptor.kv_heads}, "
-                           f"{descriptor.qkv_projection_layout}, {descriptor.mlp_kind}")
+            from tt_finetune.runtime.dense_compiled_dropout_selection import (
+                functional_forward_geometry, observe_functional_forward_dropout_controller,
+                promoted_functional_ordinal_topology)
+            from tt_finetune.runtime.training_dropout import instantiated_has_training_dropout
+
+            observe_functional=(getattr(config,'_tt_direct_observe_functional_forward',False)
+                and not module_trainables and adapter_kind=='lora' and compiled_dropout_schedule is None
+                and phased_schedule is None and instantiated_has_training_dropout(model))
+            if observe_functional and functional_forward_geometry(canonical,int(config.batch_size)):
+                from native_engine.source_rng import clock_contracts
+
+                # Only the initial PJRT seed is shared with the single-phase
+                # contract. The actual whole-forward observer binds its own
+                # marker stride and verifies every lowered consumer.
+                root=clock_contracts()['single_phase']['schedule']['root_seed']
+                functional_forward=observe_functional_forward_dropout_controller(model,canonical,
+                    seed=config.seed,root_seed=root,batch_size=int(config.batch_size),
+                    sequence_length=sequence_geometry.physical_sequence_length)
+            elif observe_functional and promoted_functional_ordinal_topology(descriptor,int(config.batch_size)):
+                from tt_finetune.runtime.dense_promoted_functional_profile import (
+                    observe_promoted_functional_ordinal_profile)
+                from tt_finetune.runtime.public_training_memory_policy import public_training_memory_semantic_probe
+
+                with public_training_memory_semantic_probe():
+                    promoted_functional=observe_promoted_functional_ordinal_profile(model,canonical,
+                        sequence_buckets=(32,),batch_size=int(config.batch_size))
+            else:
+                return decline(f"no compiled dense true-batch owner for B{config.batch_size}: "
+                               f"{descriptor.block_norm_placement}, {descriptor.norm_kind}, "
+                               f"Q{descriptor.attention_heads}/KV{descriptor.kv_heads}, "
+                               f"{descriptor.qkv_projection_layout}, {descriptor.mlp_kind}")
         global_observation=None
         if canonical.global_projections:
             from tt_finetune.runtime.dense_global_edge_observation import observe_dense_global_edges
@@ -236,8 +273,12 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
                 return decline("projected post-norm input dropout has no bound global projection owner")
         elif not descriptor.final_norm:
             return decline("no observed final normalization or alternative owned global edges")
+        # Frozen projection expressions are still executed, but they have no
+        # LoRA factors. Only count actual A/B owners in the matrix baseline.
+        from tt_finetune.runtime.dense_state import frozen_projection_only
         selected = tuple(projection.path for projection in canonical.projections
-            if not module_trainables or projection.logical_rank is not None)
+            if (not module_trainables or projection.logical_rank is not None)
+            and (adapter_kind != 'lora' or not frozen_projection_only(projection)))
         if adapter_kind in('ia3','token_rows'):
             if adapter_kind=='token_rows':
                 from tt_finetune.runtime.native_token_rows import dense_module_typed_geometry,validate_token_row_roster
@@ -259,7 +300,19 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
         plan=bind_dense_trainable_plan(canonical,plan)
         plan.require_admitted()
         validate_dense_plan(canonical, plan,global_observation=global_observation,
+            **(dict(functional_forward=functional_forward[0]) if functional_forward is not None else {}),
+            **(dict(promoted_ordinal=promoted_functional,promoted_sequence=32) if promoted_functional is not None else {}),
             **(dict(module_observations=module_observations,functional_output=functional_output) if module_qk else {}))
+        if promoted_functional is not None:
+            from tt_finetune.runtime.dense_promoted_functional_profile import CONTRACT
+            from .dense_promoted_public import plan_promoted_public_candidate
+
+            result=plan_promoted_public_candidate(model,config,canonical,plan,selected,
+                observed_profile=promoted_functional,contract=CONTRACT,
+                attention_implementation='dense_fp32_functional_probability_native_experimental',
+                attention_reason='observed fused QKV, FP32 functional probability and ordinal output dropout')
+            model._tt_dense_promoted_functional=True
+            return result
         if phased_schedule is not None:
             promoted_candidate=True
             from tt_finetune.runtime.dense_phased_sequential_observation import observe_phased_sequential_profile, CONTRACT
@@ -304,13 +357,17 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
             return plan_promoted_public_candidate(model,config,canonical,plan,selected)
         from tt_finetune.runtime.training_dropout import instantiated_has_training_dropout
         dropout_controller=None
-        if instantiated_has_training_dropout(model):
+        if functional_forward is not None:
+            dropout_controller, masks=functional_forward
+            attention_contracts=tuple(masks[i][0] for i in range(len(canonical.layers)))
+        elif instantiated_has_training_dropout(model):
             from tt_finetune.runtime.dense_dropout import DenseDropoutController
             dropout_controller=DenseDropoutController(seed=getattr(config,'seed',0))
-        attention_contracts=preflight_dense_layers(discovery_model, canonical, rotary_provider=dense_rotary_provider(discovery_model, canonical),
-            dropout_controller=dropout_controller,
-            **(dict(external_mask_observations=module_observations) if module_qk else {}),
-            **(dict(batch_size=int(config.batch_size)) if frozen_batch or module_qk or projected_postnorm_batch else {}))
+        if functional_forward is None:
+            attention_contracts=preflight_dense_layers(discovery_model, canonical, rotary_provider=dense_rotary_provider(discovery_model, canonical),
+                dropout_controller=dropout_controller,
+                **(dict(external_mask_observations=module_observations) if module_qk else {}),
+                **(dict(batch_size=int(config.batch_size)) if frozen_batch or module_qk or projected_postnorm_batch else {}))
         if distinct_four:
             from tt_finetune.runtime.dense_softcap_attention import DenseSoftcapAttentionContract
             from tt_finetune.runtime.dense_softcap_causal_edges import observe_dense_softcap_output
@@ -385,6 +442,8 @@ def plan_dense_public_candidate(model, config,*,frozen_storage_policy=None,decli
     if any(p.dora_magnitude is not None or p.ia3_scale is not None for p in canonical.projections):
         model._tt_dense_projection_expressions=True
     if module_trainables:model._tt_dense_module_trainables_owned=True
+    if functional_forward is not None:
+        model._tt_dense_functional_forward=functional_forward
     report = ArchitectureInstallReport(descriptor, mapping, plan, selected, (), None, None, 'resident_exact', None)
     if dropout_controller is not None:
         # Only after complete input/block/attention/output consumer observation

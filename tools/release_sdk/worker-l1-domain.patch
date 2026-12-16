@@ -1,0 +1,60 @@
+--- a/tt_metal/impl/graph/worker_resource_scope.hpp
++++ b/tt_metal/impl/graph/worker_resource_scope.hpp
+@@ -23,6 +23,11 @@
+     WorkerResourceScope& operator=(const WorkerResourceScope&) = delete;
+     ~WorkerResourceScope();
+     static bool collect_mock_dispatch();
++    // An isolated placement worker may reserve all regular L1 instead of
++    // accepting the caller's default small-tensor partition. Configure before
++    // client creation. Ordinary clients retain their requested split.
++    void require_interleaved_l1();
++    static bool interleaved_l1_only();
+     // Diagnostic dry construction only, never eligible for placement approval.
+     static void discover_dram(distributed::MeshDevice&);
+     static bool discovering_dram(const AllocatorImpl*);
+--- a/tt_metal/impl/graph/graph_tracking.cpp
++++ b/tt_metal/impl/graph/graph_tracking.cpp
+@@ -24,6 +24,7 @@
+ std::mutex intercepted_gate;
+ std::unordered_set<uint64_t> intercepted_views;
+ std::atomic<bool> worker_dispatch{false};
++std::atomic<bool> interleaved_l1{false};
+ std::atomic<const AllocatorImpl*> discovery_allocator{nullptr};
+ std::shared_mutex worker_gate;
+ std::shared_ptr<IGraphProcessor> worker_observer;
+@@ -54,12 +55,24 @@
+     std::unique_lock hold(worker_gate);
+     observing_worker.store(false, std::memory_order_release);
+     discovery_allocator.store(nullptr, std::memory_order_release);
++    interleaved_l1.store(false, std::memory_order_release);
+     worker_dispatch.store(false, std::memory_order_release);
+     intercepted_views.clear();  // worker_gate exclusive
+     auto observer = std::move(worker_observer);
+     auto callback = std::move(before_worker_allocation);
+     auto teardown = std::move(before_worker_teardown);
+     hold.unlock();
++}
++
++void WorkerResourceScope::require_interleaved_l1() {
++    std::unique_lock hold(worker_gate);
++    TT_FATAL(worker_observer && before_worker_allocation && before_worker_teardown,
++             "Only a supervised allocation worker may choose an interleaved-only L1 domain");
++    interleaved_l1.store(true, std::memory_order_release);
++}
++
++bool WorkerResourceScope::interleaved_l1_only() {
++    return interleaved_l1.load(std::memory_order_acquire);
+ }
+ 
+ bool WorkerResourceScope::collect_mock_dispatch() {
+--- a/tt_metal/distributed/mesh_device.cpp
++++ b/tt_metal/distributed/mesh_device.cpp
+@@ -303,7 +303,7 @@
+     size_t worker_l1_size) {
+     return MeshDeviceImpl::create(
+         config,
+-        l1_small_size,
++        WorkerResourceScope::interleaved_l1_only() ? 0 : l1_small_size,
+         trace_region_size,
+         num_command_queues,
+         dispatch_core_config,

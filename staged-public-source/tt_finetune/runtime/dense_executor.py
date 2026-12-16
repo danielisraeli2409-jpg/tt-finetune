@@ -302,7 +302,8 @@ def dense_rotary_provider(model, canonical):
     return tables
 
 
-def validate_dense_plan(canonical, plan,*,global_observation=None,module_observations=None,functional_output=None):
+def validate_dense_plan(canonical, plan,*,global_observation=None,module_observations=None,functional_output=None,
+                        functional_forward=None,promoted_ordinal=None,promoted_sequence=None):
     """Reject stale discovery, different targets or rank before any TT build."""
     from .dense_module_qk_rms_layer import is_module_qk_rms_state
     module_qk=is_module_qk_rms_state(canonical)
@@ -351,9 +352,15 @@ def validate_dense_plan(canonical, plan,*,global_observation=None,module_observa
                 canonical.architecture.block_norm_placement != 'branch_post_norm' and not module_qk):
         raise NotImplementedError('native Q/K normalization has no represented owner')
     from .dense_batch_geometry import compiled_dense_batch_candidate,projected_postnorm_batch_candidate
+    from .dense_compiled_dropout_selection import verify_functional_forward_geometry
+    from .dense_ordinal_affine_engine import verify_promoted_ordinal_geometry
+
+    promoted_batch = verify_promoted_ordinal_geometry(promoted_ordinal,canonical,plan.batch_size,promoted_sequence)
     postnorm_batch=projected_postnorm_batch_candidate(canonical,plan.batch_size)
     if (not (compiled_dense_batch_candidate(canonical,plan.batch_size)
-             or postnorm_batch and global_observation is not None)
+             or postnorm_batch and global_observation is not None or promoted_batch
+             or verify_functional_forward_geometry(functional_forward,canonical,plan.batch_size,
+                   plan.sequence_geometry.physical_sequence_length))
             or canonical.architecture.semantic_fingerprint != plan.architecture.semantic_fingerprint
             or bool(canonical.global_projections)!=(global_observation is not None)):
         raise ValueError('dense plan must own this actual represented batch architecture and all global semantics')
@@ -367,8 +374,10 @@ def validate_dense_plan(canonical, plan,*,global_observation=None,module_observa
             **(dict(batch_size=plan.batch_size) if postnorm_batch else {}))
     module_roster=getattr(canonical,'trainable_roster',None)
     typed_ia3=getattr(plan,'adapter_kind','lora')in('ia3','modules')
-    ranks = {projection.logical_rank for projection in canonical.projections
-             if typed_ia3 or module_roster is None or projection.logical_rank is not None}
+    from .dense_state import frozen_projection_only
+    targets = tuple(p for p in canonical.projections if typed_ia3 or
+                    ((module_roster is None or p.logical_rank is not None) and not frozen_projection_only(p)))
+    ranks = {projection.logical_rank for projection in targets}
     if typed_ia3:
         from .dense_state import bind_dense_trainable_plan
         bind_dense_trainable_plan(canonical,plan)
@@ -378,8 +387,7 @@ def validate_dense_plan(canonical, plan,*,global_observation=None,module_observa
             or plan.physical_rank != (plan.rank + 31) // 32 * 32):
         raise ValueError('dense plan must match every actual logical/physical adapter rank')
     actual = Counter((projection.role, projection.weight_out_in.shape[1], projection.weight_out_in.shape[0])
-                     for projection in canonical.projections
-                     if typed_ia3 or module_roster is None or projection.logical_rank is not None)
+                     for projection in targets)
     planned = Counter()
     for target in (plan.projection_targets if typed_ia3 else plan.lora_targets):
         key = (target.role, target.input_features, target.output_features)
@@ -510,7 +518,8 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
                          fp32_position_materializer=None,
                          centered_position_materializer=None, four_norm_position_materializer=None,
                          affine_gated_position_materializer=None,execution_reserved_bytes=0,
-                         softcap_workspace_pressure=None, variable_layerwise=False):
+                         softcap_workspace_pressure=None, public_bf16_loss_pressure=None,
+                         variable_layerwise=False):
     if getattr(model,'_tt_source_fp32_selection',None)is not None:
         raise ValueError('This version trains BF16 base models only')
     if (not isinstance(runtime_source_hash, str) or len(runtime_source_hash) != 64
@@ -551,6 +560,12 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
     discovery_model=canonical.geometry_discovery_model if module_trainables else model
     from .dense_state import bind_dense_trainable_plan
     plan=bind_dense_trainable_plan(canonical,plan)
+    if getattr(model, '_tt_native_frame_layers', None) is not None:
+        from .dense_frame_layerwise import build_frame_executor
+        if not variable_layerwise or module_trainables or frozen_storage_policy or compiled_dropout_schedule:
+            raise ValueError("Frame-bound attention requires the admitted dense Layerwise configuration")
+        return build_frame_executor(model, canonical, plan=plan, device=device, decoder_path=decoder_path,
+            buckets=buckets, initial=initial_sequence, cache_root=cache_root, runtime_source_hash=runtime_source_hash)
     if getattr(model,'_tt_dense_phased_sequential_owned',False):
         from .dense_promoted_executor import build_promoted_executor
         from .dense_phased_sequential_observation import observe_phased_sequential_profile
@@ -582,9 +597,14 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
         # owner stages quadratic FP32 inputs and must reserve/observe only the
         # actual tokenized physical bucket plan, not hypothetical boundaries.
         observed_buckets=tuple(sorted(set(data_report['bucketing']['planned_physical_sequence_buckets'])))
+        profile_factory=None
+        if getattr(model,'_tt_dense_promoted_functional',False):
+            from .dense_promoted_functional_profile import observe_promoted_functional_ordinal_profile
+
+            profile_factory=observe_promoted_functional_ordinal_profile
         return build_promoted_executor(model,canonical,plan=plan,decoder_path=decoder_path,
             device=device,buckets=observed_buckets,initial_sequence=initial_sequence,cache_root=cache_root,
-            runtime_source_hash=runtime_source_hash,dropout_seed=dropout_seed)
+            runtime_source_hash=runtime_source_hash,dropout_seed=dropout_seed,profile_factory=profile_factory)
     from .dense_module_qk_rms_layer import is_module_qk_rms_state,bind_module_qk_rms_state
     module_qk=is_module_qk_rms_state(canonical)
     module_buckets={}
@@ -633,16 +653,22 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
             **(dict(batch_size=plan.batch_size) if postnorm_batch else {}))
         for sequence in buckets:
             global_host.plan_for(sequence)
+    functional=getattr(model,'_tt_dense_functional_forward',None)
+    functional_controller=None if functional is None else functional[0]
+    if functional is not None and (buckets!=(initial_sequence,) or device.type!='xla'
+            or module_trainables or compiled_dropout_schedule is not None or variable_layerwise):
+        raise ValueError('functional forward owner requires its single fixed Direct compilation geometry')
     validate_dense_plan(canonical, plan,global_observation=(
         None if global_host is None else global_host.plans[initial_sequence]),
+        functional_forward=functional_controller,
         **(dict(module_observations=module_buckets[initial_sequence],
             functional_output=tuple(functional_outputs.values()) if functional_outputs else None) if module_qk else {}))
     if decoder_path != canonical.mapping.decoder_path:
         raise ValueError('dense executor decoder path differs from the observed stack')
     rotary = dense_rotary_provider(discovery_model, canonical)
     from .training_dropout import instantiated_has_training_dropout
-    dropout_controller=None
-    if instantiated_has_training_dropout(model):
+    dropout_controller=functional_controller
+    if dropout_controller is None and instantiated_has_training_dropout(model):
         from .dense_dropout import DenseDropoutController
         dropout_controller=DenseDropoutController(seed=dropout_seed)
     if postnorm_batch and (global_host.plans[initial_sequence].dropout_sites
@@ -654,7 +680,15 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
     per_bucket_contracts={}
     external_masks=module_buckets
     frozen_inputs={};frozen_score_observations={}
-    if module_qk:
+    if functional is not None:
+        masks=functional[1]
+        if set(masks)!=set(range(len(canonical.layers))) or any(
+                mask.table_tokens!=initial_sequence for _,mask in masks.values()):
+            raise ValueError('functional forward needs the actual attention mask consumer of every layer')
+        attention_contracts=tuple(masks[i][0] for i in range(len(canonical.layers)))
+        per_bucket_contracts[initial_sequence]=attention_contracts
+        external_masks={initial_sequence:masks}
+    elif module_qk:
         for sequence in buckets:
             per_bucket_contracts[sequence]=preflight_dense_layers(discovery_model,discovery_canonical,rotary_provider=rotary,
                 dropout_controller=dropout_controller,tokens=sequence,
@@ -755,7 +789,7 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
     pending_centered_batch=(plan.batch_size!=1 and compiled_centered_batch_candidate(canonical,plan.batch_size))
     pending_frozen_batch=(plan.batch_size!=1 and bool(frozen_inputs)
         and compiled_frozen_batch_candidate(canonical,plan.batch_size))
-    if plan.batch_size != 1 and not postnorm_batch and not pending_compiled_prenorm_batch and not pending_affine_gated_batch and not pending_scaled_rms_batch and not pending_unscaled_rms_batch and not pending_raw_gqa_batch and not pending_four_norm_batch and not pending_centered_batch and not pending_frozen_batch and not pending_shared_batch and not pending_module_batch and (
+    if plan.batch_size != 1 and functional is None and not postnorm_batch and not pending_compiled_prenorm_batch and not pending_affine_gated_batch and not pending_scaled_rms_batch and not pending_unscaled_rms_batch and not pending_raw_gqa_batch and not pending_four_norm_batch and not pending_centered_batch and not pending_frozen_batch and not pending_shared_batch and not pending_module_batch and (
             numerical.batch_size != plan.batch_size or numerical.contract not in (
             'architecture_safe_compiled_tt_affine_pre_norm_replay','original_compiled_tt_branch_replay',
             'original_compiled_tt_pre_norm_replay',
@@ -1021,7 +1055,10 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
             **(dict(source_norm_parameter_order=clip_order['source_norm_parameter_order'],
                 source_identity=runtime_source_hash)if clip_order is not None else {}))
     else:packed = pack_dense_adapters(canonical, sequence_length=initial_sequence, batch_size=plan.batch_size,
+        functional_forward=functional_controller,
         **(dict(global_observation=global_host.plan_for(initial_sequence)) if postnorm_batch else {}))
+    from .streamed_memory import verify_dense_gradient_window
+    verify_dense_gradient_window(model, packed)
     parameters = dict(model.named_parameters())
     logical = packed.logical_state()
     equal = {name: torch.equal(value.contiguous().view(torch.uint8),
@@ -1495,7 +1532,7 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
         if not isinstance(edges.output_edges, DenseNativeNormDeviceEdges):
             raise ValueError('compiled branch replay requires its typed literal final causal edge')
         edges.output_edges.bind_compiled_replay(engine.compiled_replay_owner)
-    from .public_bf16_nll_storage import configure_public_bf16_nll_storage
+    from .public_bf16_nll_storage import POLICY, configure_public_bf16_nll_storage
     parallel_loss = (compiled_parallel_memory or {}).get('selected_parallel_public_loss')
     loss_policy = None
     if centered_replay_selection is not None:
@@ -1504,7 +1541,28 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
         if loss_policy is not None:
             raise RuntimeError('parallel loss reservation conflicts with a different replay owner')
         loss_policy = parallel_loss['policy']
-    public_nll_binding=configure_public_bf16_nll_storage(getattr(edges,'output_edges',edges),engine,
+    loss_edges = getattr(edges,'output_edges',edges)
+    if public_bf16_loss_pressure is not None:
+        from .causal_lm import CausalLMDeviceEdges
+        from .public_bf16_nll_memory import selected_public_bf16_nll_workspace
+        from .public_logits_loss_memory import PublicLogitsLossWorkspace
+
+        pressure = public_bf16_loss_pressure
+        if (loss_policy is not None or type(loss_edges) is not CausalLMDeviceEdges
+                or engine.compiled_replay_owner is not None or loss_edges.lm_head_weight.dtype != torch.bfloat16
+                or plan.batch_size != pressure["batch_size"] or buckets != (pressure["sequence_length"],)
+                or loss_edges.vocabulary_size != pressure["vocabulary_size"]):
+            raise NotImplementedError('measured stock BF16 loss pressure has no compatible split-loss owner')
+        sequence, = buckets
+        stock = PublicLogitsLossWorkspace(plan.batch_size, sequence, loss_edges.vocabulary_size)
+        private = selected_public_bf16_nll_workspace(batch_size=plan.batch_size, sequence_length=sequence,
+            vocabulary_size=loss_edges.vocabulary_size, hidden_width=loss_edges.hidden_features, policy=POLICY)
+        if stock.private_loss_plane_reserve_bytes - private.private_bytes < pressure["deficit_all_banks_bytes"]:
+            raise NotImplementedError('split BF16 loss cannot cover the observed workspace deficit')
+        loss_policy = POLICY
+        softcap_audit['dense_stock_bf16_loss_workspace_reconsideration'] = dict(
+            observed_stock_pressure=pressure, selected_private_workspace=private.provenance())
+    public_nll_binding=configure_public_bf16_nll_storage(loss_edges,engine,
         batch_size=plan.batch_size,sequence_buckets=buckets,policy=loss_policy)
     if parallel_loss is not None:
         from .public_bf16_nll_batched_memory import BatchedReplayLossWorkspace
@@ -1592,6 +1650,11 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
                 sites.extend(contract.sites)
         if len({site.identity for site in sites})!=len(sites):
             raise ValueError('native dropout consumers require unique semantic site identities')
+        if functional is not None:
+            declared=functional_controller.frame().plan.sites
+            if [(site.identity,site.dtype,site.probability) for site in sites]!=[
+                    (site.identity,site.torch_dtype,site.probability) for site in declared]:
+                raise ValueError('functional forward runtime owner order differs from its actual probe')
         dropout_audit['dense_native_dropout']=dict(rng_contract=RNG_CONTRACT,seed=dropout_seed,
             sites=[site.provenance() for site in sites],allowed_sequence_buckets=list(buckets),
             physical_sequence_buckets=sorted(set(data_report['bucketing']['planned_physical_sequence_buckets'])),
@@ -1599,6 +1662,8 @@ def build_dense_executor(model, *, plan, decoder_path, device, data_report,
             host_work='bounded stochastic inputs only; no evolving tensor arithmetic',
             qualification=('partial_native_attention_component_qualification_pending' if partial_audit else
                            'native_common_mask_component_qualified_public_pending'))
+        if functional is not None:
+            dropout_audit['dense_native_dropout']=functional_controller.provenance()
         if postnorm_batch:
             from .native_splitmix_inputs import BATCHED_CLOCK
             dropout_audit['dense_native_dropout'].update(microstep_contract=BATCHED_CLOCK,

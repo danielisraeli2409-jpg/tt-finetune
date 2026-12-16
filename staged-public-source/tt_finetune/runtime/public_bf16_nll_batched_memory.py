@@ -193,7 +193,7 @@ def require_bound_batched_replay_loss_memory(memory,binding):
         if 'single_publication' in row:
             single_publication.append(sequence)
     binding.validate_idle()
-    binding.engine.validate_checkpoint_boundary()
+    binding.engine.validate_geometry_boundary()
     for sequence, owner in binding.owners.items():
         if (owner.vjp_row_tile != row_tiles.get(sequence, BOUNDED_REPLAY_ROW_TILE)
                 or owner.single_batched_publication is not (sequence in single_publication)):

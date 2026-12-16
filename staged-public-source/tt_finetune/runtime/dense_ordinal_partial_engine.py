@@ -13,6 +13,7 @@ from .dense_promoted_engine import PromotedTrainingEngine, _InputLifetime
 from .dense_promoted_stochastic_inputs import (StochasticInputStager, frozen_promoted_lookup,
                                                  symbolic_ordinal_linear_inputs)
 from .dense_promoted_dropout import OrdinalFP32DropoutController
+from .dense_phased_dropout import PhasedDropoutController,PhasedDropoutFrame,PromotedProbabilityDropoutPlan
 from .training_dropout import DropoutMaskController
 from .dense_ordinal_probability_tiles import prepare_ordinal_probability
 from .dense_ordinal_mqa_attention import OrdinalMQAPlan, DenseOrdinalMQAAttention, COMPACT
@@ -126,12 +127,19 @@ class OrdinalPartialLayerChain(PromotedPartialLayerChain):
             destinations=destinations)
 
     @torch.no_grad()
-    def forward_hidden(self, hidden, current_parameters, masks, *, save_backward=True,stochastic_frame=None):
+    def forward_hidden(self, hidden, current_parameters, masks, *, save_backward=True,
+                       stochastic_frame=None,probability_frame=None):
         if self._failed or self._pending or type(save_backward) is not bool:
             raise RuntimeError('ordinal chain requires a healthy idle generation')
         tokens, width = self.packed.shape.sequence_length, self.packed.shape.hidden_features
         if hidden.shape != (self.packed.shape.batch_size, tokens, width) or hidden.dtype != torch.float32 or hidden.device != self.device:
             raise ValueError('ordinal chain requires actual B FP32 physical hidden geometry')
+        plans=getattr(self.profile,'promoted_probability_plans',None)
+        if (probability_frame is not None)!=(plans is not None):
+            raise ValueError('ordinal decoder probability ownership differs from its prepared profile')
+        if probability_frame is not None and (type(probability_frame) is not PhasedDropoutFrame
+                or probability_frame.plan is not plans[tokens] or not probability_frame.training):
+            raise ValueError('ordinal decoder received a different phased probability generation')
         self._pending = save_backward
         try:
             if self.forward_input_lifetime is not None and save_backward:
@@ -142,6 +150,10 @@ class OrdinalPartialLayerChain(PromotedPartialLayerChain):
                 block.refresh_source_norms(logical,save_backward=save_backward)
                 layer_input=hidden
                 layer_masks={role: masks[path] for role, path in slots.items()}
+                if probability_frame is not None:
+                    if 'probability' in layer_masks:
+                        raise ValueError('a probability site cannot have both lifted and functional RNG inputs')
+                    layer_masks['probability']=probability_frame
                 hidden = block.forward(layer_input, layer_masks, save_backward=save_backward)
                 hidden, = retire_attention_boundary_scratch((block.attention,), boundary=self._boundary, extra=(hidden,))
                 if self.forward_input_lifetime is not None and save_backward:
@@ -214,6 +226,16 @@ class OrdinalPartialTrainingEngine(PromotedTrainingEngine):
             raise ValueError('ordinal engine cannot substitute a different attention chain')
         super().__init__(*args, chain_type=self.chain_class, **kwargs)
 
+    def promoted_probability_identity(self, sequence):
+        plans=getattr(self.profile,'promoted_probability_plans',None)
+        if plans is None:return None
+        plan=plans.get(sequence)
+        if (type(plan) is not PromotedProbabilityDropoutPlan or
+                len(plan.sites)!=len(self.packed.canonical.layers)
+                or (self.packed.shape.batch_size,sequence)!=plan.sites[0].shape[::2]):
+            raise ValueError('promoted probability needs its actual whole stacked geometry')
+        return PhasedDropoutController(plan,model_seed=self.dropout_controller.config_seed).provenance()
+
     def prepare_stochastic_input_lifetime(self,sequence,*,training=True):
         self.validate_input_mode(training=training)
         if (type(training)is not bool or self._active is not None or self._failed
@@ -223,6 +245,15 @@ class OrdinalPartialTrainingEngine(PromotedTrainingEngine):
             sites = self.profile.sites_by_sequence[sequence]
             probability_paths = tuple(row['path'] for row in sites if row['role'] == 'probability')
             frame = self.dropout_controller.frame(training=training)
+            probability_frame=None
+            plans=getattr(self.profile,'promoted_probability_plans',None)
+            if plans is not None:
+                if probability_paths or not training:
+                    raise ValueError('promoted functional probability requires exclusive training sites')
+                self.promoted_probability_identity(sequence)
+                # One atomic frontier owns the microstep; the two RNG
+                # algorithms reconstruct their independent streams from it.
+                probability_frame=PhasedDropoutFrame(plans[sequence],frame.microstep,frame.training)
             if building_symbolic_streamed_graph():
                 values = symbolic_ordinal_linear_inputs(sites)
             else:
@@ -242,7 +273,7 @@ class OrdinalPartialTrainingEngine(PromotedTrainingEngine):
                 values[path] = prepare_ordinal_probability(self.dropout_controller, sequence=sequence, path=path, training=training)
                 if values[path].frame != frame:
                     raise RuntimeError('ordinal input preparations changed the active frame')
-            self._active = _InputLifetime(sequence, training, frame, values)
+            self._active = _InputLifetime(sequence, training, frame, values,probability_frame=probability_frame)
             return self._active
         except Exception:
             self._failed=True

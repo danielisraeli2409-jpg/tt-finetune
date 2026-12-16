@@ -294,6 +294,14 @@ def restore(pipeline, program, *, binaries=None):
         'R=Path(__file__).resolve().parent': f'R=Path({str(pipeline.source_root)!r})',
         'assert M in out.parents and not out.exists()':
             f'assert Path({str(pipeline.directory)!r}) in out.parents and not out.exists()',
+        # The immutable descriptors pin provenance paths. Bind only their local
+        # file locations and retain the original four digest checks below.
+        'word=read(descriptor);assert': (
+            "word=read(descriptor)\n"
+            "    for key in ('image','metadata','producer','plan_source'):\n"
+            "        base=descriptor.parent if key in ('image','metadata') else R\n"
+            "        word[key]['path']=str(base/Path(word[key]['path']).name)\n"
+            "    assert"),
         # Downstream layout passes consume the same typed program metadata as
         # the Source decoder, including visibility from the linked binary.
         "('name','inputs','outputs','operations')":
@@ -316,7 +324,7 @@ def restore(pipeline, program, *, binaries=None):
         if key not in variants:
             output = pipeline.directory / f'tiled-column-concat-{bid}'
             pipeline.command(adapter, '--image', image['path'], '--metadata', metadata['path'],
-                             '--descriptor', descriptor, '--output', output)
+                             '--descriptor', descriptor, '--output', output, bound_original=source)
             variants[key] = output / 'VARIANT.json'
         receipt = variants[key]
         proof = read(receipt)

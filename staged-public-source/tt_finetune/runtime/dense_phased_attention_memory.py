@@ -42,6 +42,8 @@ class PhasedAttentionWorkspace:
         result = {n: (p.vector_shape, torch.float32) for n in ('forward', 'rematerialized')}
         result.update({n: (p.vector_shape, p.qkv_dtype) for n in ('dq', 'dk', 'dv')})
         result.update({n: (p.statistics_shape, torch.float32) for n in ('maximum', 'inverse', 'correction')})
+        if p.grouped:
+            result.update({n:(p.logical_shape,p.qkv_dtype) for n in ('expanded_key','expanded_value')})
         return result
 
     @property
@@ -62,15 +64,21 @@ class PhasedAttentionWorkspace:
         # without assuming compiler donation/aliasing. Metadata source and
         # returned wrapper get separate reserves until storage is observed.
         metadata = 2*self._physical((32, 32), torch.int32)
+        if p.execution is not None:
+            metadata += self._physical((p.batch_size*p.tokens,32),torch.float32)
+        if p.grouped:
+            # Pass through caller-owned compact K/V and the resulting compact gradients.
+            metadata += 2*self._physical(p.logical_kv_shape,p.qkv_dtype)
         return dict(forward=3*typed+2*fp32+metadata,
             rematerialization=3*typed+2*fp32+metadata,
             backward=6*typed+3*fp32+metadata)
 
     def provenance(self):
         p = self.plan
-        cbs = dict(forward=p.forward_plan.cb_bytes,
-            **{role: MixedLoopBackwardPlan(p.geometry, role, p.qkv_dtype, p.site.probability).cb_bytes
-                for role in ('row_correction', 'dq', 'dkdv')})
+        plans = {role:(p.backward_plan(role) if p.execution is not None
+            else MixedLoopBackwardPlan(p.geometry,role,p.qkv_dtype,p.site.probability))
+            for role in ('row_correction','dq','dkdv')}
+        cbs = dict(forward=p.forward_plan.cb_bytes,**{role:plan.cb_bytes for role,plan in plans.items()})
         conversions = self.conversion_bytes_by_phase()
         return dict(contract=CONTRACT, heads=p.heads, physical_sequence=p.tokens,
             head_dimension=p.dimension, actual_qkv_dtype=str(p.qkv_dtype), attention_tile=[32, 32],

@@ -56,13 +56,13 @@ class CanonicalGroupedTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
         return (*self.inner.boundary_scratch_names(),'canonical_grouped.expanded.key','canonical_grouped.expanded.value')
 
     def destination_specs(self):
-        p=self.plan;shape=(1,p.query_heads,p.tokens,p.dimension)
+        p=self.plan;shape=self.geometry.vector_shape
         return dict(self.inner.destination_specs(),**{'expanded.key':(shape,self.contract.score_operand_dtype),
             'expanded.value':(shape,torch.bfloat16)})
 
     def _expand(self,value,role):
         from ..kernels.tt_lang_kv_repeat_words import KVRepeatWordsPlan,build_kv_repeat_words
-        p=self.plan;plan=KVRepeatWordsPlan(1,p.query_heads,p.kv_heads,p.tokens,p.dimension,str(value.dtype).split('.')[-1])
+        p=self.plan;plan=KVRepeatWordsPlan(self.geometry.batch_size,p.query_heads,p.kv_heads,p.tokens,p.dimension,str(value.dtype).split('.')[-1])
         operation=build_kv_repeat_words(plan)
         target=self.destinations.buffer('canonical_grouped.expanded.'+role,plan.output_shape,value.dtype)
         result,=self._retire(operation(value,target))
@@ -73,8 +73,8 @@ class CanonicalGroupedTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
     def forward(self,context,q,k,v,*,training=True):
         p=self.plan
         if self.pending is not None:raise RuntimeError('consume grouped checkpoint before reusing expansion destinations')
-        if (q.shape!=(1,p.query_heads,p.tokens,p.dimension)
-                or k.shape!=(1,p.kv_heads,p.tokens,p.dimension) or v.shape!=k.shape
+        if (q.shape!=self.geometry.vector_shape
+                or k.shape!=(self.geometry.batch_size,p.kv_heads,p.tokens,p.dimension) or v.shape!=k.shape
                 or any(t.device!=self.device for t in (q,k,v))
                 or q.dtype!=self.contract.score_operand_dtype or k.dtype!=q.dtype or v.dtype!=torch.bfloat16):
             raise ValueError('canonical grouped inputs changed actual compact K/V or query ABI')
@@ -86,9 +86,18 @@ class CanonicalGroupedTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
 
     def _reduce_members(self,value):
         p=self.plan
-        if (value.shape!=(1,p.query_heads,p.tokens,p.dimension) or value.device!=self.device
+        batch=self.geometry.batch_size
+        if (value.shape!=self.geometry.vector_shape or value.device!=self.device
                 or value.dtype not in (torch.bfloat16,torch.float32)):
             raise ValueError('canonical grouped derivative lost actual member geometry/precision')
+        if batch != 1:
+            # The observed expand/reshape autograd reduces its BF16 member
+            # axis over a full [B, Hkv, group, S, D] tensor. Do not split the
+            # examples or widen members to the SDK promoted contract.
+            members=value.reshape(batch,p.kv_heads,self.group,p.tokens,p.dimension)
+            result,=self._retire(members.sum(dim=2,keepdim=True).reshape(batch,p.kv_heads,p.tokens,p.dimension))
+            self.group_reduction_calls+=1
+            return result
         groups=[]
         for kv in range(p.kv_heads):
             # Literal unchanged native eager reference reduction shape/order.
@@ -111,14 +120,17 @@ class CanonicalGroupedTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
         from .dense_frozen_score_memory import tiled_interleaved_dram_bytes
         p=self.plan;physical=lambda shape,dtype:tiled_interleaved_dram_bytes(shape,dtype,bank_count=8,alignment_bytes=64)
         qdtype=self.contract.score_operand_dtype
-        compact=(p.kv_heads*p.tokens,p.dimension);group=(self.group*p.tokens,p.dimension)
+        batch=self.geometry.batch_size
+        compact=(batch*p.kv_heads*p.tokens,p.dimension)
+        group=(self.group*p.tokens,p.dimension)
+        if batch != 1:group=(batch*p.query_heads*p.tokens,p.dimension)
         output=physical(compact,qdtype)+physical(compact,torch.bfloat16)
         # Expanded vectors are ALREADY in the inner core's checkpoint/cache
         # ledger. The additional caller-compact overlap and group/concat work
         # are linear. Serial group stacks are a MAX, not one stack per group.
         maximum_stack=max(physical(group,qdtype),physical(group,torch.bfloat16))
         value=self.inner.workspace_provenance()
-        expanded=(p.query_heads*p.tokens,p.dimension)
+        expanded=(batch*p.query_heads*p.tokens,p.dimension)
         repeats=physical(expanded,qdtype)+physical(expanded,torch.bfloat16)
         inner_phases=value['serial_cache_bytes_by_phase']
         phase_reserves=dict(forward=inner_phases['forward']+repeats+output,
@@ -140,11 +152,12 @@ class CanonicalGroupedTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
         value=self.inner.provenance()
         value.update(contract='canonical_grouped_two_axis_eager_candidate_v1',
             inner_contract=value['contract'],query_heads=self.plan.query_heads,kv_heads=self.plan.kv_heads,
-            group=self.group,group_reduction='per_KV_stack_original_member_order_sum_dim0_actual_dtype',
+            group=self.group,group_reduction=('per_KV_stack_original_member_order_sum_dim0_actual_dtype'
+                if self.geometry.batch_size==1 else 'actual_batch_expand_adjoint_sum_dim2_in_original_dtype'),
             group_reduction_calls=self.group_reduction_calls,
             key_value_expansion='raw_NoC_word_repeat_before_inner_without_cast_or_scalar',
             expanded_checkpoint_shape=list(self.geometry.vector_shape),
-            compact_KV_shape=[1,self.plan.kv_heads,self.plan.tokens,self.plan.dimension],
+            compact_KV_shape=[self.geometry.batch_size,self.plan.kv_heads,self.plan.tokens,self.plan.dimension],
             physical_core_workspace=self.workspace_provenance(),
             group_repeat_reduction_execution_proof_requires_separate_actual_TT_evidence=True)
         return value

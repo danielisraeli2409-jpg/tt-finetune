@@ -4,13 +4,15 @@ This typed observer is additive for eager score consumers whose Q/K lineage
 crosses the helper. Existing SDPA/FP32/cached/interleaved discovery is untouched.
 Tiny random CPU word checks do not qualify the native position owner/model.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import inspect
+import sys
 
 import torch
 import torch.nn.functional as F
 
+from .dense_attention_semantics import _ExecutionObservation, observe_attention_execution_contract
 from .dense_fp32_split_position import _PositionOps, _words
 from tt_finetune.kernels.full_attention_exact_math import rotate_half
 
@@ -92,3 +94,76 @@ def observe_bf16_split_position(attention, *, head_dimension, rotary_dimension):
         raise ValueError('actual BF16 split helper changes its operation graph across probes')
     return BF16SplitPositionObservation(head_dimension,
         hashlib.sha256(inspect.getsource(helper).encode()).hexdigest(),records[0])
+
+
+class BF16SplitExecutionObservation(_ExecutionObservation):
+    """Tag the pre-existing exact split-half position helper at its actual call."""
+
+    def __init__(self, helper, position, *, batch=1):
+        super().__init__()
+        self.helper,self.position,self.batch=helper,position,batch
+        self.position_frame,self.position_calls=None,0
+
+    def profile(self,frame,event,result):
+        if self.helper is None or frame.f_code is not self.helper.__code__:
+            return
+        if event=='call':
+            values=tuple(frame.f_locals.get(name) for name in frame.f_code.co_varnames[:4])
+            if (self.position_frame is not None or len(values)!=4 or not all(isinstance(v,torch.Tensor) for v in values)
+                    or self.tags.get(id(values[0]))!='q' or self.tags.get(id(values[1]))!='k'
+                    or values[0].ndim!=4 or values[1].ndim!=4
+                    or values[0].shape[0]!=self.batch or values[1].shape[0]!=self.batch
+                    or any(value.dtype!=torch.bfloat16 for value in values)
+                    or values[2].shape!=values[3].shape or tuple(values[2].shape)!=(self.batch,2,self.position.head_dimension)):
+                raise ValueError('split-half position must consume actual direct Q/K and the observed shared BF16 tables')
+            self.position_frame=(frame,values)
+        elif event=='return':
+            if self.position_frame is None or self.position_frame[0] is not frame:
+                raise ValueError('split-half position helper call/return lineage is not represented')
+            _,(q,k,cosine,sine)=self.position_frame
+            if (not isinstance(result,tuple) or len(result)!=2 or not all(_words(value,
+                    source*cosine.unsqueeze(1)+rotate_half(source)*sine.unsqueeze(1))
+                    for source,value in zip((q,k),result,strict=True))):
+                raise ValueError('actual position return differs from its observed BF16 helper contract')
+            self.tag(result[0],'q')
+            self.tag(result[1],'k')
+            self.position_calls+=1
+            self.position_frame=None
+
+
+def observe_bf16_split_functional_attention(attention, *, batch_size, **geometry):
+    """Observe the native candidate's explicit rank-four functional probability site."""
+    position=observe_bf16_split_position(attention,head_dimension=geometry['head_dimension'],
+        rotary_dimension=geometry['rotary_dimension'])
+    observer=BF16SplitExecutionObservation(actual_split_helper(attention),position,batch=batch_size)
+    if sys.getprofile() is not None:
+        raise ValueError('split-half observation needs an unoccupied Python profiler')
+    try:
+        sys.setprofile(observer.profile)
+        contract=observe_attention_execution_contract(attention,_execution_observer=observer,
+            _split_functional_dropout_batch=batch_size,**geometry)
+    finally:
+        sys.setprofile(None)
+    if (observer.position_calls!=1 or contract.algorithm!='eager' or contract.probability_dropout is None
+            or contract.softmax_input_dtype!=torch.float32 or contract.softmax_output_dtype!=torch.float32
+            or contract.score_operand_dtype!=torch.bfloat16):
+        raise ValueError('split-half functional probability consumer changed its actual arithmetic')
+    return replace(contract,position_provenance=tuple(position.provenance().items()))
+
+
+def functional_bf16_score_operations(contract):
+    """Bind the observed original wrapped rank-zero BF16 multiply."""
+    phases=contract.score_scale_operations
+    if (dict(contract.position_provenance).get('contract')
+            != 'actual_shared_full_split_half_bf16_helper_and_slice_adjoint_v2'
+            or len(phases)!=1 or phases[0]!=('mul',contract.score_scale,torch.bfloat16)
+            or contract.score_operand_dtype!=torch.bfloat16
+            or contract.probability_dropout is None or contract.probability_dtype!=torch.bfloat16):
+        raise ValueError('functional split-half score needs its original wrapped BF16 scalar multiply')
+    # The original XLA graph binds the Python scalar as a BF16 rank-zero
+    # input before broadcasting it over the score. Preserve that operand word
+    # while the layer ABI and observation retain the raw caller scalar.
+    realized=float(torch.tensor(contract.score_scale,dtype=torch.bfloat16))
+    if not 0.0<realized<float('inf'):
+        raise ValueError('original BF16 score multiply scalar is non-finite or underflows')
+    return (('mul',realized,torch.bfloat16),)

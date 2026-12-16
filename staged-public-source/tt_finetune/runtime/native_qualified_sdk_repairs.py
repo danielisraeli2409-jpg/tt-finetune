@@ -24,22 +24,17 @@ def policy_identity(*,package_root=None):
     """Deterministic pre-cache policy; actual selection waits for real preflight."""
     from .native_sdk_repair_selection import _ACCEPTED_AUTHORITIES,_read_authority
     root=Path(package_root or _package()).resolve(strict=True)
-    from .native_embedding_rebuild_candidate import active_authorities
-    accepted=[];candidate=None
-    for identity in active_authorities(_ACCEPTED_AUTHORITIES):
+    accepted=[]
+    for identity in _ACCEPTED_AUTHORITIES:
         value=_read_authority(identity,package_root=root)
         if not value['automatic_activation_pending']:
-            item=dict(authority_sha256=value['qualification_authority_sha256'],
-                kind=value['kind'],repair_dso_sha256=value['repair_dso_sha256'],SDK_SHA256=value['SDK_SHA256'])
-            if value.get('experimental_qualification_only'):
-                candidate=item
-            else:
-                accepted.append(item)
-    policy=dict(schema=POLICY,accepted_authorities=accepted)
-    if candidate is not None:policy['experimental_qualification_candidate']=candidate
-    from .native_portable_elf_derivation import identity
-    policy['portable_derivation']=identity(root)
-    return policy if accepted or candidate is not None else None
+            accepted.append(dict(authority_sha256=value['qualification_authority_sha256'],
+                kind=value['kind'],repair_dso_sha256=value['repair_dso_sha256'],SDK_SHA256=value['SDK_SHA256']))
+    from .native_portable_elf import RELOCATION_SHA256
+    policy = dict(schema=POLICY, accepted_authorities=accepted)
+    if RELOCATION_SHA256:
+        policy["elf_bindings_sha256"] = RELOCATION_SHA256
+    return policy if accepted else None
 
 
 def _verify_repair(kind,identity,selection):
@@ -52,6 +47,19 @@ def _verify_repair(kind,identity,selection):
         value=read_compiler_statistics_ownership_manifest(identity['path'],expected_sha256=identity['sha256'])
         dso=value['pass'];sdk={'compiler':value['compiler']['sha256']}
     else:raise ValueError('Unknown qualified SDK repair semantic kind')
+    from .native_portable_elf import RELOCATION_SHA256
+    if RELOCATION_SHA256:
+        # load() / read_compiler_statistics_ownership_manifest verifies the deployed
+        # bytes through the registry. Keep evidence for their predecessors separate.
+        from .native_packaged_repairs import original_build_provenance
+        original = original_build_provenance(value)
+        if value["_packaged_relocation"]["elf_bindings_sha256"] != RELOCATION_SHA256:
+            raise ValueError("Mismatch between portable repair and SDK")
+        if kind == "embedding_backward_descriptor":
+            dso = original["dso"]
+            sdk = {k: v["sha256"] for k, v in original["sdk_files"].items()}
+        else:
+            dso, sdk = original["pass"], {"compiler": original["compiler"]["sha256"]}
     if any(row['repair_dso_sha256']!=dso['sha256']or row['SDK_SHA256']!=sdk for row in selection):
         raise ValueError('Materialized repair differs from independently qualified DSO/SDK')
     return value
@@ -126,19 +134,10 @@ def prepare_source_repairs(observation,*,directory,package_root=None,sdk_root=No
 def validate(identity,*,package_root=None):
     from .native_sdk_repair_selection import select_qualified_repairs
     value=json.loads(_pin(identity).read_text());root=Path(package_root or _package()).resolve(strict=True)
-    current_policy=policy_identity(package_root=root)
     if(value.get('schema')!=SCHEMA or value.get('source_callable_or_precision_changed')is not False
             or value.get('per_operation_HOST_work')is not False or value.get('owned_BF16_normalization_owner_preserved')is not True
-            or value.get('policy')!=current_policy):
-        raise ValueError('Qualified repair binding differs from accepted policy/owner contracts: '
-            +json.dumps(dict(integration_mode=os.environ.get('TT_FINETUNE_NATIVE_INTEGRATION_CANDIDATE'),
-                policy_matches=value.get('policy')==current_policy,
-                recorded_candidate=(value.get('policy') or {}).get('experimental_qualification_candidate'),
-                current_candidate=(current_policy or {}).get('experimental_qualification_candidate'),
-                schema_matches=value.get('schema')==SCHEMA,
-                source_owner_unchanged=value.get('source_callable_or_precision_changed')is False,
-                host_work_absent=value.get('per_operation_HOST_work')is False,
-                bf16_owner_preserved=value.get('owned_BF16_normalization_owner_preserved')is True),sort_keys=True))
+            or value.get('policy')!=policy_identity(package_root=root)):
+        raise ValueError('Qualified repair binding differs from accepted policy/owner contracts')
     original=json.loads(_pin(value['observation']).read_text());require_complete_source_scope(original)
     expected=select_qualified_repairs(original['topology'],
         norm_owner_reports=original.get('typed_source_norm_owners',()),package_root=root)
@@ -156,8 +155,7 @@ def files(identity):
     value=validate(identity);result={identity['path']:identity['sha256'],
         value['observation']['path']:value['observation']['sha256']}
     root=_package()
-    from .native_embedding_rebuild_candidate import active_authorities
-    for row in active_authorities(_ACCEPTED_AUTHORITIES):
+    for row in _ACCEPTED_AUTHORITIES:
         authority=_read_authority(row,package_root=root)
         if authority['qualification_authority_sha256']in{
                 item['qualification_authority_sha256']for item in value['selection']['selected']}:
@@ -217,36 +215,12 @@ def compiler_request(identity):
     return _request(item['path'],item['sha256'])
 
 
-
-def preserve_explicit_rebuild_worker_mode(environment, *, policy=None):
-    """Carry an explicit, validated integration opt-in across a worker boundary.
-
-    Never infer permission from an untrusted child binding or enable it during
-    ordinary public execution. The worker still validates every authority pin,
-    real topology, repair identity, and numerical owner contract itself.
-    """
-    from .native_embedding_rebuild_candidate import CANDIDATE, enabled
-    if not enabled():
-        return environment
-    from .native_portable_release_policy import release_admitted
-    if release_admitted():
-        environment.pop('TT_FINETUNE_NATIVE_INTEGRATION_CANDIDATE', None)
-        return environment
-    expected = policy_identity() if policy is None else policy
-    candidate = (expected or {}).get('experimental_qualification_candidate')
-    if not candidate or candidate.get('authority_sha256') != CANDIDATE[1]:
-        raise ValueError('Explicit rebuilt repair worker lacks the source-pinned candidate policy')
-    environment['TT_FINETUNE_NATIVE_INTEGRATION_CANDIDATE'] = '1'
-    return environment
-
-
 def configure_child_environment(environment,identity):
     """Modify ONLY the caller-owned child dictionary, never os.environ."""
     value=validate(identity)
     if environment.get('TT_FINETUNE_EXPERIMENTAL_EMBEDDING_BW_REPAIR'):
         raise ValueError('Explicit candidate and automatic qualified repairs cannot ambiguously mix')
     environment[ENV]=json.dumps(identity,sort_keys=True)
-    preserve_explicit_rebuild_worker_mode(environment, policy=value['policy'])
     if 'compiler_statistics_local'in value['repairs']:
         from .dense_compiler_statistics_bootstrap import configure_source_compiler_statistics_environment
         configure_source_compiler_statistics_environment(environment,compiler_request(identity))

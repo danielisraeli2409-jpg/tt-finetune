@@ -1,0 +1,230 @@
+{
+  "cluster": "7b2176e2fe913089f8cd2be9dfb738ead6e7aa27",
+  "cpm": {
+    "Boost": {
+      "path": "boost/1359e136761ab2d10afa1c4e21086c8d824735cd",
+      "pin": "1.86.0"
+    },
+    "ELFIO": {
+      "path": "elfio/e273dd7e3097c96c296e1629de107793840f227d",
+      "pin": "Release_3.12"
+    },
+    "GTest": {
+      "path": "gtest/96129d89f45386492ae46d6bb8c027bc3df5f949",
+      "pin": "v1.13.0"
+    },
+    "Taskflow": {
+      "path": "taskflow/52063f60902bfeb362fa4616b1394ab5efe30994",
+      "pin": "v3.7.0"
+    },
+    "benchmark": {
+      "path": "benchmark/17a125dc196d0eea81711f65879e8410dd54303f",
+      "pin": "v1.9.1"
+    },
+    "blake3": {
+      "path": "blake3/ae55978daaf795352a428a34546cb9dc5b8988b3",
+      "pin": "1.8.4"
+    },
+    "cadical": {
+      "path": "cadical/106619b728bbc59ad97956d1d1cc87b64ad96908",
+      "pin": "rel-2.2.1"
+    },
+    "capnproto": {
+      "path": "capnproto/d9ba6f4fc6d13630e90c830cecaad4272622ee81",
+      "pin": "d135c9ca5e15219eaf131dfce1a41afdbaea9aab"
+    },
+    "cxxopts": {
+      "path": "cxxopts/dda70ad5c1afdb5368541192bace55dbcd7872e3",
+      "pin": "dbf4c6a66816f6c3872b46cc6af119ad227e04e1"
+    },
+    "enchantum": {
+      "path": "enchantum/2fb7ab238e36c101b9848892ddb6382276b65837",
+      "pin": "8ca5b0eb7e7ebe0252e5bc6915083f1dd1b8294e"
+    },
+    "flatbuffers": {
+      "path": "flatbuffers/2c4062bffa52fa4157b1b4deeae73395df475fda",
+      "pin": "v24.3.25"
+    },
+    "fmt": {
+      "path": "fmt/69912fb6b71fcb1f7e5deca191a2bb4748c4e7b6",
+      "pin": "11.1.4"
+    },
+    "libdwarf": {
+      "path": "libdwarf/666472f4698ee5a1dc3f92b112ed4ad0a2640d8d",
+      "pin": "v2.3.1"
+    },
+    "libuv": {
+      "path": "libuv/2b05484ccff8fdf26b363fb50e4830b774d7eb53",
+      "pin": "v1.51.0"
+    },
+    "nanobind": {
+      "path": "nanobind/312701541093b585abd0e58928d95f7ad7900e62",
+      "pin": "2a61ad2494d09fecb2e13322c1383342c299900d"
+    },
+    "nanomsg": {
+      "path": "nanomsg/28cc32d5bdb6a858fe53b3ccf7e923957e53eada",
+      "pin": "v1.8.0"
+    },
+    "nlohmann_json": {
+      "path": "nlohmann_json/798e0374658476027d9723eeb67a262d0f3c8308",
+      "pin": "v3.11.3"
+    },
+    "protobuf": {
+      "path": "protobuf/829b605365d9f3ed1109f25f56d30b1a9dd9a9ec",
+      "pin": "v21.12"
+    },
+    "range-v3": {
+      "path": "range-v3/0_12_0_patched",
+      "pin": "0.12.0"
+    },
+    "reflect": {
+      "path": "reflect/f93e77475670eaeacf332927dfe8b50e3f3812e0",
+      "pin": "v1.2.6"
+    },
+    "simd-everywhere": {
+      "path": "simd-everywhere/b3b426f78574ef837b17f42e86bab88314c5e4db",
+      "pin": "v0.8.2"
+    },
+    "spdlog": {
+      "path": "spdlog/b1c2586bb5c35a7929362e87f62433eb68206873",
+      "pin": "v1.15.2"
+    },
+    "tt-logger": {
+      "path": "tt-logger/d2339ce68562cae34cd95f3fece7fd94eb0529b7",
+      "pin": "v1.1.8"
+    },
+    "ttexalens": {
+      "path": "ttexalens/a20f65d9ba149476c88937f984419ea3beedefce",
+      "pin": "6f5720240b7254b25cb3d78aef81769fc12a30f9"
+    },
+    "umd_asio": {
+      "path": "umd_asio/83a029aeca9a00050695989a093d0cc1fcd67ba8",
+      "pin": "asio-1-30-2"
+    },
+    "xtensor": {
+      "path": "xtensor/0_26_0_patched",
+      "pin": "0.26.0"
+    },
+    "xtensor-blas": {
+      "path": "xtensor-blas/0_22_0_patched",
+      "pin": "0.22.0"
+    },
+    "xtl": {
+      "path": "xtl/0_8_0_patched",
+      "pin": "0.8.0"
+    },
+    "yaml-cpp": {
+      "path": "yaml-cpp/0_8_0_upstream_patched",
+      "pin": "2f86d13775d119edbb69af52e5f566fd65c6953b"
+    }
+  },
+  "deb_origins": [
+    {
+      "architecture": "amd64",
+      "bytes": 2672112,
+      "metadata_url": "https://snapshot.debian.org/mr/binary/libstdc++-14-dev/14.3.0-1/binfiles",
+      "package": "libstdc++-14-dev",
+      "sha1": "580e63796bcacfee8e0fee945c6cf2b5e6448eb5",
+      "sha256": "f8d6c2d1c386d92a890dcb4cbc8b6783e88b7b5e8b358124c7053c2f5c1d66e5",
+      "url": "https://snapshot.debian.org/file/580e63796bcacfee8e0fee945c6cf2b5e6448eb5",
+      "version": "14.3.0-1"
+    },
+    {
+      "architecture": "amd64",
+      "bytes": 2673304,
+      "metadata_url": "https://snapshot.debian.org/mr/binary/libgcc-14-dev/14.3.0-1/binfiles",
+      "package": "libgcc-14-dev",
+      "sha1": "be501b8f432ef1fe7e6b837c19b3073587404463",
+      "sha256": "a745cf4e12284bf241c053b724d9fc236814486452688cc424674d83f4202624",
+      "url": "https://snapshot.debian.org/file/be501b8f432ef1fe7e6b837c19b3073587404463",
+      "version": "14.3.0-1"
+    },
+    {
+      "architecture": "amd64",
+      "bytes": 51168,
+      "metadata_url": "https://snapshot.debian.org/mr/binary/gcc-14-base/14.3.0-1/binfiles",
+      "package": "gcc-14-base",
+      "sha1": "d4cc44dbb525746b4bf48b97406639acbe2105d7",
+      "sha256": "cb161ab738f27a0b7735a2069b7cd587b957375c947ce084730e10223a2b5028",
+      "url": "https://snapshot.debian.org/file/d4cc44dbb525746b4bf48b97406639acbe2105d7",
+      "version": "14.3.0-1"
+    }
+  ],
+  "files": {
+    "glibc-2.39/libm.so": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+    "UMD-MODES43.patch": "50be45a0aa25a26be09238f838bda1a5b87e21171e41ef90339b5a3f5bf78e5a",
+    "cpm.tar.zst": "9847ad5f7ede16c137a73bf6acc93ca7759a4ec32165f9080f6b6fffc5425466",
+    "elf-deps.tar.zst": "9f6b0ca75c99a7dbdae0c61da536fb21c3521cca8cfecdd65dc4d2f0e8d3742b",
+    "flatc.tar.zst": "35de76723a797ea7e0118ca6b8d80e4ffc2f8abcd668220a48a4494dd308524b",
+    "gcc-14-base_14.3.0-1_amd64.deb": "cb161ab738f27a0b7735a2069b7cd587b957375c947ce084730e10223a2b5028",
+    "libgcc-14-dev_14.3.0-1_amd64.deb": "a745cf4e12284bf241c053b724d9fc236814486452688cc424674d83f4202624",
+    "libstdc++-14-dev_14.3.0-1_amd64.deb": "f8d6c2d1c386d92a890dcb4cbc8b6783e88b7b5e8b358124c7053c2f5c1d66e5",
+    "openmpi-5.0.7.tar.bz2": "119f2009936a403334d0df3c0d74d5595a32d99497f9b1d41e90019fee2fc2dd",
+    "patchelf-0.17.2.4-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl": "d9b35ebfada70c02679ad036407d9724ffe1255122ba4ac5e4be5868618a5689",
+    "tracy.tar.zst": "4e74920f38c9076b86523d10f8d8dddecf1200d575ca9b12085243a48681f7a3",
+    "tt-cluster-descriptors.tar.zst": "7cfc181bff28aff8abf66747c56c8bbb22ae7b0b1e2ffdc184c97b45b7538226",
+    "tt-metal.tar.zst": "aad5381258bb13189bd874c61dfc4f716ad708cf67de54925bfe3892a07b463b",
+    "ttmlir.tar.zst": "47399ed0058f8387353351b8edcbb1139f71f6de9c1bfd7c093b29f8de1c105f",
+    "umd.tar.zst": "87a790f21f1a8dbac152a6dacf121d70e2a0b8e0818290e95f860a2b4a3729c8"
+  },
+  "metal": "40026a0bd42d7db8a7a7f2ce9324a28aace78743",
+  "mpi": {
+    "mpi-ext.h": {
+      "sha256": "579de0a74210d57e69dd579476117927ea5be09c0b6f7b96894ebcb56f27d69f",
+      "source": "ompi/include/mpi-ext.h"
+    },
+    "mpi.h": {
+      "sha256": "696eb27c950cd854e47aded83da2fd61a28aa06b1e46fc6faf0b86fd9f113292",
+      "source": "ompi/include/mpi.h"
+    },
+    "mpi_portable_platform.h": {
+      "sha256": "9ae30899eb391eca5e72223b1131d3ff1f039599aa3c1dd34c021fccc3384e4b",
+      "source": "ompi/include/mpi_portable_platform.h"
+    },
+    "openmpi/mpiext/mpiext_affinity_c.h": {
+      "sha256": "31d836f8c857b60e4eee7277cf052971fd2beeed4827aa704e125897befa5009",
+      "source": "downloads/openmpi-5.0.7/ompi/mpiext/affinity/c/mpiext_affinity_c.h"
+    },
+    "openmpi/mpiext/mpiext_cuda_c.h": {
+      "sha256": "7dc528016651a6ef56efd629760d4c41dc81cae0f4ea45d4acd0d7fbe38a503d",
+      "source": "ompi/mpiext/cuda/c/mpiext_cuda_c.h"
+    },
+    "openmpi/mpiext/mpiext_ftmpi_c.h": {
+      "sha256": "51b6c5dc419646fccc0c783d63d60a7dcfcf8c0fb3f26fac77d09efb7997ac20",
+      "source": "downloads/openmpi-5.0.7/ompi/mpiext/ftmpi/c/mpiext_ftmpi_c.h"
+    },
+    "openmpi/mpiext/mpiext_rocm_c.h": {
+      "sha256": "81dec7c5a65de1b70eefdef6437bf466496417a9d0504c434c4ffa8d8ba66a1e",
+      "source": "ompi/mpiext/rocm/c/mpiext_rocm_c.h"
+    },
+    "openmpi/mpiext/mpiext_shortfloat_c.h": {
+      "sha256": "eade84fe0bfb52cc9936de7372c4abb681c8966d6173cc723d191bfb91e557a2",
+      "source": "ompi/mpiext/shortfloat/c/mpiext_shortfloat_c.h"
+    }
+  },
+  "mpi_configure": [
+    "--disable-mpi-fortran",
+    "--disable-oshmem",
+    "--without-prrte",
+    "--with-pmix=internal",
+    "--with-libevent=internal",
+    "--with-hwloc=external",
+    "--disable-dependency-tracking"
+  ],
+  "tools": {
+    "/opt/tenstorrent/sfpi/compiler/bin/riscv-tt-elf-g++": "2ec291b681e4925b41775c6779b0efbd66fa460c65ee201c0a05dad59aafc479",
+    "clang++-20": "98af9b85cc672f977e64d2f25ce292d831617ab1da0ec166384ef430d12dccf2",
+    "clang-20": "98af9b85cc672f977e64d2f25ce292d831617ab1da0ec166384ef430d12dccf2",
+    "cmake": "6ada98c4f457916b95b0a9b3fdd1d5618b3fbe0ee777c6c5aee8203763eb4068",
+    "g++": "ca48a2d27d0796399adc3387225eec4be62974e26fa299710edfde0c1af5aa63",
+    "ld.lld-20": "636311523cdd1b4c3f221613fa258b1394a44a154fa3b43ea6d4bd0926335832",
+    "ninja": "0108fce2fda36061dd0b1b3c35ba14f28a5034abfbaee54799abcfc9fff29826"
+  },
+  "tracy": "27221a69789f24d492135093e096b978b4ca3a68",
+  "ttmlir": {
+    "flatc_sha256": "4ea469962ceac487192617e4ba568c994b460e14ce7f3259e83edf27532c4213",
+    "generated_header_sha256": "d342ab13562c55d3e52bb4e16063f660e9104c9e165891b1cd3843cbcc34c684",
+    "revision": "9f06802f5494f41ccdce4d3f725462f7ce13cdc1"
+  },
+  "umd": "bc77ac2f7382ffeb9fa5430055f0854d53979489"
+}

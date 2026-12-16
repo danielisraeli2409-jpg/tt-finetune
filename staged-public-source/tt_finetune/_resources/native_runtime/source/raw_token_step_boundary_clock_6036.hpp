@@ -63,7 +63,14 @@ public:
 
   window_epochs=bounded_input_epochs;input_control=input_window_control;
   require(!window_epochs||(window_epochs<=epochs&&input_control),"rolling clock needs actual input window control");
-  require(epochs>0&&uint64_t(epochs)*7*64<=UINT32_MAX&&mhz>0,"phase clock physical byte extent/frequency");
+  require(epochs>0&&uint64_t(epochs)*7*64<=UINT32_MAX,"phase clock physical byte extent");
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+  // The frequency only enters the conversion of completed ticks to time.
+  // A recording-only mock allocates and encodes the real clock, with no ticks.
+  require(tt::tt_metal::experimental::get_mock_allocator(*mesh),"resource clock requires mock allocator");
+#else
+  require(mhz>0,"phase clock frequency");
+#endif
   DeviceLocalBufferConfig local;local.page_size=4096;local.buffer_type=BufferType::DRAM;
   const uint64_t bytes=std::max<uint64_t>(32768,((uint64_t(window_epochs?window_epochs:epochs)*7*64+32767)/32768)*32768);
   ledger=MeshBuffer::create(ReplicatedBufferConfig{.size=bytes},local,mesh);
@@ -90,6 +97,7 @@ public:
   drained_epochs+=count;
  }
  std::vector<double> completed_input_window_ms(uint32_t first,uint32_t count)const{
+  require(mhz>0,"cannot report timing from an unclocked recording");
   require(window_epochs&&count>0&&first<=drained_epochs&&count<=drained_epochs-first,"progress clock precedes actual completed drain");
   require(collected_words.size()==uint64_t(drained_epochs)*7*16,"completed clock prefix extent differs");
   std::vector<double> values;values.reserve(count);uint64_t previous=0;
@@ -101,6 +109,7 @@ public:
   }return values; // No SDK call; use already-drained original marker words.
  }
  J read_after_terminal_completion(){
+  require(mhz>0,"cannot report timing from an unclocked recording");
   std::vector<uint32_t> words;if(window_epochs){require(drained_epochs==epochs,"rolling step clock incomplete");words=collected_words;}else{words.resize(ledger->size()/4);tt::tt_metal::detail::ReadFromBuffer(*ledger->get_reference_buffer(),reinterpret_cast<uint8_t*>(words.data()));}
   if(boundaries_only){
    if(!fixed_benchmark_contract){

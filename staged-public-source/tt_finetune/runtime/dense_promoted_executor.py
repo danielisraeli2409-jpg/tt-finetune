@@ -42,7 +42,9 @@ def build_promoted_executor(model, canonical, *, plan, decoder_path, device, buc
                             initial_sequence, cache_root, runtime_source_hash, dropout_seed,
                             profile_factory=None, chain_type=None, engine_type=None):
     from .dense_executor import validate_dense_plan, dense_input_semantics_provenance
-    validate_dense_plan(canonical, plan)
+    functional=getattr(model,'_tt_dense_promoted_functional',False) is True
+    if not functional:
+        validate_dense_plan(canonical, plan)
     sequence_geometry = plan.sequence_geometry
     if (torch.device(device).type != 'xla' or decoder_path != canonical.mapping.decoder_path
             or type(dropout_seed) is not int):
@@ -64,6 +66,8 @@ def build_promoted_executor(model, canonical, *, plan, decoder_path, device, buc
     profile_model=canonical.geometry_discovery_model if module_trainables else model
     profile = observe_resource_budgeted_profile(profile_factory, profile_model, canonical, sequence_buckets=buckets,
         **(dict(batch_size=plan.batch_size) if plan.batch_size != 1 else {}))
+    if functional:
+        validate_dense_plan(canonical,plan,promoted_ordinal=profile,promoted_sequence=initial_sequence)
     from .dense_ordinal_mqa_attention import COMPACT
     if getattr(profile, 'attention_memory_policy', None) == COMPACT:
         from .dense_promoted_profile import OrdinalAffineStochasticProfile
@@ -110,7 +114,10 @@ def build_promoted_executor(model, canonical, *, plan, decoder_path, device, buc
                 if row['role']=='input')for sequence in buckets})
     else:
         packed = pack_dense_adapters(canonical, sequence_length=initial_sequence,
-            **(dict(batch_size=plan.batch_size) if plan.batch_size != 1 else {}))
+            **(dict(batch_size=plan.batch_size) if plan.batch_size != 1 else {}),
+            **(dict(promoted_profile=profile) if getattr(profile,'promoted_probability_plans',None) is not None else {}))
+    from .streamed_memory import verify_dense_gradient_window
+    verify_dense_gradient_window(model, packed)
     update_workspace=None
     if getattr(profile,'attention_memory_policy',None)==COMPACT:
         from .packed_update_memory import dense_packed_update_workspace

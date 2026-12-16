@@ -40,7 +40,7 @@ def build(output, cache):
     runtime_build = json.loads(Path(receipt["path"]).read_text())
     if runtime_build["runtime"] != runtime:
         raise ValueError("Built Native runtime differs from its receipt")
-    retention = prepare_retention_tools(args)
+    retention = prepare_retention_tools(args, portable=True)
     inputs = {"unified_native.so": runtime, "metadata.so": tools["helpers"]["metadata"],
               "source-creator-ports": tools["helpers"]["source_creators"],
               **{name: artifact for name, (artifact, _) in retention.items()}}

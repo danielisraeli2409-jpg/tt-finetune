@@ -13,7 +13,7 @@ from typing import Mapping
 import torch
 import torch.nn.functional as F
 
-from .dense_state import DenseCanonicalState
+from .dense_state import DenseCanonicalState, frozen_projection_only
 from .packed_state import PackedStateRegion, _stream_packed_tile_pages
 from tt_finetune.kernels.optimizer_gradient_arena_planner import GradientArenaSlice
 
@@ -175,7 +175,7 @@ class DensePackedAdapters:
 
 
 def pack_dense_adapters(canonical: DenseCanonicalState,*,sequence_length=None,batch_size=1,
-                        global_observation=None):
+                        global_observation=None,functional_forward=None,promoted_profile=None):
     if global_observation is not None and (sequence_length is None or any(
             p.ia3_scale is not None or p.lora_dropout_source_module is not None for p in canonical.projections)):
         raise ValueError('global edge packing requires its plain LoRA execution geometry')
@@ -222,6 +222,13 @@ def pack_dense_adapters(canonical: DenseCanonicalState,*,sequence_length=None,ba
                 d.kv_heads*d.head_dimension,None,())
         return replace(packed,canonical=canonical,regions=tuple(typed),execution_shape=execution_shape)
     from .dense_batch_geometry import compiled_dense_batch_candidate
+    from .dense_compiled_dropout_selection import verify_functional_forward_geometry
+    verified_functional=verify_functional_forward_geometry(
+        functional_forward,canonical,batch_size,sequence_length)
+    verified_promoted=False
+    if promoted_profile is not None:
+        from .dense_ordinal_affine_engine import verify_promoted_ordinal_geometry
+        verified_promoted=verify_promoted_ordinal_geometry(promoted_profile,canonical,batch_size,sequence_length)
     execution_shape = None
     if sequence_length is not None:
         if global_observation is not None:
@@ -232,10 +239,11 @@ def pack_dense_adapters(canonical: DenseCanonicalState,*,sequence_length=None,ba
                 sequence_length=sequence_length)
         if (isinstance(sequence_length,bool) or not isinstance(sequence_length,int)
                 or sequence_length <= 0 or sequence_length%32 or type(batch_size)is not int or batch_size<=0
-                or global_observation is None and not compiled_dense_batch_candidate(canonical,batch_size)):
+                or global_observation is None and not (verified_functional or verified_promoted)
+                and not compiled_dense_batch_candidate(canonical,batch_size)):
             raise ValueError('dense adapter execution requires actual tiled sequence and represented batch')
         d = canonical.architecture
-        ranks = tuple(p.logical_rank for p in canonical.projections)
+        ranks = tuple(p.logical_rank for p in canonical.projections if not frozen_projection_only(p))
         from .physical_geometry import RankGeometry
         execution_shape = DenseAdapterGeometry(len(canonical.layers),batch_size,sequence_length,
             d.hidden_size,d.intermediate_size,d.attention_heads*d.head_dimension,d.kv_heads*d.head_dimension,
@@ -247,6 +255,8 @@ def pack_dense_adapters(canonical: DenseCanonicalState,*,sequence_length=None,ba
         groups += ((-1,canonical.global_projections),)
     for layer_index,projections in groups:
         for projection in projections:
+            if frozen_projection_only(projection):
+                continue
             for side,name,value in (('a',projection.a_parameter_name,projection.lora_a),
                                     ('b',projection.b_parameter_name,projection.lora_b)):
                 rows,columns = value.shape

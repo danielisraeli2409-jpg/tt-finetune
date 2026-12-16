@@ -20,7 +20,7 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
                         fp32_position_materializer=None,
                         centered_position_materializer=None, four_norm_position_materializer=None,
                         affine_gated_position_materializer=None, restore_phased_input=False,
-                        softcap_workspace_pressure=None):
+                        softcap_workspace_pressure=None, public_bf16_loss_pressure=None):
     from tt_finetune.integration.dense_public import DENSE_STREAMED_IMPLEMENTATION
     from tt_finetune.runtime.dense_attention_semantics import ObservedSDPATrainingDropout
     from tt_finetune.runtime.dense_executor import build_dense_executor
@@ -30,7 +30,7 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
     from tt_finetune.runtime.dense_mixed_parallel_engine import MixedParallelTrainingEngine
     from tt_finetune.runtime.dense_ordinal_partial_engine import OrdinalPartialTrainingEngine
     from tt_finetune.runtime.dense_promoted_dropout import OrdinalFP32DropoutController
-    from tt_finetune.runtime.dense_phased_dropout import PhasedDropoutController
+    from tt_finetune.runtime.dense_phased_dropout import FunctionalForwardDropoutPlan, PhasedDropoutController
     from tt_finetune.runtime.native_splitmix_inputs import (
         PREFIX as SPLITMIX_PREFIX, PROBABILITY_PREFIX, direct_splitmix_mask_scope,
     )
@@ -87,7 +87,7 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
             value = builder.bind_frame_input(role, shape, dtype)
             # Capture the frame's producer name before a numerical owner
             # can rebind the wrapper to a completed destination.
-            rng_sources[role] = trace.input_name(value)
+            rng_sources[microbatch_role(builder.microbatch_index, role)] = trace.input_name(value)
             return value
         return builder.bind_frame_input(role, shape, dtype)
 
@@ -106,6 +106,7 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
                 four_norm_position_materializer=four_norm_position_materializer,
                 affine_gated_position_materializer=affine_gated_position_materializer,
                 execution_reserved_bytes=DIRECT_COMMAND_RESERVATION_BYTES + DIRECT_SAFETY_RESERVATION_BYTES,
+                public_bf16_loss_pressure=public_bf16_loss_pressure,
                 **(dict(softcap_workspace_pressure=softcap_workspace_pressure) if softcap_workspace_pressure is not None else {}),
                 dropout_seed=args.seed if lora_dropout or instantiated_has_training_dropout(model)
                 or getattr(model, "_tt_dense_phased_sequential_owned", False) else None)
@@ -122,9 +123,22 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
         if prepare_final_norm is not None:
             prepare_final_norm(batch_size=batch, sequence_length=sequence)
         phased = isinstance(engine.dropout_controller, PhasedDropoutController)
+        promoted = (engine.promoted_probability_identity(sequence)
+                    if isinstance(engine, OrdinalPartialTrainingEngine) else None)
+        compact_attention = (promoted is not None or
+            phased and type(engine.dropout_controller.frame().plan) is FunctionalForwardDropoutPlan)
         compiled_threefry = isinstance(engine.dropout_controller, CompiledTTDropoutController)
-        if (phased or compiled_threefry) and (set(counts) != {1} or initial_step or evaluation or initial_evaluation):
-            raise ValueError("Direct ThreeFry dropout needs its qualified fresh fixed training clock")
+        from tt_finetune.runtime.dense_training_engine import DenseTrainingEngine
+
+        # Promoted engines retire their active frame and advance their
+        # own controller. Dense chains bind their frame from the same
+        # completed prefix as the input tape.
+        bind_clock = isinstance(engine, DenseTrainingEngine) and engine.dropout_controller is not None
+        if (phased or compiled_threefry or promoted is not None) and (
+                initial_step or initial_microstep or evaluation or initial_evaluation
+                or (set(counts) != {1} and not callable(
+                    getattr(engine, "validate_accumulation_window", None)))):
+            raise ValueError("Direct ThreeFry dropout needs a fresh clock and an owned microbatch lifetime")
         splitmix = type(engine.dropout_controller) is DenseDropoutController
         if splitmix:
             from tt_finetune.runtime.native_splitmix_inputs import BATCHED_CLOCK
@@ -132,9 +146,9 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
             authority = executor.report.packing_audit["dense_native_dropout"]
             if (batch != 1 and (authority.get("microstep_contract") != BATCHED_CLOCK
                     or authority.get("physical_batch_size") != batch)
-                    or set(counts) != {1} or initial_step or initial_microstep
+                    or initial_step or initial_microstep
                     or evaluation or initial_evaluation or learning_rates is not None):
-                raise ValueError("Direct SplitMix needs its observed fresh single-microbatch clock")
+                raise ValueError("Direct SplitMix needs its observed fresh training clock")
             residual_width = architecture.architecture.hidden_size
             residual_rows = batch * sequence
             sites = {row["identity"]: (index, row) for index, row in enumerate(authority["sites"])}
@@ -147,35 +161,36 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
             def bind_mask(frame, site, *, full_shape, row_start, rows):
                 index, observed = sites[site.identity]
                 if (frame.seed != authority["seed"] or not frame.training
-                        or frame.microstep != initial_microstep + builder.step_index
+                        or frame.microstep != clock - 1
                         or site.provenance() != observed or full_shape != (residual_rows, residual_width)
                         or rows != 32 or row_start % 32 or not 0 <= row_start <= residual_rows - rows):
                     raise ValueError("Direct mask differs from the original residual SplitMix owner")
                 role = f"{SPLITMIX_PREFIX}{len(rng_consumers):06d}"
                 rng_consumers.append((index, row_start))
                 value = builder.bind_frame_input(role, (rows, residual_width), torch.bfloat16)
-                rng_sources[role] = trace.input_name(value)
+                rng_sources[microbatch_role(builder.microbatch_index, role)] = trace.input_name(value)
                 return value
 
             def bind_probability(frame, site, geometry, *, row_start, column_start):
                 index, observed = sites[site.identity]
                 rows, columns = geometry.full_shape
                 if (batch != 1 or frame.seed != authority["seed"] or not frame.training
-                        or frame.microstep != initial_microstep + builder.step_index
+                        or frame.microstep != clock - 1
                         or site not in probability_sites or site.provenance() != observed
                         or columns != sequence or rows % sequence or (row_start, column_start) != (0, 0)):
                     raise ValueError("Direct metadata differs from the canonical SplitMix probability owner")
                 role = f"{PROBABILITY_PREFIX}{len(probability_consumers):06d}"
                 probability_consumers.append((index, rows, columns))
                 value = builder.bind_frame_input(role, (32, 32), torch.int32)
-                rng_sources[role] = trace.input_name(value)
+                rng_sources[microbatch_role(builder.microbatch_index, role)] = trace.input_name(value)
                 return value
 
             input_scopes.enter_context(direct_splitmix_mask_scope(bind_mask, bind_metadata=bind_probability))
         ordinal = getattr(engine, "lora_input_dropout_runtime", None)
         base_ordinal = (isinstance(engine, (OrdinalPartialTrainingEngine, MixedParallelTrainingEngine))
                         and type(engine.dropout_controller) is OrdinalFP32DropoutController)
-        if base_ordinal and (set(counts) != {1} or initial_step or initial_microstep
+        if base_ordinal and ((set(counts) != {1} and not callable(
+                getattr(engine, "validate_accumulation_window", None))) or initial_step or initial_microstep
                              or evaluation or initial_evaluation or learning_rates is not None
                              or ordinal is not None):
             raise ValueError("Direct promoted ordinal dropout requires its original fresh fixed training clock")
@@ -275,14 +290,20 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
             optimizer_inputs = None
             if learning_rates is not None:
                 item, optimizer_inputs = builder.bind_scheduled_optimizer(engine, initial_step + index, learning_rates)
+            if bind_clock:
+                engine.dropout_controller.set_microstep(clock)
             window = symbolic_gradient_window(engine, count)
             frame_inputs = {}
             for micro in range(count):
                 builder.microbatch_index = micro
+                if phased or compiled_threefry or promoted is not None or splitmix:
+                    probability_consumers.clear()
+                    rng_consumers.clear()
+                    rng_sources.clear()
                 label_name = "labels" if index == 0 else f"labels.{index}"
                 labels = trace.input(microbatch_role(micro, label_name), shape, torch.int64)
                 builder.phase = "forward"
-                if splitmix:
+                if bind_clock:
                     engine.dropout_controller.set_microstep(clock)
                     clock += 1
                 if ordinal is not None:
@@ -299,6 +320,12 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
                     with input_completion.preparing(engine, sequence):
                         hidden = edges.embed(input_shape)
                         input_completion.complete(hidden)
+                if compact_attention:
+                    from tt_finetune.runtime.native_batch_context import bind_compact_context
+
+                    context = builder.bind_frame_input("attention_context", (batch * sequence, 32), torch.float32)
+                    bind_compact_context(executor, context)
+                    frame_inputs[microbatch_role(micro, "attention_context")] = trace.input_name(context)
                 final = engine.forward_hidden(hidden)
                 if getattr(engine, "compiled_replay_owner", None) is None:
                     loss, top = loss_and_top(final)
@@ -333,22 +360,23 @@ def trace_dense_updates(model, architecture, *, geometry, compiler_options, args
                         role = microbatch_role(micro, f"ordinal_site_{site:06d}")
                         frame_inputs[role] = trace.input_name(builder.input_frame[role])
                 exports[microbatch_role(micro, f"loss.{index+1}")] = trace.input_name(loss)
+                if phased or compiled_threefry or promoted is not None:
+                    identity = (promoted if promoted is not None else
+                                executor.report.packing_audit["dense_native_dropout"] if compiled_threefry
+                                else engine.dropout_controller.provenance())
+                    document = direct_threefry_inputs(identity, rng_consumers, geometry)
+                    if exports.setdefault("threefry_inputs", document) != document:
+                        raise ValueError("Direct ThreeFry updates changed their ordered stochastic consumers")
+                    frame_inputs.update(rng_sources)
+                if splitmix:
+                    document = dict(identity=authority, order=tuple(rng_consumers), width=residual_width)
+                    if probability_consumers:
+                        document["probability"] = tuple(probability_consumers)
+                    if exports.setdefault("splitmix_inputs", document) != document:
+                        raise ValueError("Direct SplitMix frames changed their ordered stochastic consumers")
+                    frame_inputs.update(rng_sources)
             if input_completion.markers:
                 exports["direct_input_completion"] = input_completion.markers
-            if phased or compiled_threefry:
-                identity = (executor.report.packing_audit["dense_native_dropout"] if compiled_threefry
-                            else engine.dropout_controller.provenance())
-                document = direct_threefry_inputs(identity, rng_consumers, geometry)
-                if exports.setdefault("threefry_inputs", document) != document:
-                    raise ValueError("Direct ThreeFry updates changed their ordered stochastic consumers")
-                frame_inputs.update(rng_sources)
-            if splitmix:
-                document = dict(identity=authority, order=tuple(rng_consumers), width=residual_width)
-                if probability_consumers:
-                    document["probability"] = tuple(probability_consumers)
-                if exports.setdefault("splitmix_inputs", document) != document:
-                    raise ValueError("Direct SplitMix updates changed their ordered stochastic consumers")
-                frame_inputs.update(rng_sources)
             if builder.auxiliary_outputs:
                 raise ValueError("Dense update left written destination aliases pending")
             builder.microbatch_index = 0

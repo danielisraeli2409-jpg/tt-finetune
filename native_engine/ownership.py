@@ -30,14 +30,26 @@ def reserve_fixed_optimizer_snapshots(program):
         program['experimental_owned_forward']['preallocate_persistent_state_phi_snapshots'] = True
 
 
-def _owned_arena_boundary(program, failure):
+def _owned_arena_boundary(program, failure, *, metadata=False):
     error = failure.get('error')
     phase = failure.get('phase')
     if (failure.get('status') != 'FAILED'
             or failure.get('device_close_failure_owners_quarantined') is not False
-            or failure.get('compile_load_failure') is not None
             or not isinstance(error, str) or not isinstance(phase, str)
             or not error.startswith('OWNED_PHASE_WORKSPACE_CAPACITY_EXCEEDED;not_a_physical_allocator_OOM;')):
+        return None
+    stock = failure.get('compile_load_failure')
+    if metadata:
+        from .stock_metadata_workspace import COMPLETE_CONTRACT, FIELD
+
+        if (not isinstance(stock, dict)
+                or stock.get('contract') != 'ORIGINAL_STOCK_METADATA_PREPARATION_BOUNDARY_V1'
+                or stock.get('genuine_CQ_drain') is not True
+                or type(stock.get('numerical_submissions')) is not int
+                or stock['numerical_submissions'] != 0 or stock.get('phase') != phase
+                or program.get(FIELD, {}).get('contract') != COMPLETE_CONTRACT):
+            return None
+    elif stock is not None:
         return None
     match = re.fullmatch(r'step_[1-9][0-9]*_(first|startup_\d+|cycle_\d+)_(\d+)',
                          phase)

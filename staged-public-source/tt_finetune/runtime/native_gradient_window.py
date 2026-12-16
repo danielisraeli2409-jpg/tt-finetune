@@ -46,6 +46,15 @@ class PackedGradientWindow:
                 or self.engine.optimizer_state is not self.initial_optimizer_state):
             raise RuntimeError('Gradient window lost its canonical optimizer generation')
 
+    def require_next_microbatch(self, engine):
+        """Allow a geometry handoff only between completed gradient publications."""
+        self.require_owner()
+        if (self.engine is not engine or self.bound or self.optimizer_consumed
+                or not 0 <= self.completed < self.microbatches
+                or (self.completed == 0) != (self.arena is None)
+                or engine._pending_shape is not None or engine._pending_gradients is not None):
+            raise RuntimeError('Geometry handoff requires an idle accumulator before its next microbatch')
+
     def accumulate(self, raw):
         self.require_owner()
         if self.bound or self.completed >= self.microbatches:

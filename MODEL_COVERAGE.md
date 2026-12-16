@@ -2,7 +2,22 @@
 
 [Back to TT-Finetune](README.md)
 
-## Coverage at a glance
+## 0.3.1 evidence
+
+Start with the [installed controls](ACCEPTANCE.md) to see which requests ran on the final wheels. You can filter the CSV files by checkpoint, revision, rank, batch size, maximum sequence length and accumulation count. Each row is a request. A checkpoint may appear more than once.
+
+| Evidence | Outcome | Scope |
+| --- | --- | --- |
+| [Qualification and functional requests](release_support/qualification-0.3.1.csv) | 75 × 24 updates and 30 × 5 updates | Build 40 ledger. Nine new results and 96 carried forward from earlier builds. 104 timing matches and one missing baseline. |
+| [First attempts with accumulation](release_support/generality-0.3.1.csv) | 10/10 functional passes | Frozen build 49, phase 1 |
+| [Additional first attempts](release_support/generality-0.3.1.csv) | 14/15 functional passes | Frozen build 54, phase 2 |
+| [Public PyPI install](release_support/release-0.3.1.json) | 5/5 updates | Build 56, Qwen2.5-0.5B, Full Resident |
+
+The phase 2 decline remains in the ledger. `dbmdz/german-gpt2` at R18/B2/S209/G2 had no compatible numerical route and stopped before training. The evidence does not isolate accumulation as the cause. In the separate CPU selector grid, 471 of 480 requests were admitted at G1. All 471 retained a compatible selection at each of G2, G3, G4, G5 and G8. Those are selection results only.
+
+For the hardware trials, `widths` lists physical sequence lengths and `mean_ms_2_to_5` uses the timing scope shown on the row. Layerwise updates can include first-use compilation. Blank fields mean unavailable. Full qualification, functional checks and selector compatibility answer different questions.
+
+## Earlier development coverage
 
 | Development coverage | Result |
 | --- | ---: |
@@ -14,7 +29,7 @@
 | Largest recorded physical batch | 32 |
 | Longest recorded sequence | 16,384 tokens |
 
-The 75 matched cases accumulated across development revisions; a separate frozen common-build campaign accepted 14 of the 75 before work moved to Source-free preparation. The 30-request holdout campaign ran five updates per request on one frozen revision (`4870a6d`): 14 functional passes, 12 engine/selected-plan failures and four HOST-resource stops. These are case counts, not additive counts of distinct checkpoints. The named examples below establish broad historical coverage; the full deduplicated checkpoint inventory and pinned revisions still need to be reconciled with the original machine-readable ledgers.
+The 75 matched cases accumulated across development revisions; a separate frozen common-build campaign accepted 14 of the 75 before work moved to Source-free preparation. The 30-request holdout campaign ran five updates per request on one frozen revision (`4870a6d`): 14 functional passes, 12 engine/selected-plan failures and four HOST-resource stops. These are case counts, not additive counts of distinct checkpoints. The following tables preserve those earlier benchmark results. Use the versioned CSV above for the later requests and checkpoint revisions.
 
 All reported accelerator runs use a single Blackhole P150a per training request. Different rank, batch and sequence maxima were demonstrated in different workloads. They do not imply simultaneous R512/B32/S16384 support. Historical development results are not a claim that every configuration works with installed 0.3, every adapter target selection, or every checkpoint revision.
 
@@ -144,11 +159,9 @@ The automatic target policy can choose an attention-only subset that is not repr
 
 Choose explicit projection names or a supported target policy when the intended training topology is narrower. Changing targets changes trainable parameters, memory and the optimization problem; do not silently substitute it for an existing adapter or resume contract. See [supported configurations](staged-public-source/tt_finetune/docs/SUPPORTED.md) and [known limitations](staged-public-source/tt_finetune/docs/LIMITATIONS.md). Static `SFTTrainer.supports(..., target_modules=...)` is a prediction, not device acceptance.
 
-## Evidence and remaining inventory work
+## Further reading
 
 - [Supported configurations](staged-public-source/tt_finetune/docs/SUPPORTED.md)
 - [Historical benchmark guide](staged-public-source/tt_finetune/docs/BENCHMARKS.md)
 - [Original 30-checkpoint fixture](staged-public-source/blackhole_training/fixtures/native_coverage_matrix.json) (includes historical capacity exclusions; not a pass list).
 - [Historical 75-case evidence inventory tool](verification/accepted_inventory.py)
-
-The primary historical sources are the original campaign ledgers, the canonical development status journal and the frozen holdout results CSV/report. This document is a summary of recovered evidence, not a publication of those raw artifacts. A complete case-level inventory with pinned checkpoint identifiers, exact R/B/S, adapter topology, measured times and acceptance receipts will supersede the partial listing once the original ledgers are available. No unseen or queued checkpoint is counted as a successful model solely because its name appears in a test plan.

@@ -112,10 +112,11 @@ class _ObserveResidualDropout(TorchFunctionMode):
         self.sites=[]
         self.counts={}
         self.operand_shapes={}
+        self.suspended=False
 
     def __torch_function__(self,function,types,args=(),kwargs=None):
         kwargs=kwargs or {}
-        if function is F.dropout:
+        if function is F.dropout and not self.suspended:
             probability=kwargs.get('p',args[1] if len(args)>1 else .5)
             training=kwargs.get('training',args[2] if len(args)>2 else True)
             inplace=kwargs.get('inplace',args[3] if len(args)>3 else False)

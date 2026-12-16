@@ -31,13 +31,41 @@ def calibration_selection(program, component):
     return selection
 
 
-def compile_choices(observed, bound, logical, sealed):
+def _recorded_workspace_replay(observed, approval, banks):
+    """Check the actual allocation, retirement and alias trace against the sealed offsets."""
+    from .interval_workspace import verify_actual_fixed_workspace
+    from .segmented_workspace import verify_segmented_plan
+
+    workspace = observed["physical_workspace"]
+    if (approval["contract"] != "INTERLEAVED_RECORDING_PLACEMENT_V1"
+            or approval["domains"]["dram"]["banks"] != banks
+            or approval["segments"] != workspace["physical_segments_base_and_per_bank_bytes"]
+            or approval["receipts"] != workspace["allocation_receipts"]):
+        raise ValueError("Calibration workspace differs from approved recording")
+    offsets = approval["workspace"]
+    proof = verify_segmented_plan(workspace, offsets)
+    actual = verify_actual_fixed_workspace(observed, offsets)
+    peak = proof["peak_per_bank"] * banks
+    if (proof != approval["workspace_proof"] or proof["requests"] != workspace["SDK_allocations_routed"]
+            or peak != actual["peak_live_routed_bytes_NOT_total_device_peak"]
+            or peak != workspace["peak_live_routed_workspace_bytes_NOT_total_device_peak"]
+            or sum(offsets["segments_per_bank"]) * banks != workspace["reserved_global_bytes"]):
+        raise ValueError("Calibration workspace differs from the verified lifetime proof")
+    return dict(fits=True, all_original_addresses_reproduced=True, peak_live_global_bytes=peak,
+                scope="VERIFIED_FIXED_OFFSETS_OF_CALIBRATION_ONLY", proof=proof)
+
+
+def compile_choices(observed, bound, logical, sealed, *, approval=None):
     Timeline = original_module("allocation_lifetime_replay_5155").Timeline
     allocation_profiles = original_module("module_allocation_substitution_5222")
     replay = original_module("workspace_placement_policies_5364").replay
 
     class HighPlacement(Timeline):
         def replay(self, ends):
+            # Only the unchanged witness has certified offsets. New holds and
+            # substituted calls still require their own forecast and binding.
+            if approval is not None and not ends:
+                return _recorded_workspace_replay(observed, approval, self.banks)
             return replay(self, ends, "BEST_FIT_HIGH")
 
     workspace = observed["physical_workspace"]
@@ -136,9 +164,10 @@ def forecast(profiles, records, selected):
 
 
 
-def reprice_retention(observation, program, logical, component, *, binding_identity):
+def reprice_retention(observation, program, logical, component, *, binding_identity, approval=None):
     """Apply the two original cost and placement selectors to current measured owners."""
-    profiles, pool, fixed, records, declined = compile_choices(observation, program, logical, component)
+    profiles, pool, fixed, records, declined = compile_choices(
+        observation, program, logical, component, approval=approval)
     rows=[]
     costs=component["measured_costs"]
     resources=Resources(pool["total_bytes_per_bank"]*pool["num_banks"],

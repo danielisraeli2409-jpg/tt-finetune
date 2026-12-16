@@ -8,7 +8,7 @@ from .architecture_runtime import ArchitectureInstallReport
 
 
 def plan_promoted_public_candidate(model, config, canonical, plan, selected, *,
-        profile_factory=None, contract=CONTRACT,
+        profile_factory=None, observed_profile=None, contract=CONTRACT,
         attention_implementation='dense_fp32_stochastic_eager_native_experimental',
         attention_reason='actual FP32 score/divisor/probability/mask consumers; native manual backward, public qualification pending'):
     # This tiny gate observes actual semantics. The executor must separately
@@ -16,9 +16,15 @@ def plan_promoted_public_candidate(model, config, canonical, plan, selected, *,
     # geometry or treat a configured context ceiling as actual training S.
     factory = observe_promoted_stochastic_profile if profile_factory is None else profile_factory
     from tt_finetune.runtime.public_training_memory_policy import public_training_memory_semantic_probe
-    with public_training_memory_semantic_probe():
-        profile = factory(model, canonical, sequence_buckets=(32,),
-            **(dict(batch_size=plan.batch_size) if plan.batch_size != 1 else {}))
+    if observed_profile is None:
+        with public_training_memory_semantic_probe():
+            profile = factory(model, canonical, sequence_buckets=(32,),
+                **(dict(batch_size=plan.batch_size) if plan.batch_size != 1 else {}))
+    else:
+        from tt_finetune.runtime.dense_ordinal_affine_engine import verify_promoted_ordinal_geometry
+
+        profile = observed_profile
+        verify_promoted_ordinal_geometry(profile,canonical,plan.batch_size,32)
     stack = PrimitiveSelection('transformer_stack', 'dense_streamed_native_experimental',
         'public_qualification_pending', None, 'distinct observed FP32 lifted-stochastic native profile: '+contract)
     attention = PrimitiveSelection('attention', attention_implementation,

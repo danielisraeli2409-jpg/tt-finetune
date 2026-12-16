@@ -164,6 +164,8 @@ class OrderedAttention:
         stats, correct, dq, kv = operations(self)
         if causal is not None:
             _, original_correction, old_dq, _ = plans(self)
+            if getattr(old_dq, "row_reduction_dispatch", False):
+                raise ValueError("A packet cannot assume uniform row reduction phases")
             if causal:
                 from .causal_owners import causal_operations
                 dq, kv = causal_operations(old_dq.geometry, self.geometry)
@@ -218,6 +220,10 @@ def plans(execution):
     if execution.tail_tokens:
         from .partial_epoch import IndependentQueryContext, PrefixResidentQueryEpochKV
 
+        from .row_reduction import independent_rows
+        rows = independent_rows(g)
+        if rows is not None:
+            return (*rows, PrefixResidentQueryEpochKV(g, "dkdv"))
         context, kv = IndependentQueryContext, PrefixResidentQueryEpochKV
     full = context(
         g.batch_size, g.heads, g.tokens, g.dimension, causal=g.causal, window=g.window,

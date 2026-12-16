@@ -1,8 +1,8 @@
 # Known limitations
 
-- The beta targets BF16 parameter-efficient training on one Blackhole P150a
+- This version targets BF16 parameter-efficient training on one Blackhole P150a
   per invocation. Multi-device, distributed, full-parameter and four-bit
-  training are outside the beta scope.
+  training are outside the release scope.
 - PJRT complete-executable deserialization across fresh processes is not
   available. Lower-level compiler caches and measured plans are reusable, and
   a persistent same-process service can retain an executable safely.
@@ -12,11 +12,6 @@
   workloads. Use the release bundle's acceptance record for exact coverage.
 - Prefix/prompt tuning and data-dependent simultaneous adapter routing are not
   implemented because they alter attention state or graph ABI.
-- Automatic LoRA targeting may select a projection subset that the selected
-  Native numerical owner cannot represent. For intended all-linear LoRA,
-  explicitly set `target_modules="all-linear"`; narrower target sets require
-  compatible owners. Changing the target set changes the training topology and
-  memory use and is not an equivalent fallback or resume configuration.
 - Encoder-only, encoder-decoder, multimodal, and Mamba/state-space models are
   not supported.
 - A compatible strategy needs simultaneous tensor and command allocations,

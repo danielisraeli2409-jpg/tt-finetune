@@ -1,0 +1,178 @@
+{
+  "attempt_stopped": {
+    "case": "NEW10",
+    "device_idle": true,
+    "elapsed_seconds": 2245.6960435240017,
+    "minimum_sampled_host_available_bytes": 10460672000,
+    "reason": "HOST RESOURCE LIMIT: actual headroom below 10 GiB",
+    "result_sha256": "8d3747fc507de3067e8c9e467be59c00bb4243bf987c1369baab20337ae95d08",
+    "status": "Guard stopped overlapping preparation before training"
+  },
+  "controls": {
+    "bounded": {
+      "elapsed_fit_s": 2873.4689113900004,
+      "minimum_sampled_host_available_bytes": 11238658048,
+      "physical": {
+        "branch": {
+          "command_allocations": 552,
+          "command_loads": 552,
+          "command_retirements": 552,
+          "full_step_resident": false,
+          "mode": "bounded_resident_regions",
+          "no_HOST_numerical_submissions_inside_each_region": true,
+          "numerical_tensors_retained_until_completion": true,
+          "region_completions": 552,
+          "region_launches": 552
+        },
+        "counts": {
+          "cycle_0": 23,
+          "first": 23
+        },
+        "domains": {
+          "DRAM": {
+            "active_on_record_close": 8,
+            "allocation_count": 271616,
+            "bank_count": 8,
+            "bound_cells": 593166,
+            "external_cells": 23789,
+            "overlapping_live_intervals": 0,
+            "reserved_bytes": 28257484800,
+            "retirement_count": 271608,
+            "simultaneous_alignment_padding_peak_bytes": 950272,
+            "unmatched_receipts": 0,
+            "verified_peak_live_bytes": 25629589504
+          },
+          "L1": {
+            "active_on_record_close": 0,
+            "allocation_count": 1152,
+            "bank_count": 110,
+            "bound_cells": 0,
+            "external_cells": 0,
+            "overlapping_live_intervals": 0,
+            "reserved_bytes": 2252800,
+            "retirement_count": 1152,
+            "simultaneous_alignment_padding_peak_bytes": 674080,
+            "unmatched_receipts": 0,
+            "verified_peak_live_bytes": 901120
+          }
+        },
+        "peak_command_bytes": 108036096,
+        "scope": "Region dispatch, numerical execution and routed prelaunch receipts. No sealed SDK placement proof for startup.",
+        "source": "original_runtime",
+        "stable_ready_and_terminal_views": {
+          "DRAM": {
+            "allocated_bytes_per_bank": 4008899264,
+            "enum": 0,
+            "free_bytes_per_bank": 268242112,
+            "largest_free_per_bank": 189816832,
+            "num_banks": 8,
+            "pool": "DRAM",
+            "total_bytes_per_bank": 4277141376
+          },
+          "L1": {
+            "allocated_bytes_per_bank": 24576,
+            "enum": 1,
+            "free_bytes_per_bank": 1371392,
+            "largest_free_per_bank": 1371392,
+            "num_banks": 110,
+            "pool": "L1",
+            "total_bytes_per_bank": 1395968
+          },
+          "L1_SMALL": {
+            "allocated_bytes_per_bank": 0,
+            "enum": 2,
+            "free_bytes_per_bank": 65536,
+            "largest_free_per_bank": 65536,
+            "num_banks": 110,
+            "pool": "L1_SMALL",
+            "total_bytes_per_bank": 65536
+          },
+          "TRACE": {
+            "allocated_bytes_per_bank": 0,
+            "enum": 3,
+            "free_bytes_per_bank": 0,
+            "largest_free_per_bank": 0,
+            "num_banks": 8,
+            "pool": "TRACE",
+            "total_bytes_per_bank": 0
+          }
+        },
+        "unexpected_training_allocations": 0,
+        "upload_bytes": 49692246016
+      },
+      "prior_mean_s": 38.29028751080247,
+      "step_mean_s": 38.29806985345679,
+      "step_s": [
+        38.255304762962965,
+        38.27786047777778,
+        38.28256403037037,
+        38.33281704148148,
+        38.310139765925925,
+        38.29206088666667,
+        38.30859582814815,
+        38.313196958518525,
+        38.29105831407407,
+        38.280091999999996,
+        38.29032118074074,
+        38.28167343481481,
+        38.30604090962963,
+        38.2710443437037,
+        38.265052778518516,
+        38.22408389037037,
+        38.43023608074074,
+        38.32007108888889,
+        38.28716033851852,
+        38.43883506666667,
+        38.265133945185184,
+        38.27250617851852,
+        38.271028028148145,
+        38.28679915259259
+      ]
+    },
+    "evaluation": {
+      "elapsed_fit_s": 248.4825010429995,
+      "minimum_sampled_host_available_bytes": 43471163392,
+      "step_mean_s": 41.067061718749756,
+      "step_s": [
+        119.45081721300085,
+        41.2780511710007,
+        2.005283555998176,
+        1.5340949349993025
+      ]
+    },
+    "fallback": {
+      "elapsed_fit_s": 3078.484778094,
+      "minimum_sampled_host_available_bytes": 23194574848,
+      "physical": {
+        "dispatch": [
+          {
+            "bytes": 1073733632,
+            "completion": 268431360,
+            "issue": 805302016
+          }
+        ],
+        "placement": {
+          "allocated": 210895,
+          "hardware_run": true,
+          "live_until_close": 1256,
+          "peak_per_bank": [
+            2900678400,
+            2112
+          ],
+          "retired": 209639,
+          "unexpected": 0
+        },
+        "planned_DRAM_per_bank": 4195124992,
+        "planned_L1_per_bank": 4352
+      },
+      "step_mean_s": 21.647373903400148,
+      "step_s": [
+        33.553644072999305,
+        18.605459409001924,
+        18.754861872999754,
+        18.657548547998886,
+        18.665355614000873
+      ]
+    }
+  }
+}

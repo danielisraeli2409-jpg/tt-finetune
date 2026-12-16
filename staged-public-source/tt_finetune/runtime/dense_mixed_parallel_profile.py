@@ -11,7 +11,6 @@ from .physical_memory_policy import (
     planning_capacity_bytes,
 )
 from dataclasses import dataclass
-from contextlib import ExitStack
 import hashlib
 import inspect
 import json
@@ -22,6 +21,7 @@ from types import FunctionType, SimpleNamespace
 import torch
 import torch.nn.functional as F
 
+from .dense_attention_semantics import observe_original_torch_functions
 from .dense_input_edges import _isolated_modules, observe_dense_input_edges
 from .dense_promoted_observation import require_promoted_gelu_new, observe_promoted_plain_output
 from .rotary_compiler_lowering import _literal_split_half
@@ -42,12 +42,7 @@ def _fx_signature(function):
     # override (is_compiling=True). Isolate only this known eager mode for this
     # read-only helper trace; restore the exact stack even on rejection. Never
     # change a live training/compilation mode or replace an unknown override.
-    with ExitStack() as stack:
-        modes=torch.overrides._get_current_function_mode_stack()
-        for mode in reversed(modes):
-            if (type(mode).__module__,type(mode).__name__)!=('tt_torch.torch_overrides','TorchFunctionOverride'):
-                raise ValueError('mixed helper tracing does not own the active function mode')
-            stack.enter_context(torch.overrides._pop_mode_temporarily())
+    with observe_original_torch_functions():
         graph=torch.fx.symbolic_trace(function).graph
     inputs=[n for n in graph.nodes if n.op=='placeholder'];visited=set()
     allowed=(getattr,operator.getitem,operator.floordiv,operator.neg,operator.mul,operator.add,

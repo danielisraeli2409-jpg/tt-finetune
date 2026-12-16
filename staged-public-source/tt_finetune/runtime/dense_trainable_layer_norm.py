@@ -224,7 +224,8 @@ class SourceTTTrainableLayerNormBinding:
     def retain_completed_affine_generation(self, *, completed_boundary):
         if (completed_boundary is not True or self._completed_affine_generation is not None
                 or self.input_dtype!=torch.float32 or self.owned_bf16_algorithm is not None
-                or not self.parameter_names or self.current is None or self._gradients is not None
+                or not (self.parameter_names or self.allow_frozen and self.frozen_pool is not None)
+                or self.current is None or self._gradients is not None
                 or self.pending is None or self.pending.owner is not self
                 or self.pending.generation!=self.generation or self.pending.authority is not self.authority):
             raise RuntimeError('Source affine retention requires its actual completed ordinal forward generation')

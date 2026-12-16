@@ -24,7 +24,9 @@ def probability_children():
     ]
 
 
-def build_compiled_probability(*, heads, tokens, head_dimension):
+def build_compiled_probability(*, heads, tokens, head_dimension, mask_heads=1):
+    if type(mask_heads) is not int or mask_heads not in (1, heads):
+        raise ValueError("Probability mask must broadcast or supply every head")
     if any(type(v) is not int or v <= 0 for v in (heads, tokens, head_dimension)) or tokens % 32 or head_dimension % 32:
         raise ValueError('compiled probability owner requires positive actual tile-aligned geometry')
     global ttl
@@ -54,11 +56,13 @@ def build_compiled_probability(*, heads, tokens, head_dimension):
 
     tag = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     identifier = f'compiled_fp32_probability.h{heads}.s{tokens}.d{head_dimension}.{tag[:16]}'
+    if mask_heads != 1:
+        identifier += f'.mask{mask_heads}'
     @tt_lang_operation(operation_id='tt_finetune.' + identifier,
         arg_roles=('in', 'in', 'in', 'out'), version_tag=identifier + '.' + tag)
     def operation(q, k, mask, output):
         shapes = ((1, heads, tokens, head_dimension), (1, heads, tokens, head_dimension),
-            (1, 1, tokens, tokens), (1, heads, tokens, tokens))
+            (1, mask_heads, tokens, tokens), (1, heads, tokens, tokens))
         if any(tuple(v.shape) != shape or v.dtype != torch.float32 for v, shape in zip((q, k, mask, output), shapes, strict=True)):
             raise ValueError('original compiled probability owner input shape/dtype contract changed')
         _clear_ttl_compile_wrapper_cache(probe)

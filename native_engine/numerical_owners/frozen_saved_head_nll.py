@@ -178,8 +178,44 @@ class SavedHeadNLLBinding:
             numerical_and_physical_acceptance=False)
 
 
+def _bind_wide_head(selection, edges, engine, buckets):
+    """Resolve the symbolic transpose and storage ledger after TTNN election.
+
+    The compiler uses the original untransposed weight for its election.
+    Defer only the optional transpose until its consumer is known.
+    """
+    from tt_finetune.runtime.segmented_resident_engine import building_symbolic_streamed_graph, stream_initialized_input
+    from .frozen_completed_cache_lifetime import bind_completed_layer, completed_cache_memory
+
+    if (not building_symbolic_streamed_graph() or edges.lm_head_weight_t is not None
+            or not buckets or set(edges.head_contracts) != set(buckets)
+            or 'candidate' not in selection or 'callers' in selection):
+        raise ValueError('Unproven symbolic frozen-head storage election')
+    callers = [edges.head_contracts[s]['caller_dtype'] for s in buckets]
+    if any(dtype not in ('bf16', 'f32') for dtype in callers):
+        raise ValueError('Missing compiler-elected frozen affine precision')
+    selection['callers'] = callers
+    ledger = selection.pop('candidate')
+    if 'bf16' in callers:
+        weight = selection['output'].lm_head_weight_t
+        if weight is None:
+            raise ValueError('BF16 caller requires its original transpose')
+        transpose = stream_initialized_input('causal.head_transposed', weight, edges.lm_head_weight.device)
+        object.__setattr__(edges, 'lm_head_weight_t', transpose)
+        return False
+    selected = saved_head_loss_memory(completed_cache_memory(ledger))
+    for layer in engine.chain.layers:
+        bind_completed_layer(layer)
+    # Existing packing audit retains this object. Publish the actual owner
+    # before any physical allocation or forward/backward graph construction.
+    ledger.clear()
+    ledger.update(selected)
+    selection['memory'] = ledger
+    return True
+
+
 @contextmanager
-def saved_frozen_head_nll():
+def saved_frozen_head_nll(*, elect=False):
     from tt_finetune.runtime import dense_frozen_training_memory as memory
     from tt_finetune.runtime import public_bf16_nll_storage as storage
     from tt_finetune.runtime.causal_lm import CausalLMHostEdges
@@ -190,9 +226,11 @@ def saved_frozen_head_nll():
     selection={}
 
     def admit(*args,**kwargs):
-        result=saved_head_loss_memory(admit0(*args,**kwargs))
+        result=admit0(*args,**kwargs)
+        if not elect:
+            result=saved_head_loss_memory(result)
         selection['output']=getattr(kwargs['host_edges'],'output_edges',kwargs['host_edges'])
-        selection['memory']=result
+        selection['candidate' if elect else 'memory']=result
         return result
 
     def upload(self,device):
@@ -202,6 +240,8 @@ def saved_frozen_head_nll():
 
     def configure(edges,engine,*,batch_size,sequence_buckets,policy=None):
         if type(edges)is not DenseCompiledFrozenDeviceEdges:
+            return configure0(edges,engine,batch_size=batch_size,sequence_buckets=sequence_buckets,policy=policy)
+        if elect and not _bind_wide_head(selection, edges, engine, sequence_buckets):
             return configure0(edges,engine,batch_size=batch_size,sequence_buckets=sequence_buckets,policy=policy)
         if not selection.get('memory') or policy not in (None,''):
             raise RuntimeError('saved-head storage must match its preupload memory selection')

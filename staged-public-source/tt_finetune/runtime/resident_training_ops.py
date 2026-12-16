@@ -333,10 +333,20 @@ class ResidentTrainingOps:
         execution_graph_layout: str = "auto",
         prepared_dense_update_geometries: tuple[tuple[int, int], ...] | None = None,
         prepared_dense_training_horizon: int | None = None,
+        prepared_dense_frame_windows: tuple[tuple[tuple[int, int], ...], ...] | None = None,
     ) -> None:
         if not learning_rates:
             raise ValueError("resident training requires at least one learning rate")
         self.executor = executor
+        self._dense_frame_bounds = None
+        if prepared_dense_frame_windows is not None:
+            from itertools import accumulate
+            if (prepared_dense_update_geometries is not None or not prepared_dense_frame_windows
+                    or not all(prepared_dense_frame_windows)):
+                raise ValueError("Expected one nonempty prepared frame list per optimizer step")
+            self._dense_frame_bounds = tuple(accumulate(map(len, prepared_dense_frame_windows), initial=0))
+            prepared_dense_update_geometries = tuple(
+                frame for frames in prepared_dense_frame_windows for frame in frames)
         self._prepared_dense_update_geometries = prepared_dense_update_geometries
         self._dense_geometry_last_use = {}
         self._completed_dense_chain = None
@@ -344,14 +354,16 @@ class ResidentTrainingOps:
             from .dense_buckets import BucketedDenseTrainingEngine
 
             engine = executor.engine
+            steps = len(prepared_dense_frame_windows or prepared_dense_update_geometries)
             if (not isinstance(engine, BucketedDenseTrainingEngine) or initial_step != 0
-                    or not 1 <= len(prepared_dense_update_geometries) <= len(learning_rates)
-                    or any(batch != 1 or sequence not in engine.sequence_buckets
+                    or not 1 <= steps <= len(learning_rates)
+                    or any(type(batch) is not int or batch != engine.selected_batch_size
+                           or sequence not in engine.sequence_buckets
                            for batch, sequence in prepared_dense_update_geometries)):
                 raise ValueError('Dense scratch retirement requires the admitted prepared update cadence')
             # Scheduler values can include the rate after the last committed update.
             if (prepared_dense_training_horizon is not None and initial_micro_step in (None, 0)
-                    and len(prepared_dense_update_geometries) == prepared_dense_training_horizon
+                    and steps == prepared_dense_training_horizon
                     and engine.supports_completed_chain_retirement()):
                 self._dense_geometry_last_use = {
                     geometry: index for index, geometry in enumerate(prepared_dense_update_geometries, 1)}
@@ -623,6 +635,10 @@ class ResidentTrainingOps:
     def begin_update_window(self, actual_microbatches: int) -> None:
         from .loss_backward import require_loss_divisor
         require_loss_divisor(actual_microbatches)
+        bounds = getattr(self, "_dense_frame_bounds", None)
+        if bounds is not None and (bounds[self.optimizer_steps:self.optimizer_steps + 2] !=
+                                   (self.completed_micro_steps, self.completed_micro_steps + actual_microbatches)):
+            raise RuntimeError("Dense update differs from the prepared microbatch cadence")
         self._require_optimizer_rate()
         if (getattr(self, '_gradient_window', None) is not None
                 or getattr(self,'_update_window_prefix',None)is not None or any(
@@ -677,6 +693,11 @@ class ResidentTrainingOps:
             runtime.prepare(sequence=actual_S,batch_size=actual_B,microstep=self.completed_micro_steps,training=training)
         if training and getattr(self,'_uses_optimizer_data_inputs',False):
             self._prepare_optimizer_data_inputs()
+        frame_owner = getattr(self.executor.engine, "attention_frames", None)
+        if frame_owner is not None:
+            if not training or 'attention_mask' not in batch:
+                raise ValueError("Frame-bound attention requires the actual training key mask")
+            frame_owner.prepare(batch["attention_mask"])
         prepare_hidden = getattr(self.executor.edges, "prepare_initial_hidden", None)
         if callable(prepare_hidden)and getattr(self.executor.edges,'requires_native_module_input',False):
             controller=dropout_state_controller(self.executor.engine)
@@ -719,14 +740,39 @@ class ResidentTrainingOps:
         bind_dynamic_rotary(self.executor,initial_hidden,prepared)
         return prepared,initial_hidden
 
+    def _dense_frame_cursor(self, *, before_forward):
+        bounds = getattr(self, "_dense_frame_bounds", None)
+        start = self.optimizer_steps if bounds is None else bounds[self.optimizer_steps]
+        window = getattr(self, "_gradient_window", None)
+        cursor = start + (window.completed if window is not None else 0)
+        if cursor != self.completed_micro_steps:
+            raise RuntimeError("Dense chain retirement lost its prepared frame cursor")
+        if window is not None:
+            if before_forward:
+                window.require_next_microbatch(self.executor.engine)
+            else:
+                window.require_owner()
+        return cursor
+
+    def _remember_completed_chain(self, active):
+        # Only after the owning accumulator has materialized the logical fold
+        # (or AdamW consumed the final frame) may a retired chain be unbound.
+        cursor = self.completed_micro_steps
+        engine = self.executor.engine
+        if (cursor < len(self._prepared_dense_update_geometries)
+                and engine.chain is not engine._initial_chain and engine._ordinary_chain(engine.chain)
+                and self._dense_geometry_last_use[active] == cursor):
+            chain = engine.chain
+            self._completed_dense_chain = (cursor, chain, engine.completed_chain_generation(chain))
+
     def _select_training_geometry(self, batch):
         if not self._dense_geometry_last_use:
             return _select_resident_geometry(self.executor, batch)
         engine = self.executor.engine
         cadence = self._prepared_dense_update_geometries
-        completed = self.optimizer_steps
+        completed = self._dense_frame_cursor(before_forward=True)
         ids = batch.get('input_ids')
-        if (ids is None or self.completed_micro_steps != completed or not 0 <= completed < len(cadence)
+        if (ids is None or not 0 <= completed < len(cadence)
                 or tuple(ids.shape) != cadence[completed]):
             raise RuntimeError('Dense chain retirement requires the exact next prepared update')
         receipt = self._completed_dense_chain
@@ -755,11 +801,12 @@ class ResidentTrainingOps:
             return {}
         engine = self.executor.engine
         cadence = self._prepared_dense_update_geometries
-        committed = self.optimizer_steps
+        committed = self._dense_frame_cursor(before_forward=False)
+        window = getattr(self, "_gradient_window", None)
         active = (engine.selected_batch_size, engine.selected_sequence_bucket)
-        if (divisor != 1 or self._gradient_window is not None or self.completed_micro_steps != committed
+        if (divisor != (window.microbatches if window is not None else 1)
                 or not 0 <= committed < len(cadence) or active != cadence[committed]):
-            raise RuntimeError('Dense backward scratch retirement requires its exact prepared G1 cursor')
+            raise RuntimeError('Dense backward scratch retirement requires its exact prepared microbatch cursor')
         if self._dense_geometry_last_use[active] != committed + 1 or not engine._ordinary_chain(engine.chain):
             return {}
         report = self.dense_chain_retirement['backward_layer_scratch'].setdefault(
@@ -772,6 +819,8 @@ class ResidentTrainingOps:
         return {'on_layer_scratch_retired': record_release}
 
     def forward_loss(self, batch: Any) -> torch.Tensor:
+        from .worker_fences import observe
+        observe("forward", self.optimizer_steps)
         started = perf_counter()
         logical_tail=None
         ceiling=getattr(self.executor.engine,'logical_sequence_ceiling',None)
@@ -988,6 +1037,8 @@ class ResidentTrainingOps:
                                       materialize=self._device_barrier)
 
     def backward(self, loss: torch.Tensor, divisor: int) -> None:
+        from .worker_fences import observe
+        observe("backward", self.optimizer_steps)
         started = perf_counter()
         if divisor != getattr(self, '_loss_divisor', 1):
             raise ValueError('Backward divisor differs from the pre-differentiation update window')
@@ -1056,6 +1107,9 @@ class ResidentTrainingOps:
                 optimizer_step=self.optimizer_steps,completed_microstep=completed)
         self._completed_micro_steps=completed
         if window is not None:
+            if self._dense_geometry_last_use and not window.bound:
+                engine = self.executor.engine
+                self._remember_completed_chain((engine.selected_batch_size, engine.selected_sequence_bucket))
             self._update_window_losses.append(loss)
             self._initial_hidden = self._pending_loss = None
         self._record("resident_backward", started)
@@ -1112,6 +1166,8 @@ class ResidentTrainingOps:
         self._clip_requested = True
 
     def optimizer_step(self) -> None:
+        from .worker_fences import observe
+        observe("adamw", self.optimizer_steps)
         started = perf_counter()
         if self._raw_gradients is None:
             raise RuntimeError("resident optimizer has no packed gradients")
@@ -1129,7 +1185,10 @@ class ResidentTrainingOps:
         self._require_optimizer_rate()
         geometries = self._prepared_dense_update_geometries
         if geometries is not None:
-            index = self.optimizer_steps
+            bounds = getattr(self, "_dense_frame_bounds", None)
+            index = (bounds[self.optimizer_steps+1] if bounds else self.optimizer_steps+1) - 1
+            if self.completed_micro_steps != index + 1:
+                raise RuntimeError("Dense optimizer boundary requires the entire prepared window")
             engine = self.executor.engine
             active = (engine.selected_batch_size, engine.selected_sequence_bucket)
             if index >= len(geometries) or geometries[index] != active:
@@ -1221,12 +1280,8 @@ class ResidentTrainingOps:
         self._raw_gradients = None
         self._pending_loss = None
         self._update_window_losses = []
-        if self._dense_geometry_last_use and self.optimizer_steps < len(geometries):
-            engine = self.executor.engine
-            if (engine.chain is not engine._initial_chain and engine._ordinary_chain(engine.chain)
-                    and self._dense_geometry_last_use[active] == self.optimizer_steps):
-                chain = engine.chain
-                self._completed_dense_chain = (self.optimizer_steps, chain, engine.completed_chain_generation(chain))
+        if self._dense_geometry_last_use:
+            self._remember_completed_chain(active)
         self._record("resident_clip_adamw", started)
 
     def scheduler_step(self) -> None:

@@ -13,6 +13,13 @@ SCHEMA = "EXACT_ORIGINAL_OPTIMIZER_PACKAGE_RESOURCES_V1"
 BUNDLE = Path(__file__).resolve().parent / "resources" / "original-optimization"
 
 
+from tt_finetune.runtime.native_portable_elf import RELOCATION_SHA256, engine_pin, sdk_pin
+
+
+def _runtime_identity(manifest):
+    return sdk_pin("lib64/libTTMLIRRuntime.so", manifest["sdk_runtime_sha256"])
+
+
 def digest(path):
     with path.open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
@@ -48,30 +55,20 @@ def materialize(bundle, directory, *, sdk_runtime):
     if manifest["schema"] != SCHEMA:
         raise ValueError("Unrecognized original optimizer resource manifest")
     original_library = Path(sdk_runtime).resolve(strict=True)
-    from tt_finetune.runtime.native_portable_elf_derivation import sdk_pin, engine_pin, identity
-    from tt_finetune.runtime.native_runtime_artifact import NativeRuntimeSource
-    package = Path(__file__).resolve().parents[1] / "tt_finetune"
-    sdk = NativeRuntimeSource.packaged().runtime_root
-    live_sdk = sdk_pin(sdk, "lib64/libTTMLIRRuntime.so", manifest["sdk_runtime_sha256"])
-    if original_library != Path(live_sdk["path"]):
-        raise ValueError("Portable optimizer SDK differs from sealed bundle")
-    derivation = identity(package)
+    runtime_hash = _runtime_identity(manifest)
+    _verify(original_library, runtime_hash)
     live_assets = {}
     target.mkdir()
     for name, expected in manifest["assets"].items():
         source = _owned(bundle / "originals", name)
         destination = _owned(target, name)
-        if name.endswith("/public_program_metadata_001.so"):
-            rel = str(source.relative_to(package.parent))
-            actual = engine_pin(package, rel, expected)["sha256"]
-        else:
-            _verify(source, expected)
-            actual = expected
-        live_assets[name] = actual
+        identity = engine_pin("native_engine/resources/original-optimization/originals/" + name, expected)
+        _verify(source, identity)
+        live_assets[name] = identity
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
         destination.chmod(source.stat().st_mode & 0o755)
-        _verify(destination, actual)
+        _verify(destination, identity)
     for relative, receipt in manifest["receipts"].items():
         original = _owned(bundle / "receipts", relative)
         _verify(original, receipt["sha256"])
@@ -92,13 +89,12 @@ def materialize(bundle, directory, *, sdk_runtime):
             if value["sha256"] != expected:
                 raise ValueError(f"Original optimizer artifact has another byte identity: {relative}")
             value["path"] = str(reference)
-            value["sha256"] = live_sdk["sha256"] if rule.get("installed_sdk_runtime") is True else live_assets[artifact]
+            value["sha256"] = runtime_hash if rule.get("installed_sdk_runtime") else live_assets[artifact]
         _write(_owned(target, relative), document)
     _write(target / "PACKAGE_BINDING.json", {
         "schema": manifest["schema"], "artifact_authority": str(manifest_path),
         "artifact_authority_sha256": digest(manifest_path),
-        "qualified_sdk_path": str(original_library), "qualified_sdk_sha256": live_sdk["sha256"],
-        "portable_derivation": derivation, "live_assets": live_assets,
+        "qualified_sdk_path": str(original_library), "qualified_sdk_sha256": runtime_hash,
         "assets": len(manifest["assets"]), "receipts": len(manifest["receipts"]),
     })
     return target
@@ -110,7 +106,7 @@ def bind_for_fit(cache, *, sdk_runtime):
         return None
     authority = digest(BUNDLE / "ARTIFACTS.json")
     sdk = Path(sdk_runtime).resolve(strict=True)
-    key = sha256((authority + "\n" + str(sdk)).encode()).hexdigest()
+    key = sha256((authority + "\n" + str(sdk) + (RELOCATION_SHA256 or "")).encode()).hexdigest()
     directory = Path(cache).resolve() / "original-optimizer" / key
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "LOCK").open("a+b") as lock:
@@ -143,18 +139,8 @@ def checked_binding(reference):
         raise ValueError("Original optimizer binding belongs to another installed artifact authority")
     _verify(authority, binding["artifact_authority_sha256"])
     manifest = json.loads(authority.read_bytes())
-    from tt_finetune.runtime.native_portable_elf_derivation import sdk_pin, derived_hash, identity
-    from tt_finetune.runtime.native_runtime_artifact import NativeRuntimeSource
-    package = Path(__file__).resolve().parents[1] / "tt_finetune"
-    sdk = NativeRuntimeSource.packaged().runtime_root
-    actual = sdk_pin(sdk, "lib64/libTTMLIRRuntime.so", manifest["sdk_runtime_sha256"])
-    assets = {name: derived_hash(package, "engine/" + str((BUNDLE/"originals"/name).relative_to(package.parent)), h)
-              for name,h in manifest["assets"].items()}
     if (binding["schema"] != SCHEMA or manifest["schema"] != SCHEMA
-            or binding["qualified_sdk_sha256"] != actual["sha256"]
-            or binding["qualified_sdk_path"] != actual["path"]
-            or binding.get("portable_derivation") != identity(package)
-            or binding.get("live_assets") != assets):
-        raise ValueError("Invalid portable optimizer package binding contract")
-    _verify(path.parent / "MODULES.json", assets["MODULES.json"])
+            or binding["qualified_sdk_sha256"] != _runtime_identity(manifest)):
+        raise ValueError("Invalid original optimizer package binding contract")
+    _verify(path.parent / "MODULES.json", manifest["assets"]["MODULES.json"])
     return path.parent, binding

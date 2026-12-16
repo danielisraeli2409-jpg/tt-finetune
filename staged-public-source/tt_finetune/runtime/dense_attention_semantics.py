@@ -8,6 +8,7 @@ import ast
 import inspect
 import math
 import textwrap
+from contextlib import ExitStack, contextmanager
 from copy import copy
 from dataclasses import dataclass
 
@@ -16,6 +17,20 @@ from torch import nn
 import torch.nn.functional as F
 from torch.overrides import TorchFunctionMode
 from torch.utils._python_dispatch import TorchDispatchMode
+
+
+@contextmanager
+def observe_original_torch_functions():
+    """Use the model's Torch functions during read-only host observation."""
+    # The TT eager interop override rewrites high-rank matmul even on CPU.
+    # Normal compiled tracing bypasses it. Restore the original mode stack
+    # and reject unknown overrides rather than observing different math.
+    with ExitStack() as stack:
+        for mode in reversed(torch.overrides._get_current_function_mode_stack()):
+            if (type(mode).__module__,type(mode).__name__)!=('tt_torch.torch_overrides','TorchFunctionOverride'):
+                raise ValueError('numerical observation does not own the active function mode')
+            stack.enter_context(torch.overrides._pop_mode_temporarily())
+        yield
 
 
 def observed_attention_scale(attention, head_dimension):
@@ -208,6 +223,15 @@ class _ConstantProjection(nn.Module):
 
     def forward(self, hidden):
         value = torch.ones((*hidden.shape[:-1],self.width),dtype=self.dtype)
+        keyed = getattr(self.observer, 'masked_compact_kv', None)
+        if keyed is not None and self.role in ('k', 'v'):
+            # Distinct channel, head and token words expose wrong KV expansion
+            # order. Identity rotary tables leave the keyed data unchanged.
+            heads, dimension = self.observer.masked_kv_geometry
+            words = torch.arange(value.numel(), dtype=torch.int64).reshape(value.shape)
+            shifted = words + (19 if self.role == 'k' else 83)
+            value = (((shifted * 31 + shifted // dimension * 7) % 113) - 56).to(self.dtype)
+            keyed[self.role] = value.reshape(*value.shape[:-1], heads, dimension).transpose(1, 2)
         self.observer.tag(value,self.role)
         if hasattr(self.observer, 'flat_projected'):
             self.observer.flat_projected[self.role] = value
@@ -334,11 +358,14 @@ class _ExecutionObservation(TorchDispatchMode):
 
 
 class _ObserveExecutionSDPA(TorchFunctionMode):
-    def __init__(self, observer, dropout_namespace=None, promoted_fp32=False):
+    def __init__(self, observer, dropout_namespace=None, promoted_fp32=False, functional_site=None,
+                 functional_geometry=None):
         super().__init__()
         self.observer = observer
         self.dropout_namespace=dropout_namespace
         self.promoted_fp32=promoted_fp32
+        self.functional_site=functional_site
+        self.functional_geometry=functional_geometry
 
     def __torch_function__(self, function, types, args=(), kwargs=None):
         if (function is torch.matmul and self.observer.position_observation is not None
@@ -387,8 +414,22 @@ class _ObserveExecutionSDPA(TorchFunctionMode):
                 if self.promoted_fp32:
                     from .dense_promoted_dropout import PromotedProbabilityDropoutSite
                     site_type=PromotedProbabilityDropoutSite
-                self.observer.probability_dropout=site_type(
-                    self.dropout_namespace+'.probability',probability,source.dtype)
+                identity=self.dropout_namespace+'.probability'
+                if self.functional_site is not None:
+                    site=self.functional_site
+                    if site.identity!=identity or site.probability!=probability or site.torch_dtype!=source.dtype:
+                        raise ValueError('functional dropout differs from the actual observed probability')
+                    self.observer.probability_dropout=site
+                elif self.functional_geometry is not None:
+                    from .dense_phased_dropout import PhasedDropoutSite
+
+                    ordinal,shape=self.functional_geometry
+                    if source.dtype!=torch.float32:
+                        raise ValueError('promoted probability needs its actual FP32 functional consumer')
+                    self.observer.probability_dropout=PhasedDropoutSite(identity,'forward',ordinal,
+                        float(probability),shape,'f32','functional_dropout')
+                else:
+                    self.observer.probability_dropout=site_type(identity,probability,source.dtype)
                 # Observation of a real call, not dropout disabling in a live
                 # model. The independent common-mask controls own numerics.
                 return self.observer.tag(source.clone(),'probability')
@@ -410,7 +451,9 @@ class _ObserveExecutionSDPA(TorchFunctionMode):
             expected = torch.ones_like(q[...,0,:])
             for operation,scalar in self.observer.query_operations:
                 expected = expected*scalar if operation=='mul' else expected/scalar
-            if not torch.equal(q[...,0,:],expected) or not torch.equal(k[...,0,:],torch.ones_like(k[...,0,:])):
+            keyed = getattr(self.observer, 'masked_compact_kv', None)
+            if not torch.equal(q[...,0,:],expected) or (
+                    keyed is None and not torch.equal(k[...,0,:],torch.ones_like(k[...,0,:]))):
                 raise ValueError('unrepresented query/key transformation before SDPA')
             scale = kwargs.get('scale')
             mask=kwargs.get('attn_mask',args[3] if len(args)>3 else None)
@@ -421,6 +464,21 @@ class _ObserveExecutionSDPA(TorchFunctionMode):
                 ('key_heads',k.shape[-3] if k.ndim>=3 else None),
                 ('value_heads',v.shape[-3] if v.ndim>=3 else None),
                 ('qkv_dtypes',(str(q.dtype),str(k.dtype),str(v.dtype))))
+            supplied=getattr(self.observer,'required_original_boolean_mask',None)
+            if supplied is not None:
+                if (mask is None or mask.dtype!=torch.bool or mask.shape!=supplied.shape
+                        or mask.untyped_storage()._cdata!=supplied.untyped_storage()._cdata
+                        or not torch.equal(mask,supplied)):
+                    raise ValueError('Observed module did not forward the supplied boolean mask unchanged')
+                if set(keyed) != {'k','v'} or any(t.ndim != 4 for t in (q,k,v)):
+                    raise ValueError('Original explicit-mask Q/K/V geometry was not observed')
+                heads = q.shape[1]
+                kv_heads, _ = self.observer.masked_kv_geometry
+                if heads % kv_heads or any(not torch.equal(observed, keyed[role].repeat_interleave(
+                        heads // kv_heads, dim=1)) for role, observed in (('k', k), ('v', v))):
+                    raise ValueError('Explicit-mask SDPA changed compact K/V head membership or order')
+                actual_call += (('explicit_mask_scale',scale is not None),('original_boolean_mask_operand',True),
+                                ('observed_kv_mode','mha' if heads == kv_heads else 'repeat_kv'))
             self.observer.contract = DenseAttentionExecutionContract('sdpa',tuple(self.observer.query_phases),
                 q.shape[-1]**-0.5 if scale is None else float(scale),q.dtype,None,None,
                 tuple(self.observer.query_operations),sdpa_source_call=actual_call)
@@ -434,7 +492,9 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
                                          cached_position_observation=None,_partial_projection_observation=None,
                                          flat_qk_norm_observation=None,_execution_observer=None,
                                          _promoted_fp32=False, _flattened_dropout_batch=1,
-                                         _implicit_causal_batch=1):
+                                         _implicit_causal_batch=1, _split_functional_dropout_batch=1,
+                                         _promoted_functional_site=None,_promoted_fused_layout=None,
+                                         _promoted_functional_geometry=None, require_original_boolean_mask=False):
     """Tiny BF16 actual-call probe; no model mutation, RNG drift or silicon.
 
     ``projection_attributes`` comes from the architecture mapping, not a
@@ -454,7 +514,20 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
                 or cached_position_observation is not None or flat_qk_norm_observation is not None
                 or _execution_observer is not None or _promoted_fp32 or probe_attention_mask is not None)):
         raise ValueError('implicit causal batch probe requires actual unrotated separate MHA')
-    batch=max(batch,_implicit_causal_batch)
+    split_batch=_split_functional_dropout_batch
+    if type(split_batch) is not int or split_batch<1:
+        raise ValueError('split-half functional probe needs an actual positive batch')
+    if split_batch>1:
+        from .dense_bf16_split_position_observation import BF16SplitExecutionObservation
+        if (batch!=1 or _implicit_causal_batch!=1 or type(_execution_observer) is not BF16SplitExecutionObservation
+                or _execution_observer.batch!=split_batch or _execution_observer.position is None
+                or set(projection_attributes)!={'q','k','v'} or not rotary_dimension
+                or query_heads<=kv_heads or query_heads%kv_heads or dropout_namespace is None
+                or position_observation is not None or cached_position_observation is not None
+                or flat_qk_norm_observation is not None or _promoted_fp32
+                or probe_attention_mask is None or tuple(probe_attention_mask.shape)!=(split_batch,1,2,2)):
+            raise ValueError('split-half functional probe needs actual separate grouped rotary, mask and batch')
+    batch=max(batch,_implicit_causal_batch,split_batch)
     promoted_layout = (set(projection_attributes) == {'qkv'} and query_heads == kv_heads
         or set(projection_attributes) == {'q', 'kv'} and kv_heads == 1)
     if _promoted_fp32 and (type(_promoted_fp32) is not bool or rotary_dimension
@@ -462,6 +535,42 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
             or position_observation is not None or cached_position_observation is not None
             or flat_qk_norm_observation is not None or _execution_observer is not None):
         raise ValueError('promoted observation needs its distinct unrotated fused MHA or partial flat-MQA consumer')
+    functional = _promoted_functional_site
+    discovery = _promoted_functional_geometry
+    promoted_functional=functional is not None or discovery is not None
+    if promoted_functional:
+        from .dense_phased_dropout import PhasedDropoutSite
+        from .dense_qkv_observation import FusedQKVObservation,observe_fused_qkv_layout
+        if functional is not None:
+            if (discovery is not None or type(functional) is not PhasedDropoutSite
+                    or functional.api!='functional_dropout' or functional.torch_dtype!=torch.float32):
+                raise ValueError('promoted functional probe needs one actual FP32 site authority')
+            shape=functional.shape
+        else:
+            ordinal,shape=discovery
+            if type(ordinal) is not int or ordinal<0:
+                raise ValueError('promoted functional probe needs its actual graph consumer order')
+        if (len(shape)!=4 or shape[1]!=query_heads or shape[2]!=shape[3]
+                or batch!=1 or _promoted_fp32 or rotary_dimension or set(projection_attributes)!={'qkv'}
+                or not 0<kv_heads<=query_heads or query_heads%kv_heads
+                or dropout_namespace is None or probe_attention_mask is None
+                or position_observation is not None or cached_position_observation is not None
+                or flat_qk_norm_observation is not None or _execution_observer is not None):
+            raise ValueError('promoted functional dropout needs its real fused QKV, mask and RNG site')
+        batch=shape[0]
+        fused=_promoted_fused_layout
+        if fused is None:
+            fused=observe_fused_qkv_layout(attention,projection_attribute=projection_attributes['qkv'],
+                query_heads=query_heads,kv_heads=kv_heads,head_dimension=head_dimension,
+                hidden_dimension=hidden_dimension,batch_size=batch)
+        if (tuple(probe_attention_mask.shape)!=(batch,1,2,2) or type(fused) is not FusedQKVObservation
+                or fused.layout is None or (fused.layout.query_heads,fused.layout.kv_heads,fused.layout.head_dimension)
+                !=(query_heads,kv_heads,head_dimension)
+                or query_heads!=kv_heads and fused.intercepted_operation!='grouped QK score and PV'):
+            reason=getattr(fused,'reason','invalid fused observation')
+            raise ValueError(f'promoted functional probe cannot prove its actual fused projection: {reason}')
+    elif _promoted_fused_layout is not None:
+        raise ValueError('observed promoted layout requires its typed functional dropout site')
     if partial_roles:
         from .dense_partial_qkv_observation import observe_partial_qkv_layout, PartialQKVObservation
         if rotary_dimension or position_observation is not None or cached_position_observation is not None:
@@ -511,6 +620,10 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
         raise ValueError('distinct score observer needs its matching actual nonpartial/non-QK-norm consumer')
     if _flattened_dropout_batch!=1:
         observer.expected_dropout_shape = (batch * query_heads, 2, 2)
+    if promoted_functional:
+        observer.expected_dropout_shape=(batch,query_heads,2,2)
+    if split_batch!=1:
+        observer.expected_dropout_shape=(split_batch,query_heads,2,2)
     if _implicit_causal_batch!=1:
         observer.expected_implicit_causal_shape=(batch,query_heads,2,head_dimension)
     if flat_qk_norm_observation is not None:
@@ -549,7 +662,7 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
                  (query_heads+2*kv_heads)*head_dimension if role == 'qkv' else
                  (query_heads if role == 'q' else kv_heads)*head_dimension)
         owner._modules[components[-1]] = _ConstantProjection(width,role,observer,
-            dtype=torch.float32 if _promoted_fp32 else torch.bfloat16)
+            dtype=torch.float32 if _promoted_fp32 or promoted_functional else torch.bfloat16)
     if flat_qk_norm_observation is not None:
         from .dense_flat_qk_norm import _ObservedFlatNorm
         for role, attribute, caller in (
@@ -561,6 +674,14 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
             if parts[-1] not in owner._modules:
                 raise ValueError('flat Q/K norm observer needs an actual norm module path')
             owner._modules[parts[-1]] = _ObservedFlatNorm(observer, role, caller.hidden_width)
+    if require_original_boolean_mask:
+        if (not isinstance(probe_attention_mask,torch.Tensor) or probe_attention_mask.device.type!='cpu'
+                or probe_attention_mask.dtype!=torch.bool or probe_attention_mask.shape!=(batch,1,2,2)
+                or set(projection_attributes) != {'q','k','v'}):
+            raise ValueError('Original boolean mask observation requires the actual BF16 caller probe shape')
+        observer.required_original_boolean_mask=probe_attention_mask
+        observer.masked_kv_geometry=(kv_heads,head_dimension)
+        observer.masked_compact_kv={}
     values = dict(hidden_states=torch.zeros(batch,2,hidden_dimension,dtype=torch.bfloat16),attention_mask=probe_attention_mask,
         residual=torch.zeros(batch,2,hidden_dimension,dtype=torch.bfloat16),head_mask=None,layer_head_mask=None,
         layer_past=None,past_key_value=None,past_key_values=None,output_attentions=False,use_cache=False,
@@ -574,12 +695,16 @@ def observe_attention_execution_contract(attention, *, projection_attributes, qu
         raise ValueError(f'unrepresented required attention probe inputs: {missing}')
     try:
         with torch.random.fork_rng(devices=[]),torch.no_grad(),observer,_ObserveExecutionSDPA(
-                observer,dropout_namespace,promoted_fp32=_promoted_fp32):
+                observer,dropout_namespace,promoted_fp32=_promoted_fp32,functional_site=functional,
+                functional_geometry=discovery):
             view(**{name:values[name] for name in signature.parameters if name in values})
     except _AttentionObserved:
         pass
     if observer.contract is None:
         raise ValueError('attention execution boundaries were not observable')
+    if promoted_functional and (observer.contract.algorithm!='eager' or observer.contract.probability_dropout is None
+            or functional is not None and observer.contract.probability_dropout!=functional):
+        raise ValueError('Fused grouped probability was not observed at its actual functional consumer')
     if _flattened_dropout_batch!=1 and (observer.contract.algorithm != 'eager' or observer.probability_dropout is None):
         raise ValueError('batched probability RNG was not observed at the actual flattened consumer')
     if _implicit_causal_batch!=1:

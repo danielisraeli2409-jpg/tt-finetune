@@ -42,26 +42,6 @@ def package_manifest(source, proof, *, directory=None):
             or source.runtime_root.resolve() != Path(sdk["sdk_root"]).resolve()
             or set(document["files"]) != set(FILES)):
         raise ValueError("Packaged Native HOST assets do not match this source, SDK or host ABI")
-    from .native_portable_elf_derivation import identity, sha
-    derivation = identity()
-    original = root / "manifest.before-portable.json"
-    if (document.get("portable_derivation") != derivation
-            or proof.get("portable_derivation") != derivation
-            or original.is_symlink() or sha(original) != document["historical_prebuilt_manifest_sha256"]):
-        raise ValueError("Portable prebuilt receipt lost its historical construction provenance")
-    historical = json.loads(original.read_text())
-    if (historical["runtime_recipe"] != document["runtime_recipe"]
-            or historical["runtime_build"] != {k:v for k,v in document["runtime_build"].items() if k != "portable_derivation"}
-            or historical["source"]["manifest_sha256"] != proof["manifest_sha256"]):
-        raise ValueError("Portable prebuilt ELF is not a new compilation receipt")
-    from .native_portable_elf_derivation import engine_pin
-    package = root.parents[1]
-    for name in FILES:
-        live = engine_pin(package, "tt_finetune/_resources/native_prebuilt/" + name,
-                          historical["files"][name]["sha256"])
-        if (document["files"][name]["sha256"] != live["sha256"]
-                or document["files"][name]["bytes"] != Path(live["path"]).stat().st_size):
-            raise ValueError("Portable prebuilt asset differs from the sealed derivation: " + name)
     spec = document["runtime_build"]
     if (spec["source_manifest_sha256"] != proof["manifest_sha256"]
             or spec.get("packaged_host_build") is not True):

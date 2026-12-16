@@ -514,6 +514,24 @@ def _bind_epoch_capacity_prefix(program, builds, threshold, *, stock_steps=None)
     if projection is None and stock_steps is None:
         return None
     candidate[EPOCH_RESET_TARGETS] = remaining
+    if not direct_streamed and "direct_placement_scope" in program:
+        # Dense reset owners retain their HOST factory kind. Only the typed
+        # prefix annotation changes the ordered-block fingerprint.
+        from .planning import _ordered_blocks_identity, verify_direct_placement
+        phases = program["direct_physical_boundaries"]["phase_partitions"]
+        verify_direct_placement(program, phases, {k: program["blocks"][k] for k in phases})
+        blocks = {k: candidate["blocks"][k] for k in phases}
+        candidate["direct_placement_scope"] = dict(program["direct_placement_scope"],
+                                                   ordered_blocks_sha256=_ordered_blocks_identity(blocks))
+        verify_direct_placement(candidate, phases, blocks)
+    if "direct_placement_scope" in program and "direct_original_attention_composition" in program:
+        # A prepared invocation also carries the verified composition handed
+        # to the controller. Keep that binding in sync with the block proof.
+        linked = program["direct_original_attention_composition"]
+        if linked["ordered_blocks_sha256"] != program["direct_placement_scope"]["ordered_blocks_sha256"]:
+            raise ValueError("Stale direct composition before compact initialization")
+        candidate["direct_original_attention_composition"] = dict(
+            linked, ordered_blocks_sha256=candidate["direct_placement_scope"]["ordered_blocks_sha256"])
     return candidate, [[row["block"], row["event"]] for row in selected], rejected, projection
 
 
@@ -567,8 +585,8 @@ def prepare_epoch_capacity_prefix(program, *, runtime_contract, observation, ori
         **({"stock_reset_invocation_steps": stock_steps} if stock_steps is not None else {}),
         previous_registry=program.get(PREFIX_POLICY), previous_epoch_targets=program[EPOCH_RESET_TARGETS],
         **({"previous_creator_kinds": [program["blocks"][name][index - 1]["kind"]
-                                      for name, index in selected],
-            "previous_direct_scope": program["direct_placement_scope"]} if direct_streamed else {}),
+                                      for name, index in selected]} if direct_streamed else {}),
+        **({"previous_direct_scope": program["direct_placement_scope"]} if "direct_placement_scope" in program else {}),
         previous_l1_policy=previous_l1, l1_policy=candidate[l1_key],
         physical_fit_verified=False), indent=2) + "\n")
     return dict(candidate, **{EPOCH_CAPACITY_PREFIX_PROOF: pin(proof)})
@@ -612,10 +630,17 @@ def verify_epoch_capacity_prefix(program):
         before[PREFIX_POLICY] = proof["previous_registry"]
     sites = proof["selected_sites"]
     kinds = proof.get("previous_creator_kinds")
+    if "direct_placement_scope" in program:
+        before["direct_placement_scope"] = proof["previous_direct_scope"]
+        if "direct_original_attention_composition" in before:
+            linked = before["direct_original_attention_composition"]
+            if linked["ordered_blocks_sha256"] != program["direct_placement_scope"]["ordered_blocks_sha256"]:
+                raise ValueError("Stale compact initialization composition")
+            before["direct_original_attention_composition"] = dict(
+                linked, ordered_blocks_sha256=before["direct_placement_scope"]["ordered_blocks_sha256"])
     if kinds is not None:
         if len(kinds) != len(sites):
             raise ValueError("Original epoch prefix creator roster changed")
-        before["direct_placement_scope"] = proof["previous_direct_scope"]
     for position, (block, index) in enumerate(sites):
         del before["blocks"][block][index][PREFIX_EVENT]
         if kinds is not None:

@@ -35,6 +35,72 @@ def _attention_metadata_inputs(operation):
     return metadata
 
 
+def _independent_backward_rows(result, proof):
+    """Extend the head scheduler to correction and dQ with complete inner reductions."""
+    if (not proof.get("original_serial_owner") or not proof.get("inner_reduction_order_unchanged")
+            or not proof.get("independent_output_partition_exact")):
+        return result, proof
+    from copy import deepcopy
+    from tt_finetune.kernels.tt_lang_frozen_linear_lora import BLACKHOLE_P150A_GRID
+
+    program = result["type"]["program"]
+    kernels = program["kernels"]
+    heads, rows, width = (proof[k] for k in ("heads", "sequence_tiles", "dimension_tiles"))
+    jobs = heads * rows
+    x0, y0 = proof["new_grid"]
+    mx, my = BLACKHOLE_P150A_GRID
+    workers, x, y = max((x*y, x, y) for x in range(1, mx+1) for y in range(1, my+1)
+                        if x*y <= jobs)
+    if workers <= x0*y0 or len(kernels) != 3 or program.get("semaphores"):
+        return result, proof
+    old = dict(core_ranges=[dict(start_coord=dict(x=0, y=0), end_coord=dict(x=x0-1, y=y0-1))])
+    if (any(k['core_ranges'] != old for k in kernels)
+            or any(cb['core_range'] != old or 'buffer' in cb for cb in program['cbs'])):
+        return result, proof
+    reader, compute, writer = (k["source"] for k in kernels)
+    # Check the emitted phase, not the presence of a different adjoint in comments.
+    phases = [i for i in (0, 1) if f'qi=({i}==2)?inner:outer;' in reader
+              and f'ki=({i}==2)?outer:inner;' in reader]
+    if len(phases) != 1 or 'for (uint32_t inner=0;inner<st;++inner)' not in compute:
+        return result, proof
+    phase, = phases
+    span = 1 if phase == 0 else width
+    if (('if (inner+1==st) publish_correction();' if phase == 0 else
+         'gradient_mma<27,22,16,17,19,1,false>(0,d,inner);') not in compute
+            or writer.count('noc.async_write(') != 1 or '.page_id=tile' not in writer):
+        return result, proof
+    # Every output job owns a contiguous row of destination tiles. No changes
+    # to the handshakes, metadata access, math, inner order or per-worker CBs.
+    sources = []
+    for role, body in enumerate((reader, compute, writer)):
+        worker = f'get_absolute_logical_y()*{x0}u+get_absolute_logical_x()'
+        group_limit = 'bh' if role == 0 else f'{heads}u'
+        before = (f'for (uint32_t group=attention_head_worker;group<{group_limit};'
+                  f'group+={x0*y0}u) {{\n        ')
+        after = (f'for (uint32_t output_job=attention_head_worker;output_job<{jobs}u;'
+                 f'output_job+={workers}u) {{\n        ')
+        if role == 2:
+            before += f'for (uint32_t tile=group*{rows*span}u;tile<(group+1)*{rows*span}u;++tile) {{'
+            after += f'for (uint32_t tile=output_job*{span}u;tile<(output_job+1)*{span}u;++tile) {{'
+        else:
+            before += 'for (uint32_t outer=0;outer<st;++outer) {'
+            after += f'const uint32_t group=output_job/{rows}u;\n        {{ const uint32_t outer=output_job%{rows}u;'
+        if (body.count(worker) != 1 or body.count(before) != 1
+                or body.count('group=attention_head_worker') != 1):
+            return result, proof
+        sources.append(body.replace(worker, f'get_absolute_logical_y()*{x}u+get_absolute_logical_x()')
+                       .replace(before, after))
+    updated = deepcopy(result)
+    grid = dict(core_ranges=[dict(start_coord=dict(x=0, y=0), end_coord=dict(x=x-1, y=y-1))])
+    for kernel, source in zip(updated["type"]["program"]["kernels"], sources, strict=True):
+        kernel.update(source=source, core_ranges=grid)
+    for cb in updated["type"]["program"]["cbs"]:
+        cb["core_range"] = grid
+    return updated, dict(proof, new_grid=[x, y], previous_head_grid=[x0, y0],
+                         complete_query_row_tiles=span,
+                         new_aggregate_CB_bytes=workers * proof["CB_bytes_per_worker"])
+
+
 def scheduled(operation, *, original_schedule=None):
     metadata = set()
     if operation['type_type'] == 'GenericOp':
@@ -49,7 +115,8 @@ def scheduled(operation, *, original_schedule=None):
     if original_schedule is None:
         original_schedule = original_module("prepare_native_serial_attention_output10699").scheduled
     if not metadata:
-        return original_schedule(operation)
+        selected = original_schedule(operation)
+        return None if selected is None else _independent_backward_rows(*selected)
 
     # The existing scheduler identifies the phase using the numerical arity.
     # Give it that view and keep every actual port, index and argument intact.
@@ -58,7 +125,7 @@ def scheduled(operation, *, original_schedule=None):
     selected = original_schedule(numerical)
     if selected is None:
         return None
-    result, proof = selected
+    result, proof = _independent_backward_rows(*selected)
     result["type"]["io_tensors"] = io
     return result, dict(proof, unchanged_read_metadata_operands=sorted(metadata))
 

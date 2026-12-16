@@ -57,9 +57,9 @@ def _original_offline_plan(failure, snapshot_identity, directory):
     return placement, pin(driver), (packer_identity, pin(review_path), pin(plan_path))
 
 
-def original_interval_workspace_retry(program, failure, directory):
+def original_interval_workspace_retry(program, failure, directory, *, metadata=False):
     """Keep the complete observed allocation prefix inside its real DRAM root."""
-    if _owned_arena_boundary(program, failure) is None:
+    if _owned_arena_boundary(program, failure, metadata=metadata) is None:
         return None
     snapshot_identity = failure.get("allocator_failure_snapshot")
     if snapshot_identity is None:
@@ -88,6 +88,17 @@ def original_interval_workspace_retry(program, failure, directory):
         from .segmented_workspace import original_segmented_placement
 
         previous_plan = None if previous is None else _checked(previous["offset_plan"])
+        if metadata:
+            # Stock metadata uses the SDK size-aware placement policy. Check
+            # the actual physical addresses rather than replaying them with the
+            # recording arena's legacy high-address policy.
+            roots = snapshot["physical_segments_base_and_per_bank_bytes"]
+            previous_plan = dict(segments_per_bank=capacities, requests=[
+                dict(generation=row[6], bytes_per_bank=row[8], alignment=row[10],
+                     segment=row[11], offset_per_bank=row[7] - roots[row[11]][0])
+                for row in snapshot["allocation_receipts"] if row[0] == 0])
+            if len(previous_plan["requests"]) != observed_requests:
+                return None
         result = original_segmented_placement(snapshot, request, previous_plan)
         if result is None:
             return None
@@ -270,12 +281,20 @@ def original_fragmentation_retirement_retry(program, failure):
     return _retirement_with_replanned_offsets(retirement, dependencies)
 
 
-def _observed_invocation_roots(program, log, original_roots):
+def _observed_invocation_roots(program, log, original_roots, *, metadata=False):
     """Recover the original setter's physical reservation witness."""
+    memory_tag = "STOCK_LOSS_METADATA_WORKSPACE " if metadata else "PRELAUNCH_MEMORY "
+    roots_tag = "METADATA_DRAM_SEGMENT_RESERVATIONS " if metadata else "OWNED_SEGMENT_RESERVATIONS "
     with Path(log).open() as stream:
-        rows = [row for row in stream if row.startswith(("PRELAUNCH_MEMORY ", "OWNED_SEGMENT_RESERVATIONS "))]
-    memory, = (json.loads(row.split(" ", 1)[1]) for row in rows if row.startswith("PRELAUNCH_MEMORY "))
-    observed = [json.loads(row.split(" ", 1)[1]) for row in rows if row.startswith("OWNED_SEGMENT_RESERVATIONS ")]
+        rows = [row for row in stream if row.startswith((memory_tag, roots_tag))]
+    views = [json.loads(row.split(" ", 1)[1]) for row in rows if row.startswith(memory_tag)]
+    observed = [json.loads(row.split(" ", 1)[1]) for row in rows if row.startswith(roots_tag)]
+    if len(views) != 1 or len(observed) > 1:
+        return None
+    memory, = views
+    if metadata and (not observed or memory.get("reserved") is not True
+                     or memory.get("all_owned_interleaved_DRAM_in_both_bodies") is not True):
+        return None
     banks = memory["banks"]
     reserve = program["experimental_owned_forward"]["actual_allocator_safety_reserve_bytes"]
     if type(banks) is not int or banks < 1 or memory["safety_reserve_global_bytes"] != reserve:
@@ -283,7 +302,8 @@ def _observed_invocation_roots(program, log, original_roots):
     bank_reserve = (reserve + banks - 1) // banks
     total = (memory["free_per_bank"] - bank_reserve) // 4096 * 4096
     first = min(total, memory["largest_free_per_bank"]) // 4096 * 4096
-    if first <= 0 or first != memory["owned_arena_per_bank"]:
+    capacity_field = "per_bank_bytes" if metadata else "owned_arena_per_bank"
+    if first <= 0 or first != memory[capacity_field]:
         raise ValueError("Workspace retry disagrees with the actual owning arena")
     if not observed:
         if len(original_roots) == 1 and first == total:
@@ -431,6 +451,8 @@ def verify_workspace_retry_request(request):
     previous = _checked(retry["original_request"])
     clean_context = {key: value for key, value in context.items()
                      if key != "observed_workspace_retry"}
+    if "prior_metadata_placement" in retry:
+        clean_context["observed_workspace_retry"] = retry["prior_metadata_placement"]
     clean_context["log_path"] = previous["context"]["log_path"]
     if dict(request, context=clean_context) != previous:
         raise ValueError("Observed workspace retry changed bindings, inputs or launcher leases")

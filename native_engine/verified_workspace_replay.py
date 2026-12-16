@@ -104,13 +104,13 @@ def _whole_probe(template, proof, failed_execution):
     return pin(report), probe
 
 
-def _verify_roots(program, log, snapshot):
+def _verify_roots(program, log, snapshot, *, metadata=False):
     from .interval_workspace import _observed_invocation_roots
 
     if pin(log['path']) != log:
         raise ValueError('Full workspace replay changed the runtime reservation log')
     roots = snapshot['physical_segments_base_and_per_bank_bytes']
-    if _observed_invocation_roots(program, log['path'], roots) != roots:
+    if _observed_invocation_roots(program, log['path'], roots, metadata=metadata) != roots:
         raise ValueError('Full workspace replay disagrees with the measured reservations')
 
 
@@ -127,7 +127,8 @@ def prepare(manifest, *, template, job, output, retained_output):
             or any((output / name).exists() for name in ('training_metrics.json', 'checkpoints', 'adapter'))):
         return None
     failure = read(path)
-    if 'allocator_failure_snapshot' not in failure or 'prepared_program_worker' not in failure:
+    if (failure.get('compile_load_failure') is not None
+            or 'allocator_failure_snapshot' not in failure or 'prepared_program_worker' not in failure):
         return None
     request = read(job / 'request.json')
     supervisor = read(job / 'supervision.json')

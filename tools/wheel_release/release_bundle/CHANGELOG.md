@@ -1,27 +1,28 @@
 # TT-Finetune release changelog
 
-## 0.2.2b8
+## @DISTRIBUTION_VERSION@
 
-- Restore the existing packed-state reader optimization when validated
-  optimizer snapshot storage resolves the reader's ownership conflict.
-- Use the adapter's default target policy when the CLI omits `--targets`.
-  Support reports serialize unavailable candidate scores as JSON `null`.
+- Show the latest five logged updates, resolved adapter targets and dataset
+  information. Show held-out loss when evaluation is enabled. Preserve the
+  full log when stderr is redirected.
+- Make discarded pre-training smoke updates opt-in. Keep explicit smoke
+  diagnostics and the required hardware checks. Report training failures
+  with context and a suggested next step.
+- Integrate deferred resource discovery and physical placement into the
+  installed runtime. Add a separate runtime payload for the modified SDK.
+- Generate rotary constants from the active training request and check their
+  numerical contract during preparation.
+- Carry forward the packed optimizer state reader, IA3 defaults and strict
+  JSON CLI validation. Install SentencePiece and protobuf for tokenizers that
+  require them.
+- Separate private L1 allocation records from temporary DRAM metadata
+  lifetimes. Confirm late asynchronous retirements before PJRT allocation reuse.
+- Provide an offline source build and check the complete dependency input set.
 
-## 0.2.2b7
+See [acceptance](ACCEPTANCE.md) for the installed tests, timing comparisons
+and numerical evidence associated with this version.
 
-- Resolve automatic LoRA target policies against the loaded model before
-  constructing its PEFT adapter. The smoke, training, and export paths use
-  the resulting concrete target set. Existing explicit target semantics
-  remain intact.
-- Preserve the portable wheelhouse and offline build resources.
-
-## 0.2.2b6 candidate
-
-The candidate passed offline installation and workflow preparation. The
-first literal training attempt stopped during smoke adapter export because
-the exporter received the unresolved `auto` policy. This candidate was
-never promoted.
-
+## 0.2.2b6
 
 - Ship the runnable Python and YAML example with this release bundle.
 - Document installation against this bundle's own wheelhouse, platform

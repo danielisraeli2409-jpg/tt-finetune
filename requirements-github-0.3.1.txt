@@ -1,0 +1,17 @@
+# TT-Finetune 0.3.1 for CPython 3.12 on x86-64 Linux with glibc 2.39 or newer.
+# Pin the 13 product wheels and CPU PyTorch. pip resolves other dependencies from its index.
+--only-binary=:all:
+torch @ https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_data-0.3.1-py3-none-any.whl#sha256=f95a5142ba5a61e81d6645aca39751b70eb85c8d466a5652c1b1d9c73eea34cf
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_007-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=7dee2944c9bb952c7c0f0c271ac3e78b5de84320dd7aa086b941dc55bcef4823
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_001-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=ff3ac3d40493b88d546546eb8f296f9e03853e323a39e3cf71b36f33f0fe6d16
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_002-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=aaf429d4a2bba4b5ac8aea6ee041872456ef67648287e3ea0e318cc3554fb85f
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_003-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=5f74ac4674be66932d67c2bb6fd0be46ddebca768bf4505c366887be227d79ba
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_004-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=6e0837818a4c05cdf103d6c1de3c9e667f94593f692bd75367e3d515119a96b2
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_005-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=f9f4f321a779e850d88af00de7e1512077f5cdfab2133991a6991e3a9f1d2343
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime_payload_006-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=206387f7f7ced15ca8cd8206163e21d6e4d70233875324c19a823c33332d7748
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_runtime-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=9529fe0e1094ddd4cf13db3bd045be65692400c695439de6269a4474efeb7b3a
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_kernels-0.3.1-py3-none-any.whl#sha256=a832fbd632d87a10dfd21c5c451f07d86c746b41d151068f1612fc15cf2b5622
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_engine-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl#sha256=99152a9cfbe525c6a20370bafa3bc81b6f91da82ae284069f840b8d70fcbf8f9
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune_core-0.3.1-py3-none-any.whl#sha256=8738389b2ccccb0197e8622de13459badf26833764989389b4933330550d9a61
+https://github.com/danielisraeli2409-jpg/tt-finetune/releases/download/v0.3.1/tt_finetune-0.3.1-py3-none-any.whl#sha256=7168d950542a0d58ac1627b324a65e4075ed914d2c07819673a1d2189416875d

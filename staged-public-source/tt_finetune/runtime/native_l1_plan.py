@@ -18,6 +18,16 @@ CONTRACT = "ACTUAL_PREPARATION_REQUESTS_AND_ALLOCATOR_L1_GEOMETRY_V1"
 _NORMAL_CB_BUDGET = ContextVar("native_normal_L1_CB_budget", default=None)
 
 
+def normal_l1_cb_ceiling(geometry):
+    """Keep the existing mandatory private and foreign-owner pages available."""
+    page = 4096
+    envelope = geometry["normal_L1_top_address"] - geometry["unreserved_CB_base"]
+    ceiling = (envelope - 2 * page - 1) // page * page
+    if ceiling <= 0:
+        raise ValueError("Verified Normal-L1 geometry has no conditional CB space")
+    return ceiling
+
+
 @contextmanager
 def normal_l1_cb_scope(*, normal_pool_required):
     """Exclude kernels that cannot coexist with the two mandatory Normal-L1 pages.
@@ -31,13 +41,7 @@ def normal_l1_cb_scope(*, normal_pool_required):
     from native_engine.private_l1_preparation import _geometry
 
     geometry, _, _ = _geometry()
-    # One private page and one foreign-owner page are mandatory even when
-    # initialization requests no L1 tensor. Round the strict bound down.
-    page = 4096
-    envelope = geometry["normal_L1_top_address"] - geometry["unreserved_CB_base"]
-    ceiling = (envelope - 2 * page - 1) // page * page
-    if ceiling <= 0:
-        raise ValueError("Verified Normal-L1 geometry has no conditional CB space")
+    ceiling = normal_l1_cb_ceiling(geometry)
     token = _NORMAL_CB_BUDGET.set(ceiling)
     try:
         yield ceiling

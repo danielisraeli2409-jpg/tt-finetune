@@ -104,12 +104,16 @@ class _LiteralConstants(TorchFunctionMode):
         return result
 
 
-def _full_additive_contract(mask,*,tokens,expected_window,producer_sha256,batch_size=1):
+def _full_additive_contract(mask,*,tokens,expected_window,producer_sha256,batch_size=1,key_validity=None):
     if (type(batch_size) is not int or batch_size<=0
             or not isinstance(mask,torch.Tensor) or mask.device.type!='cpu' or mask.requires_grad
             or mask.dtype not in (torch.bfloat16,torch.float32)
             or tuple(mask.shape)!=(batch_size,1,tokens,tokens)):
-        raise ValueError('external eager mask requires its full unpadded actual-batch CPU physical geometry')
+        raise ValueError('external eager mask requires its full actual-batch CPU physical geometry')
+    if key_validity is not None and (not isinstance(key_validity,torch.Tensor)
+            or key_validity.dtype!=torch.bool or key_validity.device.type!='cpu'
+            or tuple(key_validity.shape)!=(batch_size,tokens)):
+        raise ValueError('physical key validity needs a typed CPU batch mask')
     floor=torch.finfo(mask.dtype).min
     matrix=mask.reshape(batch_size,tokens,tokens)
     keys=torch.arange(tokens).unsqueeze(0)
@@ -121,6 +125,8 @@ def _full_additive_contract(mask,*,tokens,expected_window,producer_sha256,batch_
             allowed=keys<=rows
             if expected_window is not None:
                 allowed=allowed & (keys>rows-expected_window)
+            if key_validity is not None:
+                allowed=allowed & key_validity[example:example+1]
             expected=torch.zeros(stop-start,tokens,dtype=mask.dtype).masked_fill(~allowed,floor)
             actual=matrix[example,start:stop].contiguous()
             # Every example, including signed zeros; never validate only B0
@@ -210,7 +216,14 @@ class _AdditiveConsumer(TorchDispatchMode):
         return result
 
 
-def observe_additive_attention_mask(attention,mask,*,tokens,expected_window,producer_sha256,batch_size=1,**geometry):
+def observe_additive_attention_mask(attention,mask,*,tokens,expected_window,producer_sha256,batch_size=1,
+                                    split_functional=False,key_validity=None,promoted_site=None,
+                                    promoted_ordinal=None,**geometry):
+    promoted = promoted_site is not None or promoted_ordinal is not None
+    if promoted and (split_functional or promoted_site is not None and promoted_ordinal is not None):
+        raise ValueError('external attention cannot select two functional probability contracts')
+    if key_validity is not None and not (split_functional or promoted):
+        raise ValueError('padded mask observation needs its typed functional consumer')
     if geometry.get('cached_position_observation') is not None:
         if batch_size != 1:
             raise ValueError('cached-position mask still requires its original singleton observation')
@@ -226,26 +239,52 @@ def observe_additive_attention_mask(attention,mask,*,tokens,expected_window,prod
         _verify_additive_full_geometry(attention,mask,tokens=tokens,**geometry)
         return arithmetic,contract
     contract=_full_additive_contract(mask,tokens=tokens,expected_window=expected_window,
-                                    producer_sha256=producer_sha256,batch_size=batch_size)
+                                    producer_sha256=producer_sha256,batch_size=batch_size,key_validity=key_validity)
     prefix=mask[:,:,:2,:2].clone()
+    fused=None
+    if promoted:
+        from .dense_qkv_observation import observe_fused_qkv_layout
+        if set(geometry['projection_attributes'])!={'qkv'}:
+            raise ValueError('promoted mask binding needs its original fused QKV caller')
+        fused=observe_fused_qkv_layout(attention,projection_attribute=geometry['projection_attributes']['qkv'],
+            **{key:geometry[key] for key in ('query_heads','kv_heads','head_dimension','hidden_dimension')},
+            batch_size=batch_size)
     observer=_AdditiveConsumer(prefix)
     with observer:
-        arithmetic=observe_attention_execution_contract(attention,probe_attention_mask=prefix,
-            **(dict(_flattened_dropout_batch=batch_size) if batch_size != 1 else {}),**geometry)
-    arithmetic.requires_bounded_eager()
+        if split_functional:
+            from .dense_bf16_split_position_observation import observe_bf16_split_functional_attention
+            arithmetic=observe_bf16_split_functional_attention(attention,batch_size=batch_size,
+                probe_attention_mask=prefix,**geometry)
+        elif promoted:
+            discovery=(promoted_ordinal,(batch_size,geometry['query_heads'],tokens,tokens)
+                       ) if promoted_ordinal is not None else None
+            arithmetic=observe_attention_execution_contract(attention,probe_attention_mask=prefix,
+                _promoted_functional_site=promoted_site,_promoted_functional_geometry=discovery,
+                _promoted_fused_layout=fused,**geometry)
+            promoted_site=arithmetic.probability_dropout
+        else:
+            arithmetic=observe_attention_execution_contract(attention,probe_attention_mask=prefix,
+                **(dict(_flattened_dropout_batch=batch_size) if batch_size != 1 else {}),**geometry)
+    if not promoted:
+        arithmetic.requires_bounded_eager()
     if observer.adds!=1 or observer.softmax!=1 or observer.clamps not in (0,1):
         raise ValueError('actual additive eager mask consumer was not fully observed')
     if observer.pre_mask_scales+observer.post_mask_scales!=len(arithmetic.score_scale_operations):
         raise ValueError('actual additive consumer did not retain every score scalar phase')
     if observer.clamps:
+        if split_functional or promoted:
+            raise ValueError('typed functional probability requires its actual unclamped additive mask')
         if observer.post_mask_scales or arithmetic.score_output_dtype!=contract.mask_dtype:
             raise ValueError('additive maximum requires its qualified same-dtype pre-mask scalar phases')
     else:
-        if batch_size != 1:
+        if batch_size != 1 and not (split_functional or promoted):
             raise ValueError('batched additive-only mask needs a represented full consumer')
         contract=replace(contract,score_mask_operation='additive',clamp_min=None,
                          mask_after_phase=observer.pre_mask_scales)
-        _verify_additive_full_geometry(attention,mask,tokens=tokens,**geometry)
+        _verify_additive_full_geometry(attention,mask,tokens=tokens,batch_size=batch_size,
+            promoted_site=promoted_site,**geometry)
+        if split_functional or promoted:
+            arithmetic=replace(arithmetic,eager_mask_provenance=tuple(contract.provenance().items()))
     return arithmetic,contract
 
 
@@ -266,7 +305,7 @@ def observe_softcap_additive_attention_mask(attention,mask,*,tokens,expected_win
 
 def _verify_additive_full_geometry(attention,mask,*,tokens,projection_attributes,
         query_heads,kv_heads,head_dimension,hidden_dimension,rotary_dimension=0,dropout_namespace=None,
-        position_observation=None,cached_position_observation=None):
+        position_observation=None,cached_position_observation=None,batch_size=1,promoted_site=None):
     """Metadata-only full consumer, NOT a huge real attention allocation.
 
     The real two-token call proves arithmetic/order. The real whole mask proves
@@ -278,12 +317,29 @@ def _verify_additive_full_geometry(attention,mask,*,tokens,projection_attributes
     New additive-only path only; qualified where/add-maximum paths unchanged.
     """
     from torch._subclasses.fake_tensor import FakeTensorMode
+    from contextlib import nullcontext
+    dtype=torch.bfloat16 if promoted_site is None else torch.float32
     class ShapeProjection(nn.Module):
         def __init__(self,width):
             super().__init__()
             self.width=width
         def forward(self,value):
-            return torch.ones((*value.shape[:-1],self.width),dtype=torch.bfloat16,device=value.device)
+            return torch.ones((*value.shape[:-1],self.width),dtype=dtype,device=value.device)
+    class ProbabilityObserved(BaseException):
+        pass
+    class ProbabilityGeometry(TorchFunctionMode):
+        def __torch_function__(self,function,types,args=(),kwargs=None):
+            kwargs=kwargs or {}
+            if function is torch.nn.functional.dropout:
+                value=kwargs.get('input',args[0] if args else None)
+                probability=kwargs.get('p',args[1] if len(args)>1 else .5)
+                training=kwargs.get('training',args[2] if len(args)>2 else True)
+                inplace=kwargs.get('inplace',args[3] if len(args)>3 else False)
+                if (value is None or tuple(value.shape)!=promoted_site.shape or value.dtype!=dtype
+                        or probability!=promoted_site.probability or not training or inplace):
+                    raise ValueError('actual full-rank promoted probability differs from its site')
+                raise ProbabilityObserved()
+            return function(*args,**kwargs)
     try:
         with torch.random.fork_rng(devices=[]),torch.no_grad(),FakeTensorMode(allow_non_fake_inputs=True) as fake:
             view=_isolated_modules(attention)
@@ -302,24 +358,29 @@ def _verify_additive_full_geometry(attention,mask,*,tokens,projection_attributes
                 width=((query_heads+2*kv_heads)*head_dimension if role=='qkv' else
                        (query_heads if role=='q' else kv_heads)*head_dimension)
                 owner._modules[name]=ShapeProjection(width)
-            values=dict(hidden_states=torch.zeros(1,tokens,hidden_dimension,dtype=torch.bfloat16),
-                attention_mask=fake.from_tensor(mask),residual=torch.zeros(1,tokens,hidden_dimension,dtype=torch.bfloat16),
+            values=dict(hidden_states=torch.zeros(batch_size,tokens,hidden_dimension,dtype=torch.bfloat16),
+                attention_mask=fake.from_tensor(mask),residual=torch.zeros(batch_size,tokens,hidden_dimension,dtype=torch.bfloat16),
                 head_mask=None,layer_head_mask=None,layer_past=None,past_key_value=None,past_key_values=None,
                 output_attentions=False,use_cache=False,key_value_states=None,
-                cache_position=torch.arange(tokens),position_ids=torch.arange(tokens).reshape(1,tokens),
-                position_embeddings=(torch.ones(1,tokens,rotary_dimension,dtype=torch.bfloat16),
-                                     torch.zeros(1,tokens,rotary_dimension,dtype=torch.bfloat16)))
+                cache_position=torch.arange(tokens),position_ids=torch.arange(tokens).expand(batch_size,tokens),
+                position_embeddings=(torch.ones(batch_size,tokens,rotary_dimension,dtype=torch.bfloat16),
+                                     torch.zeros(batch_size,tokens,rotary_dimension,dtype=torch.bfloat16)))
             signature=inspect.signature(view.forward)
             missing=[name for name,p in signature.parameters.items()
                 if p.default is inspect.Parameter.empty and p.kind not in (p.VAR_POSITIONAL,p.VAR_KEYWORD)
                 and name not in values]
             if missing:
                 raise ValueError('unrepresented full additive consumer inputs')
-            output=view(**{name:values[name] for name in signature.parameters if name in values})
+            with (nullcontext() if promoted_site is None else ProbabilityGeometry()):
+                output=view(**{name:values[name] for name in signature.parameters if name in values})
+            if promoted_site is not None:
+                raise ValueError('actual full-rank promoted probability site was not reached')
             output=output[0] if isinstance(output,tuple) else output
-            if (not isinstance(output,torch.Tensor) or tuple(output.shape)!=(1,tokens,hidden_dimension)
+            if (not isinstance(output,torch.Tensor) or tuple(output.shape)!=(batch_size,tokens,hidden_dimension)
                     or output.dtype!=torch.bfloat16):
                 raise ValueError('full additive consumer output differs from its physical projection geometry')
+    except ProbabilityObserved:
+        return
     except Exception as error:
         raise ValueError('actual full additive consumer geometry is not represented') from error
 
@@ -375,10 +436,13 @@ class _MaskBlockProbe(nn.Module):
                 return value
             raise AttributeError(f'unrepresented structural block metadata: {name}')
 
-    def __init__(self,model,mapping,canonical,flow,results,producer,tokens,dropout_controller,batch_size):
+    def __init__(self,model,mapping,canonical,flow,results,producer,tokens,dropout_controller,batch_size,
+                 *,split_functional=False,key_validity=None,promoted_site=None,discover_promoted=False):
         super().__init__()
         from .dense_block_observation import _build_dense_block_probe,_Norm,_Attention,_MLP,_MLPUp,_MLPDown
-        namespace=None if dropout_controller is None else f'decoder.layer.{mapping.index}.block'
+        functional=split_functional or promoted_site is not None or discover_promoted
+        trained_dropout=dropout_controller is not None or functional
+        namespace=f'decoder.layer.{mapping.index}.block' if trained_dropout else None
         self.flow,self.results,self.mapping,self.tokens=flow,results,mapping,tokens
         self.batch_size=batch_size
         self.last=mapping.index==len(canonical.mapping.layers)-1
@@ -389,7 +453,7 @@ class _MaskBlockProbe(nn.Module):
             query_heads=descriptor.attention_heads,kv_heads=descriptor.kv_heads,
             head_dimension=descriptor.head_dimension,hidden_dimension=descriptor.hidden_size,
             rotary_dimension=descriptor.rope.rotary_dimension,
-            dropout_namespace=None if dropout_controller is None else f'decoder.layer.{mapping.index}.attention')
+            dropout_namespace=f'decoder.layer.{mapping.index}.attention' if trained_dropout else None)
         from .dense_interleaved_position_observation import observe_mapped_interleaved_position
         from .dense_cached_split_position_observation import observe_mapped_cached_split_position
         cached=observe_mapped_cached_split_position(model,canonical,layer=mapping.index,tokens=tokens)
@@ -414,6 +478,8 @@ class _MaskBlockProbe(nn.Module):
             dynamic_types=(_Norm,_Attention,_MLP,_MLPUp,_MLPDown)
         position=(None if cached is not None else
             observe_mapped_interleaved_position(model,canonical,layer=mapping.index,tokens=tokens))
+        if functional and (four_boundary or position is not None or cached is not None):
+            raise ValueError('functional probability mask needs its represented position caller')
         if position is not None:
             geometry['position_observation']=position
         if cached is not None:
@@ -426,13 +492,20 @@ class _MaskBlockProbe(nn.Module):
             consumer=observe_softcap_additive_attention_mask if four_boundary else observe_additive_attention_mask
             if four_boundary:
                 self.trace.suspended=True
+            if functional:
+                self.dropout.suspended=True
             try:
                 observed=consumer(original,mask,tokens=tokens,
                     expected_window=expected_window,producer_sha256=producer,
-                    **(dict(batch_size=batch_size) if batch_size != 1 else {}),**geometry)
+                    **(dict(batch_size=batch_size) if batch_size != 1 else {}),
+                    **(dict(split_functional=split_functional,key_validity=key_validity,
+                        promoted_site=promoted_site,promoted_ordinal=mapping.index if discover_promoted else None)
+                        if functional else {}),**geometry)
             finally:
                 if four_boundary:
                     self.trace.suspended=False
+                if functional:
+                    self.dropout.suspended=False
             if mapping.index in results:
                 raise ValueError('external mask caller visits a mapped layer more than once')
             results[mapping.index]=observed
@@ -464,27 +537,38 @@ class _MaskBlockProbe(nn.Module):
         return output
 
 
-def observe_dense_external_masks(model,canonical,*,tokens,dropout_controller=None,batch_size=1):
+def observe_dense_external_masks(model,canonical,*,tokens,dropout_controller=None,batch_size=1,
+                                 split_functional=False,key_validity=None,promoted_sites=None,discover_promoted=False):
     """All actual mapped training consumers at one COMPLETE physical geometry."""
     if (type(tokens) is not int or tokens<2 or type(batch_size) is not int or batch_size<1
-            or canonical.global_projections):
+            or canonical.global_projections or type(split_functional) is not bool or type(discover_promoted) is not bool
+            or (split_functional and batch_size == 1)):
         raise ValueError('external mask observation requires owned dense physical geometry')
     if any(isinstance(module,nn.Embedding) and module.max_norm is not None for module in model.modules()):
         raise ValueError('external mask observation does not own mutating embedding max_norm')
+    if discover_promoted and (split_functional or promoted_sites is not None):
+        raise ValueError('promoted mask discovery cannot borrow a different probability authority')
+    if promoted_sites is not None and (split_functional or set(promoted_sites)!=
+            {layer.index for layer in canonical.mapping.layers}):
+        raise ValueError('promoted mask observation requires one typed site for every mapped layer')
+    if key_validity is not None and not (split_functional or promoted_sites is not None or discover_promoted):
+        raise ValueError('padded mask observation needs its typed functional consumer')
     producer=_producer_identity(model,canonical)
     variants=[]
     for variant in (0,1):
         view=_isolated_modules(model)
         view.train()
         ids=(torch.arange(batch_size*tokens).reshape(batch_size,tokens)*variant)%canonical.embedding_weight.shape[0]
-        physical_mask=torch.ones_like(ids)
+        physical_mask=torch.ones_like(ids) if key_validity is None else key_validity.to(torch.int64)
         flow=_FrozenMaskFlow(view,ids,physical_mask)
         results={}
         for mapping in canonical.mapping.layers:
             parent,_,attribute=mapping.path.rpartition('.')
             owner=view.get_submodule(parent) if parent else view
             owner._modules[attribute]=_MaskBlockProbe(model,mapping,canonical,flow,results,
-                producer,tokens,dropout_controller,batch_size)
+                producer,tokens,dropout_controller,batch_size,split_functional=split_functional,
+                key_validity=key_validity,promoted_site=None if promoted_sites is None else promoted_sites[mapping.index],
+                discover_promoted=discover_promoted)
         try:
             with torch.random.fork_rng(devices=[]),torch.no_grad(),flow,_LiteralConstants(flow):
                 view(input_ids=ids,attention_mask=physical_mask,use_cache=False)

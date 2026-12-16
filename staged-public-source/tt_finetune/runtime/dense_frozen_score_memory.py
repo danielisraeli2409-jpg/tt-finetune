@@ -10,27 +10,12 @@ from dataclasses import dataclass
 import math
 import torch
 
+from .interleaved_dram import physical_tensor_bytes, tiled_interleaved_dram_bytes
 from .dense_two_axis_eager_attention import TwoAxisEagerPlan
 from ..kernels.tt_lang_two_axis_frozen_score import FrozenScoreForwardPlan,FrozenScoreBackwardPlan
 
 CONTRACT='two_axis_frozen_score_owned_workspace_estimate_v1'
 PHASES=('row_correction','dq','dkdv')
-
-
-def physical_tensor_bytes(shape,dtype):
-    sizes={torch.bfloat16:2,torch.float32:4,torch.int32:4,torch.int64:8}
-    if (not isinstance(shape,tuple) or len(shape)<2 or any(type(n) is not int or n<=0 for n in shape)
-            or dtype not in sizes):
-        raise ValueError('frozen-score physical storage needs actual tiled tensor shape/dtype')
-    return math.prod(shape[:-2])*((shape[-2]+31)//32)*((shape[-1]+31)//32)*1024*sizes[dtype]
-
-
-def tiled_interleaved_dram_bytes(shape,dtype,*,bank_count,alignment_bytes):
-    """Reserve complete bank-aligned TILE buffers, not just useful tile bytes."""
-    from .interleaved_dram import interleaved_dram_bytes
-    payload=physical_tensor_bytes(shape,dtype)
-    page=physical_tensor_bytes((32,32),dtype)
-    return interleaved_dram_bytes(payload,page,bank_count=bank_count,alignment_bytes=alignment_bytes)
 
 
 @dataclass(frozen=True)

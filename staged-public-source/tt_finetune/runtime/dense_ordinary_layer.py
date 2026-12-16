@@ -24,6 +24,7 @@ from .dense_block_observation import DenseBlockContract
 from .dense_post_norm_observation import DensePostNormBlockContract
 
 if TYPE_CHECKING:
+    from .dense_bf16_split_position_observation import BF16SplitPositionObservation
     from .dense_cached_split_position_observation import CachedSplitPositionObservation
     from .dense_eager_mask import DenseEagerMaskContract
     from .dense_fp32_split_position import FP32SplitPositionContract
@@ -51,6 +52,7 @@ class DenseLayerBindings:
     fp32_split_position: FP32SplitPositionContract | None
     mlp_activation: DenseMappedActivationObservation | None
     fused_mlp: DenseFusedGateUpObservation | None
+    bf16_split_position: BF16SplitPositionObservation | None = None
 
 
 class _AttentionContext:
@@ -94,19 +96,33 @@ class DenseOrdinaryLayer:
         # Retain the original object/ABI for homogeneous models; otherwise use
         # this exact layer, never the first layer or a maximum-width surrogate.
         descriptor = canonical.architecture.for_layer(layer)
+        from .dense_phased_dropout import FunctionalForwardDropoutPlan, PhasedDropoutController
+        functional_split = (type(dropout_controller) is PhasedDropoutController
+                            and type(dropout_controller.frame().plan) is FunctionalForwardDropoutPlan)
         if bf16_split_position_contract is not None:
             from .dense_bf16_split_position_observation import BF16SplitPositionObservation
 
-            other_owners = (attention_mask_contract, dropout_controller, interleaved_position_contract,
+            other_owners = (interleaved_position_contract,
                             cached_position_contract, frozen_baddbmm_contract, partial_qkv_observation,
                             fp32_split_position_contract, promoted_split_position_contract, centered_causal_bucket,
                             module_causal_bucket, raw_affine_norm_profile, centered_norm_contract,
                             centered_position_factory, numerical_contract)
             if (not isinstance(bf16_split_position_contract, BF16SplitPositionObservation)
-                    or batch_size != 1 or cosine is None or sine is None
+                    or cosine is None or sine is None
                     or not descriptor.rope.uses_rope or attention_execution_contract is None
-                    or attention_execution_contract.algorithm != "sdpa" or any(x is not None for x in other_owners)):
-                raise ValueError("Shared BF16 position requires its observed unmasked SDPA owner")
+                    or any(x is not None for x in other_owners)
+                    or (not functional_split and (batch_size != 1 or attention_mask_contract is not None
+                        or dropout_controller is not None or attention_execution_contract.algorithm != 'sdpa'))):
+                raise ValueError('Shared BF16 position needs its original observed attention owner')
+        if functional_split and (bf16_split_position_contract is None or batch_size<=1
+                or dropout_controller.frame().plan.sites[0].shape[:2]!=(batch_size,tokens)
+                or attention_execution_contract.algorithm!='eager' or attention_mask_contract is None
+                or descriptor.block_norm_placement!='sequential_pre_norm' or descriptor.norm_kind!='layer_norm'
+                or descriptor.mlp_kind!='ordinary' or fused_layout is not None
+                or descriptor.kv_heads>=descriptor.attention_heads or block_contract.dropout_sites
+                or tuple(item.output_role for item in projection_output_contracts)!=('o','mlp_down')
+                or any(len(item.sites)!=1 for item in projection_output_contracts)):
+            raise ValueError('functional forward clock requires its complete observed grouped layer')
         from .dense_batch_geometry import compiled_affine_batch_candidate,projected_postnorm_batch_candidate
         shared_affine_batch=False
         if shared_affine_batch_selection is not None:
@@ -232,7 +248,7 @@ class DenseOrdinaryLayer:
                     or not resident_replay_sequence_matches((tokens,))):
                 raise ValueError('non-affine pre-norm batch requires its bounded original MHA contract')
             nonaffine_pre_norm_batch = True
-        if not nonaffine_pre_norm_batch and not prenorm_batch and not postnorm_batch and not affine_gated_batch and not scaled_rms_batch and not unscaled_rms_batch and not raw_gqa_batch and not centered_batch and not frozen_batch and not parallel_batch and not shared_affine_batch and not module_batch and (not compiled_affine_batch_candidate(canonical,batch_size) or
+        if not functional_split and not nonaffine_pre_norm_batch and not prenorm_batch and not postnorm_batch and not affine_gated_batch and not scaled_rms_batch and not unscaled_rms_batch and not raw_gqa_batch and not centered_batch and not frozen_batch and not parallel_batch and not shared_affine_batch and not module_batch and (not compiled_affine_batch_candidate(canonical,batch_size) or
                 (batch_size != 1 and numerical_contract != 'architecture_safe_compiled_tt_affine_pre_norm_replay')):
             raise ValueError('batched dense layer requires its actual affine/eager contract')
         if numerical_contract not in (None, 'original_compiled_tt_pre_norm_replay',
@@ -403,7 +419,8 @@ class DenseOrdinaryLayer:
                     raise ValueError('dense eager attention requires its actual observed mask consumer')
                 expected_window=descriptor.attention_window if layer in descriptor.local_attention_layers else None
                 attention_mask_contract.require_geometry(tokens=tokens,expected_window=expected_window)
-                if ((descriptor.rope.uses_rope or descriptor.head_dimension%32) and not (interleaved or frozen_score or cached)):
+                if ((descriptor.rope.uses_rope or descriptor.head_dimension%32)
+                        and not (interleaved or frozen_score or cached or functional_split)):
                     raise ValueError('dense eager position/untiled head geometry is not yet represented')
             else:
                 attention_execution_contract.requires_streamed_sdpa()
@@ -610,11 +627,23 @@ class DenseOrdinaryLayer:
         self.output_dropout={}
         if block_contract.dropout_sites or any(contract.sites for contract in projection_output_contracts):
             from .dense_dropout import DenseDropoutController,DenseDropoutOwner
-            if not isinstance(dropout_controller,DenseDropoutController):
-                raise ValueError('observed residual dropout needs a shared explicit step authority')
             from .dense_compiled_dropout import CompiledTTDropoutController
-            factory=(dropout_controller.owner if isinstance(dropout_controller,CompiledTTDropoutController)
-                     else DenseDropoutOwner)
+            from .dense_phased_dropout import PhasedDropoutController
+            if type(dropout_controller) is PhasedDropoutController:
+                roster={site.identity:site for site in dropout_controller.frame().plan.sites}
+
+                def factory(site, *, device, destinations):
+                    source=roster.get(site.identity)
+                    if (source is None or source.api!='functional_dropout' or source.torch_dtype!=site.dtype
+                            or source.probability!=site.probability
+                            or source.shape!=(batch_size,self.sequence_length,descriptor.hidden_size)):
+                        raise ValueError('residual dropout differs from its observed original phased site')
+                    return dropout_controller.owner(source,device=device,destinations=destinations,flattened=True)
+            elif isinstance(dropout_controller,DenseDropoutController):
+                factory=(dropout_controller.owner if isinstance(dropout_controller,CompiledTTDropoutController)
+                         else DenseDropoutOwner)
+            else:
+                raise ValueError('observed residual dropout needs a shared explicit step authority')
             self.residual_dropout={site.identity:factory(site,device=device,destinations=self.destinations)
                                    for site in block_contract.dropout_sites}
             self.output_dropout={contract.output_role:tuple(factory(site,device=device,destinations=self.destinations)
@@ -852,7 +881,7 @@ class DenseOrdinaryLayer:
                 centered and centered_causal_bucket.position is None):
             rotary = descriptor.rope.rotary_dimension
             shared_position_table = (affine_gated_batch or raw_gqa_batch or centered_batch or parallel_batch
-                                     or module_batch or unscaled_rms_batch or nonaffine_pre_norm_batch)
+                                     or module_batch or unscaled_rms_batch or nonaffine_pre_norm_batch or functional_split)
             position_tokens = self.sequence_length if shared_position_table else tokens
             if (rotary <= 0 or rotary%2 or cosine is None or sine is None
                     or cosine.shape != (1, position_tokens, rotary) or sine.shape != cosine.shape
@@ -1018,9 +1047,12 @@ class DenseOrdinaryLayer:
             else:
                 from .dense_eager_layer_attention import DenseEagerLayerAttention
                 self.eager_attention=DenseEagerLayerAttention(query_heads=self.query_heads,kv_heads=self.kv_heads,
-                    dimension=self.head_dimension,tokens=tokens,contract=attention_execution_contract,
+                    dimension=self.head_dimension,tokens=self.sequence_length if functional_split else tokens,
+                    contract=attention_execution_contract,
                     mask_contract=attention_mask_contract,device=device,destinations=self.destinations,
-                    dropout_controller=dropout_controller,host_attention_probe=host_attention_probe)
+                    dropout_controller=dropout_controller,host_attention_probe=host_attention_probe,
+                    **(dict(batch_size=batch_size,split_position=(bf16_split_position_contract,cosine,sine))
+                        if functional_split else {}))
         elif (unscaled_rms_batch or compiled_unscaled_rms and self.device.type=='xla'
                 and numerical_contract is None and self.query_heads>self.kv_heads
                 and fp32_split_position_contract is None and bf16_split_position_contract is None
@@ -1074,7 +1106,17 @@ class DenseOrdinaryLayer:
                    cached_key_scalar_precision=None,centered_norm_contract=None,batch_size=1,
                    centered_position_factory=None,affine_gated_batch_selection=None,scaled_rms_batch_selection=None,
                    shared_affine_batch_selection=None,unscaled_rms_batch_selection=None,
-                   host_attention_probe=False):
+                   host_attention_probe=False,original_mask_inputs=None,attention_mask=None):
+        if (original_mask_inputs is None) != (attention_mask is None):
+            raise ValueError('A frame-bound original attention mask needs both observation and input words')
+        if original_mask_inputs is not None and (numerical_contract is not None or
+                canonical.architecture.norm_kind!='rms_norm' or canonical.architecture.block_norm_placement!='sequential_pre_norm'
+                or canonical.architecture.attention_qk_norm is not None or batch_size!=1 or any(
+                    value is not None for value in (raw_affine_norm_profile,four_norm_profile,cached_key_scalar_precision,
+                        centered_norm_contract,centered_position_factory,affine_gated_batch_selection,
+                        scaled_rms_batch_selection,shared_affine_batch_selection,unscaled_rms_batch_selection,
+                        dropout_controller,mlp_activation_contract)) or external_mask_observations):
+            raise ValueError('Unrepresented physical-frame binding for this original decoder')
         if centered_norm_contract is not None:
             from .dense_centered_norm_contract import centered_norm_checkpoint_identity
             centered_norm_checkpoint_identity(canonical,contract=centered_norm_contract,sequence_buckets=(tokens,))
@@ -1116,8 +1158,12 @@ class DenseOrdinaryLayer:
                 return DenseScaledPreNormLayer.from_model(model, canonical, layer=layer, tokens=tokens, device=device,
                     cosine=cosine, sine=sine, namespace=namespace, shared_frozen_from=shared_frozen_from,
                     dropout_controller=dropout_controller, external_mask_observations=external_mask_observations,
+                    **(dict(original_mask_inputs=original_mask_inputs,attention_mask=attention_mask)
+                        if original_mask_inputs is not None else {}),
                     **(dict(batch_size=batch_size,scaled_rms_batch_selection=scaled_rms_batch_selection)
                         if batch_size!=1 else {}))
+        if original_mask_inputs is not None:
+            raise ValueError('Explicit-mask scaled RMS requires the actual scaled residual block contract')
         if canonical.architecture.block_norm_placement == 'pre_post_norm':
             from .dense_pre_post_norm_layer import DensePrePostNormLayer
             return DensePrePostNormLayer.from_model(model, canonical, layer=layer, tokens=tokens, device=device,
@@ -1145,7 +1191,8 @@ class DenseOrdinaryLayer:
             interleaved_position_contract=observed.interleaved_position, mlp_activation_contract=observed.mlp_activation,
             fused_mlp_contract=observed.fused_mlp, cached_position_contract=observed.cached_position,
             partial_qkv_observation=observed.partial_qkv, partial_backward_observation=observed.partial_qkv_backward,
-            fp32_split_position_contract=observed.fp32_split_position, host_attention_probe=host_attention_probe,
+            fp32_split_position_contract=observed.fp32_split_position,
+            bf16_split_position_contract=observed.bf16_split_position, host_attention_probe=host_attention_probe,
             batch_size=batch_size, unscaled_rms_batch_selection=unscaled_rms_batch_selection,
             affine_gated_batch_selection=affine_gated_batch_selection,
             shared_affine_batch_selection=shared_affine_batch_selection, numerical_contract=numerical_contract,
@@ -1158,6 +1205,7 @@ class DenseOrdinaryLayer:
                                    unscaled_rms_batch_selection=None) -> DenseLayerBindings:
         from .dense_attention_semantics import observe_attention_execution_contract
         from .dense_block_observation import observe_dense_block_contract
+        from .dense_phased_dropout import FunctionalForwardDropoutPlan, PhasedDropoutController
         from .dense_qkv_observation import observe_fused_qkv_layout
         if dropout_controller is None and any(isinstance(m,torch.nn.Dropout) and m.p > 0 for m in model.modules()):
             raise ValueError('ordinary dense candidate does not yet own actual training dropout masks')
@@ -1212,7 +1260,9 @@ class DenseOrdinaryLayer:
                 projection_attribute=projection.path.removeprefix(mapping.attention_path+'.'),
                 query_heads=descriptor.attention_heads,kv_heads=descriptor.kv_heads,
                 head_dimension=descriptor.head_dimension,hidden_dimension=descriptor.hidden_size,
-                rotary_dimension=descriptor.rope.rotary_dimension)
+                rotary_dimension=descriptor.rope.rotary_dimension,
+                batch_size=(batch_size if descriptor.kv_heads < descriptor.attention_heads
+                            and not descriptor.rope.uses_rope else 1))
             if observed.layout is None:
                 raise ValueError(observed.reason)
             layout = observed.layout
@@ -1235,12 +1285,31 @@ class DenseOrdinaryLayer:
             probe['position_observation']=position
         if cached is not None:
             probe['cached_position_observation']=cached
-        contract = observe_attention_execution_contract(attention,**probe)
+        functional_split=(type(dropout_controller) is PhasedDropoutController
+                          and type(dropout_controller.frame().plan) is FunctionalForwardDropoutPlan)
+        bf16_split_position=None
+        if functional_split:
+            from .dense_bf16_split_position_observation import observe_bf16_split_position
+
+            if (rotary_dtype!=torch.bfloat16 or external_mask_observations is None
+                    or layer not in external_mask_observations or position is not None or cached is not None):
+                raise ValueError('functional forward needs observed BF16 split-half tables/mask')
+            bf16_split_position=observe_bf16_split_position(attention,
+                head_dimension=descriptor.head_dimension,rotary_dimension=descriptor.rope.rotary_dimension)
+            contract=external_mask_observations[layer][0]
+            if dict(contract.position_provenance)!=bf16_split_position.provenance():
+                raise ValueError('functional forward position differs from its actual mask consumer')
+        else:
+            contract = observe_attention_execution_contract(attention,**probe)
         mask_contract=None
         if contract.algorithm=='eager':
             from .dense_eager_mask import observe_eager_attention_mask,MissingEagerWhereMask
             try:
-                observed,mask_contract=observe_eager_attention_mask(attention,**probe)
+                if functional_split:
+                    observed,mask_contract=external_mask_observations[layer]
+                    mask_contract.require_geometry(tokens=tokens,expected_window=mask_contract.window)
+                else:
+                    observed,mask_contract=observe_eager_attention_mask(attention,**probe)
             except MissingEagerWhereMask:
                 from .dense_external_mask import observe_dense_external_masks
                 cache={} if external_mask_observations is None else external_mask_observations
@@ -1275,14 +1344,15 @@ class DenseOrdinaryLayer:
                 projection_widths={role:p.output_features for role,p in attention_projections.items()},
                 output_role='o',hidden_features=descriptor.hidden_size,namespace=site_namespace+'.attention',
                 rotary_dimension=descriptor.rope.rotary_dimension,probability_site=contract.probability_dropout,
-                **(dict(batch_size=batch_size) if postnorm_batch else {})))
+                **(dict(batch_size=batch_size) if postnorm_batch or functional_split else {})))
             if mapping.mlp_path and mapping.mlp_path!=mapping.path:
                 mlp_projections={p.role:p for p in mapping.projections if p.role not in projection_roles}
                 output_role='mlp_down' if descriptor.mlp_kind=='ordinary' else 'down'
                 output_contracts.append(observe_dense_output_dropout(model.get_submodule(mapping.mlp_path),
                     projection_attributes={role:p.path.removeprefix(mapping.mlp_path+'.') for role,p in mlp_projections.items()},
                     projection_widths={role:p.output_features for role,p in mlp_projections.items()},
-                    output_role=output_role,hidden_features=descriptor.hidden_size,namespace=site_namespace+'.mlp'))
+                    output_role=output_role,hidden_features=descriptor.hidden_size,namespace=site_namespace+'.mlp',
+                    **(dict(batch_size=batch_size) if functional_split else {})))
         attention_return=None
         if cached is not None:
             from .dense_attention_return_observation import observe_dense_attention_return
@@ -1321,7 +1391,8 @@ class DenseOrdinaryLayer:
             partial_qkv=partial_observation, partial_qkv_backward=partial_backward,
             projection_dropout=tuple(output_contracts), interleaved_position=position,
             cached_position=cached, fp32_split_position=fp32_split_position_contract,
-            mlp_activation=mlp_activation_contract, fused_mlp=fused_mlp_contract)
+            mlp_activation=mlp_activation_contract, fused_mlp=fused_mlp_contract,
+            bf16_split_position=bf16_split_position)
 
     @classmethod
     def observe_frozen_baddbmm_model(cls,model,canonical,*,layer,tokens,frozen_inputs,dropout_controller=None):
@@ -1910,9 +1981,14 @@ class DenseOrdinaryLayer:
             tensors.extend(self.partial_rope.tensors)
         if self.logical_head_attention is not None:
             tensors.extend(self.logical_head_attention.tensors)
-        if (self.numerical_contract == 'architecture_safe_compiled_tt_affine_pre_norm_replay'
+        retire_eager_layer_scratch = getattr(
+            self.eager_attention, 'completed_layer_destination_cache_retirement', False)
+        rebind_eager = (self.numerical_contract == 'architecture_safe_compiled_tt_affine_pre_norm_replay'
                 or self.interleaved_position_contract is not None or self.frozen_baddbmm_contract is not None
-                or self.cached_position_contract is not None):
+                or self.cached_position_contract is not None
+                or retire_eager_layer_scratch
+                or bool(getattr(getattr(self,'eager_attention',None),'split_positions',())))
+        if rebind_eager:
             tensors.extend(self.eager_attention.tensors)
         tensors.extend((*self.destinations.values.values(),*extra))
         if self.gated_mlp is not None:
@@ -1952,9 +2028,7 @@ class DenseOrdinaryLayer:
             self.partial_rope.rebind(mapping)
         if self.logical_head_attention is not None:
             self.logical_head_attention.rebind(mapping)
-        if (self.numerical_contract == 'architecture_safe_compiled_tt_affine_pre_norm_replay'
-                or self.interleaved_position_contract is not None or self.frozen_baddbmm_contract is not None
-                or self.cached_position_contract is not None):
+        if rebind_eager:
             self.eager_attention.rebind(mapping)
         if self.gated_mlp is not None:
             # Rebind before the shared destination dictionary is mutated.
@@ -1995,8 +2069,8 @@ class DenseOrdinaryLayer:
         if (getattr(self,'checkpoint_bound_destination_lifetime',False)
                 or getattr(self.logical_head_attention,'completed_layer_destination_cache_retirement',False)):
             self.destinations.release_all_after_boundary(retired_tensors=leaves)
-        elif uses_compiled_prenorm_batch(self.dropout_controller, batch_size=self.batch_size,
-                                        sequence_length=self.sequence_length):
+        elif retire_eager_layer_scratch or uses_compiled_prenorm_batch(
+                self.dropout_controller, batch_size=self.batch_size, sequence_length=self.sequence_length):
             # As in the phased chain, retain one-time ThreeFry state targets.
             # All other cache entries are scratch. Saved backward tensors
             # own their references independently of the destination cache.

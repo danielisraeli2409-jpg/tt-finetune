@@ -148,6 +148,9 @@ void kernel_main(){
  const uint32_t first=*reinterpret_cast<volatile uint32_t*>(header_l1),count=*reinterpret_cast<volatile uint32_t*>(header_l1+4);
  noc_async_read(counter_noc,counter_l1,4);noc_async_read_barrier();
  const uint32_t epoch=*reinterpret_cast<volatile uint32_t*>(counter_l1);ASSERT(epoch<epochs);
+ // Only this worker touches its reserved CB0. After the write barrier
+ // [dirty_end, zero_end) in its compact scratch is still known zero.
+ uint32_t dirty_end=0,zero_end=0;
  for(uint32_t di=first;di<first+count;++di){
   const uint32_t offset=4096+di*128;
   noc_async_read(get_noc_addr(offset/4096,table)+(offset%4096),meta,128);noc_async_read_barrier();
@@ -156,6 +159,7 @@ void kernel_main(){
   const uint32_t src=d[epoch],dst=d[24],page=d[25],pages=d[26];
   const InterleavedAddrGen<true> source={.bank_base_address=src,.page_size=page};
   const InterleavedAddrGen<true> destination={.bank_base_address=dst,.page_size=page};
+  uint32_t pending_zero_writes=0;
   for(uint32_t p=worker;p<pages;p+=workers)for(uint32_t at=0;at<page;at+=4096){
    const uint32_t n=(page-at)<4096?(page-at):4096;
    const uint64_t source_noc=d[28]?0:get_noc_addr(p,source)+at,destination_noc=get_noc_addr(p,destination)+at;
@@ -163,7 +167,12 @@ void kernel_main(){
    ASSERT(((data_l1^uint32_t(destination_noc))&write_mask)==0);
    if(d[28]){
     ASSERT((d[28]&65535)==64 && n%4==0 && (d[epoch]%64)==0 && d[30]==4096);
-    for(uint32_t z=0;z<n;z+=4)*reinterpret_cast<volatile uint32_t*>(data_l1+z)=0;
+    ASSERT(data_l1==scratch && dirty_end<=zero_end && zero_end<=4096);
+    // Restore the previous tag and initialize newly exposed words only.
+    for(uint32_t z=0;z<dirty_end;z+=4)*reinterpret_cast<volatile uint32_t*>(data_l1+z)=0;
+    for(uint32_t z=zero_end;z<n;z+=4)*reinterpret_cast<volatile uint32_t*>(data_l1+z)=0;
+    if(n>zero_end)zero_end=n;
+    dirty_end=0;
     if(p==0 && at==0){
      const InterleavedAddrGen<true> tags={.bank_base_address=d[29],.page_size=d[30]};
      const uint32_t off=d[epoch];
@@ -174,15 +183,28 @@ void kernel_main(){
       noc_async_read(get_noc_addr(off/4096,tags)+(off%4096),tag_l1,64);noc_async_read_barrier();
       const uint32_t item=page/1024,columns=d[31];ASSERT(item==2||item==4);
       const uint32_t words=d[28]>>16;ASSERT(words==11||words==12);
+      dirty_end=16*16*item; // All scattered words lie in the first face.
       for(uint32_t i=0;i<words;++i){const uint32_t row=i/columns,col=i%columns;
        ASSERT(row<16&&col<16);const uint32_t physical=row*16+col;
        if(item==2)*reinterpret_cast<volatile uint16_t*>(data_l1+physical*2)=*reinterpret_cast<volatile uint16_t*>(tag_l1+i*2);
        else *reinterpret_cast<volatile uint32_t*>(data_l1+physical*4)=*reinterpret_cast<volatile uint32_t*>(tag_l1+i*4);
       }
-     }else{noc_async_read(get_noc_addr(off/4096,tags)+(off%4096),data_l1,64);noc_async_read_barrier();}
+     }else{noc_async_read(get_noc_addr(off/4096,tags)+(off%4096),data_l1,64);noc_async_read_barrier();dirty_end=64;}
     }
-   }else{noc_async_read(source_noc,data_l1,n);noc_async_read_barrier();}
-   noc_async_write(data_l1,destination_noc,n);noc_async_write_barrier();
+   }else{
+    // The ordinary transfer can overwrite any part of the shared scratch.
+    dirty_end=zero_end=0;
+    noc_async_read(source_noc,data_l1,n);noc_async_read_barrier();
+   }
+   noc_async_write(data_l1,destination_noc,n);
+   // Successive, disjoint full pages after the prefix all read the same
+   // immutable zero bytes. Bound outstanding writes to one DRAM stripe.
+   // Drain the tagged page, copies, multi-chunk rows and each worker's
+   // final page before scratch, metadata or descriptor ownership changes.
+   if(d[28] && p>0 && page<=4096 && pages-p>workers &&
+      ++pending_zero_writes<NUM_DRAM_BANKS)continue;
+   noc_async_write_barrier();
+   pending_zero_writes=0;
   }
  }
  cb_push_back(0,1);cb_wait_front(0,1);cb_pop_front(0,1);

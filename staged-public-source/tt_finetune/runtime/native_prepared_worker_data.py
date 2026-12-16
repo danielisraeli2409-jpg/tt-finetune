@@ -23,6 +23,13 @@ def bind_prepared_worker_data(original_dataset, *, frames, epoch_frames, windows
         def batch_count_for_epoch(self, epoch):
             return len(self.epochs.get(epoch, ()))
 
+        def _prepared_dense_frame_windows(self):
+            if self.validation or not windows or any(
+                    len(w.frame_indices) != w.divisor or w.divisor <= 0 for w in windows):
+                raise ValueError("Dense retirement requires verified microbatch windows")
+            return tuple(tuple(tuple(self.frames[i]["input_ids"].shape) for i in w.frame_indices)
+                         for w in windows)
+
         def _prepared_single_frame_update_geometries(self):
             if self.validation or any(window.divisor != 1 for window in windows):
                 raise ValueError('Dense scratch retirement requires one prepared training frame per update')

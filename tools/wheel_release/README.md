@@ -1,23 +1,20 @@
 # Local Blackhole wheels
 
-The build joins the four package components from one Git revision with the
-coordinated SDK runtime and its six sealed payload wheels. When the release
-version changes, it rewrites the seven SDK wheel wrappers and pins every
-runtime dependency to the new release version. It verifies each payload
-member's digest and permissions after writing the wheel. The sealed SDK
-manifest, identity and installed resource bytes stay identical. The public
-distribution requires the four components through `tt-finetune-core`.
-Assembly checks that all twelve wheels use one version, each wheel stays below
-100 MB, and every installed path has one owner.
+The local release contains 13 coordinated distributions. The installer
+resolves the main package, core, data, engine, kernels, runtime and seven
+payloads. Six payloads carry the original SDK. The engine pins payload 007
+for the modified libraries and worker roles that enforce deferred resource
+plans. Keep its identity paired with the base SDK and the engine.
+
+Use the [offline source procedure](release_bundle/BUILD.md) for reproducible
+assembly. The driver verifies the input archives before compiling, then
+rebuilds TT-Metal, TTNN, the native roles and the public wheels in an isolated
+namespace. The final verification step runs in a separate clean installation.
+The wheel builder checks package versions, ownership and the size of each file.
 
 `build_local_wheels.py` and `runtime_resolver.py` come from
 `tt-finetune-next/handoffs/parallel-packaging-20261110`. The original SHA-256
-digests are preserved here for historical provenance. They describe the
-original handoff, not the current file hashes. The active wheel writer now
-uses the repository URL for future builds. The archived 0.3 packaging inputs
-and the already published wheel bytes are unchanged. The template's version
-and staging layout still need reconciliation as part of the independent
-source-build work; they are not a supported build-from-checkout procedure.
+digests are preserved here.
 
 | File | Original SHA-256 |
 | --- | --- |
@@ -33,11 +30,17 @@ and pins the two additional requirements verified against the embedded
 Tenstorrent SDK metadata. PyTorch uses the exact CPython 3.12 CPU build and
 can be resolved from the offline dependency wheelhouse.
 
+For maintainers running the packaging subcommand separately, use the sealed
+directory produced by `tools/release_sdk/seal.py` for `SEALED_DEFERRED_SDK`.
+The complete offline build also copies the source kit and verifies the build
+and toolchain receipts.
+
 ```sh
 python3.12 tools/wheel_release/build_release.py fetch-dependencies "$RELEASE/dependencies"
 python3.12 tools/wheel_release/build_release.py assemble \
     --revision "$SOURCE_COMMIT" \
     --sdk-wheelhouse "$SEALED_SDK_WHEELHOUSE" \
+    --deferred-sdk "$SEALED_DEFERRED_SDK" \
     --dependencies "$RELEASE/dependencies" \
     --host-abi "$HOST_ABI_AUDIT" \
     --work "$RELEASE/build/assembly" \

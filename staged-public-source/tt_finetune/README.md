@@ -1,26 +1,26 @@
-# TT-Finetune Blackhole beta
+# TT-Finetune on Blackhole
 
 Use the acceptance record in the release bundle for the installed version's
 verified models, configurations and execution strategies.
 
 The recommended API is **FastTTModel + SFTTrainer + TrainingArguments +
-DataConfig + LoRAConfig/AdapterConfig**. `TTTrainer` remains an identity alias;
+DataConfig + LoRAConfig/AdapterConfig**. `TTTrainer` remains an identity alias.
 `FastLanguageModel` retains its tuple-returning compatibility contract. Use
 `tt_finetune.data` for all standalone text-data tools.
 
 - [Every public option and function](docs/PUBLIC_API_REFERENCE.md)
-- [Detailed implementation report](docs/PUBLIC_API_REPORT.md)
+- [Installation and runtime requirements](docs/INSTALL.md)
 - [Audit and compatibility matrix](docs/PUBLIC_API_AUDIT.md)
 
 `tt-finetune` provides a Hugging Face/PEFT-style API for parameter-efficient
 BF16 training on one Tenstorrent Blackhole P150a per run. Ordinary trainer
 requests use the Source-free Native engine to prepare and select Full Resident,
-Bounded Resident or Layerwise execution.
+Bounded Resident or Layerwise execution. [Project documentation](https://tt-finetune.is-a.dev/)
 
 ## Quick start
 
 ```python
-from tt_finetune import DataConfig, FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
+from tt_finetune import FastTTModel, LoRAConfig, SFTTrainer, TrainingArguments
 
 model = FastTTModel.from_pretrained(
     "Qwen/Qwen2.5-0.5B",
@@ -30,14 +30,10 @@ model = FastTTModel.from_pretrained(
 trainer = SFTTrainer(
     model=model,
     train_dataset=[
-        {"text": "A primary color is blue."},
-        {"text": "Two plus two equals four."},
-        {"text": "Mars is a planet in our solar system."},
-        {"text": "Tokyo is the capital of Japan."},
-        {"text": "Python is a programming language."},
+        {"prompt": "Name a primary color.", "response": "Blue."},
+        {"prompt": "What is 2 + 2?", "response": "4"},
     ],
-    data_config=DataConfig(loss="causal", packing=False, sequence_bucketing=False),
-    adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="all-linear"),
+    adapter_config=LoRAConfig(r=8, lora_alpha=16),
     args=TrainingArguments(
         output_dir="./qwen-lora-run",
         max_steps=5,
@@ -53,14 +49,6 @@ trainer.save_pretrained("./qwen-adapter")
 The trainer accepts the documented adapter configurations. Execution depends
 on the model and the selected strategy's numerical contract.
 
-For all-linear LoRA training, explicitly set `target_modules="all-linear"` as
-shown above. The automatic policy can select a subset of projections that is
-not represented by the Native numerical owners of some models. Choose a
-compatible target set for the intended topology; changing it changes the
-trainable parameter set, memory requirements and resume contract. Plain-text
-causal data needs no chat template; structured conversations or prompt/response
-data require a compatible tokenizer or explicit template.
-
 Before compiling a new geometry, query the public static planner:
 
 ```python
@@ -69,7 +57,6 @@ support = SFTTrainer.supports(
     rank=16,
     batch_size=1,
     sequence_length=2048,
-    target_modules="all-linear",
 )
 print(support.to_dict())
 ```
@@ -252,3 +239,37 @@ loading, tokenizer-first templates, precise loss masks, bounded packing, dataset
 recipes, document extraction and deterministic CPU batch resume. No Blackhole or
 model weights are needed. See [Text data](docs/TEXT_DATA.md) for Python/CLI examples,
 optional dependencies, compatibility and explicit engine-integration boundaries.
+
+### Training progress and troubleshooting
+
+Ordinary training starts without discarded smoke updates. To request a separate
+diagnostic, call `trainer.smoke(steps=2)` or set `auto_smoke=True` in
+`TrainingArguments`. The independent `tt-finetune doctor --smoke` check and
+the required device and memory checks remain available.
+
+The header shows the requested training configuration. When the binding or
+worker reports resolved adapter modules, their names replace selectors such
+as `all-linear`. The dataset line shows the source count when known, including
+plain local JSONL files up to 32 MiB. Larger files show their filename.
+The display never reads ahead on a stream. A source example, a packed sequence
+and an optimizer update can each represent different amounts of data.
+`max_steps` overrides the epoch count.
+
+The live table shows up to five recent reported updates. `logging_steps`
+controls the reporting interval. Device execution can publish several completed
+updates together. An enabled evaluation schedule adds an **Eval loss** column.
+Held-out losses appear only at the corresponding optimizer steps. A dash
+means the measurement was unavailable for that update. Narrow terminals
+collapse columns and keep a compact progress summary.
+Step time follows the selected executor's timing scope. ETA uses recent reported
+step times and excludes future evaluation, checkpoint and export overhead.
+When present, peak DRAM is the measured recording allocator peak across banks
+relative to its allocatable capacity. Setup uses the first device publication
+boundary. Total time includes preparation and export.
+
+Progress goes to stderr. Redirect it to keep all reported updates without
+cursor controls. A late evaluation appears on its own line in redirected
+logs. Use `NO_COLOR=1` to disable color or `verbose=True` for detailed logs.
+The CLI keeps the result on stdout. Run `tt-finetune --debug train training.yaml`
+to see the full traceback. Python callers retain the original exception and can
+inspect `trainer.execution_report()` after an error.

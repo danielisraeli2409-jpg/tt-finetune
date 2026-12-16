@@ -20,24 +20,8 @@ def backward_pre_norm_mlp(owner, gradient):
     if (owner.pending is None or owner.pending[2] != owner.generation
             or owner.activation_contract is not None or owner.device.type != 'xla'):
         raise RuntimeError('compiled pre-norm MLP needs its unchanged native checkpoint')
-    gate, up = owner.pending[:2]
-    product_gradient, named = owner.projections['down'].backward(gradient, adapter_gradient_first=True)
-    from tt_finetune.kernels.tt_lang_swiglu import build_tt_lang_swiglu_backward
-    gate_parts, up_parts = [], []
-    for start in range(0, owner.tokens, owner.rows_per_chunk):
-        stop = min(start + owner.rows_per_chunk, owner.tokens)
-        operation = build_tt_lang_swiglu_backward(tokens=stop-start,
-            intermediate_features=owner.intermediate, math_approx_mode=False,
-            preserve_fp32_unpack=True, exact_bf16_multiply=True)
-        pair = operation(product_gradient[start:stop], gate[start:stop], up[start:stop],
-            owner.destinations.buffer(f'activation_pair.{start}', (2*(stop-start), owner.intermediate)))
-        gate_parts.append(pair[:stop-start]); up_parts.append(pair[stop-start:])
-    gate_gradient, up_gradient = torch.cat(gate_parts), torch.cat(up_parts)
-    dx, up_named = owner.projections['up'].backward(up_gradient, adapter_gradient_first=True)
-    dx, gate_named = owner.projections['gate'].backward(gate_gradient, accumulated=dx,
-        adapter_gradient_first=True)
-    owner.pending = None
-    return dx, {**named, **up_named, **gate_named}
+    from .dense_gated_mlp import DenseGatedMLP
+    return DenseGatedMLP.backward(owner, gradient, adapter_gradient_first=True)
 
 
 class DenseCompiledPreNormReplay(DenseCompiledReplay):

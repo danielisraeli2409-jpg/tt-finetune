@@ -59,20 +59,28 @@ def causal_operations(query, kv):
     return build_query_chunk(dq), build_guarded_kv(packed_kv)
 
 
-def live_topology_status(device, ready):
+def topology_rows(device, ready):
     import torch
     from .noc_topology_probe_3370 import build
 
-    authority = json.loads(MAP.read_text())
-    if authority["status"] != "ACTUAL110_LOGICAL_WORKER_VIRTUAL_NOC_MAP_PASS":
-        raise ValueError("Original guarded KV topology authority is invalid")
-    expected = authority["workers"]
     stamp, target = ready(
         torch.full((32, 32), 42., dtype=torch.float32, device=device),
         torch.zeros((110*32, 32), dtype=torch.float32, device=device),
     )
     observed, = ready(build()(stamp, target))
-    rows = observed.cpu()[::32, :11].tolist()
+    return observed.cpu()[::32, :11].tolist()
+
+
+def live_topology_status(device, ready):
+    return topology_status(topology_rows(device, ready))
+
+
+def topology_status(rows):
+    authority = json.loads(MAP.read_text())
+    if authority["status"] != "ACTUAL110_LOGICAL_WORKER_VIRTUAL_NOC_MAP_PASS":
+        raise ValueError("Original guarded KV topology authority is invalid")
+    expected = authority["workers"]
+    matches = True
     for index, (values, worker) in enumerate(zip(rows, expected, strict=True)):
         if not all(float(int(value)) == value for value in values):
             raise ValueError("Live guarded KV topology returned invalid words")
@@ -80,5 +88,5 @@ def live_topology_status(device, ready):
         if (marker, ordinal, x, y, seen0, seen1, check) != (3341000, index, index%11, index//11, 1, 1, 42):
             raise ValueError("Live guarded KV topology returned an invalid worker receipt")
         if ([x0,y0], [x1,y1]) != (worker["NoC0"], worker["NoC1"]):
-            return "different_live_map_using_original_ordered_kv"
-    return "verified_original_110_worker_map"
+            matches = False
+    return "verified_original_110_worker_map" if matches else "different_live_map_using_original_ordered_kv"

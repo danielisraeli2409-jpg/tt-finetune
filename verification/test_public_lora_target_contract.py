@@ -4,6 +4,7 @@ import subprocess
 import pytest
 import torch
 from peft import PeftModel
+from safetensors.torch import load_file
 from tokenizers import Tokenizer
 from tokenizers.models import WordLevel
 from transformers import (
@@ -63,7 +64,8 @@ def _trained_state(path, trainer, *, populate=False):
         with torch.no_grad():
             for index, parameter in enumerate(trainable.values(), start=1):
                 parameter.fill_(index / 16)
-    return {name: value.detach().clone() for name, value in trainable.items()}
+                parameter.view(-1)[0] = -0.0
+    return {name: value.detach().to(dtype=torch.bfloat16, copy=True) for name, value in trainable.items()}
 
 
 def _trained_module_paths(state):
@@ -105,13 +107,19 @@ def test_public_training_and_export_use_the_same_lora_targets(tmp_path, family, 
     torch.save({"model_state_dict": state}, checkpoint)
     exported = tmp_path / "exported"
     _export(trainer.model, trainer.tokenizer, checkpoint, exported, tmp_path / "export.log")
+    tensors = load_file(exported / "adapter_model.safetensors")
+    assert tensors.keys() == {name.replace(".default.weight", ".weight") for name in state}
+    for name, reference in state.items():
+        stored = tensors[name.replace(".default.weight", ".weight")]
+        assert stored.dtype == torch.float32
+        assert torch.equal(stored.contiguous().view(torch.uint8), reference.float().view(torch.uint8))
 
     original = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16)
     reloaded = PeftModel.from_pretrained(original, exported, is_trainable=True, autocast_adapter_dtype=False)
     reloaded_state = {name: value for name, value in reloaded.named_parameters() if value.requires_grad}
     assert reloaded_state.keys() == state.keys()
     for name, value in reloaded_state.items():
-        assert torch.equal(value.float(), state[name].float())
+        assert torch.equal(value.float().view(torch.uint8), state[name].float().view(torch.uint8))
 
 
 def test_public_auto_export_rejects_incompatible_or_incomplete_checkpoint(tmp_path):

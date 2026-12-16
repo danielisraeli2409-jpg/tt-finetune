@@ -6,7 +6,7 @@ Historical engine entry points still activate their bundled runtime lazily.
 
 from importlib import import_module
 
-__version__ = "0.3"
+__version__ = "0.3.1"
 _EXPORTS = {
     "APICompatibilityWarning": ("api_config", "APICompatibilityWarning"),
     "AdapterConfig": ("config", "AdapterConfig"),

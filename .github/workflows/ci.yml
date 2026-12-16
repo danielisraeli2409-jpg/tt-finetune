@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       check_pypi:
-        description: Verify the public PyPI wheel metadata
+        description: Verify GitHub and PyPI release metadata
         type: boolean
         default: false
       verify_installed:
@@ -31,12 +31,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install CPU test tools
-        run: python -m pip install pytest==9.0.2 PyYAML==6.0.3
+        run: |
+          grep '^torch @ ' release_support/python-0.3.1.lock > "$RUNNER_TEMP/torch.txt"
+          python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/torch.txt" --no-deps
+          python -m pip install pytest==9.0.2 PyYAML==6.0.3 numpy==2.5.1 safetensors==0.8.0 'torch==2.11.0+cpu'
+          python -m pip check
       - name: Check first-party source syntax
         run: |
           python - <<'PY'
@@ -45,7 +50,7 @@ jobs:
 
           tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
           roots = ("native_engine/", "staged-public-source/tt_finetune/",
-                   "verification/", "tools/wheel_release/")
+                   "verification/", "tools/wheel_release/", "tools/release_sdk/")
           excluded = ("native_engine/resources/", "staged-public-source/tt_finetune/_resources/",
                       "staged-public-source/tt_finetune/_runtime/",
                       "staged-public-source/tt_finetune/_resident_bundles/")
@@ -56,16 +61,19 @@ jobs:
               compile(Path(name).read_bytes(), name, "exec")
           print(f"PASS: syntax of {len(files)} tracked Python source files")
           PY
-      - name: Verify independent build source inputs
-        run: bash build.sh check
-      - name: Verify frozen release metadata
-        run: python verification/check_release_manifest.py
-      - name: Test frozen wheel reassembly
-        run: python -m pytest -q verification/test_frozen_rebuild.py
+      - name: Check 0.3.1 metadata and both coverage records
+        run: python -IB verification/verify_031.py
+      - name: Check 0.3 preflight and reassembly at the original revision
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/legacy" 35f7813fe22ba2d5198ec7a1bb86b695dbf69df7
+          cd "$RUNNER_TEMP/legacy"
+          bash build.sh check
+          python verification/check_release_manifest.py
+          python -m pytest -q verification/test_frozen_rebuild.py
       - name: Test source API and data
         run: |
           export PYTHONPATH="$GITHUB_WORKSPACE/staged-public-source:$GITHUB_WORKSPACE"
-          python -m pytest -q verification/test_public_input_validation.py verification/test_documented_example.py
+          python -m pytest -q verification/test_public_input_validation.py verification/test_documented_example.py verification/test_public_terminal.py
 
   remote-metadata:
     name: Remote release metadata
@@ -79,7 +87,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python verification/check_release_manifest.py --github --pypi
+      - run: bash build.sh check --github --pypi
 
   installed:
     name: Clean release installation (manual, approval gated)
@@ -102,11 +110,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Verify GitHub asset identities
-        run: python verification/check_release_manifest.py --github
+        run: bash build.sh check --github
       - name: Install in a fresh virtual environment outside the checkout
         run: |
           python -m venv "$RUNNER_TEMP/ttf-release-venv"
-          "$RUNNER_TEMP/ttf-release-venv/bin/python" -m pip install --no-cache-dir -r "$GITHUB_WORKSPACE/requirements-github-0.3.txt"
+          "$RUNNER_TEMP/ttf-release-venv/bin/python" -m pip install --no-cache-dir -r "$GITHUB_WORKSPACE/requirements-github-0.3.1.txt"
           "$RUNNER_TEMP/ttf-release-venv/bin/python" -m pip install pytest==9.0.2
           "$RUNNER_TEMP/ttf-release-venv/bin/python" -m pip check
       - name: Check installed versions, API, CLI and CPU data
@@ -130,12 +138,12 @@ jobs:
               for d in metadata.distributions()
               if d.metadata["Name"].lower().replace("_", "-").startswith("tt-finetune")
           }
-          assert len(installed) == 12 and set(installed.values()) == {"0.3"}
-          assert tt_finetune.__version__ == "0.3"
+          assert len(installed) == 13 and set(installed.values()) == {"0.3.1"}
+          assert tt_finetune.__version__ == "0.3.1"
           assert torch.__version__ == "2.11.0+cpu"
           assert TTTrainer is SFTTrainer
           assert Path(tt_finetune.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
           print("PASS: installed wheel versions, CPU PyTorch and public API")
           PY
           "$RUNNER_TEMP/ttf-release-venv/bin/tt-finetune" --help
-          "$P" -m pytest -q "$GITHUB_WORKSPACE/verification/test_public_input_validation.py" "$GITHUB_WORKSPACE/verification/test_documented_example.py"
+          "$P" -m pytest -q "$GITHUB_WORKSPACE/verification/test_public_input_validation.py" "$GITHUB_WORKSPACE/verification/test_documented_example.py" "$GITHUB_WORKSPACE/verification/test_public_terminal.py"

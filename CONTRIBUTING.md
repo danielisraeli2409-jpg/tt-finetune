@@ -12,16 +12,19 @@ Thank you for helping improve Blackhole fine-tuning.
 
 ## CPU checks
 
-From the repository root in a clean Python 3.12 environment:
+Run these commands from the repository root with a clean Python 3.12 virtual environment activated.
 
 ```bash
-python -m pip install pytest==9.0.2 PyYAML==6.0.3
+grep '^torch @ ' release_support/python-0.3.1.lock > "$VIRTUAL_ENV/torch.txt"
+python -m pip install --no-deps -r "$VIRTUAL_ENV/torch.txt"
+python -m pip install pytest==9.0.2 PyYAML==6.0.3 numpy==2.5.1 safetensors==0.8.0 'torch==2.11.0+cpu'
+python -m pip check
 export PYTHONPATH="$PWD/staged-public-source:$PWD"
-python verification/check_release_manifest.py
-python -m pytest -q verification/test_public_input_validation.py verification/test_documented_example.py
+python verification/verify_031.py
+python -m pytest -q verification/test_public_input_validation.py verification/test_documented_example.py verification/test_public_terminal.py
 ```
 
-These checks exercise source-level public input validation and the documented example's CPU configuration path. They do not build the release or open a device. See [source layout](SOURCE_LAYOUT.md) for the current source-build limitation.
+These checks exercise source-level public input validation and the documented example's CPU configuration path. They do not build the release or open a device. See [source layout](SOURCE_LAYOUT.md) and [build instructions](SOURCE_BUILD.md) for source verification and the legacy rebuild.
 
 ## Reporting accelerator results
 

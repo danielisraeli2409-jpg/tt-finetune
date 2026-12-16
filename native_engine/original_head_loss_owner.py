@@ -167,7 +167,25 @@ def recipes_for_program(program):
     return tuple(sorted(recipes, key=lambda entry: entry[0]["binary_id"]))
 
 
-def configure_runtime(library, recipes):
+def multiply_provider(recipes, *, recording_libraries=None):
+    """Bind the original operation proof to the provider selected for this invocation."""
+    from .stock_metadata_workspace import DEFERRED_CACHE_CONTRACTS, RESHAPE_CACHE_LIBRARIES
+    from tt_finetune.runtime.native_portable_elf import sdk_pin
+
+    key = "lib64/_ttnncpp.so"
+    predecessor = RESHAPE_CACHE_LIBRARIES[key]
+    if any(binding["sdk_library_sha256"] != predecessor for binding, _ in recipes):
+        raise ValueError("Original literal head/loss requires the proven multiply predecessor")
+    if recording_libraries is None:
+        return sdk_pin(key, predecessor)
+    # verify_group checked the three receipts, their shared dependencies and
+    # their roles. Do not admit an individual library from a different group.
+    if recording_libraries not in DEFERRED_CACHE_CONTRACTS:
+        raise ValueError("Unqualified recording SDK for literal head/loss")
+    return recording_libraries[key]
+
+
+def configure_runtime(library, recipes, *, recording_libraries=None):
     if not recipes:
         return ()
     library.tt_explicit_output_host_probe.argtypes = []
@@ -179,7 +197,8 @@ def configure_runtime(library, recipes):
     sdk = json.loads(library.tt_explicit_output_report())
     with Path(sdk["multiply_dladdr_path"]).open("rb") as stream:
         actual = file_digest(stream, "sha256").hexdigest()
-    if any(actual != binding["sdk_library_sha256"] for binding, _ in recipes):
+    expected = multiply_provider(recipes, recording_libraries=recording_libraries)
+    if actual != expected:
         raise ValueError("Original literal head/loss resolved a different SDK multiply library")
     configure = library.tt_literal_regions_configure
     configure.argtypes = [ctypes.c_char_p, ctypes.c_uint64]
@@ -227,3 +246,21 @@ def validate_recipe_observation(observed, recipe, binary_id):
                 or (row["borrowed_destination"] and not row["explicit_owner_token_used"])
                 or (row["owned_capture"] and row["source_allocation_generation"] <= row["module_entry_allocation_cursor"])):
             raise ValueError("Original literal head/loss physical destination proof failed")
+
+
+def recipe_observation(library, literal):
+    """Check dispatch, owner tokens and arithmetic order on every recording path."""
+    observation = json.loads(library.tt_literal_regions_report())
+    if len(literal) == 1:
+        (binding, recipe, configuration), = literal
+        validate_recipe_observation(observation, recipe, binding["binary_id"])
+        return dict(configuration, actual=observation)
+    else:
+        observations = observation["recipe_results"]
+        expected = [binding["binary_id"] for binding, _, _ in literal]
+        if [entry["target_binary"] for entry in observations] != expected:
+            raise ValueError("Original literal loss dispatcher did not report each bound image")
+        for observed, (binding, recipe, _) in zip(observations, literal, strict=True):
+            validate_recipe_observation(observed, recipe, binding["binary_id"])
+        return dict(
+            configurations=[configuration for _, _, configuration in literal], actual=observation)

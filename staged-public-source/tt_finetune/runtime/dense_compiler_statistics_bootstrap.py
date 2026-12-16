@@ -160,13 +160,7 @@ def activate_source_compiler_statistics(request, *, runtime_libraries):
     if torch_xla._XLAC._xla_runtime_is_initialized():
         raise ValueError("Source compiler repair was requested after XLA initialization")
     maps = Path("/proc/self/maps").read_text()
-    # Include namespaced SONAMEs: the original spelling alone is no longer
-    # sufficient to detect a compiler group already loaded globally.
-    mapped = [Path(line.split(None, 5)[5].removesuffix(' (deleted)')).resolve()
-              for line in maps.splitlines()
-              if len(line.split(None, 5)) == 6 and line.split(None, 5)[5].startswith('/')]
-    if (Path(request['compiler']['path']).resolve() in mapped
-            or any(p.name.startswith(('libTTMLIRCompiler', 'libTTLangPythonCAPI')) for p in mapped)):
+    if "libTTMLIRCompiler.so" in maps or "libTTLangPythonCAPI.so" in maps:
         raise ValueError("Source compiler LOCAL repair missed its verified loader boundary")
     library = ctypes.CDLL(request["repair"]["path"], mode=os.RTLD_NOW | os.RTLD_LOCAL)
     version = library.tt_finetune_bn_statistics_cow_capability_version

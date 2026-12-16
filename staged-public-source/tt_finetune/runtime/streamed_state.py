@@ -7,14 +7,70 @@ packed optimizer state before each forward. No attention score/mask is allocated
 """
 from __future__ import annotations
 
+from functools import lru_cache
+from math import prod
+
 import torch
 
 from .packed_state import PackedTransformerStack
 from tt_finetune.kernels.tt_lang_arena_page_copy import build_tt_lang_linear_packed_page_copy
 
 
+@lru_cache(maxsize=1)
+def _host_hugepage_size():
+    """Optional Linux page-size hint. Ordinary zeroed storage works without it."""
+    import mmap
+    from pathlib import Path
+
+    if not hasattr(mmap, "MADV_HUGEPAGE"):
+        return None
+    root = Path("/sys/kernel/mm/transparent_hugepage")
+    try:
+        if "[never]" in (root / "enabled").read_text():
+            return None
+        page = int((root / "hpage_pmd_size").read_text())
+    except (FileNotFoundError, PermissionError):
+        return None
+    return page if page > mmap.PAGESIZE and page % mmap.PAGESIZE == 0 else None
+
+
+def _private_zero_words(shape):
+    import errno
+    import mmap
+    import numpy as np
+
+    size = prod(shape) * np.dtype(np.int16).itemsize
+    page = _host_hugepage_size()
+    if not page or size < page:
+        return np.zeros(shape, dtype=np.int16)
+    # calloc can reuse dirty heap pages and repeatedly clear the entire
+    # destination. Give each upload its own demand-zero mapping. Keep the
+    # writable identity tag on a base page just before the zero tail, so
+    # storing the tag does not fault in a writable huge page. Padding in
+    # the virtual mapping is outside the array and never sent to the device.
+    tail = ((size - mmap.PAGESIZE + page - 1) // page) * page
+    storage = mmap.mmap(-1, page + tail, flags=mmap.MAP_PRIVATE | mmap.MAP_ANONYMOUS)
+    try:
+        storage.madvise(mmap.MADV_HUGEPAGE, page, tail)
+    except OSError as exc:
+        storage.close()
+        if exc.errno not in (errno.EINVAL, errno.ENOSYS, errno.EPERM, errno.EACCES):
+            raise
+        return np.zeros(shape, dtype=np.int16)
+    return np.ndarray(shape, dtype=np.int16, buffer=storage, offset=page - mmap.PAGESIZE)
+
+
 def upload_streamed_seed(device, shape, dtype, prefix):
-    seed = torch.zeros(shape, dtype=dtype)
+    # Streamed destinations need distinct host storage, a small identity
+    # prefix and a bitwise-zero tail. Re-filling every large destination
+    # with an OpenMP team before each transfer dominates some layer sweeps.
+    # A fresh zeroed array lets the host supply untouched pages on demand.
+    # The tensor holds the array alive. Never share or cache a writable seed.
+    if (dtype == torch.bfloat16 and prod(shape) * dtype.itemsize >= 1024**2
+            and torch.get_default_device().type == "cpu"):
+        seed = torch.from_numpy(_private_zero_words(shape)).view(dtype)
+    else:
+        seed = torch.zeros(shape, dtype=dtype)
     if prefix:
         seed.reshape(-1)[:len(prefix)] = torch.tensor(prefix, dtype=dtype)
     return seed.to(device)
@@ -22,7 +78,8 @@ def upload_streamed_seed(device, shape, dtype, prefix):
 
 class StreamedLayerOperands:
     def __init__(self, packed: PackedTransformerStack, *, layer: int, device,
-                 shared_frozen=None, seed_namespace: int = 0, seed_input=None):
+                 shared_frozen=None, seed_namespace: int = 0, seed_input=None,
+                 trainable_bank_owner=None):
         if packed.abi_version != "streamed_v2":
             raise ValueError("streamed operands require streamed_v2 packed state")
         if not 0 <= layer < packed.shape.layers:
@@ -59,7 +116,22 @@ class StreamedLayerOperands:
             # dictionary of materialized handles. No frozen upload or copy.
             self.frozen = dict(shared_frozen)
             self._seed_index = len(self.frozen_shapes)
-        self.trainable = self._allocate(self.trainable_shapes, scope="trainable")
+        if trainable_bank_owner is None:
+            self.trainable = self._allocate(self.trainable_shapes, scope="trainable")
+        else:
+            bank = trainable_bank_owner
+            if (not isinstance(bank, StreamedLayerOperands) or shared_frozen is None
+                    or bank.layer != layer or bank.device != self.device
+                    or bank.trainable_shapes != self.trainable_shapes
+                    or bank.trainable_offsets != self.trainable_offsets
+                    or bank.trainable.keys() != self.trainable_shapes.keys()
+                    or any(tensor.dtype != torch.bfloat16 or tensor.device != self.device
+                           or tuple(tensor.shape) != self.trainable_shapes[name]
+                           for name, tensor in bank.trainable.items())):
+                raise ValueError("Shared streamed trainable bank changed its layer, layout or optimizer offsets")
+            # Both packed-page refresh and the completed layer boundary rebind
+            # entries in place. Preserve the one dictionary of current handles.
+            self.trainable = bank.trainable
         self._frozen_loaded = shared_frozen is not None
         self._trainables_loaded = False
         self.trainable_generation = 0

@@ -1,4 +1,4 @@
-# TT-Finetune @DISTRIBUTION_VERSION@ local Blackhole beta
+# TT-Finetune @DISTRIBUTION_VERSION@ for Blackhole
 
 Train BF16 parameter-efficient adapters with the public Python or CLI
 interface. TT-Finetune automatically prepares a Source-free program and
@@ -9,7 +9,7 @@ physical constraints. [Changelog](CHANGELOG.md) · [Build and provenance](BUILD.
 
 ## Requirements
 
-- CPython 3.12 on x86-64 Linux, glibc 2.38 or later, and `libstdc++.so.6`
+- CPython 3.12 on x86-64 Linux, glibc 2.39 or later, and `libstdc++.so.6`
   providing `GLIBCXX_3.4.32` and `CXXABI_1.3.15`. [HOST ABI receipt](HOST_ABI.json)
 - One supported Tenstorrent Blackhole P150a per invocation, with a compatible
   kernel driver and firmware. The original beta's acceptance host used KMD
@@ -25,7 +25,13 @@ physical constraints. [Changelog](CHANGELOG.md) · [Build and provenance](BUILD.
 
 ## Install
 
-Set `TT_FINETUNE_RELEASE_DIR` to this bundle's absolute path. Its 12 product
+If your package index carries all components of this release, install
+`tt-finetune==@DISTRIBUTION_VERSION@` with pip in a fresh CPython 3.12 environment.
+For a local installation, use the offline wheelhouse below. This installs the
+main package, core, data, engine, kernels, runtime and seven runtime payloads.
+The seventh payload supplies the additional SDK components for deferred memory planning.
+
+Set `TT_FINETUNE_RELEASE_DIR` to this bundle's absolute path. Its 13 product
 wheels and pinned dependencies are under `wheelhouse/` and `dependencies/`.
 Install from any clean working directory.
 
@@ -82,6 +88,25 @@ model, tokenizer, data ordering and optimizer state.
 The CLI also supports `tt-finetune train training.yaml --resume` and
 `--resume PATH` for a specific training checkpoint. Only load an existing
 checkpoint you trust, since `.pth` files may deserialize Python objects.
+
+## Read progress and diagnose failures
+
+Training starts with the requested updates. To run a separate diagnostic,
+use `trainer.smoke(steps=2)` or opt in with `auto_smoke=True`. Required
+device, memory and ownership checks run even when smoke is off.
+
+The terminal shows the dataset, resolved target modules when available and
+the five most recent logged updates. Enable evaluation with a held-out
+`eval_dataset` and an evaluation schedule to see **Eval loss**. A dash
+marks an unreported value. Narrow terminals display fewer columns.
+
+Use `NO_COLOR=1` for monochrome output. Redirect stderr to preserve every
+logged update and keep stdout available for the CLI result. If training
+fails, check the reported stage and suggested action. For a traceback, run
+`tt-finetune --debug train training.yaml`. Python callers can inspect
+`trainer.execution_report()` alongside the original exception.
+
+## Check compatibility
 
 Inspect the example's static compatibility prediction and locate the installed
 API reference.

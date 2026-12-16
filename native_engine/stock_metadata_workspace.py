@@ -1,6 +1,7 @@
 """Size the early compile/load workspace from the compiled allocation pressure."""
 
 from collections import Counter, defaultdict
+from json import dumps
 from math import prod
 
 from .original_head_loss_compaction import _loss_modules
@@ -11,6 +12,82 @@ from .structural import pin, read
 FIELD = "original_stock_loss_metadata_workspace"
 CONTRACT = "ORIGINAL_STOCK_LOSS_METADATA_WORKSPACE_V1"
 COMPLETE_CONTRACT = "ORIGINAL_PREPARATION_DRAM_WORKSPACE_V1"
+RESHAPE_CACHE_LIBRARIES = {
+    "lib64/_ttnncpp.so": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+    "lib64/libTTMLIRRuntime.so": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+    "lib64/libtt_metal.so": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+}
+# The deferred SDK retains the same ReshapeView cache key and additionally
+# rejects recording without the program cache. Require the entire verified
+# library set, including the runtime that supplies the placement arguments.
+DEFERRED_RESHAPE_LIBRARIES = {
+    "lib64/_ttnncpp.so": "fa33ae02939857b5b7ebeade895865ee2a7bf1b16c107a68c2408d8213c85269",
+    "lib64/libTTMLIRRuntime.so": RESHAPE_CACHE_LIBRARIES["lib64/libTTMLIRRuntime.so"],
+    "lib64/libtt_metal.so": "e93b98ca5c7832ac596120261383ceabc25bae5a87a273e510b004a69a26cb35",
+}
+
+# Worker observation is opt-in. No kernel or ReshapeView cache changes.
+# Keep exact SDK tuples usable only with their own authenticated controllers.
+WORKER_RESHAPE_LIBRARIES = dict(DEFERRED_RESHAPE_LIBRARIES)
+WORKER_RESHAPE_LIBRARIES["lib64/libtt_metal.so"] = "6d2497623d82acd34ba56cc66fc8720283301da97a67c58d74fa595186b46174"
+NESTED_VIEW_LIBRARIES = dict(WORKER_RESHAPE_LIBRARIES)
+NESTED_VIEW_LIBRARIES["lib64/libtt_metal.so"] = "a0e321f812d830880ad6baec9760e070afac082d0b469ece3c749e93dd5e8c8d"
+from .installed_sdk import cache_libraries
+DEFERRED_CACHE_CONTRACTS = (DEFERRED_RESHAPE_LIBRARIES, WORKER_RESHAPE_LIBRARIES, NESTED_VIEW_LIBRARIES,
+                            *cache_libraries())
+
+
+def public_bf16_loss_capacity_pressure(program, failure, capacity):
+    """Recognize a measured BF16 vocabulary plane declined by stock loss preparation."""
+    from .ownership import _owned_arena_boundary
+    from tt_finetune.runtime.public_logits_loss_memory import PublicLogitsLossWorkspace
+
+    workspace = program.get(FIELD)
+    if (not workspace or workspace.get("contract") != COMPLETE_CONTRACT
+            or program.get("device_schedule", {}).get("mode") != "full_step_resident"
+            or capacity.get("kind") != "total_capacity"
+            or capacity.get("memory_domain", "DRAM") != "DRAM"
+            or failure.get("compile_load_failure", {}).get("genuine_CQ_drain") is not True
+            or failure["compile_load_failure"].get("numerical_submissions") != 0):
+        return None
+    boundary = _owned_arena_boundary(program, failure, metadata=True)
+    if boundary is None:
+        return None
+    block, event = boundary
+    instruction = program["blocks"][block][event]
+    if (instruction["kind"] != "submit" or
+            dict(block=block, event=event, binary=instruction["binary_id"]) not in workspace["sites"]):
+        return None
+    groups = _loss_modules(program)
+    modules = [row for group in groups for _, row in group if row["image"]["binary_id"] == instruction["binary_id"]]
+    if len(modules) != 1:
+        return None
+    metadata = modules[0]["metadata"]
+    if pin(metadata["path"]) != metadata:
+        raise ValueError("Stock loss allocation pressure lost its compiled metadata")
+    entry = read(metadata["path"])["programs"][instruction["program"]]
+    batch, sequence = program["geometry"]["B"], program["geometry"]["S"]
+    observed = capacity["allocator"]
+    if observed["banks"] != 8:
+        return None
+    matched_vocabularies = set()
+    for op in entry["operations"]:
+        if op["type_type"] != "MatmulOp":
+            continue
+        target = op["type"]["out"]["desc"]
+        shape = target["shape"]
+        if (len(shape) < 2 or prod(shape[:-1]) != batch * sequence
+                or target["layout"]["memory_desc"]["data_type"] != "BFloat16"):
+            continue
+        standard = PublicLogitsLossWorkspace(batch, sequence, shape[-1])
+        if standard.plane_bytes == observed["requested_aligned_per_bank"] * observed["banks"]:
+            matched_vocabularies.add(shape[-1])
+    if len(matched_vocabularies) != 1:
+        return None
+    vocabulary, = matched_vocabularies
+    return {"batch_size": batch, "sequence_length": sequence, "vocabulary_size": vocabulary,
+            "unplaceable_stock_plane_per_bank_bytes": observed["requested_aligned_per_bank"],
+            "deficit_all_banks_bytes": capacity["deficit_all_banks_bytes"]}
 
 
 def _tiled_reshape_shape(ref):
@@ -34,7 +111,7 @@ def _cached_reshape_mapping_classes(document, banks, alignment):
 
     result = {}
     for index, program in enumerate(document["programs"]):
-        counts = Counter()
+        classes = []
         for operation in program["operations"]:
             if operation["type_type"] != "ReshapeOp":
                 continue
@@ -47,14 +124,24 @@ def _cached_reshape_mapping_classes(document, banks, alignment):
                     != fields["out"]["desc"]["layout"]["memory_desc"]["data_type"]):
                 continue
             mapping = TiledReshapeMappingPlan(source, target, bank_count=banks, dram_alignment_bytes=alignment)
-            if mapping.mapping_required:
-                counts[mapping.physical_bytes // banks] += 1
-        if counts:
-            result[index] = counts
+            if not mapping.mapping_required:
+                continue
+            key = None
+            if (set(fields) == {"in", "out", "shape", "memory_config"}
+                    and fields["memory_config"] == {"buffer_type": "DRAM", "tensor_memory_layout": "Interleaved"}):
+                # The pinned single-chip path has one enabled mesh program cache.
+                # ReshapeView's hash includes input TensorSpec, output shape and
+                # placement, factory, optional core grid and mesh coordinates.
+                # DeviceStorage hashes no addresses. Compare the full descriptors
+                # to conservatively keep distinct runtime arguments apart.
+                key = dumps((fields["in"]["desc"], fields["out"]["desc"]), sort_keys=True)
+            classes.append((mapping.physical_bytes // banks, key))
+        if classes:
+            result[index] = classes
     return result
 
 
-def _add_cached_reshape_headroom(demand, program, bodies, banks, observation):
+def _add_cached_reshape_headroom(demand, program, bodies, banks, observation, *, sdk_libraries=None):
     """Retain the existing scratch plan and budget independent SDK owners."""
     alignment = observation.get("dram_alignment_bytes")
     # The qualified reshape estimator supplies the SDK's 16-byte segment padding.
@@ -63,30 +150,66 @@ def _add_cached_reshape_headroom(demand, program, bodies, banks, observation):
         alignment = 64
     if type(alignment) is not int or alignment <= 0:
         raise ValueError("Invalid DRAM alignment for cached reshape placement")
-    modules = {row["image"]["binary_id"]: row["metadata"] for row in program["modules"]}
+    modules = {row["image"]["binary_id"]: row for row in program["modules"]}
     compiled = {}
     classes = Counter()
+    count_shared_maps = sdk_libraries in (RESHAPE_CACHE_LIBRARIES, *DEFERRED_CACHE_CONTRACTS)
+    call_count = 0
     for block, completion in bodies:
+        # Price each compiled program separately in each body. In particular,
+        # this takes no cache credit across the startup-to-recurrent boundary.
+        visited_cache_keys = set()
         for call in program["blocks"][block][:completion]:
             if call["kind"] != "submit":
                 continue
-            metadata = modules[call["binary_id"]]
+            module = modules[call["binary_id"]]
+            metadata = module["metadata"]
             digest = metadata["sha256"]
             if digest not in compiled:
                 if pin(metadata["path"]) != metadata:
                     raise ValueError("Cached reshape sizing lost its compiled descriptor")
                 compiled[digest] = _cached_reshape_mapping_classes(read(metadata["path"]), banks, alignment)
-            # A repeated call can reuse a cache owner. Reserve for each
-            # reachable call because descriptor equality alone proves no reuse.
-            classes.update(compiled[digest].get(call["program"], {}))
+            for size, key in compiled[digest].get(call["program"], ()):
+                call_count += 1
+                if count_shared_maps and key is not None:
+                    identity = module["image"]["sha256"], digest, call["program"], key
+                    if identity in visited_cache_keys:
+                        continue
+                    visited_cache_keys.add(identity)
+                classes[size] += 1
     if classes:
         demand["cached_reshape_headroom"] = {
             "contract": "INTERLEAVED_TILED_RESHAPE_COMPILED_CALL_BOUND_V1",
             "dram_alignment_bytes": alignment,
             "map_classes": [[size, count] for size, count in sorted(classes.items())],
             "upper_bound_per_bank_bytes": sum(size * count for size, count in classes.items()),
+            "compiled_reshape_calls": call_count,
+            "shared_calls_proved_by_pinned_SDK_cache": call_count - sum(classes.values()),
         }
     return demand
+
+
+def refresh_cached_reshape_bound(program, banks, sdk_libraries):
+    """Reprice only a proved per-call bound of a reused numerical program."""
+    workspace = program.get(FIELD) or {}
+    old = workspace.get("cached_reshape_headroom")
+    variants = program.get("variant_schedule") or {}
+    if (not old or workspace.get("banks") != banks or sdk_libraries not in DEFERRED_CACHE_CONTRACTS
+            or variants.get("startup") or not variants.get("cycle")
+            or "first" not in program.get("completion_indices", {})
+            or old.get("dram_alignment_bytes") != 64
+            or old.get("shared_calls_proved_by_pinned_SDK_cache")):
+        return program
+    bodies = [("first", program["completion_indices"]["first"])]
+    bodies.extend((v["block"], v["completion_index"]) for v in variants["cycle"])
+    original = _add_cached_reshape_headroom({}, program, bodies, banks, old).get("cached_reshape_headroom")
+    fields = ("contract", "map_classes", "dram_alignment_bytes", "upper_bound_per_bank_bytes")
+    if not original or any(original[k] != old.get(k) for k in fields):
+        return program
+    fresh = _add_cached_reshape_headroom({}, program, bodies, banks, old, sdk_libraries=sdk_libraries)
+    if fresh["cached_reshape_headroom"]["shared_calls_proved_by_pinned_SDK_cache"] == 0:
+        return program
+    return dict(program, **{FIELD: dict(workspace, **fresh)})
 
 
 def _allocation_class(reference, banks, device_bytes):
@@ -385,7 +508,7 @@ def bind_finite_metadata_lifetimes(program):
     return encode_direct_lifetimes(result)
 
 
-def select(program, *, complete=False):
+def select(program, *, complete=False, sdk_libraries=None):
     """Size the workspace from its pressure seeds, then route the full verified walk."""
     schedule = program["variant_schedule"]
     if (program.get("direct_placement_scope") is None or program.get("trace_replay") is not False
@@ -432,12 +555,13 @@ def select(program, *, complete=False):
             if complete:
                 return _add_cached_reshape_headroom(
                     dict(demand, contract=COMPLETE_CONTRACT, banks=banks, page_bytes=4096, sites=sites),
-                    program, bodies_to_prepare, banks, observation)
+                    program, bodies_to_prepare, banks, observation, sdk_libraries=sdk_libraries)
             sites += _gradient_workspace_sites(program, sites, loss, banks, demand)
             return dict(demand, contract=CONTRACT, banks=banks, page_bytes=4096, sites=sites)
     if complete:
         demand = _compiled_temporary_workspace(program, bodies_to_prepare, banks, device_bytes)
         if demand is not None:
             return _add_cached_reshape_headroom(dict(demand, contract=COMPLETE_CONTRACT, banks=banks),
-                                                program, bodies_to_prepare, banks, observation)
+                                                program, bodies_to_prepare, banks, observation,
+                                                sdk_libraries=sdk_libraries)
     return None

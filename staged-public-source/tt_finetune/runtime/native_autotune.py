@@ -336,8 +336,10 @@ def run_native_autotune(backend,*,binding,prepared_data,tokenizer,data_config,re
                 save_optimizer_state=True,profile_product_boundaries=True)
             checked=prepared_data if baseline_tape is None else MatchedNativePrefix(prepared_data,baseline_tape)
             try:
-                result=launch(backend=temporary,binding=candidate.binding,prepared_data=checked,
-                    tokenizer=tokenizer,resume=resume,stop_after=window['updates'],inherited_lease=inherited)
+                from .._terminal import diagnostic_run
+                with diagnostic_run("Measuring optional tuning candidate"):
+                    result=launch(backend=temporary,binding=candidate.binding,prepared_data=checked,
+                        tokenizer=tokenizer,resume=resume,stop_after=window['updates'],inherited_lease=inherited)
                 measurement,tape,signature=measured_candidate(candidate,result,prepared_data=checked,window=window,
                     resume=resume,initial=initial,maximum=maximum,source_free=source_free)
                 if baseline_tape is None:

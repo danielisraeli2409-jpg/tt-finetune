@@ -61,9 +61,10 @@ class DenseDestinations:
             prepared = (symbolic_device_seed(shape, dtype, (self.namespace << 24) | serial, prefix=prefix)
                         if self.device.type == 'xla' else None)
             if prepared is None:
-                seed = torch.zeros(shape,dtype=dtype)
-                seed.reshape(-1)[:12].copy_(torch.tensor(prefix,dtype=dtype))
-                prepared = seed.to(self.device)
+                # Like streamed projection buffers, each DPS destination has
+                # a private tag and a bitwise zero tail, even after retirement.
+                from .streamed_state import upload_streamed_seed
+                prepared = upload_streamed_seed(self.device, shape, dtype, prefix)
             self.values[name] = prepared
             self._identities[name] = (serial,tuple(shape),dtype)
         value = self.values[name]

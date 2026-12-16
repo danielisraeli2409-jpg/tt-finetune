@@ -333,6 +333,8 @@ def _logical_memory_accounting(model, config, architecture_report) -> dict:
     memory_mode = getattr(model, "_tt_memory_mode_report", None)
     return {
         "contract": "logical_tensor_state_plus_labelled_workspace_estimates_v1",
+        "trainable_parameters": sum(p.numel() for p in trainable),
+        "total_parameters": sum(p.numel() for _, p in named),
         "frozen_parameter_logical_bytes": frozen_bytes,
         "trainable_parameter_logical_bytes": trainable_bytes,
         "gradient_logical_bytes": trainable_bytes,
@@ -976,6 +978,11 @@ def _run_public_resident_training(
         if stack_implementation == DENSE_STREAMED_IMPLEMENTATION:
             from .runtime.dense_executor import build_dense_executor
             build_executor = build_dense_executor
+            reserve = getattr(config, "_tt_native_dense_gradient_window", None)
+            if reserve is not None:
+                if config.gradient_accumulation_steps != reserve["max_microbatches"]:
+                    raise ValueError("Dense accumulation differs from the physical owner")
+                model._tt_native_dense_gradient_window = reserve
             if dense_layerwise is not None:
                 executor_options['variable_layerwise'] = True
             executor_options['frozen_rotary_compile_options']=dict(compile_policy['options'])
@@ -1186,8 +1193,8 @@ def _run_public_resident_training(
         lora_plus_lr_ratio=getattr(config,'lora_plus_lr_ratio',None),
         optimizer_schedule_changes=getattr(config,'_tt_native_optimizer_schedule_changes',False),
         execution_graph_layout=getattr(config,"execution_graph_layout","auto"),
-        prepared_dense_update_geometries=(
-            dataset._prepared_single_frame_update_geometries() if dense_layerwise is not None else None),
+        prepared_dense_frame_windows=(
+            dataset._prepared_dense_frame_windows() if dense_layerwise is not None else None),
         prepared_dense_training_horizon=(
             planned_steps if dense_layerwise is not None and eval_dataloader is None
             and compile_sequence_buckets is None and (stop_after is None or stop_after >= planned_steps) else None),
@@ -1314,8 +1321,23 @@ def _run_public_resident_training(
             checkpoint_name="final_model.pth" if final else None,
         )
 
+    from .runtime import worker_fences
+
     def on_step(record, state):
         nonlocal compile_stage_completed
+        worker_fences.observe("end", record.step - 1)
+        due = (checkpoint_manager.should_save_checkpoint(record.step) or
+               (observed_epoch_ends is not None and actual_epoch_end(record)
+                and checkpoint_manager.should_save_checkpoint(record.step, epoch=record.epoch + 1)))
+        if worker_fences.collecting():
+            if due:
+                # Mirror the device reads of save_checkpoint, without ever
+                # publishing a checkpoint from a dry worker.
+                worker_fences.observe("checkpoint-read", record.step - 1)
+                operations.sync_model_for_checkpoint()
+                operations.optimizer.state_dict()
+                worker_fences.observe("checkpoint-done", record.step - 1)
+            return
         if not compile_stage_completed:
             record_stage("device_compile_and_first_step", "completed")
             record_stage("steady_training", "started")
@@ -1335,10 +1357,10 @@ def _run_public_resident_training(
         if (record.step == 1 or record.step % config.steps_freq == 0
                 or record.step == planned_steps or eval_event):
             logger.info(format_training_progress(**progress))
-        if (checkpoint_manager.should_save_checkpoint(record.step) or
-                (observed_epoch_ends is not None and actual_epoch_end(record)
-                 and checkpoint_manager.should_save_checkpoint(record.step, epoch=record.epoch + 1))):
+        if due:
+            worker_fences.observe("checkpoint-read", record.step - 1)
             path = save_checkpoint(record, state)
+            worker_fences.observe("checkpoint-done", record.step - 1)
             checkpoint_events.append({"step": record.step, "path": path})
         metrics.update({
             "global_steps": record.step,
@@ -1371,6 +1393,7 @@ def _run_public_resident_training(
     )
     record_stage("training_schedule_setup", "completed")
     record_stage("device_compile_and_first_step", "started")
+    worker_fences.observe("prepared")
     state, records = loop.run(
         dataloader_factory,
         observed_epoch_ends=observed_epoch_ends,
@@ -1397,7 +1420,17 @@ def _run_public_resident_training(
         metrics["final_validation_loss"] = final_eval["loss"]
         if len(evaluation.events) > eval_count:
             logger.info(format_evaluation_progress(final_eval))
+    worker_fences.observe("export-read")
+    if worker_fences.collecting():
+        if (operations.optimizer_steps != loop_steps or state.optimizer_step != loop_steps
+                or len(records) != loop_steps):
+            raise RuntimeError("Incomplete PJRT resource walk")
+        operations.sync_model_for_checkpoint()
+        operations.optimizer.state_dict()
+        worker_fences.observe("terminal")
+        raise worker_fences.Collected
     checkpoint = save_checkpoint(state.optimizer_step, state, final=True)
+    worker_fences.observe("terminal")
     checkpoint_payload = torch.load(checkpoint, map_location="cpu")
     packed_checkpoint = checkpoint_payload.get("optimizer_state_dict", {})
     optimizer_sections,resume_state_saved=_resident_optimizer_sections(torch,executor,packed_checkpoint)

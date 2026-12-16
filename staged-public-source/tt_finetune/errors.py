@@ -69,8 +69,7 @@ def classify_runtime_error(error: BaseException | str) -> TTFinetuneError:
             return TTRuntimeError("HOST RESOURCE LIMIT: host allocation failed; no Blackhole allocation failure is established. Detail: "+text)
     if re.search(r"out of memory|\boom\b|dram capacity|cannot allocate", lowered):
         return TTOutOfMemoryError(
-            "The requested model/profile exceeded this P150a's device memory. "
-            "Reduce model size, sequence length, batch size, or LoRA rank. "
+            "The runtime reported a memory allocation problem. "
             f"Runtime detail: {text}"
         )
     if "unsupported" in lowered and any(
@@ -92,8 +91,6 @@ def classify_runtime_error(error: BaseException | str) -> TTFinetuneError:
             "circular buffers",
             "exceeds max l1 size",
             "exceeds l1",
-            "unsupported geometry",
-            "unsupported shape",
         )
     ):
         return TTUnsupportedGeometryError(
@@ -102,6 +99,8 @@ def classify_runtime_error(error: BaseException | str) -> TTFinetuneError:
             "batch size, or LoRA rank, or choose a qualified geometry. "
             f"Runtime detail: {text}"
         )
+    if "unsupported geometry" in lowered or "unsupported shape" in lowered:
+        return TTUnsupportedGeometryError("The selected operation cannot represent this tensor geometry. Detail: " + text)
     if "requested type t does not match the underlying buffer type" in lowered:
         # A runtime storage assertion may mention TTMLIR or a compiled-cache
         # path in its stack. Those names are not evidence of compiler failure.

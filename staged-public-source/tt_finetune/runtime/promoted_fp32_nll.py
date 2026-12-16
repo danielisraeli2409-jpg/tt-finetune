@@ -34,6 +34,16 @@ def source_unit_loss_scope(accumulation_steps):
         _source_unit_loss.reset(marker)
 
 
+def fp32_nll_row_tile(vocabulary_size):
+    # At most 64 MiB for one ordinary FP32 row tile, and at most 128 rows.
+    # The single /32 row tile remains explicit even for very wide vocabularies.
+    return min(128,max(32,((64 << 20)//(vocabulary_size*4)//32)*32))
+
+
+def source_unit_loss_enabled():
+    return _source_unit_loss.get()
+
+
 class FP32NLLWords:
     def __init__(self, *, rows, vocabulary_size, ignored_index, device, boundary):
         NLLLossWordsPlan(rows, vocabulary_size, 'target_weights', ignored_index)
@@ -43,9 +53,7 @@ class FP32NLLWords:
         self.boundary = boundary
         self.boundary_calls = self.completed_calls = 0
         self.state = 'idle'
-        # At most 64MiB for one ordinary FP32 row tile, and at most 128 rows.
-        # The unavoidable single /32 row tile remains explicit for very wide V.
-        self.row_tile = min(128, max(32, ((64 << 20) // (vocabulary_size * 4) // 32) * 32))
+        self.row_tile = fp32_nll_row_tile(vocabulary_size)
         self._inflight = None
 
     def _complete(self, outputs, names=()):
@@ -255,10 +263,15 @@ def prepare_source_loss(engine, sequences, vocabulary_size, ignored_index):
     if batch != 1:
         from .dense_phased_sequential_engine import PhasedSequentialTrainingEngine
         from .dense_two_axis_phased_attention import COMPACT
+        from .dense_ordinal_affine_engine import OrdinalAffineTrainingEngine
+        from .dense_ordinal_mqa_attention import COMPACT as ORDINAL_COMPACT
 
-        if (not isinstance(engine, PhasedSequentialTrainingEngine)
-                or engine.profile.batch_size != batch
-                or engine.profile.attention_memory_policy != COMPACT):
+        profile = engine.profile
+        phased = isinstance(engine,PhasedSequentialTrainingEngine) and profile.attention_memory_policy==COMPACT
+        affine = (isinstance(engine,OrdinalAffineTrainingEngine) and profile.promoted_layer_bindings is not None
+                  and profile.promoted_probability_plans is not None
+                  and profile.attention_memory_policy==ORDINAL_COMPACT)
+        if not (phased or affine) or profile.batch_size!=batch:
             return None
     sequence, = sequences
     if (sequence % 32 or engine.head.dtype not in (torch.bfloat16, torch.float32)

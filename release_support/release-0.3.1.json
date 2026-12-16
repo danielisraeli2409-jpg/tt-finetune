@@ -1,0 +1,242 @@
+{
+  "name": "tt-finetune",
+  "version": "0.3.1",
+  "commit": "1e5d58c955cdf9640719cd9306c70b3e36f07663",
+  "source_manifest_sha256": "c9b579142ac5b9f9ac4c16a1ceea92447d824860b9b3f4b766eaf554bf61f1cc",
+  "wheel_manifest_sha256": "1ded7579ba926758396f2101398f8865eaa8aa00682a807b8ae10ac28339b4f7",
+  "wheels": [
+    {
+      "project": "tt-finetune-data",
+      "url": "https://files.pythonhosted.org/packages/2c/cc/60189e7b284ca340ae1f68994ea69792e03cdcafe415135323e0a3e05f96/tt_finetune_data-0.3.1-py3-none-any.whl",
+      "filename": "tt_finetune_data-0.3.1-py3-none-any.whl",
+      "sha256": "f95a5142ba5a61e81d6645aca39751b70eb85c8d466a5652c1b1d9c73eea34cf",
+      "size": 92671,
+      "uploaded": "2026-12-16T14:06:46.757820Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-007",
+      "url": "https://files.pythonhosted.org/packages/34/48/4dc26d57c59c5c041a7ec435379e959e37164d05784ae3f70ef23ca8fb21/tt_finetune_runtime_payload_007-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_007-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "7dee2944c9bb952c7c0f0c271ac3e78b5de84320dd7aa086b941dc55bcef4823",
+      "size": 48592322,
+      "uploaded": "2026-12-16T14:09:48.132490Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-001",
+      "url": "https://files.pythonhosted.org/packages/7a/81/fde43ca4c17b518c48e233449fb5afcb7cf0cda8c3985c8ac0a1ea794f62/tt_finetune_runtime_payload_001-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_001-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "ff3ac3d40493b88d546546eb8f296f9e03853e323a39e3cf71b36f33f0fe6d16",
+      "size": 84352887,
+      "uploaded": "2026-12-16T14:11:18.295802Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-002",
+      "url": "https://files.pythonhosted.org/packages/70/62/afca6338f88ccfbe17afc3710395bd2d1c29b1e4966eca9b2da0756ef5a9/tt_finetune_runtime_payload_002-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_002-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "aaf429d4a2bba4b5ac8aea6ee041872456ef67648287e3ea0e318cc3554fb85f",
+      "size": 84352887,
+      "uploaded": "2026-12-16T14:13:37.465100Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-003",
+      "url": "https://files.pythonhosted.org/packages/88/1c/6bdd21ef602d3421ec4a7728403fdd7efa5682a644c52812b523f2b40c7d/tt_finetune_runtime_payload_003-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_003-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "5f74ac4674be66932d67c2bb6fd0be46ddebca768bf4505c366887be227d79ba",
+      "size": 84352887,
+      "uploaded": "2026-12-16T14:15:56.114195Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-004",
+      "url": "https://files.pythonhosted.org/packages/69/cf/c30c334ac6300480504bf9a8ccb1e199ae22c0f7cbbb32215f5284767a69/tt_finetune_runtime_payload_004-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_004-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "6e0837818a4c05cdf103d6c1de3c9e667f94593f692bd75367e3d515119a96b2",
+      "size": 84352887,
+      "uploaded": "2026-12-16T14:18:18.505054Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-005",
+      "url": "https://files.pythonhosted.org/packages/34/b6/662012fce8d05a717e15a85ec147fce1960bb09b015b6579e0aa6a329a23/tt_finetune_runtime_payload_005-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_005-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "f9f4f321a779e850d88af00de7e1512077f5cdfab2133991a6991e3a9f1d2343",
+      "size": 84352887,
+      "uploaded": "2026-12-16T14:19:53.250228Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime-payload-006",
+      "url": "https://files.pythonhosted.org/packages/db/33/34fea66ed79b40d7539878298ba6dc005f811278593f8ca0df356e62a0c3/tt_finetune_runtime_payload_006-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime_payload_006-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "206387f7f7ced15ca8cd8206163e21d6e4d70233875324c19a823c33332d7748",
+      "size": 84352882,
+      "uploaded": "2026-12-16T14:21:29.060156Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-runtime",
+      "url": "https://files.pythonhosted.org/packages/4d/8c/7d1aba3c60cd6f70525824fde3c204695903878996235ce89ca3421f4eb2/tt_finetune_runtime-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_runtime-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "9529fe0e1094ddd4cf13db3bd045be65692400c695439de6269a4474efeb7b3a",
+      "size": 978982,
+      "uploaded": "2026-12-16T14:22:12.544761Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-kernels",
+      "url": "https://files.pythonhosted.org/packages/8e/d3/e809cc4294dce901b96ae01ada02354ebf0c4a6c0fd0133713b47b14dfe8/tt_finetune_kernels-0.3.1-py3-none-any.whl",
+      "filename": "tt_finetune_kernels-0.3.1-py3-none-any.whl",
+      "sha256": "a832fbd632d87a10dfd21c5c451f07d86c746b41d151068f1612fc15cf2b5622",
+      "size": 1491406,
+      "uploaded": "2026-12-16T14:23:55.906202Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-engine",
+      "url": "https://files.pythonhosted.org/packages/0b/ae/5bdd1182cb8cb6fe34473b1ce0c84b953c3009cc1288c9db4d4ee0c27d51/tt_finetune_engine-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "filename": "tt_finetune_engine-0.3.1-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "99152a9cfbe525c6a20370bafa3bc81b6f91da82ae284069f840b8d70fcbf8f9",
+      "size": 31364624,
+      "uploaded": "2026-12-16T14:25:50.839438Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune-core",
+      "url": "https://files.pythonhosted.org/packages/9c/ab/c0cce45c4f20f20dd4d597e67b5abe3cba0928d6f6b8276b66d5c26d22c4/tt_finetune_core-0.3.1-py3-none-any.whl",
+      "filename": "tt_finetune_core-0.3.1-py3-none-any.whl",
+      "sha256": "8738389b2ccccb0197e8622de13459badf26833764989389b4933330550d9a61",
+      "size": 160013,
+      "uploaded": "2026-12-16T14:27:37.539100Z",
+      "downloaded_and_hashed": true
+    },
+    {
+      "project": "tt-finetune",
+      "url": "https://files.pythonhosted.org/packages/7a/3a/dd2a2376c4f4ec6afcbb78f469270f781e46d7dee67cf6a8dc029228c250/tt_finetune-0.3.1-py3-none-any.whl",
+      "filename": "tt_finetune-0.3.1-py3-none-any.whl",
+      "sha256": "7168d950542a0d58ac1627b324a65e4075ed914d2c07819673a1d2189416875d",
+      "size": 6397,
+      "uploaded": "2026-12-16T14:29:20.042495Z",
+      "downloaded_and_hashed": true
+    }
+  ],
+  "public_install": {
+    "request": "pip install tt-finetune",
+    "python": "3.12.14",
+    "pip": "25.0.1",
+    "total_packages": 106,
+    "tt_wheels": 13,
+    "all_sha256_match": true,
+    "public_index_only": true,
+    "cli_and_api": "PASS",
+    "pip_check": "PASS",
+    "report_sha256": "0a313db0d22145c082b6c831015b8d7411d44be95742a1e89f5bf127766be379"
+  },
+  "hardware": {
+    "smoke": {
+      "status": "passed",
+      "device": "xla:0",
+      "exact": true,
+      "elapsed_seconds": 2.5496280400002433
+    },
+    "training": "Qwen/Qwen2.5-0.5B",
+    "precision": "BF16",
+    "rank": 8,
+    "batch": 1,
+    "sequence_length": 128,
+    "updates": 5,
+    "losses": [
+      9.4375,
+      5.28125,
+      6.875,
+      6.40625,
+      7.0
+    ],
+    "mode": "Full Resident",
+    "checkpoint_matches": [
+      2,
+      4,
+      5
+    ],
+    "adapter_tensors": 96,
+    "source_updates": 0,
+    "automatic_smoke_updates": 0,
+    "closed": true,
+    "example_sha256": "c06697a9e6c6875d33196f15733a9229a6bd4845d16f2f564b7624c3aa78746e",
+    "reference": "Build 24, identical example. Data-processing fingerprints reconstructed separately.",
+    "status": "PASS"
+  },
+  "compatible_installation": {
+    "device": "Tenstorrent Blackhole P150a, one per invocation",
+    "glibc_min": "2.39",
+    "libstdcpp_symbols": [
+      "GLIBCXX_3.4.32",
+      "CXXABI_1.3.15"
+    ],
+    "platform": "x86_64 Linux",
+    "prerequisites": "README.md",
+    "python": "CPython 3.12"
+  },
+  "dependency_first_order": [
+    "tt-finetune-data",
+    "tt-finetune-runtime-payload-007",
+    "tt-finetune-runtime-payload-001",
+    "tt-finetune-runtime-payload-002",
+    "tt-finetune-runtime-payload-003",
+    "tt-finetune-runtime-payload-004",
+    "tt-finetune-runtime-payload-005",
+    "tt-finetune-runtime-payload-006",
+    "tt-finetune-runtime",
+    "tt-finetune-kernels",
+    "tt-finetune-engine",
+    "tt-finetune-core",
+    "tt-finetune"
+  ],
+  "sdk": {
+    "cluster": "7b2176e2fe913089f8cd2be9dfb738ead6e7aa27",
+    "deferred_bundle": "aa75a7c8cbc24e126325cd6384d68e499bb2b793636b5fd324d4cdeeb357b9f9",
+    "metal_base": "40026a0bd42d7db8a7a7f2ce9324a28aace78743",
+    "patches": [
+      "tools/release_sdk/exact-placement.patch",
+      "tools/release_sdk/physical-bank-extent.patch",
+      "tools/release_sdk/worker-l1-domain.patch"
+    ],
+    "runtime_bundle": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+    "tracy": "27221a69789f24d492135093e096b978b4ca3a68",
+    "ttmlir": {
+      "flatc_sha256": "4ea469962ceac487192617e4ba568c994b460e14ce7f3259e83edf27532c4213",
+      "generated_header_sha256": "d342ab13562c55d3e52bb4e16063f660e9104c9e165891b1cd3843cbcc34c684",
+      "revision": "9f06802f5494f41ccdce4d3f725462f7ce13cdc1"
+    },
+    "umd": "bc77ac2f7382ffeb9fa5430055f0854d53979489"
+  },
+  "github_repo": "danielisraeli2409-jpg/tt-finetune",
+  "github_tag": "v0.3.1",
+  "build": 56,
+  "source_paths": 3795,
+  "source_tree_sha256": "60d0ebc26d989d5a6754046964ac01a533b0874e6cffb7d527f09bf13bed6582",
+  "pytorch": {
+    "url": "https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "sha256": "f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338"
+  },
+  "resources": [
+    {
+      "filename": "TT-Finetune-0.3.1-notices.zip",
+      "size": 359282,
+      "sha256": "8b5dd6955dc419099df012cd7769839a3df888d460af14433128d8df7656fe6f"
+    },
+    {
+      "filename": "tt-finetune-0.3.1-build-inputs.tar.zst",
+      "size": 1475070840,
+      "sha256": "fd2a07bdd56fbdbf54de8583b12dfa49983531342e0e55fca1ddcdf261f3cd6b"
+    },
+    {
+      "filename": "tt-finetune-0.3.1-corresponding-sources.tar.zst",
+      "size": 265242044,
+      "sha256": "14746b1dfe733075bb0418241e8c4126a4e16855d03dcad0155f46a246856d13"
+    }
+  ]
+}

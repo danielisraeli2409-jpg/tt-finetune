@@ -193,8 +193,8 @@ def run(request_path):
     if policy.get('streamed_family')=='original_tt':
         os.environ[numerical_key]='original_tt'
         @functools.wraps(original_streamed_candidate)
-        def source_streamed_candidate(model,config):
-            candidate=original_streamed_candidate(model,config)
+        def source_streamed_candidate(model, config, *, declines=None):
+            candidate = original_streamed_candidate(model, config, declines=declines)
             if candidate is not None:
                 plan = candidate[0].plan
                 requested = str(getattr(config, 'tt_attention_backend', 'auto'))

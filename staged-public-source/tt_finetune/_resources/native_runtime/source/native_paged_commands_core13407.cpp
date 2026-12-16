@@ -1,4 +1,52 @@
 #include "tt/runtime/runtime.h"
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+#include "recording_preflight.hpp"
+#endif
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+#include "controller_placement.hpp"
+#include "impl/context/metal_context.hpp"
+#include "Constants.h"
+
+// TTMLIR reserves a small sharded pool by default. Use the same HAL geometry
+// as Device::initialize for this choice, never as permission to place a CB.
+// Both mock and real controllers still verify the resulting allocator, every
+// observed CB and every allocation against the bound recording plan.
+static bool request_full_interleaved_l1(const nlohmann::json& plan) {
+    using namespace tt::tt_metal;
+    constexpr auto key="experimental_adaptive_L1_workspace";
+    // The recording allocator verifies interleaved owners only. A static
+    // zero-tensor policy can keep both guard pages in exactly the same upper
+    // SRAM window by opening the entire bank as interleaved L1. The guards
+    // still span every worker and retain their CB and poison checks.
+    constexpr auto guards="experimental_zero_request_sharded_small_L1_guards";
+    if(plan.contains(guards)) {
+        const auto& selected=plan.at(guards);
+        if(plan.contains(key) || !plan.contains("experimental_private_L1_workspace") ||
+           selected.at("contract")!="ZERO_REQUEST_SHARDED_SMALL_L1_GUARDS_V1" ||
+           selected.at("source_static_L1_and_small_tensor_outputs_absent")!=true)
+            throw std::runtime_error("Invalid zero-request L1 ownership policy");
+        return true;
+    }
+    if(!plan.contains(key)) return false;
+    const auto& policy=plan.at(key);
+    if(policy.at("contract")!="ACTUAL_PREPARATION_REQUESTS_AND_ALLOCATOR_L1_GEOMETRY_V1" ||
+       policy.at("actual_allocator_geometry_at_preparation")!=true ||
+       policy.at("require_zero_L1_SMALL_requests")!=true) return false;
+    const auto& hal=MetalContext::instance().hal();
+    const auto core=HalProgrammableCoreType::TENSIX;
+    const uint64_t end=hal.get_dev_addr(core,HalL1MemAddrType::BASE)+
+                       hal.get_dev_size(core,HalL1MemAddrType::BASE);
+    const uint64_t available=hal.get_dev_size(core,HalL1MemAddrType::DEFAULT_UNRESERVED);
+    const uint64_t align=std::max(hal.get_alignment(HalMemType::DRAM),hal.get_alignment(HalMemType::L1));
+    if(!align || !available || end<available) throw std::runtime_error("Invalid worker L1 geometry");
+    const uint64_t base=((end-available+align-1)/align)*align;
+    const uint64_t small=((tt::constants::L1_SMALL_SIZE+align-1)/align)*align;
+    if(end<base || small>end-base) throw std::runtime_error("Invalid default L1 partition");
+    for(const auto& term:policy.at("CB_frontier_terms"))
+        if(term.at("total_descriptor_bytes").get<uint64_t>()>end-base-small) return true;
+    return false;
+}
+#endif
 #include <dlfcn.h>
 #include <sched.h>
 #include <functional>
@@ -63,7 +111,7 @@ extern "C" void tt_owned_phase_workspace_add_segment(uint64_t);
 extern "C" void tt_owned_phase_workspace_release_metadata_DRAM();
 extern "C" void tt_owned_phase_workspace_size_placement();
 extern "C" void tt_owned_phase_workspace_set_offset_plan(const char*);
-extern "C" void tt_owned_phase_workspace_finish_metadata();
+extern "C" void tt_owned_phase_workspace_finish_metadata(int);
 extern "C" void tt_owned_phase_workspace_routing(int);
 extern "C" void tt_owned_phase_execution_window(int);
 extern "C" uint64_t tt_owned_phase_submissions();
@@ -82,6 +130,9 @@ extern "C" uint64_t tt_owned_phase_workspace_L1_poison();
 extern "C" void tt_owned_phase_receipt_tag(const char*,uint64_t,uint64_t,uint64_t);
 extern "C" void tt_native_resource_tag11563(const char*,uint64_t,uint64_t,uint64_t);
 extern "C" void tt_owned_phase_receipt_cell(uint64_t,tt::tt_metal::Buffer*);
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+extern "C" bool tt_owned_phase_distinct_symbolic_owners(tt::tt_metal::Buffer*,tt::tt_metal::Buffer*);
+#endif
 #include "HOST_private_source_backing8224.h"
 #include "native_binary_images.hpp"
 #include "native_previous_occurrence_owner.hpp"
@@ -1135,6 +1186,11 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
   need(!scope_owners_quarantined,"prior failed drain;process reuse forbidden");
   need(provider&&steps>=1&&steps<=16777216&&flags<=2,"invalid runtime count/provider/diagnostic flags");
   const bool diagnostic=flags==1, observe_prelaunch_allocations=flags==2;
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+  need(observe_prelaunch_allocations&&physical&&std::string_view(physical)=="SDK_MOCK_RECORD_ONLY",
+       "This controller build only collects mock resource requirements");
+  tt_finetune::preflight::Session recording_preflight(word_path);
+#endif
   configure();allocation_views=J::array();
   std::ifstream file(path);need(bool(file),"compact artifact missing");J plan;file>>plan;
   const bool public_training=plan.value("public_training_contract",J::object()).value("contract",std::string())=="PREPARED_NATIVE_PUBLIC_TRAINING_V1";
@@ -1619,6 +1675,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
         "unqualified clean step timing contract");
   }
   uint64_t rms_target_disjoint_checks11889=0;
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+  uint64_t rms_symbolic_owner_checks=0;
+#endif
   const bool rms_row_replicas11882=plan.contains("experimental_source_exact_RMS_row_replicas");
   const J rms_probe=plan.value("native_RMS_replica_source_transport_probe",J::object());
   const bool exact_rms_probe=public_training&&steps==5&&!rms_probe.empty()
@@ -1843,6 +1902,81 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    if(direct_placement)std::cerr<<"NATIVE_DIRECT_BINARY_SNAPSHOTS "<<J{
     {"immutable_payloads",snapshots.size()},{"stored_bytes",snapshots.bytes()},
     {"independent_binary_instances",r.binaries.size()}}.dump()<<"\n";
+  }
+
+  struct LiteralReplay {
+   size_t producer,read,source;
+   std::vector<size_t> targets;
+   uint64_t parent,binary;
+  };
+  std::map<std::string,std::map<size_t,LiteralReplay>> literal_producers;
+  std::map<std::string,std::multimap<size_t,size_t>> literal_consumers;
+  size_t literal_recorded=0,literal_prepared=0,literal_count=0;
+  if(plan.contains("deferred_activation_replay")){
+#if !defined(TT_FINETUNE_SDK_PREFLIGHT) && !defined(TT_FINETUNE_BIND_RECORDING)
+   throw std::runtime_error("Activation replay requires an approved SDK placement");
+#else
+   const auto& policy=plan.at("deferred_activation_replay");
+   need(direct_placement&&policy.at("contract")=="LITERAL_TTNN_EXPORTED_ACTIVATION_REPLAY_V1"&&
+    plan.at("device_schedule").at("mode")=="full_step_resident"&&
+    !plan.contains("evaluation_schedule")&&!plan.contains("checkpoint_schedule")&&
+    !plan.contains("first_gradient_observation")&&policy.at("blocks").size()==2,"activation replay ownership scope changed");
+   native_binary_images::Snapshots slices;
+   uint64_t next_replay_id=1;
+   std::set<uint64_t> prefix_ids;
+   if(plan.contains("experimental_device_prefix_initializers"))
+    for(const auto& row:plan.at("experimental_device_prefix_initializers").at("modules"))
+     prefix_ids.insert(row.at("binary_id").get<uint64_t>());
+   for(const auto& row:policy.at("images"))slices.stage(row.at("path").get<std::string>());
+   slices.seal();
+   for(const auto& [name,rows]:policy.at("blocks").items()){
+    const auto& block_json=plan.at("blocks").at(name);
+    for(const auto& row:rows){
+     const auto parent=row.at("original").get<uint64_t>();
+     const auto& image=policy.at("images").at(row.at("parent").get<std::string>());
+     const auto& scope=image.at("scope");
+     while(next_replay_id<UINT64_MAX&&(r.binaries.count(next_replay_id)||prefix_ids.count(next_replay_id)))
+      ++next_replay_id;
+     need(next_replay_id<UINT64_MAX,"no independent activation binary id");
+     const auto number=next_replay_id++;
+     ++literal_count;
+     LiteralReplay item{row.at("producer"),row.at("replay_before"),slot.at(row.at("source").get<uint64_t>()),{},parent,number};
+     const auto& producer=block_json.at(item.producer);
+     need(item.producer<item.read&&item.read<block_json.size()&&producer.at("binary_id")==parent&&producer.at("program")==0&&
+          producer.at("outputs").at(scope.at("retained").get<size_t>())==row.at("source"),"activation replay producer changed");
+     auto replay=slices.load(image.at("path").get<std::string>());
+     check_binary(replay);
+     auto inputs=J::parse(replay.getProgramInputsAsJson(0));
+     auto outputs=J::parse(replay.getProgramOutputsAsJson(0));
+     auto prior=J::parse(r.binaries.at(parent).getProgramOutputsAsJson(0));
+     const auto& original=r.binaries.at(parent);
+     need(original.getNumPrograms()==replay.getNumPrograms(),"literal replay private program count changed");
+     for(uint32_t q=1;q<replay.getNumPrograms();++q){
+      need(replay.isProgramPrivate(q)&&original.isProgramPrivate(q)&&
+       original.getProgramInputsAsJson(q)==replay.getProgramInputsAsJson(q)&&
+       original.getProgramOutputsAsJson(q)==replay.getProgramOutputsAsJson(q)&&
+       original.getProgramOpsAsJson(q)==replay.getProgramOpsAsJson(q),"literal replay constant changed");
+     }
+     auto operations=J::parse(original.getProgramOpsAsJson(0));
+     auto restricted=J::parse(replay.getProgramOpsAsJson(0));
+     need(restricted.size()==scope.at("indices").size(),"literal replay operation count changed");
+     for(size_t j=0;j<restricted.size();++j)
+      need(restricted.at(j)==operations.at(scope.at("indices").at(j).get<size_t>()),"replay operation remapped");
+     need(inputs.size()==1&&inputs.at(0)==prior.at(scope.at("retained").get<size_t>())&&
+          outputs.size()==row.at("outputs").size()&&!outputs.empty(),"activation replay ABI mismatch");
+     for(size_t i=0;i<outputs.size();++i){
+      const auto output=scope.at("outputs").at(i).get<size_t>();
+      need(outputs.at(i)==prior.at(output)&&producer.at("outputs").at(output)==row.at("outputs").at(i),
+           "activation replay output changed");
+      item.targets.push_back(slot.at(row.at("outputs").at(i).get<uint64_t>()));
+     }
+     need(r.binaries.emplace(number,std::move(replay)).second&&
+      literal_producers[name].emplace(item.producer,item).second,"duplicate activation replay");
+     literal_consumers[name].emplace(item.read,item.producer);
+    }
+   }
+   need(literal_count>0,"empty activation replay");
+#endif
   }
   const auto &scalar=plan.at("scalar_module").at("definition");const auto &variant=scalar.at("reusable_variant");
   const bool optimizer_inputs_in_body=plan.at("scalar_module").value("contract",std::string())=="NO_EXTERNAL_OPTIMIZER_SCALARS_V1";
@@ -2682,8 +2816,38 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
   if(direct_placement)preparation_clocks["runtime_HOST_inputs_and_images_prepared"]=ns();
   need(getNumAvailableDevices()==1,"one leased chip required");MeshDeviceOptions options;
   options.deviceIds={0};options.meshShape=std::vector<uint32_t>{1,1};options.numHWCQs=1;options.enableProgramCache=true;options.traceRegionSize=0;
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+  const bool full_interleaved_l1=request_full_interleaved_l1(plan);
+  if(full_interleaved_l1) options.l1SmallSize=0;
+#endif
   phase="open_compact_prepared_program";r.device=openMeshDevice(options);auto device=*r.device;
-  need(getNumHwCqs(device)==1&&getTraceRegionSize(device)==0,"queue/trace contract");auto fds=fd_json(physical);
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+  if(full_interleaved_l1) {
+    auto& opened=device.as<tt::tt_metal::distributed::MeshDevice>(DeviceRuntime::TTNN);
+    need(opened.allocator_impl()->get_config().l1_small_size==0&&
+         opened.get_device(0,0)->allocator_impl()->get_config().l1_small_size==0,"inconsistent worker L1 partition");
+  }
+#endif
+  need(getNumHwCqs(device)==1&&getTraceRegionSize(device)==0,"queue/trace contract");
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+  recording_preflight.opened(device.as<tt::tt_metal::distributed::MeshDevice>(DeviceRuntime::TTNN));
+  const std::string fds="[]";
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+  need(!std::filesystem::exists(std::string(word_path)+".approved.json"),"cannot apply a physical approval during discovery");
+#endif
+#else
+  auto fds=fd_json(physical);
+#endif
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+  tt_finetune::controller_placement::Guard recording_placement;
+  const bool describe_only=
+#ifdef TT_FINETUNE_BIND_RECORDING
+    false;
+#else
+    !std::filesystem::exists(std::string(word_path)+".approved.json");
+#endif
+  recording_placement.begin(device.as<tt::tt_metal::distributed::MeshDevice>(DeviceRuntime::TTNN),word_path,describe_only);
+#endif
   if(direct_placement)preparation_clocks["runtime_device_opened"]=ns();
   {
    auto*mesh=&device.as<tt::tt_metal::distributed::MeshDevice>(DeviceRuntime::TTNN);
@@ -3021,8 +3185,13 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
         getTensorDataType(host_anchor)==tt::target::DataType::Float32&&
         getTensorElementSize(host_anchor)==4,"private anchor output ABI");
    auto raw=getTensorDataBuffer(host_anchor);
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+   need(raw.size()==128,"private anchor transfer extent changed");
+   recording_preflight.stage("physical_check_pending/private_completion_anchor");
+#else
    need(raw.size()==128&&std::memcmp(raw.data(),scalar_values.data(),128)==0,
         "private counter anchor changed;no retirement allowed");
+#endif
    } // Recorded phase retains original last-use sets; firmware owns ordering.
    const uint64_t initialization_before8252=initial_retirement8252?allocated(device):0;
    const size_t old_live=r.live;
@@ -3047,7 +3216,12 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     const uint64_t after=allocated(device);
     const J observation={{"before_global_allocated_bytes",initialization_before8252},{"after_global_allocated_bytes",after},
      {"before_defined_cells",old_live},{"after_defined_cells",r.live},{"all_original_initialization_operations_retained",true},
-     {"genuine_CQ_anchor_source_words_exact",true},{"private_completion_bytes",128},
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+     {"genuine_CQ_anchor_source_words_exact",nullptr},{"mock_only_retirement_order",true},
+#else
+     {"genuine_CQ_anchor_source_words_exact",true},
+#endif
+     {"private_completion_bytes",128},
      {"observer_and_future_roots_preserved",true},{"no_alias_or_readonly_credit",true},
      {"release_method","NORMAL_SHARED_OWNER_DESTRUCTION_ONLY"},{"not_full_physical_or_numerical_acceptance",true}};
     std::ofstream file(std::string(word_path)+".INITIALIZATION_RETIREMENT.json");file<<observation.dump(2);file.flush();
@@ -3065,6 +3239,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
   std::vector<ModuleClock518> module_clocks518;module_clocks518.reserve(2*max_profile_sequence518);
   auto execute=[&](const std::vector<Instruction> &seq,const std::string &block,uint64_t step,size_t completion,
                    const std::vector<bool> *keep,const std::vector<uint64_t>* tail_readbacks=nullptr){
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+   recording_preflight.stage((recording_owned_forward?"record/":"prepare/")+block);
+#endif
    const bool legacy_evaluation_block=terminal_evaluation&&block.rfind("terminal_evaluation_",0)==0;
    PackedRecord* packed_record = nullptr;
    if (recording_owned_forward && packed_owner_check) {
@@ -3125,6 +3302,42 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
      r.first_gradient_transfers.push_back({destination,{source},0});r.first_gradient_snapshot_io->enqueue_group(uint32_t(lane));
     }
     complete_owner1680(block,index,step);phase="step_"+std::to_string(step)+"_"+block+"_"+std::to_string(index);
+
+    // Original completion just retired the previous interval. Recompute only
+    // literal pure operations on a retained input, before its first consumer.
+    if((building_metadata_only||recording_owned_forward)&&literal_consumers.count(block)){
+     auto [it,end]=literal_consumers.at(block).equal_range(index);
+     for(;it!=end;++it){
+      const auto& region=literal_producers.at(block).at(it->second);
+      const auto& operand=r.cells.at(region.source);
+      need(operand&&operand->device&&getTensorDataType(operand->tensor)==tt::target::DataType::BFloat16,
+           "activation replay lost its original BF16 operand");
+      r.retain(operand);
+      auto& args=r.inflight_inputs;
+      args.clear();args.push_back(operand->tensor);
+      auto* storage=step_tensor_buffer(step_ttnn_tensor(operand->tensor));
+      tt_native_resource_tag11563(block.c_str(),step,index,region.binary);
+      tt_owned_phase_receipt_tag(block.c_str(),step,index,region.binary);
+      if(recording_owned_forward)tt_owned_phase_receipt_cell(region.source,storage);
+      r.inflight_outputs=submit(device,r.binaries.at(region.binary),0,args);
+      need(r.inflight_outputs.size()==region.targets.size()&&args.size()==1&&
+           step_tensor_buffer(step_ttnn_tensor(args.at(0)))==storage,"literal replay changed its input storage");
+      for(size_t n=0;n<region.targets.size();++n){
+       auto id=region.targets.at(n);
+       auto& value=r.inflight_outputs.at(n);
+       need(!r.cells.at(id)&&getTensorShape(value)==getTensorShape(operand->tensor)&&
+          getTensorDataType(value)==tt::target::DataType::BFloat16,"activation replay target still live or changed");
+       auto* result_buffer=step_tensor_buffer(step_ttnn_tensor(value));
+       need(result_buffer&&result_buffer!=storage,"activation replay aliased the saved operand");
+       r.assign(id,r.keep(value,true));
+       if(recording_owned_forward)tt_owned_phase_receipt_cell(id,result_buffer);
+      }
+      if(recording_owned_forward)++literal_recorded;
+      else ++literal_prepared;
+      tt_native_resource_tag11563(block.c_str(),step,index,op.kind==Kind::Submit?op.binary:0);
+      tt_owned_phase_receipt_tag(block.c_str(),step,index,op.kind==Kind::Submit?op.binary:0);
+     }
+    }
     const bool observe_module518=!building_metadata_only&&keep&&step+1>=steps;const uint64_t module_begin518=observe_module518?ns():0;
     std::vector<Value> ins;ins.reserve(op.inputs.size());
     for(auto id:op.inputs){auto v=r.cells.at(id);need(bool(v),"prepared input cell absent");r.retain(v);ins.push_back(v);}
@@ -3160,7 +3373,21 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
         if(ib->buffer_type()!=tt::tt_metal::BufferType::DRAM)continue;
         need(ib->buffer_layout()==tt::tt_metal::TensorMemoryLayout::INTERLEAVED,"RMS_REPLICA_INPUT_DOMAIN");
         const auto ip=recurrent_device_phase::physical(ib);
-        need(uint64_t(tp.address)+tp.per_bank<=uint64_t(ip.address)||uint64_t(ip.address)+ip.per_bank<=uint64_t(tp.address),"RMS_REPLICA_TARGET_MAY_ALIAS_PUBLIC_INPUT;NO_UNSAFE_PARALLEL_READ_WRITE_ALLOWED");
+        // Only the unbound DRAM walk assigns address keys one alignment apart.
+        // Full bank extents at those keys may intersect even for distinct live
+        // generations. Both the offset-bound walk and device must check bytes.
+        if(recurrent_device_phase::overlap(tp,ip)){
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+         need(describe_only&&tb!=ib&&tb->device()==ib->device()&&tt_owned_phase_distinct_symbolic_owners(tb,ib),
+              "RMS_REPLICA_TARGET_MAY_ALIAS_PUBLIC_INPUT;NO_UNSAFE_PARALLEL_READ_WRITE_ALLOWED");
+         if(!rms_symbolic_owner_checks++)
+          std::cerr<<"RMS_REPLICA_SYMBOLIC_OWNERS "<<J{{"block",block},{"event",index},{"binary",op.binary},
+           {"target_key",tp.address},{"input_key",ip.address},{"target_per_bank",tp.per_bank},{"input_per_bank",ip.per_bank}}<<"\n";
+         continue;
+#else
+         need(false,"RMS_REPLICA_TARGET_MAY_ALIAS_PUBLIC_INPUT;NO_UNSAFE_PARALLEL_READ_WRITE_ALLOWED");
+#endif
+        }
         ++rms_target_disjoint_checks11889;
        }
       }
@@ -3309,11 +3536,28 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       std::vector<uint16_t>actual(n/2);
       if(op.lookup_layout==2)expected=tilize_nfaces<uint16_t>(expected,active_rows,r.device_lookup->width);
       auto*mesh=&device.as<tt::tt_metal::distributed::MeshDevice>(DeviceRuntime::TTNN);tt::tt_metal::distributed::Finish(mesh->mesh_command_queue(uint8_t(0)));
-      tt::tt_metal::detail::ReadFromBuffer(*buffer,reinterpret_cast<uint8_t*>(actual.data()));need(actual==expected,"source-layout device lookup warm words differ");warm_lookup_compared_bytes=n;
+      tt::tt_metal::detail::ReadFromBuffer(*buffer,reinterpret_cast<uint8_t*>(actual.data()));
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+      recording_preflight.stage("physical_check_pending/lookup_warm_words");
+#else
+      need(actual==expected,"source-layout device lookup warm words differ");warm_lookup_compared_bytes=n;
+#endif
       need(!r.diagnostic_input_snapshot&&buffer->size()==n,"input snapshot physical extent");
       tt::tt_metal::distributed::DeviceLocalBufferConfig local;local.page_size=buffer->page_size();local.buffer_type=tt::tt_metal::BufferType::DRAM;
       r.diagnostic_input_snapshot=tt::tt_metal::distributed::MeshBuffer::create(tt::tt_metal::distributed::ReplicatedBufferConfig{.size=n},local,mesh);
       r.diagnostic_input_expected.resize(n);std::memcpy(r.diagnostic_input_expected.data(),expected.data(),n);r.diagnostic_input_tiled=op.lookup_layout==2;
+     }
+    }
+
+    if((building_metadata_only||recording_owned_forward)&&literal_producers.count(block)&&literal_producers.at(block).count(index)){
+     const auto& region=literal_producers.at(block).at(index);
+     need(op.kind==Kind::Submit&&op.binary==region.parent&&r.cells.at(region.source)&&r.cells.at(region.source)->device,
+          "compiled activation replay source absent");
+     for(auto id:region.targets){
+      const auto& target=r.cells.at(id);
+      need(target&&target->device&&target!=r.cells.at(region.source)&&r.live,"invalid activation output");
+      // r.keep() still owns it through the original CQ completion barrier.
+      r.cells.at(id).reset();--r.live;
      }
     }
     if(observe_module518){need(module_clocks518.size()<2*max_profile_sequence518,"module observation capacity exhausted");
@@ -3602,6 +3846,14 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    // destination. This is a bounded mutation sanity check,not an AdamW oracle.
    struct StateSample {uint64_t label,address,bytes,page,per_bank_bytes;std::vector<uint64_t> groups;std::vector<std::byte> words;};
    const auto actual_banks=getMemoryView(device).at(MemoryBufferType::DRAM).numBanks;
+   auto install_workspace_offsets=[&](const char* field){
+    const auto& p=plan.at(field);
+    need(p.at("contract")=="SOURCE_BOUND_FIXED_OFFSETS_ONLY_V1"&&p.at("no_lifetime_alias_math_or_capacity_change")==true,
+     "unqualified offset compilation");
+    std::ifstream input(p.at("offset_plan").at("path").get<std::string>());
+    need(bool(input),"offset plan missing");J offsets;input>>offsets;
+    tt_owned_phase_workspace_set_offset_plan(offsets.dump().c_str());
+   };
    auto reserve_workspace_segments=[&](uint64_t remaining,uint64_t reserve_per_bank){
     while(remaining>=4096){
      const auto current=getMemoryView(device).at(MemoryBufferType::DRAM);
@@ -3796,7 +4048,31 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     need(synced==0,"initial audit directory fsync failed");
    }
    const auto before_prepare_submissions=tt_owned_phase_submissions();
+   const char* metadata_offsets="experimental_stock_metadata_workspace_offsets";
+   const bool use_metadata_offsets=plan.contains(metadata_offsets);
    bool metadata_DRAM_routed=false;
+   bool planned_metadata_offsets=false;
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+   size_t metadata_walk=0;
+   auto plan_metadata_walk=[&](bool existing){
+    planned_metadata_offsets=recording_placement.install_metadata(existing,tt_owned_phase_workspace_set_offset_plan);
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+    recording_preflight.stage("metadata_begin/"+std::to_string(metadata_walk+1));
+#endif
+   };
+   auto finish_metadata_walk=[&](){
+    const auto file=std::string(word_path)+".metadata-"+std::to_string(++metadata_walk)+".json";
+    need(!std::filesystem::exists(file),"metadata receipts already exist");
+    std::ofstream output(file);
+    const auto summary=J::parse(tt_owned_phase_workspace_summary());
+    output<<summary.dump()<<std::endl;
+    need(output.good(),"metadata lifetime receipts unavailable");
+    recording_placement.check_metadata(summary);
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+    recording_preflight.stage("metadata_end/"+std::to_string(metadata_walk));
+#endif
+   };
+#endif
    auto end_metadata_routing=[&](){
     if(metadata_DRAM_routed){
      tt_owned_phase_workspace_metadata_DRAM(0,nullptr);
@@ -3807,7 +4083,11 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     r.inflight_inputs.clear();r.inflight_outputs.clear();r.held.clear();r.inflight_cells.clear();r.inflight_refs.clear();
     r.cells=initial_cells;r.live=initial_live;frame_backings=input_backings;r.scalars.clear();
     if(stock_loss_allocation_bytes){
-     tt_owned_phase_workspace_finish_metadata(); // all routed buffers must return after CQ drain
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+     finish_metadata_walk();
+#endif
+     tt_owned_phase_workspace_finish_metadata(use_metadata_offsets||planned_metadata_offsets);
+     planned_metadata_offsets=false;
      stock_loss_allocation_bytes=0;
      r.owned_phase_workspace.reset();
     }
@@ -3815,6 +4095,8 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    building_metadata_only=true;tt_owned_phase_prepare_only_on_mesh(1,mesh);
    try{
     std::shared_ptr<tt::tt_metal::distributed::MeshBuffer> cached_reshape_span;
+    need(!use_metadata_offsets||plan.contains("original_stock_loss_metadata_workspace"),
+     "metadata offsets require their owning compile/load workspace");
     if(plan.contains("original_stock_loss_metadata_workspace")){
      const auto& policy=plan.at("original_stock_loss_metadata_workspace");
      const bool complete=policy.at("contract")=="ORIGINAL_PREPARATION_DRAM_WORKSPACE_V1";
@@ -3883,6 +4165,7 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       mesh_memory.total_bytes_free_per_bank==memory.totalBytesFreePerBank&&
       mesh_memory.largest_contiguous_bytes_free_per_bank==memory.largestContiguousBytesFreePerBank&&
       capacity>=minimum_capacity&&capacity<=memory.largestContiguousBytesFreePerBank&&capacity<=budget;
+     need(!use_metadata_offsets||(complete&&fits),"fixed metadata offsets require compatible owned DRAM roots");
      if(fits){
       phase="reserve_stock_loss_metadata_workspace";
       r.owned_phase_workspace=std::shared_ptr<void>(tt_owned_phase_workspace_open(mesh,banks,capacity),
@@ -3891,6 +4174,10 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       if(complete){
        reserve_workspace_segments(budget-capacity,reserve_per_bank);
        std::cerr<<"METADATA_DRAM_SEGMENT_RESERVATIONS "<<tt_owned_phase_workspace_summary()<<"\n";
+       if(use_metadata_offsets)install_workspace_offsets(metadata_offsets);
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+       plan_metadata_walk(use_metadata_offsets);
+#endif
        tt_owned_phase_workspace_metadata_DRAM(1,policy.at("cached_HOST_literal_functions").dump().c_str());
        metadata_DRAM_routed=true;
       }
@@ -3904,6 +4191,11 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     // the persistent cache owners. The scratch segments cannot claim it.
     cached_reshape_span.reset();
     prepare_training_metadata();
+    if(use_metadata_offsets){
+     const auto workspace=J::parse(tt_owned_phase_workspace_summary());
+     need(workspace.at("fixed_offset_matched_requests")==plan.at(metadata_offsets).at("planned_requests"),
+      "metadata preparation did not replay the verified allocation prefix");
+    }
    }
    catch(...){
     const auto original_failure=std::current_exception();
@@ -4164,7 +4456,19 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
      need(before.numBanks>0&&before.numBanks<=UINT64_MAX/4096,"actual L1 bank geometry");
      if(adaptive_L1)need(before.numBanks==policy.at("actual_L1_allocator_banks"),"normal L1 physical bank count differs");
      tt::tt_metal::distributed::DeviceLocalBufferConfig local_L1;local_L1.page_size=4096;local_L1.buffer_type=tt::tt_metal::BufferType::L1;
-     if(small_zero_guards)private_L1_foreign=native_zero_l1_small::reserve(mesh,before.numBanks);
+     bool interleaved_guards=false;
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+     if(small_zero_guards){
+      tt::tt_metal::Allocator allocator(mesh->allocator_impl().get());
+      const uint64_t base=allocator.get_base_allocator_addr(tt::tt_metal::HalMemType::L1);
+      const uint64_t end=allocator.get_worker_l1_size();
+      need(full_interleaved_l1&&base==cb_base&&end==small_physical_end&&
+       end>base&&normal_top>base&&allocator.get_bank_size(tt::tt_metal::BufferType::L1)==end-base,
+       "zero-request guard window differs from the actual interleaved SRAM bank");
+      interleaved_guards=true;
+     }
+#endif
+     if(small_zero_guards)private_L1_foreign=native_zero_l1_small::reserve(mesh,before.numBanks,interleaved_guards);
      else private_L1_foreign=tt::tt_metal::distributed::MeshBuffer::create(
       tt::tt_metal::distributed::ReplicatedBufferConfig{.size=uint64_t(before.numBanks)*4096},local_L1,mesh);
      if(adaptive_L1){
@@ -4205,6 +4509,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    auto prepare_final_domain=[&](bool temporary_DRAM){
     const bool final_L1_changes_program_keys=tt_owned_phase_program_cache_needs_final_L1();
     if(!explicit_final_domain&&!final_L1_changes_program_keys)return;
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+    if(!explicit_final_domain)plan_metadata_walk(false);
+#endif
     tt::tt_metal::distributed::Finish(mesh->mesh_command_queue(uint8_t(0)));
     auto saved_cells12720=r.cells;const auto saved_live12720=r.live;auto saved_scalars12720=r.scalars;auto saved_frames12720=frame_backings;
     auto saved_held12720=std::move(r.held);auto saved_inputs12720=std::move(r.inflight_inputs);auto saved_outputs12720=std::move(r.inflight_outputs);auto saved_refs12720=std::move(r.inflight_refs);auto saved_inflight_cells12720=std::move(r.inflight_cells);
@@ -4236,7 +4543,13 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     r.held=std::move(saved_held12720);r.inflight_inputs=std::move(saved_inputs12720);r.inflight_outputs=std::move(saved_outputs12720);r.inflight_refs=std::move(saved_refs12720);r.inflight_cells=std::move(saved_inflight_cells12720);
     tt_owned_phase_workspace_routing(0);need(tt_owned_phase_submissions()==before12720,"final-domain metadata preparation executed numerical work");
     std::cerr<<"FINAL_DOMAIN_METADATA_PREPARATION "<<J{{"source_blocks_prepared",program_steps.size()},{"actual_numerical_submissions",0},{"final_L1_and_DRAM_domains_present",true},{"automatic_matmul_selected_with_final_L1",final_L1_changes_program_keys},{"all_original_cells_scalars_and_pending_owners_restored",true},{"no_step_or_RNG_commit",true},{"temporary_DRAM_before_input_staging",temporary_DRAM}}.dump()<<"\n";
-    if(!explicit_final_domain)tt_owned_phase_workspace_finish_metadata();
+    if(!explicit_final_domain){
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+     finish_metadata_walk();
+#endif
+     tt_owned_phase_workspace_finish_metadata(planned_metadata_offsets);
+     planned_metadata_offsets=false;
+    }
    };
    // The complete cache-only walk owns temporary DRAM. It can use
    // the final L1 arena before training inputs and command roots occupy DRAM.
@@ -4278,6 +4591,19 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    std::vector<ResetPort> reset_ports;
    std::vector<ResetPort> evaluation_reset_ports;
    struct EpochResetTarget9369 {size_t first_event,cycle_event,first_slot,cycle_slot;uint64_t bytes;Value target;bool used=false;};
+   // Only immutable reset *sources* may be shared. Numerical ports still
+   // have separate writable destinations. Epoch zero dies before first reset.
+   const auto finite_masks=plan.value("finite_mask_reset_storage",J::object());
+   std::map<const Instruction*,std::pair<int,int>> mask_roles;
+   std::map<int,std::pair<size_t,const Instruction*>> mask_sources;
+   uint64_t mask_target_bytes=0,mask_staging_bytes=0;
+   if(!finite_masks.empty())need(plan.contains("experimental_epoch_disjoint_reset_targets")&&
+     finite_masks.at("contract")=="FINITE_GENERATION_EXACT_MASK_UPLOAD_V1"&&
+     plan.at("original_splitmix_inputs").at("contract")=="DIRECT_SPLITMIX_RESIDUAL_MASK_PORTS_V1"&&
+     public_training&&!input_ring&&!optimizer_windows&&steps>=2&&
+     !plan.contains("public_input_transport")&&!plan.contains("checkpoint_schedule")&&
+     !plan.contains("geometry_variants")&&!plan.contains("source_execution_variants")&&
+     !plan.contains("terminal_evaluation")&&!plan.contains("evaluation_schedule"),"finite mask storage scope changed");
    std::vector<EpochResetTarget9369> epoch_reset_targets9369;
    std::map<const Instruction*,size_t> first_reset_targets9369,cycle_reset_targets9369;
    std::vector<bool> epoch_numeric_first_keep9369;
@@ -4309,7 +4635,12 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     epoch_numeric_first_keep9369=keep_set(policy.at("source_numerical_first_keep_cells"));
 
     std::set<size_t> selected_first,selected_cycle;
-    for(const auto& row:policy.at("pairs")){
+    auto reset_pairs=policy.at("pairs");
+    if(!finite_masks.empty()){
+     need(finite_masks.at("steps")==steps&&!finite_masks.at("pairs").empty(),"mask source horizon changed");
+     for(const auto& pair:finite_masks.at("pairs"))reset_pairs.push_back(pair);
+    }
+    for(const auto& row:reset_pairs){
      const size_t fi=row.at("first_event"),ci=row.at("cycle_event");
      const auto& f=program_steps.at(0).code.at(fi);const auto& c=program_steps.at(1).code.at(ci);
      need(f.kind==Kind::Convert&&c.kind==Kind::Convert&&f.inputs.size()==1&&c.inputs.size()==1&&f.outputs.size()==1&&c.outputs.size()==1,
@@ -4320,6 +4651,26 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
      need(!epoch_numeric_first_keep9369.at(fs)&&!initial_cells.at(fs),"epoch reset target is an initial or numerically future-live source owner");
      for(const auto& b:program_steps.at(1).bindings)if(b.scalar<0)need(b.source!=fs,"epoch reset target is a recurrent entry source");
      for(const auto& b:cycle.at(0).repeat)if(b.scalar<0)need(b.source!=fs,"epoch reset target is a repeating phi source");
+     if(row.contains("mask_role")){
+      const int role=role_index.at(row.at("mask_role").get<std::string>());
+      const int seed=role_index.at(row.at("mask_leader").get<std::string>());
+      const auto& desc=ports.at(role);
+      need(!finite_masks.empty()&&fi&&ci&&desc.role.starts_with("splitmix_mask_")&&
+       ports.at(seed).role.starts_with("splitmix_mask_")&&f.layout==c.layout&&f.retain==c.retain&&
+       f.device_outputs.at(0)&&c.device_outputs.at(0)&&!f.prefix_binary3080&&!c.prefix_binary3080&&
+       desc.type==2&&desc.item==2&&desc.bytes==row.at("bytes").get<uint64_t>()&&
+       desc.shape.size()==2&&desc.shape[0]==32&&desc.shape[1]%32==0&&desc.bytes==uint64_t(64)*desc.shape[1]&&
+       desc.stride==std::vector<int64_t>{int64_t(desc.shape[1]),1},"mask upload layout mismatch");
+      auto verify_creator=[&](const Instruction& producer,const Instruction& conversion){
+       need(producer.kind==Kind::Owned&&producer.role==role&&producer.outputs==conversion.inputs&&
+        producer.factory.type==desc.type&&producer.factory.item==desc.item&&producer.factory.shape==desc.shape&&
+        producer.factory.bytes==desc.bytes&&producer.factory.stride==desc.stride,"mask input generation mismatch");
+      };
+      verify_creator(program_steps.at(0).code.at(fi-1),f);
+      verify_creator(program_steps.at(1).code.at(ci-1),c);
+      need(mask_roles.emplace(&c,std::pair{role,seed}).second,"repeated mask reset");
+      mask_target_bytes+=desc.bytes;
+     }
      const size_t index=epoch_reset_targets9369.size();epoch_reset_targets9369.push_back({fi,ci,fs,cs,row.at("bytes").get<uint64_t>()});
      need(first_reset_targets9369.emplace(&f,index).second&&cycle_reset_targets9369.emplace(&c,index).second,"duplicate epoch reset operation");
     }
@@ -4515,7 +4866,13 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       if(epoch_target!=cycle_reset_targets9369.end()){
        epoch_factory=cycle_source_initializers.find(op.inputs.at(0));
        const auto& prior=epoch_reset_targets9369.at(epoch_target->second).target;
-       if(interleaved_row_major_source_layouts.count(op.layout)){
+       if(mask_roles.contains(&op)){
+        need(prior&&prior->device&&step.ordinal==2&&body==1&&!evaluation_stage&&
+         cycle_frame_roles.at(op.inputs.at(0))==mask_roles.at(&op).first&&
+         !generated_lookup_sources.count(op.inputs.at(0))&&!source_ordinal_cells.count(op.inputs.at(0)),
+         "finite mask binding lost its original target");
+        compact_epoch_target=prior;
+       }else if(interleaved_row_major_source_layouts.count(op.layout)){
         need(prior&&epoch_factory!=cycle_source_initializers.end()&&
              compact_row_major_reset(*epoch_factory->second,prior,op.layout),
              "row-major epoch reuse requires the original full physical reset contract");
@@ -4556,6 +4913,41 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
        }else reset.sources.push_back(value);
        value=reset.target;evaluation_reset_ports.push_back(std::move(reset));
       }else if(!evaluation_stage&&step.ordinal>source_prefix&&value->device&&!generated_lookup_sources.count(op.inputs.at(0))&&!source_ordinal_cells.count(op.inputs.at(0))){
+       if(mask_roles.contains(&op)){
+        auto& row=epoch_reset_targets9369.at(epoch_target->second);
+        auto [role,leader]=mask_roles.at(&op);
+        ResetPort reset;reset.target=row.target;
+        need(!row.used&&reset.target==value,"mask reset destination changed");
+        if(role==leader){
+         need(mask_sources.emplace(role,std::pair{reset_ports.size(),&op}).second,"duplicate immutable mask source");
+         const auto& factory=step.code.at(row.cycle_event-1);
+         for(uint64_t e=0;e<steps;++e){
+          if(!e||e==step.ordinal-1){
+           if(!e)reset.sources.push_back(convert(input,*op.layout,op.retain,true));
+           else reset.sources.push_back(reset.sources.front());
+          }else{
+           need(body_index(e)==body,"finite mask body changed");
+           auto host=creator(input_tape_backings.at(e).at(role),factory.factory,true);
+           reset.sources.push_back(convert(host,*op.layout,op.retain,true));
+          }
+         }
+        }else{
+         const auto [source_index,binding]=mask_sources.at(leader);
+         const auto& source=reset_ports.at(source_index);
+         const auto& desc=ports.at(leader);
+         need(desc.shape==ports.at(role).shape&&desc.stride==ports.at(role).stride&&
+            desc.bytes==row.bytes&&source.sources.size()==steps&&source.target!=value&&
+            binding->layout==op.layout&&binding->retain==op.retain,"mask leader physical ABI changed");
+         for(uint64_t e=1;e<steps;++e){
+          const auto& a=input_tape_backings.at(e).at(role);const auto& b=input_tape_backings.at(e).at(leader);
+          need(a&&b&&a->data.size()==row.bytes&&b->data.size()==row.bytes&&
+            std::memcmp(a->data.data(),b->data.data(),row.bytes)==0,"nonidentical immutable mask words");
+          mask_staging_bytes+=row.bytes;
+         }
+         reset.sources=source.sources;
+        }
+        row.used=true;reset_ports.push_back(std::move(reset));
+       }else{
        ResetPort reset;reset.sources.push_back(value);
        if(epoch_target!=cycle_reset_targets9369.end()){
         auto& row=epoch_reset_targets9369.at(epoch_target->second);
@@ -4620,6 +5012,7 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
         }
        }else for(const auto& backing:input->refs)need(backing->epoch==0||input==prestaged_decay_inputs.at(step.ordinal),"CAPABILITY_GAP:changing HOST upload without explicit source role or original constant decay recipe");
        value=reset.target;reset_ports.push_back(std::move(reset));
+       }
       }
       auto first_target=first_reset_targets9369.find(&op);
       if(first_target!=first_reset_targets9369.end()){
@@ -4640,6 +5033,15 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    if(private_upload_owners)std::cerr<<"PRELAUNCH_STREAMED_PRIVATE_HOST_BACKINGS "<<
     J{{"sole_device_uploads",private_upload_owners},{"duplicate_SDK_copy_bytes_elided",private_upload_bytes},
       {"private_writable_backings_retained_through_terminal_drain",true}}.dump()<<"\n";
+
+   if(!finite_masks.empty()){
+    need(mask_target_bytes==finite_masks.at("targets_bytes")&&mask_staging_bytes==finite_masks.at("shared_bytes")&&
+     mask_roles.size()==finite_masks.at("pairs").size()&&mask_sources.size()==finite_masks.at("immutable_groups"),
+     "mask storage plan does not match the actual immutable uploads");
+    std::cerr<<"FINITE_MASK_RESET_STORAGE "<<J{{"separate_destinations",mask_roles.size()},
+     {"distinct_source_groups",mask_sources.size()},{"reused_first_bytes",mask_target_bytes},
+     {"byte_compared_source_bytes",mask_staging_bytes}}.dump()<<"\n";
+   }
    auto check_epoch_reset_future_owners9369=[&](){
     if(epoch_reset_targets9369.empty())return;
     std::vector<std::pair<uint64_t,uint64_t>> future_ranges;
@@ -4694,6 +5096,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    std::map<std::pair<std::string,uint32_t>,std::shared_ptr<tt::tt_metal::distributed::MeshBuffer>> ordinal_micro_counters;
    std::map<std::pair<std::string,uint32_t>,uint32_t> ordinal_initial_values;
    std::vector<std::vector<uint32_t>> ordinal_initial_backings;
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+   std::map<std::pair<std::string,uint32_t>,size_t> ordinal_uploads;
+#endif
    std::map<size_t,std::vector<recurrent_device_phase::Transfer>> ordinal_clock_resets;
    std::vector<std::vector<uint32_t>> actual_ordinal_microsteps;
    uint64_t ordinal_terminal_microstep=0,ordinal_clock_descriptors=0;
@@ -4721,6 +5126,10 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       auto owner=tt::tt_metal::distributed::MeshBuffer::create(tt::tt_metal::distributed::ReplicatedBufferConfig{.size=32768},cfg,mesh);
       ordinal_initial_backings.emplace_back(8192,0);auto&initial=ordinal_initial_backings.back();
       initial[0]=actual_ordinal_microsteps.at(step.ordinal-1).at(micro);
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+      need(ordinal_uploads.emplace(std::make_pair(step.block,micro),ordinal_initial_backings.size()-1).second,
+           "duplicate ordinal upload identity");
+#endif
       tt::tt_metal::detail::WriteToBuffer(*owner->get_reference_buffer(),ttsl::Span<const uint8_t>(reinterpret_cast<const uint8_t*>(initial.data()),32768));
       need(ordinal_micro_counters.emplace(std::make_pair(step.block,micro),owner).second,"duplicate original ordinal microclock owner");
       ordinal_initial_values.emplace(std::make_pair(step.block,micro),initial[0]);
@@ -4753,10 +5162,24 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
      auto*counter=owner->get_reference_buffer();std::vector<uint32_t>observed(8192);
      tt::tt_metal::detail::ReadFromBuffer(*counter,reinterpret_cast<uint8_t*>(observed.data()));
      const uint32_t expected=ordinal_initial_values.at(key);
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+     // Mock dispatch constructs the transfer but has no device bytes to read.
+     // Validate its actual upload backing, retain the address checks below,
+     // and leave both physical readbacks mandatory on the execution worker.
+     const auto&upload=ordinal_initial_backings.at(ordinal_uploads.at(key));
+     need(counter->size()==upload.size()*sizeof(uint32_t)&&upload.size()==observed.size()&&
+          upload.front()==expected&&std::all_of(upload.begin()+1,upload.end(),[](uint32_t word){return word==0;}),
+          "original ordinal microclock upload extent, initial step or padding changed");
+     recording_preflight.stage(std::string("physical_check_pending/ordinal_clock/")+stage+
+                               "/"+key.first+"/"+std::to_string(key.second)+"/"+std::to_string(expected));
+     observations.push_back(J{{"block",key.first},{"microbatch_index",key.second},{"address",counter->address()},
+       {"expected",expected},{"upload_verified",true},{"physical_readback_pending",true}});
+#else
      observations.push_back(J{{"block",key.first},{"microbatch_index",key.second},{"address",counter->address()},
        {"expected",expected},{"observed",observed[0]}});
      if(observed[0]!=expected||!std::all_of(observed.begin()+1,observed.end(),[](uint32_t word){return word==0;}))
       throw std::runtime_error(std::string("original ordinal clock initializer changed before launch: ")+stage+" "+observations.dump());
+#endif
      auto disjoint=[&](const Value&value,uint64_t label){
       if(!value||!value->device)return;
       auto*raw=step_tensor_buffer(step_ttnn_tensor(value->tensor));
@@ -5036,6 +5459,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     r.device_gather->enqueue();tt::tt_metal::distributed::Finish(mesh->mesh_command_queue(uint8_t(0)));
     std::vector<std::byte> actual(r.diagnostic_input_expected.size());
     tt::tt_metal::detail::ReadFromBuffer(*shared_lookup_verification12788->get_reference_buffer(),reinterpret_cast<uint8_t*>(actual.data()));
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+    recording_preflight.stage("physical_check_pending/first_input_bytes");
+#else
     if(actual!=r.diagnostic_input_expected){
      J differences12800=J::array();uint64_t different12800=0;
      for(size_t byte=0;byte<actual.size();byte+=2){uint16_t observed,expected;
@@ -5072,6 +5498,7 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       {"output_examples",differences12800},{"source_pages_against_original_CPU_words",source_pages12800},{"exact_gate_unchanged",true}}.dump()<<"\n";
     }
     need(actual==r.diagnostic_input_expected,"shared tiled lookup actual original input words differ");
+#endif
     shared_lookup_verification12788.reset(); // genuine Finish and blocking read completed above
     shared_frozen_lookup_status12762={{"enabled",true},{"source_cpu_cell",reuse.at("source_cpu_cell")},
      {"source_device_cell",reuse.at("source_device_cell")},{"source_words_sha256",reuse.at("source_words_sha256")},
@@ -5229,6 +5656,18 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
      }
     }
    }
+   std::vector<std::shared_ptr<tt::tt_metal::distributed::MeshBuffer>> foreign;
+   auto reserve_foreign_guards=[&](){
+    need(foreign.empty(),"foreign guards already reserved");
+    tt::tt_metal::distributed::DeviceLocalBufferConfig local;local.page_size=4096;local.buffer_type=tt::tt_metal::BufferType::DRAM;
+    for(uint32_t i=0;i<48;++i)
+     foreign.push_back(tt::tt_metal::distributed::MeshBuffer::create(tt::tt_metal::distributed::ReplicatedBufferConfig{.size=32768},local,mesh));
+   };
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+   // Account for all sentinel owners before sizing the arena. Metal marks
+   // allocations unsafe after recording. Keep poisoning and readback in place.
+   reserve_foreign_guards();
+#endif
    tt::tt_metal::distributed::DeviceLocalBufferConfig command_config;command_config.page_size=4096;command_config.buffer_type=tt::tt_metal::BufferType::DRAM;
    const auto phase_before_command_reservation = phase;
    if(direct_placement)preparation_clocks["runtime_before_command_reservation"]=ns();
@@ -5348,14 +5787,22 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       workspace_policy->at("contract")=="ORIGINAL_PREPARATION_DRAM_WORKSPACE_V1")
     tt_owned_phase_workspace_size_placement();
    auto install_recording_offsets=[&](){
-    const auto&p=plan.at("experimental_compiled_workspace_offsets");
-    need(p.at("contract")=="SOURCE_BOUND_FIXED_OFFSETS_ONLY_V1"&&p.at("no_lifetime_alias_math_or_capacity_change")==true,"unqualified offset compilation");
-    std::ifstream input(p.at("offset_plan").at("path").get<std::string>());need(bool(input),"offset plan missing");J offsets;input>>offsets;
-    tt_owned_phase_workspace_set_offset_plan(offsets.dump().c_str());
+    install_workspace_offsets("experimental_compiled_workspace_offsets");
    };
    std::cerr<<"OWNED_SEGMENT_RESERVATIONS "<<tt_owned_phase_workspace_summary()<<"\n";
-   if(has_fixed_workspace_offsets&&plan.value("experimental_final_domain_metadata_preparation",false))
-    install_recording_offsets();
+   // The explicit final-domain metadata walk and recording share one
+   // generation counter. Bind its offsets before the first routed allocation.
+   auto bind_recording_workspace=[&](){
+    if(has_fixed_workspace_offsets)install_recording_offsets();
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+    recording_placement.install_workspace(has_fixed_workspace_offsets,tt_owned_phase_workspace_set_offset_plan);
+#endif
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+    // Allocation ownership begins at binding, which may precede record/first.
+    recording_preflight.stage("recording_workspace_begin");
+#endif
+   };
+   if(explicit_final_domain)bind_recording_workspace();
    const auto memory_after_reservations=getMemoryView(device).at(MemoryBufferType::DRAM);
    need(memory_after_reservations.totalBytesFreePerBank>=per_bank_reserve,"physical safety reserve consumed by segment allocations");
    // All real workspace parents are now owned. Release the never-used hole
@@ -5368,7 +5815,7 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    }
    // Automatic cache warming has its own fully retired allocation sequence.
    // A fixed recording prefix starts with the first actual recorded request.
-   if(has_fixed_workspace_offsets&&!explicit_final_domain)install_recording_offsets();
+   if(!explicit_final_domain)bind_recording_workspace();
    if(!epoch_reset_targets9369.empty()){
     std::map<uint64_t,uint64_t> selected_ranges;
     for(const auto& row:epoch_reset_targets9369){
@@ -5432,6 +5879,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     need(mesh->get_trace_buffers_size()==0&&!record->mesh_buffer,"command buffer did not retire through its SDK owner");
    };
    J actual_region_command_bytes=J::array();uint64_t command_bytes_at_last_seal=mesh->get_trace_buffers_size();
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+   uint64_t deferred_command_bytes=0;
+#endif
    auto seal_region=[&](bool check_capacity=true){
     auto sdk_owner=mesh->get_mesh_trace(trace);
     CommandSealObservation seal{mesh,sdk_owner.get(),actual_banks,J(nullptr)};
@@ -5445,6 +5895,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     catch (...) { command_seal_observation=nullptr;throw; }
     command_seal_observation=nullptr;
     trace_sealed=true;
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+    recording_preflight.stage("trace_sealed/"+recording_region_block);
+#endif
     if(!seal.decline.is_null()){
      // SDK recording ended. This owner has no command buffer or submitted
      // work. Release it through the SDK and never reseal it in teardown.
@@ -5455,6 +5908,18 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
       mesh->release_mesh_trace(trace);
       need(!mesh->get_mesh_trace(trace),"unallocated command descriptor did not retire");
      }catch(...){scope_owners_quarantined=true;throw;}
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+     // Descriptor bytes have already been encoded by the SDK. Delay *all*
+     // full-body uploads so the second body sees the same storage contract.
+     need(describe_only&&check_capacity&&!paged_commands&&command_bytes_at_last_seal==0&&
+          seal.decline.value("deferred_storage",false),"unverified command collection scope");
+     auto storage=seal.decline.at("padded_bytes").get<uint64_t>();
+     need(storage&&storage<=UINT64_MAX-deferred_command_bytes,"invalid deferred command extent");
+     deferred_command_bytes+=storage;
+     actual_region_command_bytes.push_back(J{{"block",recording_region_block},
+        {"command_bytes",storage},{"unbound_storage",seal.decline}});
+     return;
+#endif
      seal.decline.update(J{{"contract","ORIGINAL_RECORDED_COMMAND_DRAM_ADMISSION_V1"},
       {"scope","full_step_resident"},{"scope_block",recording_region_block},
       {"command_bytes_retained_at_seal",command_bytes_at_last_seal},
@@ -5576,7 +6041,31 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
      post_body_cells.emplace(step.block,r.cells);
     r.phase_clock->enqueue(6,true);
    }
-   need(packed_address_checks.size() == packed_records.size(), "packed optimizer physical proof omitted a recorded body");
+   if(literal_count){
+    need(literal_prepared==literal_count&&literal_recorded==literal_count,"activation replay coverage changed");
+    std::cerr<<"LITERAL_ACTIVATION_REPLAYS "<<J{{"prepared",literal_prepared},{"recorded",literal_recorded}}.dump()<<"\n";
+   }
+   // The sealed nonalias proof describes the full source period. A verified
+   // short invocation records only its reachable prefix. Check identity as
+   // well as count, including that no inactive prototype was observed.
+   if (packed_owner_check) {
+    std::set<std::string> required;
+    for (const auto& step : program_steps)
+     need(required.insert(step.block).second && packed_records.count(step.block),
+          "missing or duplicate packed optimizer recording body");
+    if (short_geometry) {
+     const auto& all = plan.at("public_short_geometry_invocation").at("complete_source_bodies");
+     need(all.size() == packed_records.size(), "short invocation lost a packed optimizer prototype");
+     for (const auto& block : all)
+      need(packed_records.count(block.get<std::string>()), "unknown packed optimizer prototype");
+    } else {
+     need(required.size() == packed_records.size(), "packed optimizer source period changed");
+    }
+    for (const auto& [name, record] : packed_records)
+     need(record.checked == (required.count(name) != 0), "packed optimizer physical proof coverage changed");
+   }
+   need(packed_address_checks.size() == (packed_owner_check ? program_steps.size() : 0),
+        "packed optimizer physical proof omitted a recorded body");
    need(recorded_step_losses.size()==program_steps.size()&&completed==program_steps.size()&&modules-modules_before_training_capture==expected_step_modules,
         "original evolving numerical graph,optimizer or final loss is missing");
    if(!evaluation_steps.empty()){
@@ -5594,6 +6083,28 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    recording_owned_forward=false;planned_region_boundary={};tt_owned_phase_workspace_routing(0);
    if(!trace_sealed)seal_region();
    if(direct_placement)preparation_clocks["runtime_commands_recorded"]=ns();
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+   // Both command bodies have been constructed. Transfers between their
+   // physical owners require a placement and are checked by the bound pass.
+   // Never run the physical cycle proof on address keys.
+   need(describe_only&&!launch_in_flight&&!words.bytes&&completed==program_steps.size(),
+        "demand collection cannot launch or accept a placement");
+   recording_preflight.ready();
+   recording_placement.finish();
+   throw PreparedAllocationObservation{J{
+    {"contract","SDK_MOCK_SYMBOLIC_DEMAND_ONLY"},{"admission",false},
+    {"symbolic_addresses_are_not_storage",true},{"physical_transfer_proof_pending",true},
+    {"observed_planned_steps",steps},{"completed_updates",0},{"physical_devices_opened",0},
+    {"physical_workspace",J::parse(tt_owned_phase_workspace_summary())},
+    {"command_buffer_bytes",deferred_command_bytes+mesh->get_trace_buffers_size()},
+    {"command_storage_pending_bytes",deferred_command_bytes},
+    {"sdk_trace_counter_limit_bytes",UINT32_MAX},
+    {"actual_region_command_bytes",actual_region_command_bytes},
+    {"private_L1_workspace",private_L1_plan},
+    {"private_L1_allocation_receipts",J::parse(tt_owned_phase_workspace_L1_summary())},
+    {"physical_data_checks_pending",true},{"recorded_bodies",completed}
+   }};
+#endif
    using recurrent_device_phase::physical;using recurrent_device_phase::Transfer;
    std::vector<Transfer> phi_transfers;uint64_t same_physical_carry_ports=0;
    uint64_t phi_epochs=0,phi_temporary_bytes=preallocated_phi_bytes,reset_descriptor_count=0;
@@ -5796,10 +6307,29 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     arena_summary["snapshot_allocation_preceded_workspace_sizing_and_preserved_original_reserve"]=true;
     arena_summary["snapshot_lifetime"]=plan.at("public_first_gradient_audit").at("lifetime");
    }
+#if defined(TT_FINETUNE_SDK_PREFLIGHT) || defined(TT_FINETUNE_BIND_RECORDING)
+    recording_placement.seal(arena_summary,actual_region_command_bytes);
+#endif
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+    need(!launch_in_flight&&!words.bytes&&completed==program_steps.size(),"mock preflight must terminate before any replay");
+    recording_preflight.ready();
+    recording_placement.finish();
+    throw PreparedAllocationObservation{J{
+     {"contract","SDK_MOCK_ENCODED_PRELAUNCH_ONLY"},{"admission",false},
+     {"observed_planned_steps",steps},{"completed_updates",0},{"physical_devices_opened",0},
+     {"physical_workspace",std::move(arena_summary)},{"command_buffer_bytes",mesh->get_trace_buffers_size()},
+     {"actual_region_command_bytes",actual_region_command_bytes},
+     {"allocator_views",allocation_views},{"private_L1_workspace",private_L1_plan},
+     {"private_L1_allocation_receipts",J::parse(tt_owned_phase_workspace_L1_summary())},
+     {"physical_data_checks_pending",true},{"recorded_bodies",completed}
+    }};
+#endif
    const auto poisoned=tt_owned_phase_workspace_poison();need(poisoned>0,"no actual recorded workspace writes");
    const auto private_L1_receipts=J::parse(tt_owned_phase_workspace_L1_summary());
    uint64_t private_L1_poisoned=private_L1_foreign?tt_owned_phase_workspace_L1_poison():0;
-   if(private_L1_foreign&&private_L1_plan.value("zero_request_sharded_small_guard",false)){
+   const bool zero_guard_receipt=private_L1_plan.value("zero_request_sharded_small_guard",false)||
+    private_L1_plan.value("zero_request_interleaved_guard",false);
+   if(private_L1_foreign&&zero_guard_receipt){
     need(private_L1_receipts.at("SDK_allocations_routed").get<uint64_t>()==0&&
       private_L1_poisoned==private_L1_plan.at("actual_L1_banks").get<uint64_t>()*4096,
       "entire zero-request small L1 root must be poisoned without SDK tensor allocations");
@@ -5890,14 +6420,15 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    }
    need(source_ordinal_roles.empty()||(source_ordinal_poisoned_bytes>0&&source_ordinal_HOST_build_calls==program_steps.size()),"source ordinal ready-gated body coverage absent");
 
-   std::vector<std::shared_ptr<tt::tt_metal::distributed::MeshBuffer>> foreign;
+#if !defined(TT_FINETUNE_SDK_PREFLIGHT) && !defined(TT_FINETUNE_BIND_RECORDING)
+   reserve_foreign_guards();
+#endif
    std::vector<std::vector<uint32_t>> foreign_words;
-   for(uint32_t i=0;i<48;++i){
-    tt::tt_metal::distributed::DeviceLocalBufferConfig local;local.page_size=4096;local.buffer_type=tt::tt_metal::BufferType::DRAM;
-    auto h=tt::tt_metal::distributed::MeshBuffer::create(tt::tt_metal::distributed::ReplicatedBufferConfig{.size=32768},local,mesh);
+   for(uint32_t i=0;i<foreign.size();++i){
+    const auto& h=foreign.at(i);
     need(!tt_owned_phase_workspace_overlaps(h->address(),h->get_backing_buffer()->aligned_size_per_bank()),"foreign buffer overlaps phase lease");
     foreign_words.emplace_back(8192);for(size_t j=0;j<8192;++j)foreign_words.back()[j]=j%2?0x80000000u:0x3f000000u+(i<<14)+j;
-    tt::tt_metal::detail::WriteToBuffer(*h->get_reference_buffer(),ttsl::Span<const uint8_t>(reinterpret_cast<const uint8_t*>(foreign_words.back().data()),32768));foreign.push_back(h);
+    tt::tt_metal::detail::WriteToBuffer(*h->get_reference_buffer(),ttsl::Span<const uint8_t>(reinterpret_cast<const uint8_t*>(foreign_words.back().data()),32768));
    }
    for(const auto& before:initial_state_samples){auto current=sample_value(before.label,initial_cells.at(slot.at(before.label)));
     need(current.address==before.address&&current.bytes==before.bytes&&current.groups==before.groups&&current.words==before.words,
@@ -5919,6 +6450,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     need(!launch_in_flight&&!words.bytes&&epoch_io->read_counter()==0,
          "allocation observation crossed the training launch boundary");
     phase="close_prelaunch_allocation_observation";
+#ifdef TT_FINETUNE_BIND_RECORDING
+    recording_placement.finish();
+#endif
     throw PreparedAllocationObservation{J{
      {"contract","ORIGINAL_NATIVE_PRELAUNCH_ALLOCATION_OBSERVATION_V1"},
      {"observed_planned_steps",steps},{"completed_updates",0},{"device_epoch",0},
@@ -6557,7 +7091,7 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
     std::vector<uint32_t> observed(private_L1_foreign_words.size());
     tt::tt_metal::detail::ReadFromBuffer(*private_L1_foreign->get_reference_buffer(),reinterpret_cast<uint8_t*>(observed.data()));
     need(observed==private_L1_foreign_words,"foreign L1 holder corrupted across complete autonomous training");
-    if(private_L1_plan.value("zero_request_sharded_small_guard",false)){
+    if(zero_guard_receipt){
      tt_owned_phase_small_L1_verify();
      const auto actual=J::parse(tt_owned_phase_workspace_L1_summary());
      need(actual.at("full_private_guard_words_preserved_after_execution")==true&&
@@ -6731,6 +7265,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
    r.first_gradient_transfers.clear();r.first_gradient_snapshot_io.reset();r.first_gradient_sources.clear();r.first_gradient_snapshots.clear();
    r.diagnostic_snapshot_transfers.clear();r.diagnostic_snapshot_io.reset();r.diagnostic_forward_snapshot.reset();
    r.diagnostic_input_transfers.clear();r.diagnostic_input_expected.clear();r.diagnostic_input_snapshot.reset();
+#ifdef TT_FINETUNE_BIND_RECORDING
+   recording_placement.finish();
+#endif
    passive_allocator_roles.retire();owner.reset();need(!scope_owners_quarantined,"forward failed to drain before owner destruction");
    uint64_t actual_scalar_module_calls=0,actual_source_body_reuses=0;std::set<std::string>observed_epoch_bodies;
    for(uint64_t epoch=0;epoch<steps;++epoch){const auto&selected=program_steps.at(body_index(epoch));
@@ -6893,6 +7430,9 @@ extern "C" int tt_modular_run_compact_training_v2(const char *path,uint64_t step
   observation.observed.update(J{{"status",closed?"PRELAUNCH_ALLOCATION_OBSERVED":"FAILED"},
    {"device_closed",closed},{"device_close_failure_owners_quarantined",!closed},
    {"passive_allocator_observation",observer_result(closed)}});
+#ifdef TT_FINETUNE_SDK_PREFLIGHT
+  observation.observed["status"]=closed?"MOCK_RECORDING_ONLY":"FAILED";
+#endif
   report=observation.observed.dump();return closed?0:1;
  }catch(const RecordedCommandScopeDeclined &decision){report=J{{"passive_allocator_observation",observer_result(false)},
   {"status","PRE_EXECUTION_COMMAND_DECLINED"},{"phase",phase},{"error",decision.what()},
@@ -6944,13 +7484,20 @@ void MeshTrace::populate_mesh_buffer(MeshCommandQueue& queue,std::shared_ptr<Mes
     const uint64_t per_bank=tt::tt_metal::detail::calculate_bank_size_spread(padded,page,pools.num_banks,alignment);
     const uint64_t retained = observed->device->get_trace_buffers_size();
     const bool counter_overflow = padded > UINT32_MAX-retained;
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+    {
+#else
     if(counter_overflow||per_bank>pools.largest_contiguous_bytes_free_per_bank){
+#endif
      observed->decline=compact::J{{"banks",pools.num_banks},{"pool","DRAM"},
       {"unpadded_bytes",unpadded},{"page_bytes",page},{"padded_bytes",padded},
       {"alignment_bytes",alignment},{"required_per_bank",per_bank},
       {"free_per_bank",pools.total_bytes_free_per_bank},
       {"largest_free_per_bank",pools.largest_contiguous_bytes_free_per_bank}};
      if(counter_overflow)observed->decline["sdk_retained_command_limit_bytes"]=UINT32_MAX;
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+     observed->decline["deferred_storage"]=true;
+#endif
      return;
     }
    }

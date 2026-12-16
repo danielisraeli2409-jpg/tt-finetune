@@ -36,7 +36,7 @@ class OriginalOrdinalSourceNorms:
                 raise RuntimeError('Actual trainable ordinal norm source owner has not been bound; no frozen snapshot fallback')
             return super()._norm_forward(role,value)
         if (not isinstance(owner,SourceTTTrainableLayerNormBinding)
-                or owner.input_dtype != torch.float32 or not owner.parameter_names
+                or owner.input_dtype != torch.float32 or not (owner.parameter_names or owner.allow_frozen)
                 or not callable(getattr(owner,'backward_with_residual',None))):
             raise ValueError('Ordinal trainable norm needs the actual high-level joint Source VJP owner')
         output,saved = owner.forward(value,save_backward=save_backward)
@@ -51,7 +51,12 @@ class OriginalOrdinalSourceNorms:
             centered,mean = affine_adjoint_pieces(saved,gradient,self.norms[role][0])
             result, = self._retire((residual+centered)+mean)
             return result
-        result = owner.backward_with_residual(saved,gradient,residual)
+        if owner.parameter_names:
+            result=owner.backward_with_residual(saved,gradient,residual)
+        else:
+            # Frozen high-level affine norm in the original program completes
+            # batch_norm_grad before adding the residual gradient on the left.
+            result=residual+owner.backward(saved,gradient)
         result, = self._retire_source_norm(owner,(result,))
         return result
 

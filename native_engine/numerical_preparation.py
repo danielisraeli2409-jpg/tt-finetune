@@ -296,9 +296,13 @@ def prepare_direct(program, recurrence, *, directory, steps, tools, profile, cac
     # Retention can alter numerical owners. That effect is already represented
     # by the complete typed compiler input rather than the available-byte count.
     graph.pop("retention_allocator")
-    identity = dict(schema="DIRECT_OPTIMIZED_LOGICAL_PROGRAM_V1", graph=graph,
+    from . import attention_rng_row_indices, sfpu_attention_mask_selection
+
+    identity = dict(schema="DIRECT_OPTIMIZED_LOGICAL_PROGRAM_V2", graph=graph,
                     input=_program_identity(program), block_order=list(program["blocks"]),
-                    recurrence=recurrence, steps=steps, tools=tools)
+                    recurrence=recurrence, steps=steps, tools=tools,
+                    fp32_stochastic_mask_link=pin(sfpu_attention_mask_selection.__file__)["sha256"],
+                    fp32_stochastic_mask_indices=pin(attention_rng_row_indices.__file__)["sha256"])
     if allow_original_paged:
         identity["allow_original_paged"] = True
     root = directory / "optimized-logical"

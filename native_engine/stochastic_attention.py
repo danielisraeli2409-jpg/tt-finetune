@@ -64,9 +64,48 @@ def phased_backward_dependencies(program, reference):
     return identities if expected is not None and bindings(program) == expected else None
 
 
+WINDOW_FIELDS = ("original_compiled_threefry_inputs", "input_window_variants",
+                 "body_input_window_variant", "gradient_accumulation_steps", "source_phase_label_contract")
+
+
+def ordered_stochastic_window(program):
+    """A Direct window supplies key tiles per frame, without periodic seed advances."""
+    from tt_finetune.runtime.native_threefry_inputs import DIRECT_CONTRACT
+
+    return ("direct_placement_scope" in program and "input_window_variants" in program
+            and "direct_phased_input_completion" not in program
+            and program.get("original_compiled_threefry_inputs", {}).get("contract") == DIRECT_CONTRACT)
+
+
+def verify_window_keys(program):
+    from tt_finetune.runtime.native_threefry_inputs import direct_threefry_inputs
+    from tt_finetune.runtime.native_update_contract import microbatch_role, split_microbatch_role
+    from .planning import verify_direct_placement
+
+    phases = program["direct_physical_boundaries"]["phase_partitions"]
+    verify_direct_placement(program, phases, {name: program["blocks"][name] for name in phases})
+    keys = program["original_compiled_threefry_inputs"]
+    if keys != direct_threefry_inputs(keys["identity"], keys["port_sites"], program["geometry"]):
+        raise ValueError("Window changed the compiler's observed ThreeFry input contract")
+    for window in program["input_window_variants"]:
+        actual = [p for p in window["ports"] if split_microbatch_role(p["role"])[1].startswith("threefry_state_")]
+        expected = [microbatch_role(i, f"threefry_state_{site:06d}")
+                    for i in range(len(window["microbatch_geometries"]))
+                    for site in range(len(keys["port_sites"]))]
+        if ([p["role"] for p in actual] != expected
+                or any((p["data_type_enum"], p["itemsize"], tuple(p["shape"]), tuple(p["stride"]), p["bytes"])
+                       != (12, 4, (32, 32), (32, 1), 4096) for p in actual)):
+            raise ValueError("Window changed the ordered ThreeFry key tiles")
+
+
 def phased_standalone_modules(program, packed_ids):
     """Keep compiler-pinned seed and startup images with their existing owner."""
     protected = set(packed_ids)
+    if ordered_stochastic_window(program):
+        verify_window_keys(program)
+        # The key generators are outside the numerical program. Protect
+        # packed transport, and leave exact kernel recognition to the linker.
+        return [row for row in program["modules"] if row["image"]["binary_id"] not in protected]
     for body in program["direct_phased_input_completion"]["bodies"].values():
         protected.add(body["marker_binary_id"])
         protected.update(seed["binary_id"] for seed in body["seed_advances"])
@@ -122,6 +161,11 @@ def verify_phased_stochastic_modules(packed, program, selections, packed_ids):
     """Retain the packed transport images and verify the ordered Reader overlays."""
     from .optimization import checked_reference, read
 
+    windowed = ordered_stochastic_window(program)
+    if windowed:
+        verify_window_keys(program)
+        if any(packed[k] != program[k] for k in WINDOW_FIELDS):
+            raise ValueError("Stochastic overlays changed the optimizer window")
     affected = [row for row in selections if row["pass_name"] in PASS_ORDER]
     names = [row["pass_name"] for row in affected]
     if names != [name for name in PASS_ORDER if name in names]:
@@ -153,6 +197,8 @@ def verify_phased_stochastic_modules(packed, program, selections, packed_ids):
                 if any(stage[key] != packed[key] for key in ("blocks", "layouts", "initializers",
                                                               "ports", "variant_schedule", "completion_keep_cells")):
                     raise ValueError("Original stochastic image overlay changed the packed schedule")
+                if windowed and any(stage[k] != packed[k] for k in WINDOW_FIELDS):
+                    raise ValueError("Stochastic image overlay changed the input window")
                 registered = {module["image"]["binary_id"]: module for module in stage["modules"]}
                 expected = {number: module for number, module in modules.items() if number in eligible}
                 if module_key == "after":

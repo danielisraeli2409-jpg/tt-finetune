@@ -22,7 +22,7 @@ from .tt_lang_bf16_scalar_boundary import scalar_boundary_bits
 ROOT=Path(__file__).resolve().parent
 
 
-def _scalar_helpers(operations):
+def _scalar_helpers(operations, *, exact_tables=False):
     # Reuse the independently qualified IEEE divide/multiply and BF16 RNE,
     # not the FP32 TTNN multiply's different one-ULP packing adjustment.
     source=(ROOT/'cpp/bf16_scalar_boundary_reader.cpp').read_text()
@@ -31,8 +31,12 @@ def _scalar_helpers(operations):
         raise ValueError('qualified BF16 scalar helper boundary changed')
     helpers=start+source.split(start,1)[1].split(end,1)[0]
     phases=scalar_boundary_bits(tuple((op,value) for op,value,_ in operations)) if operations else ()
+    from .tt_lang_attention_coefficients import score_tables
+    tables = score_tables(phases) if exact_tables else {}
+    helpers += ''.join(tables.values())
     def body(values):
-        return '\n'.join(f'value=narrow_bf16({"multiply_rne" if op=="mul" else "divide_rne"}(value<<16,0x{bits:08x}u));'
+        return '\n'.join('value=scale_score(value);' if op == 'mul' and bits in tables else
+            f'value=narrow_bf16({"multiply_rne" if op=="mul" else "divide_rne"}(value<<16,0x{bits:08x}u));'
             for op,bits in values)
     return '\nnamespace {\n'+helpers+f'''
 static inline uint32_t canonical_bf16_scalar_word(uint32_t value,bool backward) {{

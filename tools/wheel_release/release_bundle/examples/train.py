@@ -21,19 +21,18 @@ def main() -> None:
         dtype="bfloat16",
     )
     records = [
-        {"text": "Two plus two equals four."},
-        {"text": "Mars is a planet in our solar system."},
-        {"text": "Tokyo is the capital of Japan."},
-        {"text": "Python is a programming language."},
-        {"text": "Saturday comes after Friday."},
+        {"prompt": "What is 2 + 2?", "response": "4."},
+        {"prompt": "Name a planet in our solar system.", "response": "Mars."},
+        {"prompt": "What is the capital of Japan?", "response": "Tokyo."},
+        {"prompt": "Name a programming language.", "response": "Python."},
+        {"prompt": "What day comes after Friday?", "response": "Saturday."},
     ]
     trainer = SFTTrainer(
         model=model,
         train_dataset=records,
-        adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="all-linear"),
+        adapter_config=LoRAConfig(r=8, lora_alpha=16, target_modules="auto"),
         data_config=DataConfig(
-            format="text",
-            loss="causal",
+            format="prompt_response",
             packing=False,
             sequence_bucketing=False,
             max_seq_length=128,

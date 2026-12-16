@@ -14,6 +14,8 @@ from tt_finetune.runtime.dense_ordinal_partial_block import OrdinalPartialAffine
 from tt_finetune.runtime.dense_ordinal_mha_attention import DenseOrdinalMHAAttention
 from tt_finetune.runtime.dense_ordinal_mqa_attention import DenseOrdinalMQAAttention, OrdinalAttentionCheckpoint
 from tt_finetune.runtime.dense_ordinal_probability_tiles import PreparedOrdinalProbability
+from tt_finetune.runtime.dense_phased_dropout import PhasedDropoutFrame, PromotedProbabilityDropoutPlan
+from tt_finetune.runtime.dense_two_axis_phased_attention import DensePhasedTwoAxisAttention, PhasedAttentionCheckpoint
 from tt_finetune.runtime.dense_promoted_lora_projection import PromotedLoRAProjection, Checkpoint
 from tt_finetune.runtime.dense_projection import retire_attention_boundary_scratch
 from .dense_ordinal_projection_lease import (represented_typed_projection,
@@ -41,12 +43,23 @@ def _same_tensor_authority(left,right):
         and _is_single_device_data_root(torch_xla._XLAC._get_xla_tensors_text([right])))
 
 
+def _probability_frame(probability):
+    return probability if type(probability) is PhasedDropoutFrame else probability.frame
+
+
+def _probability_identity(probability):
+    if type(probability) is PhasedDropoutFrame:
+        return probability.plan, probability.microstep, probability.training
+    return deepcopy(probability.provenance())
+
+
 @dataclass(frozen=True)
 class _Lease:
     owner: object
     source: object
     probability: object
-    probability_metadata: dict
+    probability_metadata: object
+    probability_input: torch.Tensor
     masks: tuple
     projections: tuple
     projection_order: tuple
@@ -70,10 +83,14 @@ class OrdinalForwardInputLifetime:
         if not self.layers or not callable(boundary):
             raise ValueError('ordinal input lifetime requires actual layers and their existing boundary')
         for owner in self.layers:
-            attention_type = {OrdinalPartialAffineBlock: DenseOrdinalMQAAttention,
-                OrdinalAffineBlock: DenseOrdinalMHAAttention}.get(type(owner))
+            affine = type(owner) is OrdinalAffineBlock
+            valid_attention = (type(owner) is OrdinalPartialAffineBlock
+                               and type(owner.attention) is DenseOrdinalMQAAttention
+                or affine and type(owner.attention) is DenseOrdinalMHAAttention
+                or affine and type(owner.attention) is DensePhasedTwoAxisAttention
+                   and owner.attention.plan.execution is not None)
             roles = {'q', 'kv', 'o', 'up', 'down'} if type(owner) is OrdinalPartialAffineBlock else {'qkv', 'o', 'up', 'down'}
-            if (attention_type is None or type(owner.attention) is not attention_type
+            if (not valid_attention
                     or any(type(p) is not PromotedLoRAProjection and not represented_typed_projection(p)
                         for p in owner.projections.values())
                     or set(owner.projections) != roles
@@ -131,13 +148,21 @@ class OrdinalForwardInputLifetime:
         owner._check(source)
         probability = masks.get('probability')
         saved, attention = owner.pending, owner.attention
+        phase=type(attention) is DensePhasedTwoAxisAttention
+        pending=attention.pending
+        if phase:
+            valid_probability=(type(probability) is PhasedDropoutFrame and probability.training
+                and type(probability.plan) is PromotedProbabilityDropoutPlan
+                and type(pending) is PhasedAttentionCheckpoint and pending.frame is probability
+                and pending.rng_state is not None)
+        else:
+            valid_probability=(type(probability) is PreparedOrdinalProbability and probability.frame.training
+                and type(pending) is OrdinalAttentionCheckpoint and pending.frame==probability.frame
+                and pending.input_identity==probability.provenance())
         if (set(masks) != {'probability', 'attention_output', 'mlp_output'}
-                or type(probability) is not PreparedOrdinalProbability or not probability.frame.training
-                or saved is None or type(attention.pending) is not OrdinalAttentionCheckpoint
+                or not valid_probability or saved is None
                 or saved['attention_generation'] != attention.generation
-                or attention.pending.generation != attention.generation
-                or attention.pending.frame != probability.frame
-                or attention.pending.input_identity != probability.provenance()
+                or pending.generation != attention.generation
                 or attention.failed):
             raise RuntimeError('ordinal expanded checkpoint lost its actual input/generation')
         saved_context=attention._require_context(attention.pending)
@@ -172,7 +197,8 @@ class OrdinalForwardInputLifetime:
             raise RuntimeError('ordinal capture requires its completed original layer in forward order')
         self._expanded(owner, source, masks)
         probability = masks['probability']
-        if self.frame is not None and self.frame != probability.frame:
+        frame=_probability_frame(probability)
+        if self.frame is not None and self.frame != frame:
             raise RuntimeError('ordinal capture cannot mix original stochastic microsteps')
         projections = tuple((role, p, p.generation, p.a, p.b, p.weight, p.bias)
             for role, p in owner.projections.items()if type(p)is PromotedLoRAProjection)
@@ -184,7 +210,9 @@ class OrdinalForwardInputLifetime:
         source_norms=tuple((role,norm,norm.generation,norm.authority,tuple(norm.current.items()),
             norm.parameter_names,norm.input_dtype,norm.input_shape)
             for role,norm in getattr(owner,'native_norms',{}).items())
-        tensors = [source, probability.pages, masks['attention_output'], masks['mlp_output']]
+        probability_input = (owner.attention.retain_completed_probability(probability)
+                             if type(probability) is PhasedDropoutFrame else probability.pages)
+        tensors = [source, probability_input, masks['attention_output'], masks['mlp_output']]
         attention_context=owner.attention.pending.attention_context
         if attention_context is not None:tensors.append(attention_context)
         context_pin=owner.attention.retain_completed_attention_context(completed_boundary=True)
@@ -193,7 +221,7 @@ class OrdinalForwardInputLifetime:
         tensors += [v for _,lease in typed for v in lease.tensors]
         tensors += [v for _, weight, bias in norms for v in (weight, bias)]
         tensors += [value for _,norm,_,_,current,_,_,_ in source_norms for _,value in current]
-        lease = _Lease(owner, source, probability, deepcopy(probability.provenance()),
+        lease = _Lease(owner, source, probability, _probability_identity(probability),probability_input,
             tuple((name, masks[name]) for name in ('attention_output', 'mlp_output')),
             projections,tuple(owner.projections),typed,owner.attention, owner.attention.plan, owner.attention.generation,
             attention_context,context_pin,norms,source_norms,source_norm_pins,getattr(owner, 'activation', None),
@@ -209,7 +237,7 @@ class OrdinalForwardInputLifetime:
             projection.pending = None
         owner.pending = None
         self.leases.append(lease)
-        self.frame = probability.frame
+        self.frame = frame
         self.captured += 1
 
     def _require_lease(self, owner, *, expanded, consumed_norms=False):
@@ -223,7 +251,7 @@ class OrdinalForwardInputLifetime:
                 or owner.attention.generation != lease.attention_generation + int(expanded)
                 or getattr(owner, 'activation', None) is not lease.activation
                 or (owner.batch_size, owner.tokens, owner.hidden, owner.dimension, owner.epsilon, owner.device) != lease.geometry
-                or lease.probability.provenance() != lease.probability_metadata
+                or _probability_identity(lease.probability) != lease.probability_metadata
                 or any(_tensor_key(v) != key for v, key in lease.tensors)
                 or tuple(owner.projections) != lease.projection_order
                 or tuple(owner.norms) != tuple(row[0] for row in lease.norms)
@@ -233,6 +261,10 @@ class OrdinalForwardInputLifetime:
         if (owner.attention._compact_context_input_pin is not lease.attention_context_pin
                 or getattr(owner.attention,'batch_attention_context',None)is not lease.attention_context):
             raise RuntimeError('Ordinal replay lost its exact completed compact input generation')
+        if type(lease.probability) is PhasedDropoutFrame:
+            owner.attention.require_retained_probability(lease.probability,lease.probability_input)
+            if expanded and not consumed_norms and owner.attention.pending.rng_state is not lease.probability_input:
+                raise RuntimeError('Ordinal replay regenerated its completed phased probability input')
         for role, p, generation, a, b, weight, bias in lease.projections:
             if (owner.projections[role] is not p or p.generation != generation or p.a is not a
                     or p.b is not b or p.weight is not weight or p.bias is not bias or p._failed):
@@ -308,6 +340,8 @@ class OrdinalForwardInputLifetime:
         for _,norm,pin in lease.source_norm_affine_pins:
             norm.release_completed_affine_generation(pin,completed_boundary=True)
         owner.attention.release_completed_attention_context(lease.attention_context_pin,completed_boundary=True)
+        if type(lease.probability) is PhasedDropoutFrame:
+            owner.attention.release_retained_probability(lease.probability,lease.probability_input)
         self.leases[self.next_layer] = None
         self.next_layer -= 1
         self.active = None

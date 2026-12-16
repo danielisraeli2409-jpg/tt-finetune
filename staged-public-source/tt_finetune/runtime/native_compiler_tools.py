@@ -29,7 +29,7 @@ def _capture_identity(source,sdk,compiler,provenance_sha256):
 
 
 def _prepare_capture_metadata_tools(args, *, capture, portable=False):
-    from .native_launch import GIB, _busy, available_bytes, cache_root, launch_profile
+    from .native_launch import GIB, _busy, available_bytes, cache_root, compiler_limits
 
     resources = compiler_resources()
     provenance = json.loads((resources / "PROVENANCE.json").read_text())
@@ -51,7 +51,7 @@ def _prepare_capture_metadata_tools(args, *, capture, portable=False):
         identity["portable"] = True
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     target = (cache_root(args) / "native/compiler-tools" / key).resolve()
-    profile = launch_profile(args)
+    profile = compiler_limits(args, portable=portable)
     if profile is None:
         raise RuntimeError("Native compiler requires its installed runtime resource profile")
     state = Path(profile["lock_state"])
@@ -155,6 +155,6 @@ def prepare_tools(args, *, capture=True, portable=False):
     # original capture/metadata PROVENANCE or invalidate their exact receipts.
     original = _prepare_capture_metadata_tools(args, capture=capture, portable=portable)
     from .native_creator_tools import prepare_creator_linker
-    helper, receipt = prepare_creator_linker(args)
+    helper, receipt = prepare_creator_linker(args, portable=portable)
     return {**original, "helpers": {**original["helpers"], "source_creators": helper},
             "source_creators_build_receipt": receipt}

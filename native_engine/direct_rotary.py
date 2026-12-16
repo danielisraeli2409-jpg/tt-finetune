@@ -9,14 +9,18 @@ import sys
 from .structural import pin, read
 
 
-def original_streamed_plan(descriptor, geometry, *, bounded_loss=False):
+def original_streamed_plan(descriptor, geometry, *, bounded_loss=False, batched_logits=False):
     from tt_finetune.runtime.execution_planner import plan_execution
     from tt_finetune.runtime.streamed_compiled_replay import original_attention_family_for_plan
 
     plan = plan_execution(descriptor, rank=geometry["R"], batch_size=geometry["B"],
                           sequence_length=geometry["S"])
     if plan.selection("attention").implementation == "native_streamed_causal":
-        if bounded_loss:
+        # The fixed native GQA adjoint owns a single sequence. The
+        # planner also advertises the original safe adjoint for a true
+        # batch. Bind that choice before both loss and replay admission.
+        if bounded_loss or (batched_logits and geometry["B"] > 1
+                and plan.selection("attention").fallback == "safe_streamed_causal"):
             from tt_finetune.runtime.native_source_policy import bounded_loss_reference_backend
 
             backend = bounded_loss_reference_backend(plan, "auto", prefer_original_safe=True)

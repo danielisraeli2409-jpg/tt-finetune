@@ -1,9 +1,13 @@
 # Source layout
 
-- staged-public-source/ — Python API, kernels and runtime resources
-- native_engine/ — Native training engine
-- tools/ — Build and packaging tools
-- verification/ — Verification and development tooling
-- release_support/ — Release manifests, patches and packaging support
+| Path | Contents |
+| --- | --- |
+| [staged-public-source/tt_finetune](staged-public-source/tt_finetune) | Public trainers, configuration, data pipeline, CLI and runtime integration |
+| [native_engine](native_engine) | Numerical preparation, optimization, execution strategies and memory planning |
+| [tools/sdk_deferred_resources](tools/sdk_deferred_resources) | Deferred-resource interfaces, source patches and matmul integration |
+| [tools/release_sdk](tools/release_sdk) | Pinned inputs, isolated SDK build and verification |
+| [tools/wheel_release](tools/wheel_release) | Product assembly, notices and [executable example](tools/wheel_release/release_bundle/examples/train.py) |
+| [verification](verification) | Focused engine, API and release checks |
+| [release_support](release_support) | Public manifests, evidence, dependency lock and preserved 0.3 records |
 
-See [SOURCE_BUILD.md](SOURCE_BUILD.md) for the current status of the independent source-to-wheel build.
+See [build instructions](SOURCE_BUILD.md) and [development guidance](DEVELOPMENT.md).

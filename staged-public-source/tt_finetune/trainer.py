@@ -310,14 +310,12 @@ class _TrainerCore:
         import sys
         if "torch" not in sys.modules:
             os.environ.setdefault("TORCH_DEVICE_BACKEND_AUTOLOAD", "0")
-        adapter = self.model.adapter_config
-        rank_text=f'R{adapter.r} 'if hasattr(adapter,'r')else''
-        print(
-            f"tt-finetune | {self.model.name_or_path} | {adapter.adapter_type} "
-            f"{rank_text}B{self.args.per_device_train_batch_size} "
-            f"S{self.max_seq_length} | backend {self.args.backend}",
-            flush=True,
-        )
+        from ._terminal import training_display
+
+        with training_display(self) as display:
+            return self._train_with_display(display, started, resume_from_checkpoint, stop_after)
+
+    def _train_with_display(self, display, started, resume_from_checkpoint, stop_after):
         try:
             if not self._backend_explicitly_set and self._backend_name != "blackhole_xla":
                 from native_engine import NativeEngine
@@ -345,21 +343,20 @@ class _TrainerCore:
                 evidence = getattr(error, field, None)
                 if evidence is not None:
                     self._execution_report[field] = evidence
+            if isinstance(error, Exception):
+                from ._diagnostics import describe
+
+                diagnostic = describe(error, display)
+                self._execution_report["diagnostic"] = diagnostic
+                if hasattr(error, "add_note"):
+                    error.add_note(diagnostic)
             raise
         from .public_config import execution_evidence
 
         self._execution_report = execution_evidence(
-            self._last_result, requested=self.args.backend
+            self._last_result, requested=self.args.backend, display=display
         )
-        print(
-            "tt-finetune execution | "
-            + str(
-                self._execution_report["selected_path"] or "worker did not report path"
-            )
-            + " | fallback: "
-            + str(self._execution_report["fallback"]),
-            flush=True,
-        )
+        display.finish(self._last_result, self._execution_report)
         return self._last_result
 
     def compile(

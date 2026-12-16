@@ -318,6 +318,12 @@ class PreparedNativeInputs:
         import torch
         active.validate_batch(batch)
         if self.auxiliary_inputs is None:auxiliary={}
+        elif hasattr(self.auxiliary_inputs, 'for_microbatch'):
+            # Count actual prepared frames. A short epoch tail advances by
+            # its observed length, never by the configured maximum window.
+            auxiliary = dict(self.auxiliary_inputs.for_microbatch(batch, active,
+                optimizer_update=optimizer_update, microbatch_index=microbatch_index,
+                completed_microbatches=self._initial_micro_clock + self._prepared_microbatches))
         elif hasattr(self.auxiliary_inputs,'for_update'):
             auxiliary=dict(self.auxiliary_inputs.for_update(batch,active,
                 optimizer_update=optimizer_update,microbatch_index=microbatch_index))

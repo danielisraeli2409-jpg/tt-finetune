@@ -21,13 +21,45 @@ def choose(memory, norm_reserve_bytes=0):
     if numerical.get("reference_family") != REFERENCE:
         return None
     observed = memory["initial_geometry"]
-    batch, sequence, width, query_width = (observed[name] for name in
-        ("batch_size", "sequence_length", "head_dimension", "query_features"))
+    sequences = memory["physical_sequences"]
+    maximum = observed["sequence_length"]
+    if sequences == [maximum]:
+        return _choose_width(memory, norm_reserve_bytes, maximum, buckets=False)
+    # Each streamed width owns a separate bank. Charge every selected bank
+    # against the existing worst-phase estimate. Do not assume recycling or
+    # that a successful admission for the maximum covers smaller programs.
+    if (observed["batch_size"] != 1 or numerical.get("layerwise_local_replay") is not True
+            or len(sequences) < 2 or any(type(s) is not int or s <= 0 or s % 32 for s in sequences)
+            or len(set(sequences)) != len(sequences) or max(sequences) != maximum
+            or numerical.get("physical_sequence_buckets") != sequences):
+        return None
+    schedule = {}
+    total = 0
+    replay = memory["estimated_phase_bytes"][REPLAY_PHASE] + norm_reserve_bytes
+    for width in sorted(sequences, reverse=True):
+        plan = _choose_width(memory, norm_reserve_bytes, width, buckets=True)
+        if plan is None:
+            continue
+        charge = plan["extra_replay_bytes"]
+        if replay + total + charge <= memory["guarded_dram_bytes"]:
+            schedule[str(width)] = plan
+            total += charge
+    if not schedule:
+        return None
+    return dict(physical_sequences=list(sequences), by_width=schedule, extra_replay_bytes=total,
+                guarded_dram_bytes=memory["guarded_dram_bytes"],
+                estimated_peak_bytes=max(replay + total, *(p["estimated_peak_bytes"] for p in schedule.values())))
+
+
+def _choose_width(memory, norm_reserve_bytes, sequence, *, buckets):
+    numerical = memory["static_numerical_selection"]
+    observed = memory["initial_geometry"]
+    batch, width, query_width = (observed[name] for name in
+        ("batch_size", "head_dimension", "query_features"))
     chunk = numerical["query_chunk_tokens"]
     kv_width = observed["kv_features"]
     if (type(batch) is not int or batch <= 0 or not width or query_width % width
             or sequence <= chunk or kv_width % width or not kv_width
-            or memory["physical_sequences"] != [sequence]
             or (batch > 1 and numerical.get("layerwise_local_replay") is not True)):
         return None
     # The existing batched layer owns its original B-wide projection,
@@ -39,8 +71,9 @@ def choose(memory, norm_reserve_bytes=0):
                                                        score_scale=width**-0.5))
         components = plans(candidate)
         _, _, dq, _ = components
-        if candidate.tail_tokens:
-            for plan in (*components, tail_plan(candidate)):
+        if candidate.tail_tokens or buckets:
+            required = (*components, tail_plan(candidate)) if candidate.tail_tokens else components
+            for plan in required:
                 program = plan.program()
                 if sum(cb["total_size"] for cb in program["cb_configs"]) + 131072 > 1395968:
                     return None
@@ -64,19 +97,35 @@ def choose(memory, norm_reserve_bytes=0):
 
     causal = causal_dq_only = False
     selected_dq = selected_kv = None
-    try:
-        selected_dq, selected_kv = qualify_plans(dq.geometry, candidate.geometry)
-    except ValueError:
-        if candidate.tail_tokens:
-            try:
-                selected_dq = qualify_dq(dq.geometry)
-            except ValueError:
-                pass
-            else:
-                causal_dq_only = True
+    mixed = getattr(dq, "row_reduction_dispatch", False)
+    if mixed:
+        # The unchanged packet programs use a single reduction phase.
+        # Mixed rows use the independent programs already checked above.
+        selected_dq = selected_kv = None
+    elif buckets:
+        # A dry resource walk cannot read the live topology probe. The existing
+        # independent dQ has no peer transfers. Use it only with its own L1
+        # proof and retain the ordered per-worker dK/dV implementation.
+        try:
+            selected_dq = qualify_dq(dq.geometry)
+        except ValueError:
+            pass
+        else:
+            causal_dq_only = True
     else:
-        causal = True
-        extra += 65536  # Original one-tile guard directory with bank/layout reserve.
+        try:
+            selected_dq, selected_kv = qualify_plans(dq.geometry, candidate.geometry)
+        except ValueError:
+            if candidate.tail_tokens:
+                try:
+                    selected_dq = qualify_dq(dq.geometry)
+                except ValueError:
+                    pass
+                else:
+                    causal_dq_only = True
+        else:
+            causal = True
+            extra += 65536  # Original one-tile guard directory with bank/layout reserve.
     # Destination banks for completed examples can survive until the layer
     # retires. Budget each delegate's full extra reservation conservatively.
     extra *= batch
@@ -135,6 +184,7 @@ def choose(memory, norm_reserve_bytes=0):
             extra += expansion_reserve
             peak = expanded_peak
     return dict(geometry=geometry, kv_heads=kv_heads, extra_replay_bytes=extra, causal_packets=causal,
+                **({"row_reduction_dispatch": True} if mixed else {}),
                 **({"causal_dq_only": True} if causal_dq_only else {}),
                 **({"independent_column_dq": True} if isinstance(selected_dq, ColumnPacketDQ) else {}),
                 **({"streamed_kv_bound_scan": True} if isinstance(selected_kv, StreamedBoundKV) else {}),
@@ -162,16 +212,45 @@ def actual_replay_reserve(geometry, sequences, additional):
         return 0
     policy, _ = active
     sequence = geometry.sequence_length
-    actual = _geometry(1, geometry.query_features, geometry.head_dimension,
-                       sequence, policy["geometry"][-1])
-    if (actual != policy["geometry"] or tuple(sequences) != (sequence,)
-            or geometry.batch_size != policy.get("serial_example_replay_batch", 1)
-            or geometry.kv_features != policy["kv_heads"] * geometry.head_dimension):
-        raise ValueError("Actual ordered attention geometry differs from its replay memory plan")
+    if "by_width" in policy:
+        if (tuple(sequences) != tuple(policy["physical_sequences"]) or sequence not in sequences
+                or policy["extra_replay_bytes"] != sum(v["extra_replay_bytes"] for v in policy["by_width"].values())):
+            raise ValueError("Ordered attention width inventory changed")
+        choices = policy["by_width"].items()
+    else:
+        if tuple(sequences) != (sequence,):
+            raise ValueError("Actual ordered attention geometry differs from its replay memory plan")
+        choices = [(str(sequence), policy)]
+    for width, entry in choices:
+        actual = _geometry(1, geometry.query_features, geometry.head_dimension,
+                           int(width), entry["geometry"][-1])
+        if (int(width) not in sequences or actual != entry["geometry"]
+                or geometry.batch_size != entry.get("serial_example_replay_batch", 1)
+                or geometry.kv_features != entry["kv_heads"] * geometry.head_dimension):
+            raise ValueError("Actual ordered attention geometry differs from its replay memory plan")
     if additional + policy["extra_replay_bytes"] > policy["guarded_dram_bytes"]:
         from tt_finetune.errors import TTOutOfMemoryError
         raise TTOutOfMemoryError("Actual ordered attention exceeds its guarded replay memory")
     return policy["extra_replay_bytes"]
+
+
+@contextmanager
+def width_scope(tokens):
+    """Bind the admitted owner only while executing one actual adjoint."""
+    active = _active.get()
+    if active is None or "by_width" not in active[0]:
+        yield
+        return
+    plan, usage = active
+    if tokens not in plan["physical_sequences"]:
+        raise ValueError("Unplanned physical attention width")
+    entry = plan["by_width"].get(str(tokens))
+    # A non-admitted bucket retains its original, independently fenced chunks.
+    token = _active.set((entry, usage) if entry is not None else None)
+    try:
+        yield
+    finally:
+        _active.reset(token)
 
 
 def resolve_attention(batch, heads, kv_heads, sequence, width, chunk, scale):
@@ -208,6 +287,22 @@ def compact_attention_seed(owner, name, shape, dtype):
     usage["full_seed_bytes_avoided"] += shape[0] * shape[1] * 4
     usage["tag_seed_bytes"] += 128
     return (1, 32)
+
+
+def needs_kv_probe():
+    active = _active.get()
+    if active is None:
+        return False
+    plan, _ = active
+    widths = plan["by_width"].values() if "by_width" in plan else (plan,)
+    return any(p["causal_packets"] and not p.get("causal_dq_only") for p in widths)
+
+
+def bind_kv_probe(rows):
+    from .causal_owners import topology_status
+    if not needs_kv_probe() or _active.get()[1]["guarded_kv_noc_status"] != "unchecked":
+        raise ValueError("Different or repeated KV topology scope")
+    _active.get()[1]["guarded_kv_noc_status"] = topology_status(rows)
 
 
 def causal_packet_route(device, ready):

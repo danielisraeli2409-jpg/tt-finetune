@@ -586,7 +586,13 @@ def _plan_direct_dense_retirement(program, available):
 def _retirement_inputs(program, *, module_dependency_only=False):
     schedule = program["variant_schedule"]
     direct = "direct_placement_scope" in program
-    phased = direct and "direct_phased_input_completion" in program
+    # An ordered accumulation window is a whole optimizer body. Its
+    # microbatch reads are explicit module operands. Only the Direct
+    # dependency selector verifies the ordered ports and every binding.
+    windows = "input_window_variants" in program
+    if windows and not (direct and module_dependency_only):
+        return None
+    phased = direct and ("direct_phased_input_completion" in program or windows)
     if ((module_dependency_only and not direct)
             or program["trace_replay"] is not False
             or program["all_submit_inputs_MAY_READ_WRITE"] is not True
@@ -596,7 +602,7 @@ def _retirement_inputs(program, *, module_dependency_only=False):
             or program.get("pre_backward_completion_retirement", {}).get("points")
             or any(key in program for key in (
                 "evaluation_schedule", "terminal_evaluation", "checkpoint_schedule",
-                "geometry_variants", "input_window_variants", "source_execution_variants",
+                "geometry_variants", "source_execution_variants",
                 "experimental_compiled_workspace_offsets",
             ))):
         return None
@@ -729,7 +735,15 @@ def _verify_resource_retirement(candidate, existing, pressure, retained):
 
     candidate["owner_completion_retirement"]["points"] = sorted(existing.values(), key=lambda p: (p["block"], p["before_event"]))
     candidate.setdefault("pre_backward_completion_retirement", {"points": []})
-    proof = [simulate(candidate, horizon) for horizon in (5, 24)]
+    horizons = (5, 24)
+    if "input_window_variants" in candidate:
+        # Exercise entry, recurrent transfers and all terminal variants,
+        # including shorter windows, even for long accumulation cycles.
+        prefix = 1 + len(schedule["startup"])
+        period = len(schedule["cycle"])
+        horizons = sorted({n for n in horizons if n >= prefix}
+                          | {prefix, *range(prefix + period + 1, prefix + 2 * period + 1)})
+    proof = [simulate(candidate, horizon) for horizon in horizons]
     for block, index in sorted(pressure):
         must_keep = backward(candidate["blocks"][block][index:], set()) & set(
             existing[block, index]["keep_cells"]) - retained
@@ -737,7 +751,7 @@ def _verify_resource_retirement(candidate, existing, pressure, retained):
             continue
         victim = (block, index, min(must_keep))
         try:
-            simulate(candidate, 5, victim)
+            simulate(candidate, max(horizons) if "input_window_variants" in candidate else 5, victim)
         except AssertionError as rejection:
             missing = rejection.args[0] if rejection.args else None
             if (isinstance(missing, tuple) and missing[:2] == ("MISSING_DECLARED_INPUT", block)

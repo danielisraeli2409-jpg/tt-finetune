@@ -81,8 +81,12 @@ class NativeProgressReader:
         if type(averaged)is not bool or (not averaged and len(values)!=1):
             raise ValueError('Native progress lost its source loss reduction contract')
         loss=sum(values)/len(values)if averaged else values[0]
-        self.emit(f'tt-finetune step {absolute}/{self.total} | loss {loss:.6f} | '
-                  f'{milliseconds:.1f}ms | Native',flush=True)
+        from .._terminal import current
+        if self.emit is print and (display := current()) is not None:
+            display.update(absolute, self.total, loss, milliseconds / 1000)
+        else:
+            self.emit(f'tt-finetune step {absolute}/{self.total} | loss {loss:.6f} | '
+                      f'{milliseconds:.1f}ms | Native',flush=True)
         self.last_local=step;self.displayed_count+=1
 
     def drain(self):

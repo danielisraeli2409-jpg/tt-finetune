@@ -1,8 +1,9 @@
-"""Canonical public YAML I/O and worker-evidence presentation, CPU-only."""
+"""Canonical public YAML/JSON I/O and worker-evidence presentation, CPU-only."""
 
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -14,7 +15,29 @@ from .model import FastTTModel, TokenizerHandle
 from .public_contract import adapter_from_dict
 
 
-def read_config(path):
+def _load_json(text):
+    # JSON accepts exponent notation without a decimal point. PyYAML can
+    # silently turn these numbers into strings, including optimizer fields.
+    def mapping(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate configuration key: {key}")
+            result[key] = value
+        return result
+
+    def number(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError(f"Non-finite JSON number: {token}")
+        return value
+
+    return json.loads(
+        text, object_pairs_hook=mapping, parse_float=number, parse_constant=number
+    )
+
+
+def _load_yaml(text):
     import yaml
 
     class UniqueLoader(yaml.SafeLoader):
@@ -32,7 +55,13 @@ def read_config(path):
     UniqueLoader.add_constructor(
         yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping
     )
-    raw = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=UniqueLoader)
+    return yaml.load(text, Loader=UniqueLoader)
+
+
+def read_config(path):
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    raw = _load_json(text) if path.suffix.lower() == ".json" else _load_yaml(text)
     if not isinstance(raw, Mapping):
         raise TypeError("Configuration must be a mapping")
     return dict(raw)
@@ -404,8 +433,6 @@ def _saved_source(value):
 
 
 def save_trainer_config(trainer, path):
-    import yaml
-
     from .text_data.core import atomic_file, plain
 
     if trainer.data_config.formatting_func is not None:
@@ -458,20 +485,29 @@ def save_trainer_config(trainer, path):
             for p in model.adapters
         ]
         payload["model"]["initial_adapter_path"] = None
-    value = yaml.safe_dump(plain(payload), sort_keys=False, allow_unicode=True)
-    if len(value.encode()) > 16 * 1024**2:
-        raise ValueError("YAML config exceeds 16 MiB; keep datasets in external files")
     path = Path(path).expanduser().resolve()
+    if path.suffix.lower() == ".json":
+        value = json.dumps(
+            plain(payload), indent=2, ensure_ascii=False, allow_nan=False
+        ) + "\n"
+    else:
+        import yaml
+
+        value = yaml.safe_dump(plain(payload), sort_keys=False, allow_unicode=True)
+    if len(value.encode()) > 16 * 1024**2:
+        raise ValueError("Trainer config exceeds 16 MiB; keep datasets in external files")
     with atomic_file(path, overwrite=True) as output:
         output.write(value)
     return path
 
 
-def execution_evidence(result, *, requested):
+def execution_evidence(result, *, requested, display=None):
     metrics = dict(result) if isinstance(result, Mapping) else {}
     path = getattr(result, "metrics_path", None)
     if path and Path(path).is_file():
         metrics = json.loads(Path(path).read_text(encoding="utf-8"))
+    if display is not None:
+        display.observe(metrics)
     execution = metrics.get("execution", {})
     selected = execution.get("actual_executor") or execution.get("selected_path")
     if execution.get("mode") == "original_layerwise":

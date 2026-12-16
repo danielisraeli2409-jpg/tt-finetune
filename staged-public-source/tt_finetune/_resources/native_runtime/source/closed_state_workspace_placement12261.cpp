@@ -398,10 +398,11 @@ extern "C" void tt_owned_phase_workspace_set_offset_plan(const char* payload){
  std::vector<uint64_t> capacities;for(const auto&c:p.at("segments_per_bank"))capacities.push_back(c.get<uint64_t>());
  arena->set_offset_plan(std::move(rows),capacities);
 }
-extern "C" void tt_owned_phase_workspace_finish_metadata(){
+extern "C" void tt_owned_phase_workspace_finish_metadata(int discard_metadata_offsets){
  need(arena&&!routing&&!metadata_DRAM_routing&&!executing&&!prepare_only&&stock_metadata_classes.empty(),"metadata completion requires a quiescent arena");
  std::cerr<<"METADATA_ONLY_WORKSPACE "<<nlohmann::json{{"DRAM_routed_requests",arena->allocations()},
   {"DRAM_peak_live_bytes",arena->peak_live_global_bytes()},{"DRAM_reserved_bytes",arena->reserved_global_bytes()},
+  {"fixed_offset_prefix_requests",arena->offset_plan_size()},{"fixed_offset_matched_requests",arena->offset_plan_checks()},
   {"independent_SDK_code_owners",separate_SDK_kernel_binary_owners},
   {"independent_SDK_code_logical_bytes",separate_SDK_kernel_binary_bytes},
   {"independent_SDK_reshape_mapping_owners",separate_SDK_reshape_mapping_owners},
@@ -414,13 +415,16 @@ extern "C" void tt_owned_phase_workspace_finish_metadata(){
   std::cerr<<"METADATA_DRAM_POST_DRAIN_OWNERS "<<nlohmann::json{
    {"allocation_receipt_blocks",arena->receipt_blocks()},{"remaining_allocations",owners}}.dump()<<"\n";
  }
- arena->finish_metadata_observation();
+ arena->finish_metadata_observation(discard_metadata_offsets!=0);
 }
 extern "C" void tt_owned_phase_workspace_add_segment(uint64_t bytes){need(arena&&!routing&&!executing,"reserve segments before graph construction");arena->add_segment(bytes);}
 extern "C" void tt_owned_phase_workspace_release_metadata_DRAM(){
  need(arena&&L1_arena&&!routing&&!metadata_DRAM_routing&&!prepare_only&&!executing&&stock_metadata_classes.empty(),
   "final cache preparation must finish before releasing its temporary DRAM");
- L1_arena->finish_metadata_observation();
+ // Only DRAM changes parent generations here. The private L1 parents
+ // survive recording, so their journal, generation numbers and high-water
+ // marks must cover the final-domain preparation as well as both bodies.
+ L1_arena->verify_metadata_drain();
  arena->release_metadata_segments();
 }
 extern "C" void tt_owned_phase_workspace_close(void* value){
@@ -474,6 +478,27 @@ extern "C" int tt_owned_phase_workspace_contains(uint64_t address,uint64_t span)
  return 0;
 }
 
+// Symbolic DRAM keys have one alignment unit per live allocation. Full
+// byte extents apply within a generation, but not across distinct keys.
+// A real (including bound mock) recording always checks actual bank ranges.
+extern "C" bool tt_owned_phase_distinct_symbolic_owners(Buffer* a,Buffer* b){
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+ if(arena){
+  need(!executing,"symbolic alias check after launch");
+  auto resolve=[](Buffer* value){
+   uint64_t segment=~uint64_t(0);
+   const auto generation=arena->symbolic_generation(value,segment);
+   if(!generation)need(!arena->overlaps(value->address(),value->aligned_size_per_bank()),
+                       "external literal operand intersects symbolic workspace");
+   return generation;
+  };
+  const auto first=resolve(a),second=resolve(b);
+  return first!=second;
+ }
+#endif
+ return false;
+}
+
 extern "C" uint64_t tt_owned_phase_source_allocation_generation(Buffer* buffer){
  need(arena&&routing&&!executing,"source generation requires prelaunch owned routing");return arena->source_allocation_generation(buffer);
 }
@@ -498,10 +523,14 @@ extern "C" void tt_owned_phase_workspace_reserve_small_L1_guards(uint32_t banks,
  need(arena&&current_mesh&&!routing&&!executing&&!L1_arena&&!small_L1_guard,"one quiescent small L1 guard scope");
  need(preparation_L1_requests==0&&preparation_L1_peak==0&&preparation_L1_max_request==0&&small_L1_preparation_requests==0,
    "small L1 guards require zero observed normal and small L1 tensor allocations");
- auto* other=static_cast<Buffer*>(foreign);need(other&&other->buffer_type()==tt::tt_metal::BufferType::L1_SMALL&&
-   tt::tt_metal::is_sharded(other->buffer_layout())&&other->aligned_size_per_bank()==4096,
-   "foreign guard must be a distinct complete sharded small L1 owner");
- small_L1_guard=native_zero_l1_small::reserve(current_mesh,banks);private_L1_banks=banks;
+ auto* other=static_cast<Buffer*>(foreign);
+ using namespace tt::tt_metal;
+ const bool interleaved=other&&other->buffer_type()==BufferType::L1&&
+   other->buffer_layout()==TensorMemoryLayout::INTERLEAVED;
+ need(other&&(interleaved||(other->buffer_type()==BufferType::L1_SMALL&&is_sharded(other->buffer_layout())))&&
+   other->page_size()==4096&&other->aligned_size_per_bank()==4096&&other->size()==uint64_t(banks)*4096,
+   "foreign guard must be a complete one-page-per-core L1 owner");
+ small_L1_guard=native_zero_l1_small::reserve(current_mesh,banks,interleaved);private_L1_banks=banks;
  const uint64_t own=small_L1_guard->address(),peer=other->address();
  need(pool_base<physical_end&&own>=pool_base&&peer>=pool_base&&own<=physical_end-4096&&peer<=physical_end-4096,
    "small L1 guards lie outside the actual qualified SRAM pool");
@@ -522,14 +551,16 @@ extern "C" const char* tt_owned_phase_workspace_L1_summary(){
  static std::string value;
  if(small_L1_guard){
   auto* raw=small_L1_guard->get_reference_buffer();
-  value=nlohmann::json{{"enabled",true},{"memory_domain","L1_SMALL"},
+  const bool interleaved=raw->buffer_type()==tt::tt_metal::BufferType::L1;
+  value=nlohmann::json{{"enabled",true},{"memory_domain",interleaved?"L1":"L1_SMALL"},
    {"SDK_allocations_routed",0},{"SDK_logical_retirements",0},
    {"reserved_global_bytes",small_L1_guard->size()},
    {"physical_segments_base_and_per_core_bytes",nlohmann::json::array({nlohmann::json::array({raw->address(),raw->aligned_size_per_bank()})})},
    {"peak_live_routed_bytes",0},{"allocation_receipt_blocks",nlohmann::json::object()},
    {"allocation_receipts",nlohmann::json::array()},
    {"real_MeshBuffer_roots_retained_until_terminal_close",true},
-   {"zero_request_sharded_small_guard",true},{"actual_CB_program_checks",small_L1_CB_checks},
+   {"zero_request_sharded_small_guard",!interleaved},{"zero_request_interleaved_guard",interleaved},
+   {"actual_CB_program_checks",small_L1_CB_checks},
    {"actual_CB_intervals_checked",small_L1_CB_buffers},{"actual_CB_peak_end",small_L1_CB_peak_end},
    {"full_private_guard_words_preserved_after_execution",small_L1_guard_verified_after_execution}}.dump();return value.c_str();
  }

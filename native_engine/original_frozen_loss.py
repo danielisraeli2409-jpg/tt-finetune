@@ -1,6 +1,6 @@
 """Select the original completed frozen-head lifetime owners."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from importlib.util import find_spec
 import json
 from pathlib import Path
@@ -91,11 +91,14 @@ def original_frozen_loss_scope(config, geometry, *, source_norm_kind=None, sourc
                                symbolic=False):
     pressure = loss_pressure(config, geometry, source_norm_kind=source_norm_kind,
                              source_descriptor=source_descriptor)
-    # Large shifted compiler constants and the resident loss workspace have
-    # separate constraints. Keep any wide compiler options, and bind the
-    # saved FP32-head owner only when the ordinary loss workspace cannot fit.
-    if (pressure is None
-            or pressure["ordinary_loss_reservation_bytes"] <= pressure["planning_capacity_bytes"]):
+    # A compiler-wide shifted constant and an oversized device workspace
+    # are independent reasons for considering the compact loss. In the
+    # former case only an actual FP32 head election can select that owner.
+    if pressure is None:
+        yield None
+        return
+    optional = pressure["ordinary_loss_reservation_bytes"] <= pressure["planning_capacity_bytes"]
+    if optional and (not symbolic or "original_wide_frozen_compiler_options" not in pressure):
         yield None
         return
 
@@ -110,9 +113,13 @@ def original_frozen_loss_scope(config, geometry, *, source_norm_kind=None, sourc
     # The original contexts bind only the existing compact frozen affine
     # executor. Its saved-head, pending generation and cache guards select
     # the actual owner. Other numerical paths keep their existing owners.
-    with completed_frozen_cache_lifetime(), saved_frozen_head_nll() as owner:
+    lifetime = nullcontext() if optional else completed_frozen_cache_lifetime()
+    binding = saved_frozen_head_nll(elect=True) if optional else saved_frozen_head_nll()
+    with lifetime, binding as owner:
         result = dict(pressure, sources=sources, actual_frozen_owner_selected=False)
         yield result
+        if optional:
+            result["compiler_head_callers"] = owner["selection"].get("callers")
         memory = owner["selection"].get("memory")
         if memory is not None:
             result.update(actual_frozen_owner_selected=True, contract=owner["contract"],

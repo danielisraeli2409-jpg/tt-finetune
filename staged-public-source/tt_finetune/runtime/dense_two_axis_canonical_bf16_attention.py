@@ -39,11 +39,14 @@ class CanonicalTwoAxisBF16EagerAttention(CanonicalTwoAxisEagerAttention):
         # Retain the established full-word observed-literal gate unchanged.
         DenseOrderedScorePipeline(mask_contract,score_dtype=torch.bfloat16,
             scalar_phases=(),mask_after_phase=0)
+        self._bind_bf16_geometry(plan,contract,mask_contract,device,destinations,batch_size=1)
+
+    def _bind_bf16_geometry(self,plan,contract,mask_contract,device,destinations,*,batch_size):
         self.device=torch.device(device);self.destinations=destinations
         if self.device.type!='xla' or destinations.device!=self.device:
             raise ValueError('canonical BF16 core requires shared actual XLA destinations')
         self.plan,self.contract,self.mask_contract=plan,contract,mask_contract
-        self.geometry=TwoAxisEagerPlan(1,plan.query_heads,plan.tokens,plan.dimension,
+        self.geometry=TwoAxisEagerPlan(batch_size,plan.query_heads,plan.tokens,plan.dimension,
             window=plan.window,mask_fill=plan.mask_fill)
         self.forward_plan=CanonicalBF16ForwardPlan(self.geometry)
         self.correction_plan=CanonicalBF16BackwardPlan(self.geometry,'row_correction')

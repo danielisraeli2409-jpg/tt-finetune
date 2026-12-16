@@ -1,0 +1,9 @@
+TT-Finetune
+
+The original TT-Finetune code, to the extent the project copyright holders
+own the rights to it, is licensed under the Apache License, Version 2.0.
+
+Third-party components, including Tenstorrent SDK components, the SFPI
+compiler/toolchain, external libraries, and incorporated third-party source,
+retain their respective copyright notices and license terms. The TT-Finetune
+license does not replace or grant rights under those third-party licenses.

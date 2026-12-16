@@ -181,3 +181,59 @@ def bind(program, template, identity, fingerprint, *, runtime_contract=None, fir
     program["experimental_owned_forward"][RESERVATION] = policy["revised_bytes"]
     program["recorded_command_reservation_retry"] = identity
     return _first_body(policy, failure)
+
+
+def before_materialization(program, pressure, runtime_contract):
+    """Price complete SDK descriptors together, without a device failure receipt."""
+    if (pressure.get("contract") != "UNBOUND_RECORDED_DEMAND_V1" or pressure["physical_admission"]
+            or pressure["unsupported"] or pressure["pending_bytes"] != pressure["command_bytes"]
+            or "direct_placement_scope" not in program or program.get("trace_replay") is not False
+            or program["device_schedule"]["mode"] != "full_step_resident"
+            or any(key in program for key in ("terminal_evaluation", "evaluation_schedule",
+                                              "checkpoint_schedule", "experimental_compiled_workspace_offsets"))):
+        return None
+    rows = pressure["commands"]
+    if ([r["block"] for r in rows] != pressure["recorded_blocks"]
+            or any(len(regions) != 1 for regions in program["device_schedule"]["regions"].values())
+            or set(pressure["recorded_blocks"]) != set(program["device_schedule"]["regions"])
+            or sum(r["command_bytes"] for r in rows) != pressure["command_bytes"]):
+        raise ValueError("Encoded command bodies differ from the device schedule")
+    banks = pressure["domains"]["dram"]["banks"]
+    unit = banks * 4096
+    owner = program["experimental_owned_forward"]
+    old = (owner[RESERVATION] + unit - 1) // unit * unit
+    new = pressure["command_required_bytes"]
+    if (owner["training_steps"] != pressure["steps"] or pressure["command_reserved_bytes"] != old
+            or not 0 < pressure["command_bytes"] <= new or new % unit):
+        raise ValueError("Changed command pool, placeholder or update scope")
+    workspace = pressure["recording"]
+    peak = workspace["peak_per_bank"]
+    phases = pressure.get("metadata", ())
+    if phases and phases[-1].get("shares_recording_arena"):
+        last = phases[-1]
+        if (last["segments"] != workspace["segments"]
+                or last["capacity_per_bank"] != workspace["capacity_per_bank"]
+                or last["final_live_per_bank"] or last["requests"] != last["retirements"]
+                or any(m["peak_per_bank"] > m["capacity_per_bank"] for m in phases[:-1])):
+            raise ValueError("Unconfirmed final metadata arena handoff")
+        peak = max(peak, last["peak_per_bank"])
+    need = new + peak*banks
+    available = old + workspace["capacity_per_bank"]*banks
+    if pressure["command_bytes"] > SDK_COMMAND_STORAGE_MAX_BYTES:
+        from .memory_policy import IncompatibleCompiledMemoryScope
+        if any(r["command_bytes"] > SDK_COMMAND_STORAGE_MAX_BYTES for r in rows):
+            return None
+        try:
+            schedule = page_recorded_commands(program, largest_recorded_body=max(
+                r["command_bytes"] for r in rows), runtime_contract=runtime_contract)
+        except IncompatibleCompiledMemoryScope:
+            return None
+        return dict(program, device_schedule=schedule), dict(
+            kind="paged_commands", physical_admission=False, recorded_bytes=pressure["command_bytes"])
+    if new == old or need > available or (new < old and peak <= workspace["capacity_per_bank"]):
+        return None
+    # Changing the placeholder changes segment boundaries. These rows
+    # never substitute for a fresh allocator pass at the revised capacity.
+    return dict(program, experimental_owned_forward=dict(owner, **{RESERVATION: new})), dict(
+        kind="command_reprice", physical_admission=False, previous_bytes=old, revised_bytes=new,
+        expected_combined_bytes=need, previous_combined_capacity_bytes=available)

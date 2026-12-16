@@ -13,6 +13,56 @@ PAGED_STATE_PAIR = "original_paged_optimizer_state_pair"
 # Original 12842 inherits the DRAM-only placement from 12739.environment.
 DRAM_PLACEMENT = "best_low"
 DIRECT_FIXED_TRANSFER_CAPABILITY = "direct_original_frozen_l1_state_transfer_v1"
+DEFERRED_PAIR = "verified_separate_fixed_state_roots"
+
+
+def _separate_fixed_state(program):
+    """A pinned optimizer pair does not depend on sharing the frozen lookup.
+
+    Only the deferred path can bind this contract. Both private state banks
+    must be actual initialized optimizer destinations, disjoint from every
+    epoch reset. Physical permutation and resource checks remain mandatory.
+    """
+    from .normalization import direct_packed_phi_snapshot_cells
+
+    schedule = program["device_schedule"]
+    owned = program["experimental_owned_forward"]
+    variants = program["variant_schedule"]
+    epoch = program.get("experimental_epoch_disjoint_reset_targets")
+    if (schedule["mode"] != "full_step_resident" or schedule["boundary"] != "none_inside_training"
+            or schedule.get("command_storage_policy") is not None or not epoch
+            or epoch["contract"] != "WRAPPER_RETAINED_FULL_RESET_SOURCE_DEAD_EPOCH_REUSE_V3"
+            or variants["startup"] or len(variants["cycle"]) != 1 or program.get("trace_replay") is not False
+            or program.get("initial_optimizer_step", 0) or "direct_placement_scope" not in program
+            or owned.get("device_reset_prelude_enabled", True) is not True
+            or any(k in program for k in (FROZEN_LOOKUP_PROOF, FROZEN_LOOKUP, "checkpoint_schedule",
+                "evaluation_schedule", "terminal_evaluation", "public_input_transport", "geometry_variants",
+                "input_window_variants", "source_execution_variants", "experimental_compiled_workspace_offsets"))):
+        return None
+    pair = direct_packed_phi_snapshot_cells(program)
+    initial = program["direct_physical_boundaries"]["initial_optimizer_cell"]
+    roots = owned["optimizer_state_cells"]
+    if (len(pair) != 2 or pair != owned.get("direct_original_phi_snapshot_cells")
+            or len(roots) != 3 or set(roots) != {initial, *pair}):
+        return None
+    for group in (epoch, program.get("finite_mask_reset_storage", {"pairs": []})):
+        if any(set(roots).intersection((r["first_output"], r["cycle_output"])) for r in group["pairs"]):
+            raise ValueError("Epoch reset uses a persistent optimizer bank")
+    return pair
+
+
+def select_deferred_state_transfer(program, *, runtime_contract):
+    """Rebind already prepared ownership only. No change to numerical modules."""
+    if (not __debug__ or POLICY in program or SELECTION in program
+            or program["experimental_owned_forward"].get(RESERVE_SNAPSHOTS) is not True
+            or DIRECT_FIXED_TRANSFER_CAPABILITY not in runtime_contract.get("runtime_capabilities", ())):
+        return None
+    pair = _separate_fixed_state(program)
+    if pair is None:
+        return None
+    policy = dict(_authority(), direct_fixed_state_pair=pair, **{DEFERRED_PAIR: True})
+    return dict(program, **{POLICY: policy}, experimental_owned_forward=dict(
+        program["experimental_owned_forward"], **{RESERVE_SNAPSHOTS: False}))
 
 
 def _direct_full_step_state(program):
@@ -73,6 +123,17 @@ def prepare(program, *, runtime_contract=None):
         return program
     # 13255 composed the same permutation component with the proven shared
     # frozen owner inside full-step Resident. C++ verifies the actual addresses.
+    authority = _authority()
+    if direct:
+        from .normalization import direct_packed_phi_snapshot_cells
+
+        authority["direct_fixed_state_pair"] = direct_packed_phi_snapshot_cells(program)
+    candidate = dict(program, **{SELECTION: authority})
+    verify_prepared_policy(bind_invocation(candidate))
+    return candidate
+
+
+def _authority():
     from tt_finetune.runtime.native_runtime_artifact import NativeRuntimeSource
 
     resources = Path(__file__).parent / "resources"
@@ -94,13 +155,7 @@ def prepare(program, *, runtime_contract=None):
             if not location.is_relative_to(resources):
                 raise ValueError("Original bounded state-transfer resource escaped its package")
         authority[name] = dict(item, path=str(location))
-    if direct:
-        from .normalization import direct_packed_phi_snapshot_cells
-
-        authority["direct_fixed_state_pair"] = direct_packed_phi_snapshot_cells(program)
-    candidate = dict(program, **{SELECTION: authority})
-    verify_prepared_policy(bind_invocation(candidate))
-    return candidate
+    return authority
 
 
 def bind_invocation(program):
@@ -181,7 +236,17 @@ def verify_prepared_policy(program):
             or forward.get(RESERVE_SNAPSHOTS) is not False
             or forward.get("device_reset_prelude_enabled", True) is not True):
         raise ValueError("Original bounded state transfer requires its exact prepared policy")
-    if program["device_schedule"]["mode"] == "full_step_resident":
+    if policy.get(DEFERRED_PAIR) is True:
+        from .preparation_lifetimes import verify_disjoint_epoch_reset_targets
+        pair = _separate_fixed_state(program)
+        if not pair or policy != dict(_authority(), direct_fixed_state_pair=pair, **{DEFERRED_PAIR: True}):
+            raise ValueError("Deferred transfer lost its independent optimizer-bank proof")
+        # Reset and compiler placement proofs refer to the unbound graph,
+        # before the two DRAM snapshots are replaced by the L1 permutation.
+        parent = dict(program, experimental_owned_forward=dict(forward, **{RESERVE_SNAPSHOTS: True}))
+        del parent[POLICY]
+        verify_disjoint_epoch_reset_targets(parent)
+    elif program["device_schedule"]["mode"] == "full_step_resident":
         if not _full_step_shared_state(program):
             raise ValueError("Original full-step state transfer lost its two-bank owner proof")
         if "direct_placement_scope" in program:

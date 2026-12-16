@@ -12,9 +12,10 @@ import sys
 import torch
 from torch import nn
 
+from .dense_bf16_split_position_observation import BF16SplitExecutionObservation
 from .dense_activation_expression import DenseActivationExpression, observe_dense_activation_expression
 from .dense_attention_semantics import (
-    DenseAttentionExecutionContract, _ExecutionObservation, observe_attention_execution_contract)
+    DenseAttentionExecutionContract, observe_attention_execution_contract)
 from .dense_eager_attention import DenseBoundedEagerAttention
 from .dense_native_eager_attention import DenseNativeBoundedEagerAttention
 from .dense_eager_mask import DenseEagerMaskContract
@@ -108,42 +109,13 @@ class DenseSoftcapAttentionContract(DenseAttentionExecutionContract):
         return value
 
 
-class _SoftcapExecutionObservation(_ExecutionObservation):
+class _SoftcapExecutionObservation(BF16SplitExecutionObservation):
     def __init__(self, helper=None, position=None,mask=None):
-        super().__init__()
+        super().__init__(helper,position)
         self.prefix, self.mask_adds = [], 0
-        self.helper,self.position=helper,position
-        self.position_frame,self.position_calls=None,0
         self.mask_values=set() if mask is None else {id(mask)}
         if mask is not None:
             self.retained.append(mask)
-
-    def profile(self,frame,event,result):
-        if self.helper is None or frame.f_code is not self.helper.__code__:
-            return
-        if event=='call':
-            values=tuple(frame.f_locals.get(name) for name in frame.f_code.co_varnames[:4])
-            if (self.position_frame is not None or len(values)!=4 or not all(isinstance(v,torch.Tensor) for v in values)
-                    or self.tags.get(id(values[0]))!='q' or self.tags.get(id(values[1]))!='k'
-                    or values[0].ndim!=4 or values[1].ndim!=4
-                    or any(value.dtype!=torch.bfloat16 for value in values)
-                    or values[2].shape!=values[3].shape or tuple(values[2].shape)!=(1,2,self.position.head_dimension)):
-                raise ValueError('softcap position must consume actual direct Q/K and the observed shared BF16 tables')
-            self.position_frame=(frame,values)
-        elif event=='return':
-            if self.position_frame is None or self.position_frame[0] is not frame:
-                raise ValueError('softcap position helper call/return lineage is not represented')
-            _,(q,k,cosine,sine)=self.position_frame
-            from .dense_fp32_split_position import _words
-            from tt_finetune.kernels.full_attention_exact_math import rotate_half
-            if (not isinstance(result,tuple) or len(result)!=2 or not all(_words(value,
-                    source*cosine.unsqueeze(1)+rotate_half(source)*sine.unsqueeze(1))
-                    for source,value in zip((q,k),result,strict=True))):
-                raise ValueError('actual position return differs from its observed BF16 helper contract')
-            self.tag(result[0],'q')
-            self.tag(result[1],'k')
-            self.position_calls+=1
-            self.position_frame=None
 
     def __torch_dispatch__(self, function, types, args=(), kwargs=None):
         name, kwargs = str(function), kwargs or {}

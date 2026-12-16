@@ -469,6 +469,15 @@ def query_support(
             requested_mode=memory_mode,
             trainable_itemsize=4 if method=='ia3'else 2,
         )
+        dense_window = None
+        if (streamed_gradient_accumulation_steps > 1 and method in ("lora", "rslora")
+                and not use_dora and normalized_precision in ("bfloat16", "bf16")):
+            from .runtime.streamed_memory import dense_gradient_window
+
+            dense_window = dense_gradient_window(
+                (shape for target in targets for _ in range(target.instances)
+                 for shape in ((rank, target.input_features), (target.output_features, rank))),
+                streamed_gradient_accumulation_steps)
         generic_memory = memory
         replay_prediction = None
         if (execution_memory_contract == "streamed_v2" and method in ("lora", "rslora")
@@ -478,6 +487,7 @@ def query_support(
             from .runtime.streamed_memory_admission import (
                 cached_tail_geometry_reserve, estimate_streamed_memory,
                 static_streamed_memory_candidate, predict_streamed_replay_memory,
+                select_streamed_causal_edge_storage,
             )
             from .runtime.streamed_memory import StreamedStorageGeometry
             from .runtime.training_dropout import config_has_training_dropout
@@ -525,6 +535,8 @@ def query_support(
                     gradient_accumulation_steps=streamed_gradient_accumulation_steps,
                     scheduled_optimizer=streamed_scheduled_optimizer,
                     bucket_replay_reservations=(replay_prediction.bucket_replay_reservations if replay_prediction else ()))
+                memory = select_streamed_causal_edge_storage(
+                    memory, replay_prediction.contract if replay_prediction else None)
         compiled_plan = None
         if method=='ia3':
             # LoRA's fixed rank-kernel autotuner is not an IA3 execution plan.
@@ -621,7 +633,8 @@ def query_support(
             ),
             suggested_geometry=suggestion,
             memory_mode_selected=memory.selected_mode,
-            memory_breakdown=(memory.to_dict() if memory is generic_memory else
+            memory_breakdown=({**memory.to_dict(), **({"gradient_window": dense_window} if dense_window else {})}
+                if memory is generic_memory else
                 {**memory.to_dict(), "generic_memory_estimate_unchanged": generic_memory.to_dict(),
                     **({'static_numerical_selection':dict(replay_prediction.provenance(),
                         prediction_NOT_actual_packing_or_position_observation=True,

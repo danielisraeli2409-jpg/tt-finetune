@@ -77,8 +77,8 @@ def creator_command(compiler, source, includes, output, *, flags=("-std=c++20", 
             str(source), "-o", str(output)]
 
 
-def prepare_creator_linker(args):
-    return _prepare_host_tool(args, creator_source_inputs, "source-creator-ports")
+def prepare_creator_linker(args, *, portable=False):
+    return _prepare_host_tool(args, creator_source_inputs, "source-creator-ports", portable=portable)
 
 
 def _retention_source_inputs(name):
@@ -88,20 +88,20 @@ def _retention_source_inputs(name):
     return inputs[names.index(name + ".cpp")]
 
 
-def prepare_retention_tools(args):
+def prepare_retention_tools(args, *, portable=False):
     """Open the original scalar-bit reader and retained-interface linker."""
-    return {name: _prepare_host_tool(args, partial(_retention_source_inputs, name), name)
+    return {name: _prepare_host_tool(args, partial(_retention_source_inputs, name), name, portable=portable)
             for name in ("decoder_retained_ports", "literal_numeric_attributes")}
 
 
-def _prepare_host_tool(args, source_inputs, executable):
-    from .native_launch import GIB, _busy, available_bytes, cache_root, launch_profile
+def _prepare_host_tool(args, source_inputs, executable, *, portable=False):
+    from .native_launch import GIB, _busy, available_bytes, cache_root, compiler_limits
     identity, source, includes = source_inputs()
     compiler = Path(shutil.which("g++") or "").resolve(strict=True)
     identity["compiler"] = dict(path=str(compiler), sha256=digest(compiler))
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     target = cache_root(args) / "native/creator-tools" / key
-    profile = launch_profile(args)
+    profile = compiler_limits(args, portable=portable)
     if profile is None:
         raise RuntimeError("Native creator preparation needs the installed HOST resource profile")
     state = Path(profile["lock_state"])

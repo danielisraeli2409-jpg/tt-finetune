@@ -164,7 +164,7 @@ class TTTrainingArguments:
     weight_dtype_overrides: str | None = None
     memory_mode: str = "auto"
     profile_device_memory: bool = False
-    auto_smoke: bool = True
+    auto_smoke: bool = False
     smoke_steps: int = 2
 
     def __post_init__(self):

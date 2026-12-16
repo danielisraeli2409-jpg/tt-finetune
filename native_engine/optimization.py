@@ -428,11 +428,15 @@ class OriginalOptimizationPipeline:
 
             self.package_helpers = OriginalHelpers(self.source_root)
 
-    def command(self, name, *arguments, timeout=600, proof_runner=None, proof_runner_args=()):
+    def command(self, name, *arguments, timeout=600, proof_runner=None, proof_runner_args=(), bound_original=None):
         source = self.source_root / name
         if name == 'prepare_native_private_pure_reuse10918.py' and proof_runner is None:
             proof_runner = Path(__file__).with_name('outer_layout_proof.py').resolve()
-        if self.package_helpers is not None:
+        if self.package_helpers is not None and bound_original is not None:
+            if proof_runner or proof_runner_args:
+                raise ValueError("Bound optimizer adapter does not admit a second wrapper")
+            command = self.package_helpers.bound_command(source, original=bound_original, arguments=arguments)
+        elif self.package_helpers is not None:
             command = self.package_helpers.child_command(source, arguments,
                 wrapper=proof_runner, wrapper_arguments=proof_runner_args)
         else:
@@ -544,9 +548,11 @@ class OriginalOptimizationPipeline:
                 current.setdefault('image_replacement_scope', 'FRESH_COMPILED_TYPED_TRAINING_BINDING')
                 result = dense.restore_direct_dense_composition(current, dense._binding(current, 'input'))
                 if result is not None:
-                    return _seal_composition(dense, result, host_replay_guard=host_replay_guard)
-            return self._compose_typed_schedule(program, complete_private_layout=complete_private_layout,
-                                                host_replay_guard=host_replay_guard)
+                    result = _seal_composition(dense, result, host_replay_guard=host_replay_guard)
+                    return self.restore_direct_phased_coefficients(result, host_replay_guard=host_replay_guard)
+            result = self._compose_typed_schedule(program, complete_private_layout=complete_private_layout,
+                                                  host_replay_guard=host_replay_guard)
+            return self.restore_direct_phased_coefficients(result, host_replay_guard=host_replay_guard)
         else:
             result = self.apply(program)
         return _seal_composition(self, result, host_replay_guard=host_replay_guard)
@@ -1069,15 +1075,7 @@ class OriginalOptimizationPipeline:
                 rederive_completion=True)
             selections.append(dict(pass_name='original_shared_backward_value_reuse',
                                    result=pin(linked / 'ISOLATION_REVIEW.json')))
-        layernorm = self.restore_original_layernorm_reuse(current, binding)
-        if layernorm is not None:
-            previous = current
-            binding = layernorm / 'RUN.json'
-            current = read(read(binding)['program']['path'])
-            current, binding = self.bind_direct_schedule_after_link(
-                previous, current, binding, stage='after-original-layernorm-reuse', rederive_completion=True)
-            selections.append(dict(pass_name=EXACT_LAYERNORM_VALUE_REUSE,
-                                   result=pin(layernorm / 'ISOLATION_REVIEW.json')))
+        current, binding = self.apply_layernorm_reuse(current, binding, selections)
         current, binding = self.restore_original_FP32_layout(current, binding, selections)
         current, binding = self.restore_outer_layout_reuse(
             current, binding, selections, has_startup=bool(current['variant_schedule']['startup']))
@@ -1354,12 +1352,7 @@ class OriginalOptimizationPipeline:
                              packed_window_receipt=None, preserve_ordinal_row_layout=False,
                              original_direct_window_composition=False):
         has_startup = bool(current['variant_schedule']['startup'])
-        layernorm = self.restore_original_layernorm_reuse(current, binding)
-        if layernorm is not None:
-            binding = layernorm / 'RUN.json'
-            current = read(read(binding)['program']['path'])
-            selections.append(dict(pass_name=EXACT_LAYERNORM_VALUE_REUSE,
-                                   result=pin(layernorm / 'ISOLATION_REVIEW.json')))
+        current, binding = self.apply_layernorm_reuse(current, binding, selections)
         current, binding = self.restore_original_FP32_layout(
             current, binding, selections, preserve_ordinal_row_layout=preserve_ordinal_row_layout,
             original_direct_window_composition=original_direct_window_composition)
@@ -1991,7 +1984,8 @@ class OriginalOptimizationPipeline:
 
     def restore_phased_packed_windows(self, current, binding, selections):
         """Restore original aligned windows after other direct image compositions decline."""
-        from .stochastic_attention import ROW_ASSEMBLY_PASS, phased_backward_dependencies
+        from .stochastic_attention import (ROW_ASSEMBLY_PASS, phased_backward_dependencies,
+                                           ordered_stochastic_window, verify_window_keys)
 
         prior = {row['pass_name'] for row in selections}
         backward = [row['result'] for row in selections
@@ -2000,9 +1994,12 @@ class OriginalOptimizationPipeline:
                    'original_packed_matrix_transport'}
         if backward:
             allowed.add('original_shared_backward_value_reuse')
-        if ('direct_phased_input_completion' not in current or current['numerical_images_modified']
-                or prior - allowed):
+        ordered = ordered_stochastic_window(current)
+        if (('direct_phased_input_completion' not in current and not ordered)
+                or current['numerical_images_modified'] or prior - allowed or (ordered and backward)):
             return current, binding
+        if ordered:
+            verify_window_keys(current)
         # The original reader windows share a pre-tilize row-major input
         # generation. Recover its existing layout owner before rewriting the
         # images. All actual writers and evolving epochs still go through 10914.
@@ -2074,11 +2071,40 @@ class OriginalOptimizationPipeline:
             result=pin(output / 'REVIEW.json')))
         return linked, binding
 
-    def restore_original_stochastic_mask(self, current, binding, selections):
+    def restore_direct_phased_coefficients(self, program, *, host_replay_guard):
+        """Select the original SFPU mask after independent Direct linking decisions."""
+        if (self.metadata_helper is None or program['numerical_images_modified'] is not False
+                or not self.attention_mask_coverage(program, promoted_only=True)):
+            return program
+        from .private_l1_preparation import _geometry
+        from tt_finetune.runtime.native_l1_plan import normal_l1_cb_ceiling
+
+        geometry, authority, sdk_sources = _geometry()
+        budget = normal_l1_cb_ceiling(geometry)
+        count = self.attention_mask_coverage(program, promoted_only=True, promoted_cb_budget=budget)
+        if count == 0:
+            return program
+        pipeline = OriginalOptimizationPipeline(source_root=self.source_root,
+            directory=self.directory.with_name(self.directory.name + '-direct-phased-coefficients'),
+            metadata_helper=self.metadata_helper, isolated_runtime=self.isolated_runtime,
+            supervised=self.supervised)
+        original = pipeline._binding(program, 'input')
+        selections = []
+        linked, binding = pipeline.restore_original_stochastic_mask(
+            program, original, selections, promoted_budget=budget, mask_count=count)
+        selections[0].update(normal_L1_CB_ceiling_bytes=budget,
+                             allocator_geometry_sources=[authority, *sdk_sources])
+        pipeline.record_selection(original, binding, selections)
+        return _seal_composition(pipeline, linked, host_replay_guard=host_replay_guard,
+                                 preceding=program.get('original_optimization_composition'))
+
+    def restore_original_stochastic_mask(self, current, binding, selections, *,
+                                         promoted_budget=None, mask_count=None):
         """Use the existing word-qualified dropout linker with the active call ABI."""
         from .stochastic_attention import BINDING_FIELDS, MASK_PASS
 
-        mask_count = self.attention_mask_coverage(current)
+        if mask_count is None:
+            mask_count = self.attention_mask_coverage(current)
         if mask_count:
             output = self.directory / 'sfpu-attention-masks'
             previous = current
@@ -2092,8 +2118,12 @@ class OriginalOptimizationPipeline:
                 if optional:
                     inputs = self._binding({**current, **{key: [] for key in optional}},
                                            'sfpu-mask-typed-binding', previous_binding=binding)
-            self.command('prepare_attention_mask_candidate_6282.py',
-                         '--run', inputs, '--output', output)
+            source = 'prepare_attention_mask_candidate_6282.py'
+            arguments = ('--run', inputs, '--output', output)
+            if promoted_budget is not None:
+                source = Path(__file__).with_name('sfpu_attention_mask_selection.py')
+                arguments += ('--promoted-cb-budget', promoted_budget)
+            self.command(source, *arguments)
             binding = output / 'RUN.json'
             current = read(read(binding)['program']['path'])
             if direct:
@@ -2172,9 +2202,16 @@ class OriginalOptimizationPipeline:
                 selections.append(dict(pass_name=READER_PASS, result=pin(review)))
         return current, binding
 
-    def attention_mask_coverage(self, program):
+    def attention_mask_coverage(self, program, *, promoted_only=False, promoted_cb_budget=None):
         """Select only plans wholly accepted by the original literal recognizer."""
-        recognize = original_module("sfpu_attention_mask_6269").recognize
+        if not promoted_only:
+            recognize = original_module("sfpu_attention_mask_6269").recognize
+        else:
+            from functools import partial
+            from .sfpu_attention_mask_selection import recognize as recognize_coefficients
+
+            recognize = partial(recognize_coefficients, promoted_only=True,
+                                promoted_cb_budget=promoted_cb_budget)
 
         try:
             return sum(recognize(operation) is not None
@@ -2264,6 +2301,19 @@ class OriginalOptimizationPipeline:
         self.command('prepare_rms_backward_row_replicas11887.py',
                      '--binding', binding, '--output', output)
         return output
+
+    def apply_layernorm_reuse(self, current, binding, selections):
+        """Both callers must refresh the exact phase proof after private import rewrites."""
+        layernorm = self.restore_original_layernorm_reuse(current, binding)
+        if layernorm is not None:
+            previous = current
+            binding = layernorm / 'RUN.json'
+            current = read(read(binding)['program']['path'])
+            current, binding = self.bind_direct_schedule_after_link(
+                previous, current, binding, stage='after-original-layernorm-reuse', rederive_completion=True)
+            selections.append(dict(pass_name=EXACT_LAYERNORM_VALUE_REUSE,
+                                   result=pin(layernorm / 'ISOLATION_REVIEW.json')))
+        return current, binding
 
     def restore_original_layernorm_reuse(self, program, binding):
         """Apply the original exact LayerNorm linker and private-import proof."""
@@ -2544,11 +2594,14 @@ def _seal_composition(pipeline, result, *, host_replay_guard=None, preceding=Non
     from .original_attention_variants import PASS_NAME as attention_variant_pass, READER_TRANSPORT_PASS
     from .projection_row_schedule import PASS_NAME as projection_pass
     from .source_prefix_initialization import DIRECT_STREAMED_PASS
-    from .stochastic_attention import PASS_ORDER, phased_backward_dependencies, review_dependencies
+    from .stochastic_attention import (MASK_PASS, PASS_ORDER, phased_backward_dependencies,
+                                       review_dependencies, ordered_stochastic_window)
 
     for row in selection['selections']:
-        if row['pass_name'] in PASS_ORDER and 'direct_phased_input_completion' in result:
-            for item in review_dependencies(row['pass_name'], row['result']):
+        mask_geometry = row.get('allocator_geometry_sources', ()) if row['pass_name'] == MASK_PASS else ()
+        if row['pass_name'] in PASS_ORDER and (
+                'direct_phased_input_completion' in result or ordered_stochastic_window(result) or mask_geometry):
+            for item in (*review_dependencies(row['pass_name'], row['result']), *mask_geometry):
                 value = checked_reference(item)
                 dependencies[value['path']] = value
         if row['pass_name'] == tiled_loss_pass:
@@ -2577,7 +2630,8 @@ def _seal_composition(pipeline, result, *, host_replay_guard=None, preceding=Non
                     or record['signed_zero_JSON_attributes_preserved'] is not True
                     or not record['changed']):
                 raise ValueError('Direct packed window lacks the original movement proof')
-            if 'direct_phased_input_completion' in result and 'original_packed_window_transport' in result:
+            if (('direct_phased_input_completion' in result or ordered_stochastic_window(result))
+                    and 'original_packed_window_transport' in result):
                 sources = phased_packed_window_sources(record)
             else:
                 sources = [record[key] for key in ('parent_run', 'program', 'producer', 'rewriter',

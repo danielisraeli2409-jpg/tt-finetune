@@ -89,6 +89,8 @@ class PromotedStochasticProfile:
     memory: dict
     budget_bytes: int
     joint_projection_callers: dict | None = field(default=None,kw_only=True)
+    promoted_probability_plans: dict | None = field(default=None,kw_only=True)
+    promoted_layer_bindings: dict | None = field(default=None,kw_only=True)
 
     def provenance(self):
         value=dict(contract=CONTRACT, physical_sequence_buckets=sorted(self.input_plans),
@@ -129,7 +131,27 @@ class OrdinalAffineStochasticProfile(PromotedStochasticProfile):
             attention_backward_owner='owned_fp32_affine_MHA_two_axis_ordinal',
             batch_size=self.batch_size,projection_rows='B*S',
             KV_reduction='one_S_reduction_per_example_per_head',optimizer_parameter_authorities=1)
+        if self.promoted_probability_plans is not None:
+            value.update(contract='original_ordinal_affine_grouped_functional_two_axis_v1',
+                projection='actual_FP32_frozen_Linear_with_BF16_LoRA_and_VJP',
+                attention_geometry='independent_BHSD_query_heads_and_compact_KV',
+                attention_backward_owner='owned_fp32_fused_affine_two_axis_phased',
+                KV_reduction='per_example_per_query_head_S_reduction_then_FP32_group_sum')
         return value
+
+
+def verify_promoted_input_tree(plan):
+    if plan.norms or len(plan.dropout_sites)!=1 or plan.tree[:2]!=('dropout',0):
+        raise ValueError('promoted profile needs its actual outer input coefficient consumer')
+
+    def visit(node):
+        if node[0]=='lookup':return
+        if node[0]=='reshape':return visit(node[1])
+        if node[0]=='add':
+            visit(node[1]); visit(node[2]); return
+        raise ValueError('unrepresented promoted frozen input arithmetic')
+
+    visit(plan.tree[2])
 
 
 def observe_promoted_stochastic_profile(model, canonical, *, sequence_buckets, budget_bytes=None,
@@ -232,15 +254,7 @@ def observe_promoted_stochastic_profile(model, canonical, *, sequence_buckets, b
         plans[sequence] = observe_dense_input_edges(model, canonical, sequence_length=sequence,
             dropout_namespace='promoted.input',**batch_kwargs)
         plan = plans[sequence]
-        if plan.norms or len(plan.dropout_sites) != 1 or plan.tree[:2] != ('dropout', 0):
-            raise ValueError('promoted profile needs its actual outer input coefficient consumer')
-        def input_tree(node):
-            if node[0] == 'lookup': return
-            if node[0] == 'reshape': return input_tree(node[1])
-            if node[0] == 'add':
-                input_tree(node[1]); input_tree(node[2]); return
-            raise ValueError('unrepresented promoted frozen input arithmetic')
-        input_tree(plan.tree[2])
+        verify_promoted_input_tree(plan)
         if joint:
             from .dense_joint_stochastic import observe_joint_source_inputs
             observation=observe_joint_source_inputs(model,canonical,tokens=sequence,**batch_kwargs)

@@ -13,14 +13,19 @@ from .ordinal_checkpoint_storage import account_ordinal_checkpoint_memory as acc
 from .promoted_projection_storage import layer_projection_destination_storage
 
 
-def ordinal_mha_memory_estimate(canonical,sequences,*,batch_size=1):
+def ordinal_mha_memory_estimate(canonical,sequences,*,batch_size=1,promoted_attention=None):
     if type(batch_size) is not int or batch_size<=0:
         raise ValueError('ordinal MHA memory requires actual positive batch geometry')
+    if promoted_attention is not None and set(promoted_attention)!=set(sequences):
+        raise ValueError('ordinal promoted attention needs every physical memory bucket')
     old=promoted_memory_estimate(canonical,sequences);buckets={}
     for tokens in sequences:
         if type(tokens) is not int or tokens<=0 or tokens%32:
             raise ValueError('ordinal MHA memory requires actual tiled sequence geometry')
         rows=batch_size*tokens;retained=private=peak=0;details=[]
+        promoted=() if promoted_attention is None else promoted_attention[tokens]
+        if promoted_attention is not None and len(promoted)!=len(canonical.layers):
+            raise ValueError('ordinal promoted attention needs every physical layer')
         for index,layer in enumerate(canonical.layers):
             d=canonical.architecture.for_layer(index);h,heads=d.hidden_size,d.attention_heads
             intermediate=layer.projection('mlp_up').weight_out_in.shape[0]
@@ -35,17 +40,45 @@ def ordinal_mha_memory_estimate(canonical,sequences,*,batch_size=1):
             vector=physical((heads*rows,d.head_dimension));stats=physical((heads*rows,32))
             seed=physical((heads*rows,32),torch.int32)
             phases=dict(forward=vector+2*stats,rematerialization=vector+2*stats,backward=3*vector+stats)
-            retained+=2*stats+seed
+            promoted_memory={}
+            if promoted:
+                from .dense_phased_attention_memory import PhasedAttentionWorkspace
+
+                plan=promoted[index]
+                if (plan.execution is None or (plan.batch_size,plan.tokens,plan.heads,plan.kv_heads,plan.dimension)
+                        !=(batch_size,tokens,heads,d.kv_heads,d.head_dimension)):
+                    raise ValueError('ordinal promoted resources must match the loaded attention owner')
+                resources=PhasedAttentionWorkspace(plan)
+                seed=physical((32,32),torch.int32)
+                retained+=resources.checkpoint_bytes+seed
+                phases={key:value+resources.persistent_bytes for key,value in
+                        resources.conversion_bytes_by_phase().items()}
+                promoted_memory=resources.provenance()
+            else:
+                retained+=2*stats+seed
             largest=max(p.weight_out_in.numel() for p in layer.projections)
             peak=max(peak,4*(2*largest+8*rows*intermediate)+max(phases.values())+seed)
             details.append(dict(layer=index,activation_checkpoint_bytes=activation,
                 projection_destinations=projection_storage,
-                activation_contract='original_GELU_new_source_and_tangent',
+                activation_contract=('observed_PyTorch_GELU_native_tanh' if promoted else
+                                     'original_GELU_new_source_and_tangent'),
                 seed_checkpoint_bytes=seed,statistics_checkpoint_bytes=2*stats,
                 attention_phase_bytes=phases,attention_phase_MAX_not_sum=max(phases.values()),
-                linear_upload_conversion_reserve_bytes=seed,attention_tile=[32,32],quadratic_attention_bytes=0))
+                linear_upload_conversion_reserve_bytes=seed,attention_tile=[32,32],quadratic_attention_bytes=0,
+                **(dict(promoted_attention_workspace=promoted_memory) if promoted else {})))
         retained+=4*rows*canonical.architecture.hidden_size
-        loss=PromotedLogitsLossWorkspace(batch_size,tokens,canonical.lm_head_weight.shape[0])
+        vocabulary=canonical.lm_head_weight.shape[0]
+        loss_type=PromotedLogitsLossWorkspace
+        if promoted:
+            from .promoted_fp32_nll import source_unit_loss_enabled
+            from .streamed_compile_policy import HOST_CONSTANT_BUDGET_BYTES
+
+            if (len(sequences)==1 and source_unit_loss_enabled()
+                    and 4*batch_size*(tokens-1)*vocabulary>=HOST_CONSTANT_BUDGET_BYTES):
+                from .dense_promoted_loss_memory import PromotedTiledNLLWorkspace
+
+                loss_type=PromotedTiledNLLWorkspace
+        loss=loss_type(batch_size,tokens,vocabulary)
         serial=dict(layer=peak,**loss.phase_reserves(canonical.architecture.hidden_size))
         # Cached mappings persist with the bucket. Attention/projection
         # scratch has retired before the distinct causal-loss/top edge.

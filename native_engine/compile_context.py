@@ -246,7 +246,7 @@ def declares_scaled_rms_source(checkpoint, hidden_size):
 
 
 def _plain_batched_public_logits(config, descriptor, geometry, source_policy, source_request, *,
-                                resolved_targets):
+                                resolved_targets, accumulation=1):
     """Shared predicates for the original fixed-batch public logits workload."""
     from tt_finetune.runtime.public_bf16_nll_storage import POLICY_ENV
 
@@ -276,7 +276,8 @@ def _plain_batched_public_logits(config, descriptor, geometry, source_policy, so
         return False
     roles = {role + '_proj' for role in descriptor.get('lora_roles', ())}
     targets = config.lora_target_modules if resolved_targets is None else resolved_targets
-    if (config.gradient_accumulation_steps != 1 or config.adapter_type != 'lora'
+    if (type(accumulation) is not int or accumulation < 1
+            or config.gradient_accumulation_steps != accumulation or config.adapter_type != 'lora'
             or config.lora_alpha != geometry['R'] or config.lora_use_rslora or config.lora_use_dora
             or config.lora_dropout != 0.0 or config.lora_bias != 'none'
             or config.lora_modules_to_save or config.lora_layers_to_transform is not None
@@ -300,7 +301,8 @@ def direct_plain_batched_public_logits(config, descriptor, geometry, args, *, re
     return _plain_batched_public_logits(config, descriptor, geometry,
         {"actual_geometries": [[geometry["B"], geometry["S"]]]},
         {"initial_optimizer_step": 0, "native_fit_save_strategy": args.save_strategy,
-         "native_fit_eval_strategy": "none"}, resolved_targets=resolved_targets)
+         "native_fit_eval_strategy": "none"}, resolved_targets=resolved_targets,
+        accumulation=args.gradient_accumulation_steps)
 
 
 def source_compile_context(checkpoint, geometry, *, source_policy=None, frozen_loss=None,

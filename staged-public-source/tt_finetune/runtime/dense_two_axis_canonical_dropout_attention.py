@@ -34,14 +34,21 @@ class CanonicalDropoutTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
             constructor=CanonicalTwoAxisBF16EagerAttention.__init__
         constructor(self,plan,replace(contract,probability_dropout=None),mask_contract=mask_contract,
             device=device,destinations=destinations)
+        self._bind_probability_dropout(contract,dropout_controller,CanonicalDropoutAttentionPlan)
+
+    def _bind_probability_dropout(self,contract,dropout_controller,wrap_plan):
         self.contract=contract
         from .public_attention_memory_policy import public_attention_memory_report
         self.public_scope_selected_at_construction=public_attention_memory_report() is not None
         self.dropout_controller=dropout_controller
-        self.splitmix_geometry=SplitMixTileGeometry((plan.query_heads*plan.tokens,plan.tokens))
-        self.forward_plan=CanonicalDropoutAttentionPlan(self.forward_plan)
-        self.correction_plan=CanonicalDropoutAttentionPlan(self.correction_plan)
-        self.backward_plans={name:CanonicalDropoutAttentionPlan(value) for name,value in self.backward_plans.items()}
+        g=self.geometry
+        self.splitmix_geometry=SplitMixTileGeometry((g.batch_size*g.heads*g.tokens,g.tokens))
+        self._wrap_probability_plans(wrap_plan)
+
+    def _wrap_probability_plans(self, wrap_plan):
+        self.forward_plan=wrap_plan(self.forward_plan)
+        self.correction_plan=wrap_plan(self.correction_plan)
+        self.backward_plans={name:wrap_plan(value) for name,value in self.backward_plans.items()}
 
     def destination_specs(self):
         values=super().destination_specs()
@@ -88,6 +95,16 @@ class CanonicalDropoutTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
         result=self._retire(*operation(*values,metadata,*targets,*extra));self._record(operation)
         return values,result
 
+    def _probability_metadata(self, frame):
+        site = self.contract.probability_dropout
+        metadata = symbolic_splitmix_metadata(frame, site, self.splitmix_geometry, row_start=0, column_start=0)
+        if metadata is None:
+            metadata = self.splitmix_geometry.metadata(frame, site, row_start=0, column_start=0).to(self.device)
+        return metadata
+
+    def _valid_checkpoint_frame(self, frame):
+        return type(frame) is DenseDropoutFrame and frame.training
+
     @torch.no_grad()
     def forward(self,context,q,k,v,*,training=True):
         if self.pending is not None:
@@ -97,11 +114,7 @@ class CanonicalDropoutTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
                 for t,shape,dtype in zip((q,k,v),self.qkv_shapes,(self.contract.score_operand_dtype,self.contract.score_operand_dtype,torch.bfloat16),strict=True))):
             raise ValueError('canonical dropout requires its actual typed Q/K and BF16 V')
         frame=self.dropout_controller.frame(training=training)
-        site = self.contract.probability_dropout
-        metadata = symbolic_splitmix_metadata(frame, site, self.splitmix_geometry, row_start=0, column_start=0)
-        if metadata is None:
-            metadata = self.splitmix_geometry.metadata(frame, site, row_start=0, column_start=0).to(self.device)
-        metadata, = self._retire(metadata)
+        metadata, = self._retire(self._probability_metadata(frame))
         values,(out,maximum,inverse)=self._evaluate_dropout(q,k,v,metadata,attention_context=getattr(self,"batch_attention_context",None))
         extra=()if getattr(self,"batch_attention_context",None)is None else(self.batch_attention_context,)
         context.saved_tensors=(*values,maximum,inverse,metadata,*extra) if training else ()
@@ -111,8 +124,7 @@ class CanonicalDropoutTwoAxisEagerAttention(CanonicalTwoAxisEagerAttention):
 
     def _require_checkpoint(self,context):
         if (self.pending is not context or len(context.saved_tensors)not in(6,7)
-                or type(getattr(context,'dropout_frame',None)) is not DenseDropoutFrame
-                or not context.dropout_frame.training):
+                or not self._valid_checkpoint_frame(getattr(context,'dropout_frame',None))):
             raise ValueError('canonical dropout needs its immutable saved training frame and metadata')
         q,k,v,maximum,inverse,metadata=context.saved_tensors[:6];p=self.forward_plan
         if (any(t.shape!=shape or t.dtype!=dtype or t.device!=self.device

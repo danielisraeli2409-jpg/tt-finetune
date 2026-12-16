@@ -179,8 +179,10 @@ def train_with_native_smoke(backend, *, binding, prepared_data, tokenizer, resum
         output = Path(backend.args.output_dir).expanduser().absolute()
         if output.exists() and not resume:
             raise FileExistsError('Native output already exists; previous results were preserved: ' + str(output))
-        smoke = run_native_smoke(backend, binding=binding, prepared_data=prepared_data,
-            tokenizer=tokenizer, steps=backend.args.smoke_steps, resume=resume, launch=launch)
+        from .._terminal import diagnostic_run
+        with diagnostic_run("Running optional smoke test"):
+            smoke = run_native_smoke(backend, binding=binding, prepared_data=prepared_data,
+                tokenizer=tokenizer, steps=backend.args.smoke_steps, resume=resume, launch=launch)
         request = json.loads((Path(smoke.run_log).parent / 'request.json').read_text())
         checked = _SmokeCheckedPlan(prepared_data, NativeInputTape(request['inputs']))
     result = launch(backend=backend, binding=binding, prepared_data=checked,

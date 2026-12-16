@@ -144,10 +144,10 @@
       "sha256": "c77d7e429bc9605cc89df24ed310108dce142a271124abc29fa51fd233652c36"
     },
     {
-      "bytes": 41515,
+      "bytes": 43122,
       "path": "closed_state_workspace_placement12261.cpp",
       "root": "native_source",
-      "sha256": "8a3b13fcf75af945afa4ce61c555b59990bb1744925c92a7cadc9c6e80f29c9c"
+      "sha256": "0efe5fd0b0a5cbd1101c9803961f98eea20c550fd961fc61c1c99cc56eb5fad8"
     },
     {
       "bytes": 8214,
@@ -1074,10 +1074,10 @@
       "sha256": "07e12fdef032c34f3d4e09a1d23af38eac80a63a6ed9ba4c82513cc7f92eda50"
     },
     {
-      "bytes": 12697,
+      "bytes": 12854,
       "path": "generic_optional_region_dispatch_5867.cpp",
       "root": "native_source",
-      "sha256": "d8d5b62b786fabdce4562a7b7fac516213563e692ca59b1fd77f84f9263fd296"
+      "sha256": "47c0253c0020ae718027c0f34104aeec4be31ae7c1c1dd90f76fe7c2e2a9fb2f"
     },
     {
       "bytes": 6877,
@@ -1140,10 +1140,10 @@
       "sha256": "6ebf4dc7d1f3a25fe7b7a7c2f0653cccb1fd4be2ae7cb06d592db875463f1926"
     },
     {
-      "bytes": 30662,
+      "bytes": 31787,
       "path": "native_epoch_counter_owner8544.hpp",
       "root": "native_source",
-      "sha256": "b543a2e389d7b1d07012282ddda524645d705995b1a20722c6e6c61b02d5d860"
+      "sha256": "26ac6951d158b2855357a8afe49e8d8774b1917747daa7d4fd25654fc4ab6884"
     },
     {
       "bytes": 668,
@@ -1206,10 +1206,10 @@
       "sha256": "95ddd55179f1ba8c6d1a2837497592611060720fbe9ca66b3f462eae71e5ff3b"
     },
     {
-      "bytes": 556941,
+      "bytes": 587177,
       "path": "native_paged_commands_core13407.cpp",
       "root": "native_source",
-      "sha256": "fae839854c388249478f993542603efc20bc5c5f4a2f5ff6bb400b85e019e2af"
+      "sha256": "bea74063bbcf9c71c570a1c5ac9e0e6e6bcf875100aff7d0974642bc8c3a23a2"
     },
     {
       "bytes": 12411,
@@ -1248,10 +1248,10 @@
       "sha256": "b967804bd13ab9008ddca76c65b9bd1464f2e8c72880ced0b22f70dbef4c9976"
     },
     {
-      "bytes": 4082,
+      "bytes": 4848,
       "path": "native_zero_L1_small_guards9005.hpp",
       "root": "native_source",
-      "sha256": "423e6541b9ae20259826c53436ff59eaafa9347a296477373591cfcee3716a83"
+      "sha256": "4ddc733a7d9696b06fe9903d2c0ba5aeda51dd3e310ae508b32ad1ad3e7d2432"
     },
     {
       "bytes": 2852,
@@ -1260,10 +1260,10 @@
       "sha256": "77d64f3951be159bcc541fee731a331a9b08587bcecad1496a8b7a15645fbbcd"
     },
     {
-      "bytes": 14282,
+      "bytes": 16532,
       "path": "owned_workspace_placement12261.hpp",
       "root": "native_source",
-      "sha256": "608e82e86d8f3b73158b37803bf120c6bba083138ac4f4089718f29d409a7b64"
+      "sha256": "6f9383d3851d1ea72fd0910a9fd286367917283c6cbc1d996bcb94378f875e84"
     },
     {
       "bytes": 8256,
@@ -1278,10 +1278,10 @@
       "sha256": "d9ea574cd2e58f6dae17628d17e83940f83450ecff58ca37abc8f4d4f1f8c535"
     },
     {
-      "bytes": 11531,
+      "bytes": 12001,
       "path": "raw_token_step_boundary_clock_6036.hpp",
       "root": "native_source",
-      "sha256": "4db2c712f8d5196fd0e19b905571a0fa1c85c38203f7191a1e561672713961e5"
+      "sha256": "037bf6d25b2207293b581b8590e4c1146a20d5b85f50540ea5c5029a7e72b804"
     },
     {
       "bytes": 5930,

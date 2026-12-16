@@ -32,6 +32,19 @@ def update_window_counts(cadence, accumulation, geometry, *, finite_horizon=None
     return tuple(counts)
 
 
+def bind_update_cadence(config, cadence, accumulation, geometry, horizon):
+    """Admit one numerical invocation for each frame of the observed windows."""
+    if config.gradient_accumulation_steps != accumulation:
+        raise ValueError("Numerical owner and prepared accumulation policy differ")
+    if accumulation == 1:
+        return (1,)
+    windows = update_window_counts(cadence, accumulation, geometry, finite_horizon=horizon)
+    if not windows:
+        raise ValueError("Direct accumulation needs proven optimizer windows for the invocation")
+    config._tt_native_accumulation_candidate = True
+    return windows
+
+
 def optimizer_microbatch_prefix(counts, updates):
     """Count the observed microbatches preceding an absolute optimizer boundary."""
     periods, tail = divmod(updates, len(counts))
@@ -88,17 +101,24 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
 
         ordinal_sites = direct_ordinal_sites(ordinal_controller, geometry)
     from tt_finetune.runtime.native_splitmix_inputs import DIRECT_PREFIXES, direct_splitmix_port_specs
-    from tt_finetune.runtime.native_threefry_inputs import DIRECT_ROLE_PREFIX
+    from tt_finetune.runtime.native_threefry_inputs import DIRECT_PROMOTED_PROBABILITY_CONTRACT,DIRECT_ROLE_PREFIX
 
     splitmix_ports = {}
     if splitmix_inputs is not None:
-        if accumulation != 1 or threefry_inputs is not None or ordinal_controller is not None:
-            raise ValueError("Direct SplitMix needs its own one-microbatch clock")
+        if (splitmix_inputs.get("accumulation", 1) != accumulation
+                or threefry_inputs is not None or ordinal_controller is not None):
+            raise ValueError("Direct SplitMix needs its own verified microbatch clock")
         splitmix_ports = direct_splitmix_port_specs(splitmix_inputs)
     threefry_ports = ()
     if threefry_inputs is not None:
-        if accumulation != 1:
-            raise ValueError("Direct ThreeFry needs its exact one-microbatch clock")
+        from tt_finetune.runtime.native_threefry_inputs import DIRECT_FRAME_CONTRACTS
+        if accumulation != 1 and threefry_inputs["contract"] not in DIRECT_FRAME_CONTRACTS:
+            raise ValueError("Direct ThreeFry accumulation needs a verified frame clock")
+        if threefry_inputs["contract"] == DIRECT_PROMOTED_PROBABILITY_CONTRACT and (
+                not ordinal_sites or threefry_inputs["identity"]["model_seed"] != ordinal_controller["seed"]
+                or any(value["semantic"] != "ORIGINAL_ORDINAL_FP32_COEFFICIENTS"
+                       for value in ordinal_sites.values())):
+            raise ValueError("Promoted probability and lifted module dropouts require their own site rosters and same seed")
         threefry_ports = tuple(f"{DIRECT_ROLE_PREFIX}{index:06d}"
                               for index in range(len(threefry_inputs["port_sites"])))
     frame_roles = {}
@@ -106,16 +126,23 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
     body_counts = []
     input_field = "initial_hidden" if frozen_lookup else "input_ids"
     input_role = "token_lookup_rows" if frozen_lookup else "input_ids"
+    compact_role = "attention_context"
+    compact = any(split_microbatch_role(role)[1] == compact_role
+                  for update in updates for role in update["update_inputs"])
+    compact_spec = dict(shape=[batch * sequence, 32], stride=[32, 1], itemsize=4,
+                        data_type_enum=0, bytes=batch * sequence * 32 * 4)
     for update, owners in zip(updates, update_owners, strict=True):
         fields = update["update_inputs"]
         body = list(owners)
         micros = {input_field: set(), "labels": set()}
+        if compact:
+            micros[compact_role] = set()
         for role, name in fields.items():
             micro, field = split_microbatch_role(role)
             if field not in micros:
                 continue
             micros[field].add(micro)
-            wire_role = microbatch_role(micro, input_role if field == input_field else "labels")
+            wire_role = microbatch_role(micro, input_role if field == input_field else field)
             external = fragment["external_cells"][name]
             _, spec = _creator_spec(external)
             memory = external["descriptor"]["layout"]["memory_desc"]
@@ -127,6 +154,9 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
                             "buffer_type": "DRAM", "tensor_memory_layout": "Interleaved"}
                         or memory.get("tile_shape") not in ({"x": 1, "y": 1}, {"x": 32, "y": 32})):
                     raise ValueError("Compiled hidden input does not accept the original device lookup layout")
+            elif field == compact_role:
+                if spec != compact_spec:
+                    raise ValueError("Compiled attention needs its actual FP32 per-token context ABI")
             elif spec != integer or external.get("signed_input_range") != [-2**31, 2**31 - 1]:
                 raise ValueError("Compiled loss does not accept checked Int64 labels")
             else:
@@ -160,7 +190,7 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
         count = len(micros[input_field])
         expected = set(range(count))
         if not 1 <= count <= accumulation or any(ports != expected for ports in micros.values()):
-            raise ValueError("Native update needs its actual ordered lookup and label ports")
+            raise ValueError("Native update needs its actual ordered data ports for every microbatch")
         expected_ordinal = {microbatch_role(micro, role): site for micro in range(count)
                             for role, site in ordinal_sites.items()}
         if {role for role in fields if split_microbatch_role(role)[1].startswith("ordinal_site_")} != expected_ordinal.keys():
@@ -174,9 +204,10 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
                 raise ValueError("Native compiled dropout coefficient changes its typed port")
             frame_roles[name] = role
             body.append(name)
-        if tuple(role for role in fields if role.startswith(DIRECT_ROLE_PREFIX)) != threefry_ports:
+        expected_rng = tuple(microbatch_role(micro, role) for micro in range(count) for role in threefry_ports)
+        if tuple(role for role in fields if split_microbatch_role(role)[1].startswith(DIRECT_ROLE_PREFIX)) != expected_rng:
             raise ValueError("Direct update changed the ordered ThreeFry input ports")
-        for role in threefry_ports:
+        for role in expected_rng:
             name = fields[role]
             _, spec = _creator_spec(fragment["external_cells"][name])
             if (name in frame_roles or name in body or spec != dict(
@@ -185,11 +216,13 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
                 raise ValueError("Direct update changed a typed ThreeFry input tile")
             frame_roles[name] = role
             body.append(name)
+        expected_splitmix = {microbatch_role(micro, role): value for micro in range(count)
+                             for role, value in splitmix_ports.items()}
         for prefix in DIRECT_PREFIXES:
-            if [role for role in fields if role.startswith(prefix)] != [role for role in splitmix_ports
-                                                                       if role.startswith(prefix)]:
+            if ([role for role in fields if split_microbatch_role(role)[1].startswith(prefix)] !=
+                    [role for role in expected_splitmix if split_microbatch_role(role)[1].startswith(prefix)]):
                 raise ValueError("Direct update changed the ordered SplitMix stochastic ports")
-        for role, expected in splitmix_ports.items():
+        for role, expected in expected_splitmix.items():
             name = fields[role]
             _, spec = _creator_spec(fragment["external_cells"][name])
             if (name in frame_roles or name in body or spec != expected
@@ -245,6 +278,8 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
             HOST_lookup_or_cached_hidden_input=False)
     prepared["geometry"] = dict(geometry)
     training_ports = ("input_ids", "attention_mask", "labels")
+    if compact:
+        training_ports += (compact_role,)
     if frozen_lookup:
         training_ports = ("token_lookup_rows", *training_ports)
     port_order = training_ports
@@ -269,14 +304,14 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
         write_json(path, dict(schema=DIRECT_INPUTS, controller=ordinal_controller, geometry=geometry), overwrite=False)
         prepared["ordinal_inputs"] = pin(path)
         port_order += tuple(ordinal_sites)
-    port_order += tuple(microbatch_role(micro, role) for micro in range(1, maximum)
-                        for role in (*training_ports, *ordinal_sites))
     if threefry_ports:
         prepared["original_compiled_threefry_inputs"] = threefry_inputs
         port_order += threefry_ports
     if splitmix_ports:
         prepared["original_splitmix_inputs"] = splitmix_inputs
         port_order += tuple(splitmix_ports)
+    port_order += tuple(microbatch_role(micro, role) for micro in range(1, maximum)
+                        for role in (*training_ports, *ordinal_sites, *threefry_ports, *splitmix_ports))
     prepared["ports"] = [dict(role=role, **wire_specs[role]) for role in port_order]
     if accumulation > 1:
         prepared["gradient_accumulation_steps"] = accumulation
@@ -299,8 +334,12 @@ def bind_training_frames(fragment, *, updates, update_owners, recurrent_seeds,
     sequence_geometry = sequence_geometry or SequenceGeometry(sequence)
     if sequence_geometry.physical_sequence_length != sequence:
         raise ValueError("Direct tape differs from the prepared physical tile envelope")
-    prepared["input_semantics"] = dict(
-        attention_mask="right_padding_causal" if sequence_geometry.padding else "all_tokens", capabilities=[])
+    if compact:
+        prepared["input_semantics"] = dict(attention_mask="right_padding_causal",
+                                           capabilities=["compact_attention_context_v1"])
+    else:
+        prepared["input_semantics"] = dict(
+            attention_mask="right_padding_causal" if sequence_geometry.padding else "all_tokens", capabilities=[])
     return prepared
 
 

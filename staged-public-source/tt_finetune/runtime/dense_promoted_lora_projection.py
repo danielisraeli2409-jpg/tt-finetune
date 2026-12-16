@@ -23,7 +23,8 @@ class Checkpoint:
 
 class PromotedLoRAProjection:
     def __init__(self, weight_in_out, bias, *, tokens, rank, scale,
-                 destinations, forward_lora, backward_lora, boundary,trainable_bias=False):
+                 destinations, forward_lora, backward_lora, boundary,trainable_bias=False,
+                 linear_caller_shape=None):
         if (weight_in_out.ndim != 2 or weight_in_out.dtype != torch.bfloat16
                 or weight_in_out.requires_grad or type(tokens) is not int or tokens <= 0 or tokens % 32
                 or type(rank) is not int or rank <= 0
@@ -39,6 +40,13 @@ class PromotedLoRAProjection:
         if type(trainable_bias)is not bool or (trainable_bias and bias is None):
             raise ValueError('promoted trainable bias requires its observed vector owner')
         self.trainable_bias=trainable_bias
+        if linear_caller_shape is not None and (
+                type(linear_caller_shape) is not tuple or len(linear_caller_shape)!=3
+                or any(type(n) is not int or n<=0 for n in linear_caller_shape)
+                or math.prod(linear_caller_shape[:-1])!=tokens or linear_caller_shape[-1]!=self.inputs
+                or weight_in_out.device.type!='xla'):
+            raise ValueError('promoted Linear needs its observed native physical B/S/width caller')
+        self.linear_caller_shape=linear_caller_shape
         self.device, self.tokens, self.rank = weight_in_out.device, tokens, rank
         self.physical_rank, self.scale = (rank+31)//32*32, float(scale)
         self.destinations, self.forward_lora, self.backward_lora = destinations, forward_lora, backward_lora
@@ -79,13 +87,20 @@ class PromotedLoRAProjection:
             self.destinations.buffer('delta',(self.tokens,self.outputs)),
             self.destinations.buffer('rank',(self.tokens,self.physical_rank)))
         bind_symbolic_auxiliary_outputs((delta, rank))
-        # Literal Conv1D/addmm base order. No fake zero base or bias after a
-        # BF16 pack. The LoRA scale belongs inside its existing BF16 owner.
-        if self.bias is None:
+        if self.linear_caller_shape is not None:
+            # Original Linear lowers BSH to mixed F32×BF16 dot, then casts the
+            # BF16 bias to F32 at the separate add. Keep BF16 weight storage.
+            base=F.linear(source.reshape(self.linear_caller_shape),self.weight.T,self.bias)
+            if base.dtype!=torch.float32:
+                raise ValueError('promoted Linear changed the original base projection boundary')
+            output=(base+delta.reshape_as(base).float()).reshape(self.tokens,self.outputs)
+        elif self.bias is None:
             base = source @ self.weight.float()
+            output=base+delta.float()
         else:
             base = torch.addmm(self.bias.float(), source, self.weight.float())
-        output, adapter_source, rank = self.boundary((base+delta.float(),adapter_source,rank[:,:self.rank]))
+            output=base+delta.float()
+        output, adapter_source, rank = self.boundary((output,adapter_source,rank[:,:self.rank]))
         if save_backward:
             self.pending = Checkpoint(adapter_source,rank,self.a,self.b,self.generation)
         return output
@@ -144,7 +159,15 @@ class PromotedLoRAProjection:
         bind_symbolic_auxiliary_outputs((dx_adapter,))
         # CastBackward from the BF16 adapter input arrives at the FP32 source
         # as FP32. It must not be summed with the base in BF16 storage.
-        if accumulated_input is None:
+        if self.linear_caller_shape is not None:
+            original_gradient=gradient.reshape(*self.linear_caller_shape[:-1],self.outputs)
+            dx_base=F.linear(original_gradient,self.weight)
+            if dx_base.dtype!=torch.float32:
+                raise ValueError('promoted Linear changed the original mixed input adjoint boundary')
+            adapter=dx_adapter.reshape(self.linear_caller_shape).float()
+            initial=adapter if accumulated_input is None else accumulated_input.reshape_as(adapter)+adapter
+            dx=(initial+dx_base).reshape(self.tokens,self.inputs)
+        elif accumulated_input is None:
             dx = dx_adapter.float() + gradient @ self.weight.float().T
         else:
             # Observed shared-input autograd arrival: prior consumer, adapter

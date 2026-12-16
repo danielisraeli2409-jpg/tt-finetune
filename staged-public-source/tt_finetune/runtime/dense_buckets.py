@@ -79,6 +79,9 @@ class BucketedDenseTrainingEngine(DenseTrainingEngine):
                     or any(not isinstance(plan,DenseFrozenBlockInputPlan) or plan.tokens!=sequence
                         for sequence,plan in self._frozen_block_inputs.items())):
                 raise ValueError('frozen score buckets need actual complete inputs and no rotary tables')
+        elif getattr(model, '_tt_layer_frame_owner', None) is not None:
+            if buckets != (packed.shape.sequence_length,) or rotary_provider is not None:
+                raise ValueError("Only the actual decoder frame may bind its position operands")
         elif packed.canonical.architecture.rope.uses_rope:
             if not callable(rotary_provider):
                 raise ValueError('rotary dense buckets require actual per-geometry tables')
@@ -249,6 +252,9 @@ class BucketedDenseTrainingEngine(DenseTrainingEngine):
 
     def forward_hidden(self,hidden):
         self.select_geometry(int(hidden.shape[0])if hidden.ndim==3 else self.selected_batch_size,int(hidden.shape[-2])if hidden.ndim==3 else int(hidden.shape[-2])//self.selected_batch_size)
+        if getattr(self, '_tiled_parameter_prefix', False):
+            self.chain.collect_parameter_views = (
+                self.supports_completed_chain_retirement() and self._ordinary_chain(self.chain))
         return super().forward_hidden(hidden)
 
     def forward_inference(self,hidden):

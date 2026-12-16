@@ -31,7 +31,6 @@ class OriginalHelpers:
             raise ValueError("Original optimizer package root does not match its pin")
         authority = json.loads(Path(binding["artifact_authority"]).read_bytes())
         self.assets = authority["assets"]
-        self.live_assets = binding["live_assets"]
         self.receipts = authority["receipts"]
         prefix_hash = sha256(str(self.root).encode()).hexdigest()
         self.prefix = "native_engine._original_optimizer_" + prefix_hash + "."
@@ -49,7 +48,7 @@ class OriginalHelpers:
     def asset(self, relative):
         from .original_optimizer_resources import digest
 
-        expected = self.live_assets[relative]
+        expected = self.assets[relative]
         path = (self.root / relative).resolve(strict=True)
         if not path.is_relative_to(self.root) or digest(path) != expected:
             raise ValueError(f"Original optimizer packaged artifact changed: {relative}")
@@ -223,6 +222,9 @@ def _main():
             if names == ("bound-original-static-tile.py", "prepare_static_tile_multiprogram_1475.py"):
                 if wrapper or len(rest) != 6 or rest[::2] != ['--run', '--cell', '--output']:
                     raise ValueError("Unrecognized original static-tile adapter arguments")
+            elif names == ("bound-original-tiled-concat.py", "prepare_tiled_concat_variant_1264.py"):
+                if wrapper or len(rest) != 8 or rest[::2] != ["--image", "--metadata", "--descriptor", "--output"]:
+                    raise ValueError("Unrecognized tiled-concat adapter arguments")
             elif names != ("bound-outer-layout-census.py", "inspect_repeated_outer_layout10667.py") or rest:
                 raise ValueError("Unrecognized original optimizer I/O adapter")
             sys.argv = [str(source), *rest]

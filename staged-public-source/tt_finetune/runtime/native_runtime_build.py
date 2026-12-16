@@ -28,7 +28,7 @@ def _runtime_location_binding(source,cache_parent):
 
 
 def prepare_runtime(spec, args, *, portable=False):
-    from .native_launch import GIB, _busy, available_bytes, cache_root, launch_profile
+    from .native_launch import GIB, _busy, available_bytes, cache_root, compiler_limits
 
     source = NativeRuntimeSource.packaged()
     proof = source.verify()
@@ -37,7 +37,7 @@ def prepare_runtime(spec, args, *, portable=False):
     compiler = spec["compiler"]
     if digest(compiler["path"]) != compiler["sha256"]:
         raise ValueError("Native HOST compiler identity changed")
-    profile = launch_profile(args)
+    profile = compiler_limits(args, portable=portable)
     if profile is None:
         raise RuntimeError("Native runtime build needs its installed HOST resource profile")
     cache_parent=(cache_root(args)/'native/runtimes').resolve()
@@ -46,7 +46,9 @@ def prepare_runtime(spec, args, *, portable=False):
     if portable:
         if 'reviewed_build_recipe_sha256' not in spec:
             raise ValueError("Portable Native runtime needs the reviewed HOST build recipe")
+        from .native_runtime_build_recipe import HOST_PORTABLE_FLAGS
         cache_identity["portable"] = True
+        cache_identity["host_flags"] = list(HOST_PORTABLE_FLAGS)
     if 'reviewed_build_recipe_sha256'in spec:
         from .native_runtime_build_recipe import normalized_recipe,identity
         recipe_sha=identity(normalized_recipe(source,compiler,proof['manifest_sha256']))

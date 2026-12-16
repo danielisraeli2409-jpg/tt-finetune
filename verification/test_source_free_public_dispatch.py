@@ -106,7 +106,9 @@ def test_packaged_compiler_helpers_use_the_original_linker_reference(monkeypatch
 
 @pytest.fixture
 def normalized_request(monkeypatch):
-    context = SimpleNamespace(args=object(), data_config=SimpleNamespace())
+    # The explicit-mask candidate inspects the adapter before dispatch.
+    model = FastTTModel.from_pretrained("fixture/checkpoint", max_seq_length=128)
+    context = SimpleNamespace(args=object(), data_config=SimpleNamespace(), model=model)
     plan = SimpleNamespace(batch_size=1)
     monkeypatch.delenv("TT_FINETUNE_NATIVE_INTEGRATION_CANDIDATE", raising=False)
     monkeypatch.setattr(launch, "launch_profile", lambda args: {"allow_integration_candidates": False})
@@ -176,6 +178,47 @@ def test_preupdate_layerwise_decline_preserves_the_direct_candidate(
     assert calls == ["layerwise", "direct"]
     path = tmp_path / "NATIVE_CANDIDATE_DECLINES.json"
     assert json.loads(path.read_bytes()) == [decline.to_dict()]
+
+
+@pytest.mark.parametrize("tail,grouped,decline,expected", [
+    (32, True, False, ["layerwise"]),
+    (96, True, True, ["layerwise", "direct"]),
+    (0, True, False, ["direct"]),
+    (32, False, False, ["direct"]),
+])
+def test_plain_batched_prefers_only_a_complete_ordered_tail(
+        monkeypatch, normalized_request, tmp_path, tail, grouped, decline, expected):
+    context, plan = normalized_request
+    plan.batch_size = 3
+    selection = (None, None, None, None, SimpleNamespace(norm_kind="rms_norm"), None, True, 5)
+    calls = []
+    result = SimpleNamespace(output_dir=tmp_path, artifacts={})
+    owners = dict(ordered_attention=dict(serial_example_replay_batch=3, causal_packets=True,
+                                        original_tail_query_tokens=tail),
+                  batch_attention_grouped_transport=dict(tiled_projection_adjoint=grouped))
+    alternate = layerwise.OriginalLayerwiseExecution.__new__(layerwise.OriginalLayerwiseExecution)
+    alternate._layerwise_loss = dict(batch=3)
+    alternate._layerwise_tail_geometries = alternate._layerwise_physical_sequences = ()
+    alternate._phase_owners = lambda: (False, None, owners)
+    alternate.numerical_candidate = lambda: owners
+
+    def train(**kwargs):
+        calls.append("layerwise")
+        if decline:
+            raise request.CandidateDeclined("layerwise", "preparation", "capacity", "does not fit")
+        return result
+
+    def run(*args, **kwargs):
+        calls.append("direct")
+        assert kwargs["layerwise_alternate"] is (None if decline else alternate)
+        return result
+
+    alternate.train = train
+    monkeypatch.setattr(layerwise, "prepare_original_layerwise", lambda *a, **kw: alternate)
+    monkeypatch.setattr(direct_fit, "direct_request", lambda *a, **kw: selection)
+    monkeypatch.setattr(direct_fit, "run_direct_fit", run)
+    assert request.train_context(context, stop_after=5) is result
+    assert calls == expected
 
 
 def test_layerwise_runtime_failure_stops_without_trying_direct(monkeypatch, normalized_request):
@@ -462,3 +505,32 @@ def test_explicit_backend_keeps_existing_train_contract(monkeypatch):
     trainer.train(resume_from_checkpoint="/checkpoint", stop_after=2)
     assert calls == [dict(resume="/checkpoint", stop_after=2)]
     assert trainer.execution_report()["selected_path"] == "explicit"
+
+
+@pytest.mark.parametrize("width", [225, 512])
+def test_single_bucket_requires_the_actual_full_training_geometry(width):
+    physical = (width + 31) // 32 * 32
+    padded = physical != width
+    requirements = ("physical_geometry_variants_v1",) if padded else ()
+    cadence = dict(scope="finite_prefix", shapes=[[1, physical]]) if padded else None
+    data = SimpleNamespace(_native_physical_geometries=((1, physical),))
+    context = SimpleNamespace(data_config=data, eval_dataset=None,
+        args=SimpleNamespace(eval_strategy="none", audit_training_state=False, experimental_fx_fusion=False),
+        model=SimpleNamespace(adapter_path=None, attn_implementation=None))
+    plan = SimpleNamespace(batch_size=1, max_seq_length=width, config=SimpleNamespace(pad_to_multiple_of=1))
+
+    def choose():
+        return layerwise._single_training_bucket(context, plan, requirements, cadence)
+
+    assert choose() == (physical,)
+    context.eval_dataset = [object()]
+    assert not choose()
+    context.eval_dataset = None
+    assert not layerwise._single_training_bucket(context, plan, ("custom_positions",), cadence)
+    if padded:
+        assert not layerwise._single_training_bucket(context, plan, requirements, None)
+        assert not layerwise._single_training_bucket(context, plan, requirements,
+            dict(scope="finite_prefix", shapes=[[1, physical], [1, 128]]))
+    for shapes in ((), ((1, 128), (1, physical)), ((2, physical),), ((1, physical - 32),)):
+        data._native_physical_geometries = shapes
+        assert not choose()

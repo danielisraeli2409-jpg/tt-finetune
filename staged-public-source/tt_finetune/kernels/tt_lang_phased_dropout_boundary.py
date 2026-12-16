@@ -9,6 +9,11 @@ def scalar_bits(probability):
     return struct.unpack('<I', struct.pack('<f', 1. / (1. - probability)))[0]
 
 
+def functional_fp32_gain_bits(probability):
+    keep, = struct.unpack('<f', struct.pack('<f', 1. - probability))
+    return struct.unpack('<I', struct.pack('<f', 1. / keep))[0]
+
+
 def dropout_fragment(value, mask, intermediate, output, probability):
     """Each FIFO has one producer/consumer; both products publish separately."""
     if len({value, mask, intermediate, output}) != 4:

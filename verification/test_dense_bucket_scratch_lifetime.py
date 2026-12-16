@@ -37,6 +37,7 @@ def dense_owner(namespace=3):
     owner = DenseOrdinaryLayer.__new__(DenseOrdinaryLayer)
     owner.destinations, owner.gated_mlp = cache, mlp
     owner.cosine = owner.sine = owner.partial_rope = owner.logical_head_attention = None
+    owner.eager_attention = None
     owner.numerical_contract = owner.interleaved_position_contract = owner.frozen_baddbmm_contract = None
     owner.cached_position_contract = owner.pending = owner.dropout_controller = None
     owner.norms, owner.native_norms, owner.projections = {}, {}, {}
@@ -369,7 +370,7 @@ def test_last_use_backward_rejects_stale_prepared_geometry(corruption):
         ops._completed_micro_steps += 1
     elif corruption == 'geometry':
         engine.select_geometry(1, 64)
-    with pytest.raises(RuntimeError, match='scratch retirement requires its exact prepared G1 cursor'):
+    with pytest.raises(RuntimeError, match='Dense chain retirement lost its prepared frame cursor|scratch retirement requires its exact prepared microbatch cursor'):
         ops._last_use_backward_options(2 if corruption == 'accumulation' else 1)
     assert ops.dense_chain_retirement['backward_layer_scratch'] == {}
 
@@ -422,6 +423,41 @@ def test_completed_chain_horizon_uses_updates_not_terminal_scheduler_value(prepa
     assert ops.dense_chain_retirement == {
         'enabled': enabled, 'retired_count': 0, 'retired_sequence_buckets': [], 'backward_layer_scratch': {},
     }
+
+
+def test_dense_refresh_groups_current_views_once_and_rebinds_each_generation():
+    from tt_finetune.runtime.dense_source_modules import source_module_norm_owners
+
+    calls = []
+    class Layer:
+        def refresh(self, current):
+            self.views = current
+
+        def rebind(self, boundary, extra=()):
+            calls.append(len(extra))
+            return boundary(extra)
+
+        def forward(self, hidden, *, save_backward):
+            return hidden
+
+    chain = DenseLayerChain.__new__(DenseLayerChain)
+    chain.device = torch.device('cpu')
+    chain.layers = (Layer(), Layer())
+    assert all(not tuple(source_module_norm_owners(layer)) for layer in chain.layers)
+    chain.packed = SimpleNamespace(abi_version='dense_adapters_v1',
+        logical_state=lambda pages: {'b': pages[:32], 'a': pages[32:]})
+    chain.collect_parameter_views = True
+    chain._pending = chain._failed = False
+    chain._boundary = lambda values: tuple(t.clone() for t in values)
+    for offset in (0, 33):
+        pages = (torch.arange(2048, dtype=torch.int16) + offset).view(torch.bfloat16).reshape(64, 32)
+        chain.forward_hidden(torch.zeros(1), pages)
+        first, second = (layer.views for layer in chain.layers)
+        assert tuple(second) == ('b', 'a')
+        assert all(second[k] is not first[k] for k in first)
+        assert torch.equal(torch.cat(tuple(second.values())).view(torch.int16), pages.view(torch.int16))
+        chain._pending = False
+    assert calls == [2, 1, 0, 1] * 2
 
 
 def test_variable_layerwise_parameter_copy_uses_only_first_state_plane(monkeypatch):
@@ -480,6 +516,7 @@ def test_optimizer_leaves_completed_scratch_live_only_for_same_geometry(index, w
     ops = ResidentTrainingOps.__new__(ResidentTrainingOps)
     ops.executor = SimpleNamespace(engine=engine)
     ops.optimizer_steps = index
+    ops._completed_micro_steps = index + 1
     ops._raw_gradients = gradients
     ops._scalar_schedule = tuple(range(5))
     ops._prepared_dense_update_geometries = tuple((1, s) for s in (512, 512, 1024, 2080, 3072))

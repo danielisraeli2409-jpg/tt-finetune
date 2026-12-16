@@ -54,7 +54,7 @@ def streamed_rotary_tables(packed):
 class StreamedLayerForward:
     def __init__(self, packed: PackedTransformerStack, *, layer: int, device,
                  shared_frozen=None, seed_namespace: int = 0, numerical_contract=None,
-                 seed_input=None, placed_rotary=None):
+                 seed_input=None, placed_rotary=None, trainable_bank_owner=None):
         from .streamed_compiled_replay import is_original_compiled_contract,represented_shape,bounded_streamed_batch_contract
         if numerical_contract is not None and not is_original_compiled_contract(numerical_contract):
             raise ValueError('unknown streamed numerical contract')
@@ -67,7 +67,8 @@ class StreamedLayerForward:
         self.compiled_attention=None
         self.compiled_replay_active=False
         self.state = StreamedLayerOperands(packed,layer=layer,device=device,
-            shared_frozen=shared_frozen,seed_namespace=seed_namespace,seed_input=seed_input)
+            shared_frozen=shared_frozen,seed_namespace=seed_namespace,seed_input=seed_input,
+            **({'trainable_bank_owner':trainable_bank_owner} if trainable_bank_owner is not None else {}))
         self._seed_input = seed_input
         self._seed_namespace = seed_namespace
         self.shape = packed.shape

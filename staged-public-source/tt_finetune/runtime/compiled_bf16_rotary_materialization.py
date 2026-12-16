@@ -55,6 +55,11 @@ def compiled_bf16_tt_rotary_provider(rotary,previous,*,device,head_dimension,hid
     inv, sequence_buckets=validate_compiled_bf16_rotary(rotary,previous,head_dimension=head_dimension,
         sequence_buckets=sequence_buckets)
     original_module_class=type(rotary).__module__+'.'+type(rotary).__qualname__
+    from .worker_fences import current_observer, observe, rotary_values
+    observer = current_observer()
+    if observer is not None:
+        observer.begin_rotary(rotary, inv, head_dimension, hidden_features, sequence_buckets)
+    observe("rotary")
     producer=copy.deepcopy(rotary).to(device)
     from .segmented_resident_engine import _device_data_leaves
     def retire(*ts):return _device_data_leaves(tuple(ts),allow_materialized_aliases=True)
@@ -70,11 +75,22 @@ def compiled_bf16_tt_rotary_provider(rotary,previous,*,device,head_dimension,hid
             raise ValueError('actual TT rotary producer changed its admitted BF16 shape/device contract')
         result=retire(*result)
         values=tuple(t.detach().cpu().contiguous() for t in result)
+        values=rotary_values(sequence,values)
+        if values is None:
+            # The component-only walk ends before any decoder can consume
+            # mock bytes. The real component has checked and saved its bytes.
+            observe("tables", sequence)
+            continue
         if any(not bool(torch.isfinite(t).all()) for t in values):
             raise ValueError('actual TT frozen rotary producer returned nonfinite constants')
         cache[sequence]=values
+        observe("tables",sequence)
         digests[str(sequence)]={name:hashlib.sha256(t.view(torch.uint8).numpy().tobytes()).hexdigest()
             for name,t in zip(('cosine','sine'),values,strict=True)}
+    if observer is not None:
+        observer.finish_rotary(device, retire)
+    if set(cache) != set(sequence_buckets):
+        raise ValueError("Incomplete numerical rotary tables")
     # Do not retain an XLA module/output or a self-referencing closure in the
     # returned provider. All device initialization temporaries die here.
     def tables(sequence):

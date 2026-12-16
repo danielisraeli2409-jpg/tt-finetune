@@ -1,0 +1,346 @@
+{
+  "schema": "tt-finetune-deferred-sdk-patch-v1",
+  "sdk_bundle": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+  "activation": "ISOLATED_EXPERIMENT_ONLY",
+  "default_engine_unchanged": true,
+  "changes": [
+    {
+      "path": "tt_metal/api/tt-metalium/buffer.hpp",
+      "original_sha256": "9983eebac7022fe3f05cc05fb117002463ae217f496394b08a8579e1375bd76f",
+      "patched_sha256": "62494b995eb6437fe87a4593a782758d64890c426472ae38dff9b8c30b3c2fd7"
+    },
+    {
+      "path": "tt_metal/impl/buffers/buffer.cpp",
+      "original_sha256": "5d001bb86dbda9631ac7cb7b1440434b8abceedeb6443ff1a7ba711684e7235c",
+      "patched_sha256": "d675d41076ed5a3336e21da6cc867a65afff322e52e4efa4779ac5faeed59e59"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/mesh_buffer.hpp",
+      "original_sha256": "14f5ceeae09b406f284135ab7878a7a06bd6d9738a22625e859ea7fc4b3406ab",
+      "patched_sha256": "fe1d697afa34bece9fa38c22039a4455cefd3aa084cfd8c5bb1f569a87f935d7"
+    },
+    {
+      "path": "tt_metal/distributed/mesh_buffer.cpp",
+      "original_sha256": "4c2cdd540e6105deaa03b1f389ff6ee9f95622ca85ba00975b246bde6d9fa705",
+      "patched_sha256": "ac6b284dbe2b3fc4b37380446336aeb0d5f4b8e18576c65a92eb91ad436b71ed"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/experimental/tensor/impl/tensor_impl.hpp",
+      "original_sha256": "0e84a70e908929977c5c0742993da6c09b49ac3281393ab32e15e6b6c64fc1c3",
+      "patched_sha256": "b6e29a5d3b2c7acdfe66334e4dc5c707e87ee681d4817ce7baa65110bdc6716f"
+    },
+    {
+      "path": "tt_metal/impl/tensor/tensor_impl.cpp",
+      "original_sha256": "9be8f79daa0724689df949470f8d8e40a025c3aa7ebe6ae915ee6c6122a8f3e1",
+      "patched_sha256": "6d75a5cd63e273515777ace6a1f77d7a822be45686d7e7e460b90cdc6c79393f"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/experimental/tensor/mesh_tensor.hpp",
+      "original_sha256": "ffdc7101869c727edc37e86fefbd3fb017dc14fb5a694ecd81d91650bd2d8c2b",
+      "patched_sha256": "4d483cd2fd27a978ed2288d3948c7702020f63e701ed381e8fdaad840d4595a5"
+    },
+    {
+      "path": "tt_metal/impl/tensor/mesh_tensor.cpp",
+      "original_sha256": "fa31dc53bbacbb7ad89a9c8cd995d8c9c75d931e2bd48ad6c0ab553ab706163d",
+      "patched_sha256": "87e555323f11d45268efa02ac0c08c6747272c4a9d72ae3a589a690dc0a6f336"
+    },
+    {
+      "path": "tt_metal/impl/tensor/mesh_tensor_impl.hpp",
+      "original_sha256": "b7c3484c30fd3d3eb6cf1b9cfa543e7bbb8076248f4edb5af3fa2c9ffdec047b",
+      "patched_sha256": "763ae8f7e26e4bd4b67de4c1bdca75236913a93ea33ab8d6a6700e461500d049"
+    },
+    {
+      "path": "ttnn/api/ttnn/tensor/tensor_ops.hpp",
+      "original_sha256": "21e10272b2e66866cd3d1ba632e92787a4558ab117cf9b90fc72520062cb9a9c",
+      "patched_sha256": "92374604d19f812b822164b58f11d6517f2b137e9110c71e6b20a3c12c213a6c"
+    },
+    {
+      "path": "ttnn/core/tensor/tensor_ops.cpp",
+      "original_sha256": "83d4f53933e9e3473c04d1e30cb5bd15fe80aaf447d4fe56bd29811c7a699d75",
+      "patched_sha256": "87617cca9fc48f19a19bb5ec7fbb2723f8e9cbcec7ded49f7ec734a9eff2f2cc"
+    },
+    {
+      "path": "ttnn/core/tensor/tensor.cpp",
+      "original_sha256": "ddaf5bed871542f4a63a8f16729f67fc4745f24c9a2dda8403a2683cddf4f7f1",
+      "patched_sha256": "18032322c813014ac8ed7c5cd2bd6065d0c2685bd0e6c0ff611037ce43288871"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/program_descriptors.hpp",
+      "original_sha256": "8d6a32b3a17ba22001981c8caba87df9b53de4cd71bf08596b04440acfe52a53",
+      "patched_sha256": "57a1c36cc922e3489cd66b283e3d1833514c387f56eb4ebaa5237642adf6e8b0"
+    },
+    {
+      "path": "tt_metal/impl/program/program_descriptors.cpp",
+      "original_sha256": "659f63f16fa22c7ec3f4ac85da29a06c505c2dd185231229ddbe84d6ba8d5b3a",
+      "patched_sha256": "f35d5930e7fcd36ebaf2b1b3d598dd326a762acf52d10dbdae11a69f0b895334"
+    },
+    {
+      "path": "tt_metal/impl/program/program.cpp",
+      "original_sha256": "dfbfcd229177cc3301a03136544c6722663fb432c9221f8e4467453020a7b7a2",
+      "patched_sha256": "34e2e19f6ab0e00ec544c23e2b2204926fb3267e8c0b6602198fd005d995f3c2"
+    },
+    {
+      "path": "tt_metal/impl/buffers/circular_buffer_config.cpp",
+      "original_sha256": "71c473da8efd10ba9578ae4bae4d81df098a586d02c119c0261c8661e7da6407",
+      "patched_sha256": "4ed37a76b25735a8effd91c78908e3c8130fe434bcc148a2d6370bd1a8ad970e"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/graph_tracking.hpp",
+      "original_sha256": "3cc78c43642556ae705787b6b635156e36e278c14d735909583f463548a1a6ae",
+      "patched_sha256": "df717e0774df3c3e571cc9376718b32262b68b5913664a6e4f9673b9b815ba90"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/mesh_workload.hpp",
+      "original_sha256": "00cfd9f32e7a8dce13ea432748fe7888dac653b96ffb31756bb74ca6b85024bc",
+      "patched_sha256": "23d4b55d51bbbbd1e6ca12a730aaff109a7a02a4434db8646ec606e76932b1a1"
+    },
+    {
+      "path": "tt_metal/impl/program/program_impl.hpp",
+      "original_sha256": "ac0bb42a11eafd7233ff1d36035ca5a53ce1d372d396f79a5d603b158e5b788a",
+      "patched_sha256": "391a1b40060ef8c78e527c122762c3700c754ba31f2f8212782ac26e25323199"
+    },
+    {
+      "path": "tt_metal/distributed/mesh_workload_impl.hpp",
+      "original_sha256": "ac12cc444212209e43600acdbd2eb37936049b88b00287f5902f52614197b41b",
+      "patched_sha256": "d634d90af24ae264531241466cea7c9b4e823ef80d4b8bce3244c1e78c5108a9"
+    },
+    {
+      "path": "tt_metal/distributed/mesh_workload.cpp",
+      "original_sha256": "2a2d0244a9fa5d2f7c2abf364ec1c0a5535fe14afaf8cf8645b6e5856cb67960",
+      "patched_sha256": "001197117cdaa1d01a1b44d30150451d46be09f08b74d0828c2951a7dd4c7335"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/program.hpp",
+      "original_sha256": "064843844c923c7f02bcac845e3df2005e1426be6f70c330dbfcc5a105d2dc07",
+      "patched_sha256": "51fa9e997ed6e49b4e6ab1d42a42a41b143c78d7d46a5aca02936ef337fe219d"
+    },
+    {
+      "path": "tt_metal/impl/program/dispatch.hpp",
+      "original_sha256": "33dc4744a2b0d21a21785470231602f89d521613360d2a1cf22f2dfe0f22514d",
+      "patched_sha256": "5a40b12ea486136f1f692bda21473ec72f9d962cfc67409039d618f289503130"
+    },
+    {
+      "path": "tt_metal/impl/program/dispatch.cpp",
+      "original_sha256": "d969cefbfff7cee48238b3c1e91a9e3cc524606650f7ec6cc62f7deb31d05b25",
+      "patched_sha256": "9c467b46feb7d724ea1aa138ee963fd2b7a765249827389c9c97b94ebe58772c"
+    },
+    {
+      "path": "tt_metal/impl/threading/thread_pool.cpp",
+      "original_sha256": "f41c73898899436a4eed578b719f8af35067157446456fa977d0c0fd62113a5f",
+      "patched_sha256": "3fd318cd4f1a892af8f644ee5c97507526196ca320cd6972e71d6f761e55e425"
+    },
+    {
+      "path": "tt_metal/impl/dispatch/system_memory_manager.cpp",
+      "original_sha256": "0c40ccf7b7fe6c34fb561a0babef30b92e814d2b16b716eb66ec20d6d71bf997",
+      "patched_sha256": "5d992a906b7f176bea9e3267c7253095bc2a10185e0c3971edcb2471d90adca1"
+    },
+    {
+      "path": "tt_metal/distributed/mesh_trace.hpp",
+      "original_sha256": "9e2b2503246d88ac86dbeba27bff2bb7ec1e3daa7a91e7e42ab2252afb86ff41",
+      "patched_sha256": "e652b819472f5b565575be90b6beef4c73a464cfa01ab6cc26ffd5db3c903c0e"
+    },
+    {
+      "path": "tt_metal/distributed/mesh_trace.cpp",
+      "original_sha256": "83f7c6d527d753b039c78977395f36bf946daab08292fb3567cedc00675e7b96",
+      "patched_sha256": "6a545f80ff3ef12abd784b6e1a616403503414f92cecd0dafd1a61378f83e2fc"
+    },
+    {
+      "path": "ttnn/api/ttnn/device_operation.hpp",
+      "original_sha256": "3b844227d46730f67fe3a4d7bc2586463c64958941f43e72a2e775a5c0426862",
+      "patched_sha256": "a603b047dc3067545be0786ca86674d62c6143e90f0882810b1c2d7c66c92b41"
+    },
+    {
+      "path": "ttnn/api/ttnn/mesh_device_operation_adapter.hpp",
+      "original_sha256": "87ffd98ed3ade2bafa2289dbcf690694f66902caa5ba115a195fec966dfc7ff9",
+      "patched_sha256": "b6b0b4b57fb5fa56de0879b51e5ad62bac33f361f48faf22c9669974a09ab7cd"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/experimental/tensor/tensor_apis.hpp",
+      "original_sha256": "5fae1742ad3952cdf16f9b6f4138ef03940117f9ef74b285d1907e4b5cb5fe1b",
+      "patched_sha256": "e557036f6a904839523e3897124a6f46d8a56d4fd7a86d7392a2ec545e091fb0"
+    },
+    {
+      "path": "tt_metal/impl/tensor/tensor_apis.cpp",
+      "original_sha256": "c4705cf2bce580bd51ca2b583eced6f69d45d6be97d77acf5c58f6c639a7d55a",
+      "patched_sha256": "3a8a1f13ec4a2dcc9f328667ea92c85841e6456d5538b564a96779d8e75b92d9"
+    },
+    {
+      "path": "tt_metal/distributed/mesh_command_queue_base.cpp",
+      "original_sha256": "c38542bb7d15d899c2a7981f236a46d2493a87b2aa98466b138c31a6f976ff5f",
+      "patched_sha256": "acad990b8134c457511d2c5b658a0ada235e5a6e06481c8776d3979543938495"
+    },
+    {
+      "path": "tt_metal/distributed/fd_mesh_command_queue.cpp",
+      "original_sha256": "b77f85ef8d7313e20e0443cf3b37430f685efa3f7298ae60894777bb7faf3449",
+      "patched_sha256": "034c2e71209ff234a3f6cad2b0ccfd52770539c218e7bb3ad536b593af1a0318"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/circular_buffer_config.hpp",
+      "original_sha256": "613bad9e69ff43dbdb1343333005c60dd59c43ec9de01c03a76bc7c75683ad81",
+      "patched_sha256": "15d9413941706313ef754a61d39379d6841e87a1e535c26a3422395b9c278669"
+    },
+    {
+      "path": "tt_metal/impl/buffers/circular_buffer.hpp",
+      "original_sha256": "37b04caf2cbd0d9b6aade7ce295664080d3e956c63e64c3c7f710cf09fbc9bb3",
+      "patched_sha256": "1e8db796a13be321d39abb730b9e596c858f7beb7aba59ade98eb91f90356d22"
+    },
+    {
+      "path": "tt_metal/impl/buffers/circular_buffer.cpp",
+      "original_sha256": "13167b140ccff681dd6ce0cf7f636f0da21ebd8e33d3f7d5842c366d03f8e68e",
+      "patched_sha256": "9f69dd96c4fa87ef69de67fd3db27f838f3cb8b4cc764bb836c0d31b169f29e4"
+    },
+    {
+      "path": "tt_metal/sfpi-version",
+      "original_sha256": "5ed43ec71233076d6e8b176ba88df0851c81ab4cbadebdf981beaaf8685621ef",
+      "patched_sha256": "444e55ce80b6334ed31e8d4021bc5bbd0cd8f9fa8874851e3018201c1f3e8ddd"
+    },
+    {
+      "path": "tt_metal/llrt/hal/generated/dev_msgs.hpp",
+      "original_sha256": "2af7f681a85feee289864ee2b09d356b199d337754aebea9f9d0b03082700c56",
+      "patched_sha256": "d9a072070da57969becb6695577b98c7fd50fbd3321d5217cb76621c09a9d043"
+    },
+    {
+      "path": "tt_metal/llrt/hal/generated/dev_msgs_impl.hpp",
+      "original_sha256": "3184a2045ef48d12bc475254b7068da03b60b4177a89fc4a5b3cb9d5b087fe7a",
+      "patched_sha256": "1ad76daab880e6fa4e176a791de1a33a7c8fbbcdfb1f00a6493e74ee28a3bc0f"
+    },
+    {
+      "path": "tt_metal/llrt/hal/generated/fabric_telemetry.hpp",
+      "original_sha256": "b857c2575ffd8bd3c4231a343b9ad0b61803e7f874ebbbc4561a14be9343df60",
+      "patched_sha256": "0e239f5ff7f415f7b9251290a453347b7b499ac2c6935f6a8e7f7572edd548a5"
+    },
+    {
+      "path": "tt_metal/llrt/hal/generated/fabric_telemetry_impl.hpp",
+      "original_sha256": "9b36f30a2a2ff398176484f3db012fec8355eea6293da1488611f8aca33e550b",
+      "patched_sha256": "63fdb37c9aae4422947fc6a2644fbe99756f295d3bc14f9dcf9edef1e3469aaa"
+    },
+    {
+      "path": "tt_metal/llrt/hal/generated/realtime_profiler_msgs.hpp",
+      "original_sha256": "c5ffbb4c328999196c626ab026a7b003ee79b218ca26ad17d0387f9417e362cd",
+      "patched_sha256": "f65b4564c5b35b75555b92d25537051a744d1a2af1592ca041ceded9c00c59e0"
+    },
+    {
+      "path": "tt_metal/llrt/hal/generated/realtime_profiler_msgs_impl.hpp",
+      "original_sha256": "e3db3ebc73f3adf081b1fd192a98cce86184b8018502de53ba4ff0785dae4480",
+      "patched_sha256": "9c89090d2dacbf04416a4106893f73ffed5891addc30812d320d909394683b65"
+    },
+    {
+      "path": "ttnn/cpp/ttnn/operations/matmul/device/config/matmul_program_config.hpp",
+      "original_sha256": "0b173a53e850eb271add96f759bce90ff17d361bf47d1ac8df771a75008a8586",
+      "patched_sha256": "63885e8265b11eb1464984c12b6a2cf9e67cc80b507665563405e21b22e08aa3"
+    },
+    {
+      "path": "ttnn/cpp/ttnn/operations/matmul/device/config/matmul_program_config.cpp",
+      "original_sha256": "020c76e4128deacc8da65b695be47745c90f535646d32c038b1ce79f12e65e44",
+      "patched_sha256": "4c1a60707cc0c06ecd0dd6c238caffa0bb43f277a29531a3c2fff45eafe336a4"
+    },
+    {
+      "path": "ttnn/cpp/ttnn/operations/matmul/device/factory/matmul_multicore_reuse_mcast_1d_program_factory.cpp",
+      "original_sha256": "4248d40ca12d2e6aeb1fd0239f7b750d9b8e12e65586317bb71b41eec670e0ca",
+      "patched_sha256": "cfd2d0d4045364c418329deb1960922cc4d3dd1046b4fc6ad06bce9d5a0637a2"
+    },
+    {
+      "path": "ttnn/cpp/ttnn/operations/matmul/device/factory/matmul_multicore_reuse_mcast_2d_program_factory.cpp",
+      "original_sha256": "d97960a92111d26b29d41865bede126c9dcaf845590f663ec88d43f3eaf65030",
+      "patched_sha256": "8b295e0c747a23a3cf20742d09cd3e2d05b6f85b55f3b5929da2b7fd0cdf0f54"
+    },
+    {
+      "path": "ttnn/core/core.cpp",
+      "original_sha256": "aa7dd1c0c871fafc5f9ccfb07596a4ba18beb99b4e35644becc21a7966083b93",
+      "patched_sha256": "a717e1f63f431beeb030ccf32add2c8e08448ce37267008d168e28768f8ef756"
+    },
+    {
+      "path": "tt_metal/api/tt-metalium/experimental/program_descriptor_patching.hpp",
+      "original_sha256": "b18a4d7b24275752d4ccf6e945b6161f2ead11a26b011bbfd950e721dd196850",
+      "patched_sha256": "4fedf9ff46367cc4f7200543d0459dc192c15743b417b3ee184ff4375f6a61e5"
+    },
+    {
+      "path": "tt_metal/impl/program/program_descriptor_patching.cpp",
+      "original_sha256": "b5f828b3637d188dcfd4c2118411f55afe590f7e1455d5b1759e4e368ebb7569",
+      "patched_sha256": "47dff7ea80d7867dd216cf1f057b0f2b6985f6adaf97f3d70f27e2a4559daaec"
+    },
+    {
+      "path": "ttnn/cpp/ttnn/operations/data_movement/slice/device/slice_program_factory_rm.cpp",
+      "original_sha256": "8fb8acf26507547e24e4d08e857d700d2f48963ec4f3aa987fd4c8cfe9f10104",
+      "patched_sha256": "c6c8eaedd8134262fc7c433b4157059903d3f741094b78a4401b1b33bcaa971a"
+    },
+    {
+      "path": "ttnn/cpp/ttnn/operations/eltwise/ternary/device/ternary_program_factory.cpp",
+      "original_sha256": "f6508e262620077d1c0b70ca4039b160428423ebf7d1fb852dcd6b70e1afae84",
+      "patched_sha256": "ca2072e3f50ac9e8ebb86fe1b97ae05eddccce2575f322df264d49ff93b89822"
+    },
+    {
+      "path": "tt_metal/impl/allocator/allocator.hpp",
+      "original_sha256": "74cceea73b32bfc6f7ab00d22217524503372dd8400e15b4a03a4a6d17438492",
+      "patched_sha256": "da3ef4142bd0281811fff33647a538c502d2eb47e4df0ec2ab229cdaf92cbe8e"
+    },
+    {
+      "path": "tt_metal/impl/allocator/allocator.cpp",
+      "original_sha256": "b7ea96788e20e7b3fa7f5d9dd32cf0ebb10cb1535a06e21537c3bf6bcea97224",
+      "patched_sha256": "0c77c9e851d645b02aa642e7411dde9f483ede88ba44d0207f01b3a01a6f1113"
+    },
+    {
+      "path": "tt_metal/impl/allocator/bank_manager.hpp",
+      "original_sha256": "e10dc3002094223b4753ade6b43304076d5ef1b8828edd9df101e568b65bc50a",
+      "patched_sha256": "5ebeef639a9d1e5fcacbed382530c51004dbf67f85536da140ebd7a0d42250ad"
+    },
+    {
+      "path": "tt_metal/impl/allocator/bank_manager.cpp",
+      "original_sha256": "b7afd87e528a8cfe17e1da64adf14f865c9abe568effa061c4ccd36f0b947cca",
+      "patched_sha256": "e467f45ad56cc42a88a4277c24183612fec7d23687ef7d10cc6ea81aed217799"
+    }
+  ],
+  "activation_requirements": [
+    "rebuild_all_reachable_native_callers_against_deferred_interfaces",
+    "complete_training_program_recording_resource_and_ownership_coverage",
+    "placement_and_selection_feedback_with_existing_physical_planner",
+    "targeted_real_device_validation"
+  ],
+  "reference_kernel_toolchain": {
+    "compiler_sha256": "2ec291b681e4925b41775c6779b0efbd66fa460c65ee201c0a05dad59aafc479",
+    "compiler_version": "riscv-tt-elf-g++ (tenstorrent/sfpi:7.83.0[989]) 15.1.0",
+    "scope": "ORIGINAL_SDK_COMPONENT_REFERENCE;NOT_ALL_TRAINING_QUALIFICATION",
+    "selection": "Observed via real JitBuildEnv, never inferred from SDK source revision"
+  },
+  "build_manifest_override": {
+    "path": "tt_metal/sfpi-version",
+    "source_commit": "4e8ae86ea0d7e91b5f2d3d8b6f16c28300f808e6",
+    "source_git_blob": "ebded4a0bcf074e9ecbc3ee608f918a69ec28d43",
+    "sha256": "444e55ce80b6334ed31e8d4021bc5bbd0cd8f9fa8874851e3018201c1f3e8ddd",
+    "reason": "Align native source-build version check to observed and byte-verified SFPI7.83 runtime reference; preserve original version validation"
+  },
+  "source_modes": [
+    {
+      "path": "tt_metal/sfpi-info.sh",
+      "original_mode": 420,
+      "patched_mode": 493,
+      "source_commit": "f1f4ff75579ebd7a69c7da52d45368f273026d85",
+      "source_git_blob": "ea9a30c409c97ff861ecbef2a107184768dcb1a8",
+      "sha256": "889a70fb149820aa53bef260820e1847eb9f064eff0ebfc5464ad6c9e1b1f69d",
+      "reason": "Restore original upstream executable mode omitted from packaged source subset; bytes unchanged"
+    },
+    {
+      "path": "tt_metal/llrt/hal/codegen/codegen.sh",
+      "original_mode": 420,
+      "patched_mode": 493,
+      "source_commit": "f1f4ff75579ebd7a69c7da52d45368f273026d85",
+      "source_git_blob": "60d2bddbbdf134fbe5dc88b01d37de926173c36c",
+      "sha256": "612473017185801c9cce7775b23c1d3d440f0f3bddb4aee3a79173285939446f",
+      "reason": "Restore original upstream executable mode omitted from packaged source subset; bytes unchanged"
+    }
+  ],
+  "generated_source_closure": {
+    "authority": "Original pinned SDK HAL generator; implementation unchanged",
+    "files": [
+      "tt_metal/llrt/hal/generated/dev_msgs.hpp",
+      "tt_metal/llrt/hal/generated/dev_msgs_impl.hpp",
+      "tt_metal/llrt/hal/generated/fabric_telemetry.hpp",
+      "tt_metal/llrt/hal/generated/fabric_telemetry_impl.hpp",
+      "tt_metal/llrt/hal/generated/realtime_profiler_msgs.hpp",
+      "tt_metal/llrt/hal/generated/realtime_profiler_msgs_impl.hpp"
+    ],
+    "codegen_receipt_sha256": "6efd63b34a772d0fd05d78534635b54e97e7b0bbdfa3ca852c9f19fa717fef91",
+    "semantic_evidence_sha256": "0eac072e69109fdd198cb1ff2c7ccd36fc2faf89240a31fcf52d0dad47a40006",
+    "scope": "Token and standard-include comparison only; rebuilt binary and physical validation gates remain open"
+  }
+}

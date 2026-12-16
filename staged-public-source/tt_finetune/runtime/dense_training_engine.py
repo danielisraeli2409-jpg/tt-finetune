@@ -235,6 +235,37 @@ class DenseTrainingEngine(StreamedTrainingEngine):
                 or any(layer.pending is not None or layer.gated_mlp.pending is not None for layer in self.chain.layers)):
             raise RuntimeError('scaled RMS checkpoint/optimizer requires a healthy idle replay generation')
 
+    def _require_retired_inputs(self):
+        edges = getattr(self, "global_edges", None)
+        if (self.chain._pending or self.chain._failed or
+                (edges is not None and (edges.pending or edges.validation_pending or edges._failed))):
+            raise RuntimeError("Dense accumulation still has pending decoder or projection edges")
+
+    def validate_accumulation_window(self):
+        from .dense_dropout import DenseDropoutController
+
+        from .dense_phased_dropout import PhasedDropoutController
+        from .dense_compiled_dropout import CompiledTTDropoutController
+
+        controller = self.dropout_controller
+        if not (type(controller) in (DenseDropoutController, PhasedDropoutController)
+                or isinstance(controller, CompiledTTDropoutController)):
+            raise RuntimeError("Missing accumulated lifetime for this dense stochastic controller")
+        self.validate_checkpoint_boundary()
+        self._require_retired_inputs()
+        return controller, controller.frame(), controller.state_dict()
+
+    def retire_accumulation_microbatch(self, gradients, window):
+        if self.dropout_controller is not None:
+            controller, initial, state = window.microbatch_lifetime
+            frame = controller.frame()
+            if (controller is not self.dropout_controller or type(frame) is not type(initial)
+                    or controller.state_dict() != dict(state, microstep=frame.microstep)
+                    or not frame.training or frame.microstep != initial.microstep + window.completed - 1):
+                raise RuntimeError("Dense gradient retirement lost its stochastic microbatch")
+            self._require_retired_inputs()
+        super().retire_accumulation_microbatch(gradients, window)
+
     def forward_hidden(self,hidden):
         if self.compiled_replay_owner is not None:
             return self.compiled_replay_owner.forward_hidden(hidden)

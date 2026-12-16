@@ -45,6 +45,10 @@ class PromotedLayerChain:
         self.sites = tuple({r['role']: r['path'] for r in profile.sites_by_sequence[tokens] if r['layer'] == i and r['role']!='projection_input'}
             for i in range(len(packed.canonical.layers)))
         self._prepare_attention_inputs(tokens)
+        promoted=getattr(profile,'promoted_layer_bindings',None)
+        if promoted is not None and (
+                tokens not in promoted or len(promoted[tokens])!=len(packed.canonical.layers)):
+            raise ValueError('promoted loaded affine bindings must cover the complete physical decoder')
         for index, layer in enumerate(packed.canonical.layers):
             descriptor = packed.canonical.architecture.for_layer(index)
             destinations = DenseDestinations(device, namespace=98200000 + namespace*2**24 + index)
@@ -81,7 +85,8 @@ class PromotedLayerChain:
                 projections[name] = PromotedLoRAProjection(weight, bias, tokens=rows, rank=rank,
                     scale=p.lora_scale, destinations=destinations.scoped(role),
                     forward_lora=forward, backward_lora=backward, boundary=boundary,
-                    **(dict(trainable_bias=True)if p.trainable_bias_parameter_name is not None else {}))
+                    **(dict(trainable_bias=True)if p.trainable_bias_parameter_name is not None else {}),
+                    **(dict(linear_caller_shape=(packed.shape.batch_size,tokens,inputs)) if promoted is not None else {}))
                 self.owner_ids.update((forward._tt_lang_operation_entry.operation_id,
                     backward._tt_lang_operation_entry.operation_id))
             source_norms=dict(getattr(packed.canonical,'source_norm_modules',()))
@@ -89,7 +94,7 @@ class PromotedLayerChain:
                 if norm.path in source_norms)
             if required and global_edges is None:
                 raise ValueError('Actual trainable promoted norm requires its sole module-edge/optimizer authority')
-            norms = ({role: ((None,None)if role in required else
+            norms = ({role: ((None,None)if role in required or promoted is not None else
                     boundary((
                         stream_initialized_input(f'{norm.path}.weight', norm.weight, device),
                         stream_initialized_input(f'{norm.path}.bias', norm.bias, device),

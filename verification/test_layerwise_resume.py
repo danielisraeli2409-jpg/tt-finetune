@@ -244,7 +244,10 @@ def test_layerwise_only_verified_fresh_decline_can_leave_public_boundary(tmp_pat
     if boundary == "existing":
         public.mkdir()
     prior = "prepared-data-fingerprint"
-    execution = SimpleNamespace(
+    # Exercise the production ownership and decline methods together. Only
+    # the external launch and input staging boundaries are substituted.
+    execution = object.__new__(OriginalLayerwiseExecution)
+    execution.__dict__.update(
         args=SimpleNamespace(profile_device_memory=boundary == "profiled"),
         _engine=SimpleNamespace(public_output_dir=public, execution_output_dir=public,
                                 local_execution=True, generated_dir=tmp_path),
@@ -261,7 +264,10 @@ def test_layerwise_only_verified_fresh_decline_can_leave_public_boundary(tmp_pat
     def lease(profile):
         yield {}, (), ()
 
+    requested_threads = {"OMP_NUM_THREADS": "1"} if boundary == "profiled" else {}
     def supervise(command, *, environment, descriptors, job, lane, profile):
+        team = {k: environment[k] for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS") if k in environment}
+        assert team == (requested_threads or {"OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
         selected = job / "selection.json"
         decision = json.loads(selected.read_text())
         should_defer = boundary not in ("existing", "resume", "profiled")
@@ -284,10 +290,14 @@ def test_layerwise_only_verified_fresh_decline_can_leave_public_boundary(tmp_pat
 
     monkeypatch.setattr(bindings, "source_fingerprint", lambda: "fixture")
     monkeypatch.setattr(launch, "card_lease", lease)
-    monkeypatch.setattr(launch, "guarded_worker_environment", lambda *args, **kwargs: {})
+    monkeypatch.setattr(launch, "guarded_worker_environment", lambda *args, **kwargs: requested_threads.copy())
     monkeypatch.setattr(launch, "supervise", supervise)
-    monkeypatch.setattr(NativeRuntimeSource, "packaged", lambda: SimpleNamespace(
-        runtime_root=tmp_path, manifest=lambda: {"qualified_pjrt_sha256": "fixture"}))
+    # The source checkout can run this boundary test without a bundled SDK.
+    # Installed wheels must resolve and validate their real relocation pins.
+    from tt_finetune.runtime.native_portable_elf import bindings as elf_bindings
+    if elf_bindings() is None:
+        monkeypatch.setattr(NativeRuntimeSource, "packaged", lambda: SimpleNamespace(
+            runtime_root=tmp_path, manifest=lambda: {"qualified_pjrt_sha256": "fixture"}))
     arguments = ["python", "-m", "tt_finetune.worker", "--config", str(config)]
     if boundary == "resume":
         arguments.append("--resume-from-checkpoint")

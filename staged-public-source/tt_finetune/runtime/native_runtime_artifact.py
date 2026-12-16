@@ -86,11 +86,9 @@ class NativeRuntimeSource:
         return path
 
     def verify(self) -> dict:
-        from .native_portable_elf_derivation import identity, verify_sdk_root, sdk_pin, document
-        portable = identity()
-        verify_sdk_root(self.runtime_root)
-        if _sha256(self.bundle / "manifest.json") != document()["original_runtime_manifest_sha256"]:
-            raise ValueError("Historical Native runtime manifest changed")
+        from .native_portable_elf import live, verify_runtime
+        manifest_hash = _sha256(self.bundle / "manifest.json")
+        verify_runtime(self.runtime_root, manifest_hash)
         manifest = self.manifest()
         seen = set()
         for row in manifest["files"]:
@@ -99,25 +97,17 @@ class NativeRuntimeSource:
                 raise ValueError("duplicate Native runtime dependency")
             seen.add(key)
             path = self._file(row)
+            expected, size = row["sha256"], row["bytes"]
             if row["root"] == "runtime_root":
-                sdk_pin(self.runtime_root, row["path"], row["sha256"],
-                        original_bytes=row["bytes"], checked_root=True)
-                continue
-            if (not path.is_file() or path.stat().st_size != row["bytes"]
-                    or _sha256(path) != row["sha256"]):
+                expected, size = live("sdk", row["path"], expected, size)
+            if not path.is_file() or path.stat().st_size != size or _sha256(path) != expected:
                 raise ValueError(f"Native runtime dependency identity mismatch: {path}")
         return {
-            "manifest_sha256": _sha256(self.bundle / "manifest.json"),
+            "manifest_sha256": manifest_hash,
             "dependencies": len(seen),
             "origin_helper_sha256": manifest["origin_helper"]["sha256"],
             "current_package_hardware_acceptance": False,
-            "portable_derivation": portable,
         }
-
-    def live_pjrt_sha256(self):
-        from .native_portable_elf_derivation import sdk_pin
-        return sdk_pin(self.runtime_root, "pjrt_plugin_tt.so",
-                       self.manifest()["qualified_pjrt_sha256"])["sha256"]
 
     def build_command(self, output: str | Path, *, portable=False) -> tuple[str, ...]:
         """Render the original HOST build with only package paths relocated.
@@ -139,4 +129,6 @@ class NativeRuntimeSource:
             "runtime_library_rpath": rpath,
             "output": str(output),
         }
-        return tuple(arg.format_map(substitutions) for arg in self.manifest()["command"])
+        from .native_runtime_build_recipe import HOST_PORTABLE_FLAGS
+        command = tuple(arg.format_map(substitutions) for arg in self.manifest()["command"])
+        return command + HOST_PORTABLE_FLAGS if portable else command

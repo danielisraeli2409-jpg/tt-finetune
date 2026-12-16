@@ -171,12 +171,6 @@ def requirements(report, *, norm_owner_reports=()):
 
 def _read_authority(identity, *, package_root):
     """The identity is pinned in source, never accepted from user/registry flags."""
-    from .native_portable_release_policy import RELEASES, read_authority as read_portable
-    if identity in RELEASES.values():
-        return read_portable(identity, package_root=package_root)
-    from .native_embedding_rebuild_candidate import CANDIDATE, read_candidate
-    if identity == CANDIDATE:
-        return read_candidate(identity, package_root=package_root)
     root = Path(package_root).resolve(strict=True)
     name, expected = identity
     if (not isinstance(name,str) or Path(name).is_absolute() or ".." in Path(name).parts
@@ -280,14 +274,11 @@ def _select(requirements_, *, package_root, authorities):
             authority = matches[0]
             selected.append(dict(requirement, repair_dso_sha256=authority["repair_dso_sha256"],
                 SDK_SHA256=authority["SDK_SHA256"], qualification_authority_sha256=authority["qualification_authority_sha256"]))
-            if authority.get('experimental_qualification_only'):
-                selected[-1]['experimental_qualification_only'] = True
     return dict(schema="SOURCE_SEMANTIC_SDK_REPAIR_SELECTION_V1",selected=selected,pending=pending,
         registry_presence_used_as_qualification=False,load_or_numerical_owner_changed=False)
 
 
 def select_qualified_repairs(report, *, norm_owner_reports=(), package_root=None):
-    from .native_embedding_rebuild_candidate import active_authorities
     wanted = requirements(report,norm_owner_reports=norm_owner_reports)
     return _select(wanted,package_root=package_root or Path(__file__).resolve().parents[1],
-        authorities=active_authorities(_ACCEPTED_AUTHORITIES))
+        authorities=_ACCEPTED_AUTHORITIES)

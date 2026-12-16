@@ -66,6 +66,14 @@ class StreamedTrainingEngine:
     def validate_checkpoint_boundary(self):
         if getattr(self, '_gradient_window', None) is not None:
             raise RuntimeError('Checkpoint requires a complete accumulated optimizer update')
+        self.validate_geometry_boundary()
+
+    def validate_geometry_boundary(self):
+        # Rebinding a loss workspace does not publish or replace optimizer
+        # state. Only retired microbatches may retain the owned accumulator.
+        window = getattr(self, '_gradient_window', None)
+        if window is not None:
+            window.require_next_microbatch(self)
         # Preserve unselected legacy behavior. Selected loss transactions must
         # be idle before saving/exporting/replacing any shared optimizer state.
         binding=getattr(self,'public_bf16_nll_binding',None)
@@ -104,6 +112,42 @@ class StreamedTrainingEngine:
         update._optimizer_outputs = ()
         update.optimizer_output = None
 
+    def bind_initial_state_rotation(self):
+        """Start the fixed AdamW owner in the same state as after a completed write.
+
+        Stage all original destinations first. Only the unused second output
+        loses its reference. The first write still goes to the other bank.
+        """
+        self.validate_checkpoint_boundary()
+        update = self.update_engine
+        if (not self._materialized or hasattr(update, '_scheduled_optimizer')
+                or getattr(update, '_debug_split_adamw', False) or getattr(update, '_debug_zero_adamw', False)
+                or update._requested_optimizer_policy.custom_optimizer
+                or len(update._optimizer_outputs) != 2 or update._optimizer_output_index != 0
+                or update.optimizer_output is not update._optimizer_outputs[0]
+                or self._pending_gradients is not None or self._pending_shape is not None
+                or getattr(self, '_rotating_fixed_state', False)):
+            raise RuntimeError('Initial state rotation requires the fresh, fixed-layout AdamW owner')
+        state = update.optimizer_state
+        if (not isinstance(state, torch.Tensor) or state.dtype != torch.bfloat16
+                or tuple(state.shape) != (3 * update.adamw_owner.rows, 32)
+                or len({id(state), *(id(t) for t in update._optimizer_outputs)}) != 3
+                or any(t.device != state.device or t.dtype != state.dtype or t.shape != state.shape
+                       for t in update._optimizer_outputs)):
+            raise RuntimeError('Invalid staged AdamW state or destination')
+        self._rotating_fixed_state = True
+        self._bind_current_generation(state)
+
+    def _bind_current_generation(self, state):
+        update = self.update_engine
+        if update._optimizer_outputs:
+            slots = list(update._optimizer_outputs)
+            if getattr(self, '_rotating_fixed_state', False) and state is slots[update._optimizer_output_index]:
+                raise RuntimeError('AdamW reader aliases the next writer')
+            slots[update._optimizer_output_index ^ 1] = state
+            update._optimizer_outputs = tuple(slots)
+        update.optimizer_state = state
+
     @property
     def optimizer_state(self):
         return self.update_engine.optimizer_state
@@ -122,7 +166,11 @@ class StreamedTrainingEngine:
                 raise ValueError('Replacement optimizer lanes changed their execution device')
         elif value.shape != self.optimizer_state.shape or value.dtype != self.optimizer_state.dtype or value.device != self.device:
             raise ValueError("replacement optimizer state has incompatible shape, dtype or device")
-        self.update_engine.optimizer_state = self.canonicalize_device_tensors(value)[0]
+        state = self.canonicalize_device_tensors(value)[0]
+        if getattr(self, '_rotating_fixed_state', False):
+            self._bind_current_generation(state)
+        else:
+            self.update_engine.optimizer_state = state
 
     @property
     def clipped_gradient_output(self):
@@ -245,15 +293,18 @@ class StreamedTrainingEngine:
             window.require_owner()
             if not window.bound or gradients is not window.arena:
                 raise RuntimeError('Optimizer must consume the final accumulated gradient generation')
+        if getattr(self, '_rotating_fixed_state', False):
+            update = self.update_engine
+            index = update._optimizer_output_index
+            if (len(update._optimizer_outputs) != 2
+                    or update.optimizer_state is not update._optimizer_outputs[index ^ 1]
+                    or update.optimizer_state is update._optimizer_outputs[index]):
+                raise RuntimeError('Fixed AdamW state generation ownership changed')
         updated = self.update_engine.clip_adamw(gradients,scalars,
             clipped_boundary=lambda value:self.canonicalize_device_tensors(value)[0],
             adamw_input_boundary=self.canonicalize_device_tensors)
         updated = self.canonicalize_device_tensors(updated)[0]
-        self.update_engine.optimizer_state = updated
-        if self.update_engine._optimizer_outputs:
-            outputs = list(self.update_engine._optimizer_outputs)
-            outputs[self.update_engine._optimizer_output_index ^ 1] = updated
-            self.update_engine._optimizer_outputs = tuple(outputs)
+        self._bind_current_generation(updated)
         self.update_engine.optimizer_output = updated
         self._pending_gradients = None
         if window is not None:

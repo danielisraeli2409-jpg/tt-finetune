@@ -1757,7 +1757,20 @@ class DirectBlackholeBackend(BlackholeXlaBackend):
                 "--", *command,
             ]
         if not device:
-            subprocess.run(command, check=True, cwd=workspace, env=environment)
+            from .._terminal import current
+            display = current()
+            if display is not None and not self.args.verbose:
+                # Keep the export helper's summary off the live training table.
+                # Relay all diagnostics if export fails.
+                try:
+                    subprocess.run(command, check=True, cwd=workspace, env=environment,
+                                   stdout=subprocess.PIPE, text=True)
+                except subprocess.CalledProcessError as error:
+                    if error.stdout:
+                        print(error.stdout, file=sys.stderr, end="")
+                    raise
+            else:
+                subprocess.run(command, check=True, cwd=workspace, env=environment, stdout=2)
             return
         log_path = (telemetry_path or telemetry).with_suffix(".runtime.log")
         with log_path.open("w", encoding="utf-8") as log:
@@ -2264,7 +2277,9 @@ class DirectBlackholeBackend(BlackholeXlaBackend):
                 or self.args.max_steps > self.args.smoke_steps
             )
         ):
-            self.smoke(self.args.smoke_steps)
+            from .._terminal import diagnostic_run
+            with diagnostic_run("Running optional smoke test"):
+                self.smoke(self.args.smoke_steps)
         self._engine._prepare_execution_output(resume=bool(resume))
         worker_arguments = [
             "python",

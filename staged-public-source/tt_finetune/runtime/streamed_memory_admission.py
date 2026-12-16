@@ -9,6 +9,8 @@ fall back to the generic backend with this reservation.
 from __future__ import annotations
 from .physical_memory_policy import (allocator_driven_public_training, estimated_memory_rejected, public_physical_memory_report)
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -20,6 +22,50 @@ STREAMED_MEMORY_CONTRACT = "streamed_v2_phase_dram_estimate_v3"
 PUBLIC_LOCAL_REPLAY_SCHEDULE = "public_logits_bf16_two_axis_safe_local_replay_v1"
 PUBLIC_COMPACT_REPORTED_REPLAY_SCHEDULE = "public_logits_bf16_two_axis_compact_reported_local_replay_v2"
 _RUNTIME_RESERVE_BYTES = 768 * 1024**2
+_LAYERWISE_CAUSAL_EDGES = ContextVar('streamed_layerwise_causal_edges', default=None)
+
+
+@contextmanager
+def streamed_layerwise_causal_edge_scope(*, admitted=False, shared_trainables=False, reuse_initial_state=False):
+    """Select storage for the public worker's HOST lookup and paired head replay."""
+    token = _LAYERWISE_CAUSAL_EDGES.set((admitted, shared_trainables, reuse_initial_state))
+    try:
+        yield
+    finally:
+        _LAYERWISE_CAUSAL_EDGES.reset(token)
+
+
+def select_streamed_causal_edge_storage(estimate, numerical_contract):
+    mode = _LAYERWISE_CAUSAL_EDGES.get()
+    if mode is None:
+        return estimate
+
+    from .public_bf16_nll_storage import HANDOFF_POLICY
+    from .streamed_compiled_replay import HEAD_RMS_SAFE_STREAMED_CONTRACT, SAFE_STREAMED_CONTRACT
+
+    eligible = (numerical_contract in (SAFE_STREAMED_CONTRACT, HEAD_RMS_SAFE_STREAMED_CONTRACT)
+                and estimate.public_loss_policy == HANDOFF_POLICY
+                and estimate.replay_memory_schedule == PUBLIC_COMPACT_REPORTED_REPLAY_SCHEDULE)
+    admitted, shared_trainables, reuse_initial_state = mode
+    if admitted and (not eligible or not estimate.geometry_observed):
+        raise ValueError('Actual streamed causal edges changed their admitted public loss or replay contract')
+    if eligible and (admitted or estimate.estimated_peak_bytes > P150A_GUARDED_DRAM_BYTES):
+        compact = replace(estimate, ledger=replace(estimate.ledger, host_lookup_only_causal_edges=True))
+        shareable = (compact.serial_gradient_pack and compact.ledger.initial.batch_size == 1
+                     and len(compact.ledger.physical_sequences) > 1)
+        if admitted and shared_trainables and not shareable:
+            raise ValueError('Observed streamed operands lost the selected shared adapter-bank contract')
+        if shareable and (shared_trainables if admitted else compact.estimated_peak_bytes > P150A_GUARDED_DRAM_BYTES):
+            compact = replace(compact, ledger=replace(compact.ledger, share_bucket_trainables=True))
+        if admitted and reuse_initial_state and not compact.serial_gradient_pack:
+            raise ValueError('Lost the admitted fixed AdamW state generation contract')
+        if compact.serial_gradient_pack and (reuse_initial_state if admitted else
+                                             compact.estimated_peak_bytes > P150A_GUARDED_DRAM_BYTES):
+            rotated = replace(compact, reuse_initial_state=True)
+            if admitted or rotated.estimated_peak_bytes <= P150A_GUARDED_DRAM_BYTES:
+                compact = rotated
+        return compact
+    return estimate
 
 
 def plan_layerwise_phase_owners(memory, *, retention_capacity_bytes, tail_geometries=()):
@@ -156,8 +202,11 @@ class StreamedMemoryEstimate:
     gradient_accumulation_steps: int = 1
     scheduled_optimizer: bool = False
     bucket_replay_reservations: tuple[tuple[int, int], ...] = ()
+    reuse_initial_state: bool = False
 
     def __post_init__(self):
+        if type(self.reuse_initial_state) is not bool or (self.reuse_initial_state and not self.serial_gradient_pack):
+            raise ValueError('State rotation needs serial fixed AdamW and a completed layout boundary')
         if self.requested_mode not in ("auto", "bf16") or type(self.geometry_observed) is not bool:
             raise ValueError("streamed DRAM estimate requires the unchanged BF16 contract")
         if type(self.additional_reserved_bytes) is not int or self.additional_reserved_bytes < 0:
@@ -388,12 +437,21 @@ class StreamedMemoryEstimate:
         return {s:_destination_dram_bytes((g.batch_size*s,self.ledger.vocabulary_size),'bfloat16')
             for s in self.ledger.physical_sequences}
 
+    @property
+    def serial_gradient_pack(self):
+        from .public_bf16_nll_storage import HANDOFF_POLICY
+
+        return (self.ledger.host_lookup_only_causal_edges
+                and self.public_loss_policy == HANDOFF_POLICY
+                and self.replay_memory_schedule == PUBLIC_COMPACT_REPORTED_REPLAY_SCHEDULE
+                and self.gradient_accumulation_steps == 1 and not self.scheduled_optimizer)
+
     def compact_reported_bucket_reservations(self):
         """One active FW bank plus conservative distinct reported input/output roots.
 
         All constructed trainable/position/seed banks persist. No alias credit
-        is taken between adjacent layers' input/output. Named gradients and
-        one backward scratch upper bound remain reserved as before.
+        is taken between adjacent layers' input/output. The admitted serial
+        gradient pack keeps its backward destinations in the adjoint phases.
         """
         from .streamed_memory import _destination_dram_bytes
         g = self.ledger.initial
@@ -403,7 +461,9 @@ class StreamedMemoryEstimate:
             saved = v.bucket_persistent_components()['saved_forward_operand_reservation'] // v.layers
             forward = v.destination_lifetime_components()['forward_destinations']
             roots = 2 * v.layers * _destination_dram_bytes((v.batch_size*s, v.hidden_features), 'bfloat16')
-            result[s] = forward + saved + roots + sum(v.bucket_backward_components().values())
+            result[s] = forward + saved + roots
+            if not self.serial_gradient_pack:
+                result[s] += sum(v.bucket_backward_components().values())
         return result
 
     def phase_components(self):
@@ -429,9 +489,21 @@ class StreamedMemoryEstimate:
         # selected bucket's full FW/checkpoint bank, returned gradients and ONE BW
         # scratch layer. Serial private phases are alternatives, not SUM.
         common = phases['evolved_bucket_operands']
+        if self.reuse_initial_state:
+            # Construction and staging retain the original three owners.
+            # After staging, the private current state is the inactive output
+            # slot, exactly as on every subsequent completed update.
+            components = g.optimizer_initial_components()
+            state = components['canonical_parameters_and_moments']
+            if components['optimizer_ping_pong_destinations'] != 2 * state:
+                raise ValueError('Alternating AdamW destinations need identical physical geometry')
+            common['canonical_update_destinations'] -= state
+        if self.serial_gradient_pack:
+            # Forward and loss start with no raw-gradient owner. The decoder
+            # writes named gradients first; packing starts after all layer joins.
+            gradient_pack_reserve = common.pop('raw_gradient_and_pack_reservation')
         if self.replay_memory_schedule == PUBLIC_COMPACT_REPORTED_REPLAY_SCHEDULE:
-            persistent = sum(sum(replace(g,sequence_length=s).bucket_initial_components().values())
-                for s in self.ledger.physical_sequences)
+            persistent = self.ledger.bucket_persistent_bytes()
             common['bucket_private_operands'] = persistent + max(self.compact_reported_bucket_reservations().values())
         if self.replay_memory_schedule is not None and self.unattributed_additional_reservation:
             common['unattributed_additional_reservation'] = self.unattributed_additional_reservation
@@ -456,7 +528,7 @@ class StreamedMemoryEstimate:
             # fixed/runtime/edge and explicit replay reserves conservatively.
             loss_operands=dict(common)
             views=[replace(g,sequence_length=s) for s in self.ledger.physical_sequences]
-            loss_operands['bucket_private_operands']=sum(sum(v.bucket_initial_components().values()) for v in views)
+            loss_operands['bucket_private_operands']=self.ledger.bucket_persistent_bytes()
             loss_operands['reported_inputs_and_final_hidden_reservation']=max(reported_replay_survivor_bytes(v) for v in views)
         phases['public_causal_loss'] = dict(loss_operands,
             public_causal_loss_workspace_reservation=max(self.loss_private_bucket_reservations().values()))
@@ -489,11 +561,12 @@ class StreamedMemoryEstimate:
                     if sum(phases[name].values()) > P150A_GUARDED_DRAM_BYTES:
                         from tt_finetune.errors import TTOutOfMemoryError
                         raise TTOutOfMemoryError("Reported phase exceeds guarded DRAM after storage binding")
-            persistent = sum(sum(replace(g, sequence_length=s).bucket_initial_components().values())
-                for s in self.ledger.physical_sequences)
+            persistent = self.ledger.bucket_persistent_bytes()
             local = dict(common)
             local['bucket_private_operands'] = persistent + max(self.local_replay_bucket_reservations().values())
             local['explicit_numerical_replay_reservation'] = max(self.local_replay_additional_reservations().values())
+            if self.serial_gradient_pack:
+                phases['gradient_pack'] = dict(local, raw_gradient_and_pack_reservation=gradient_pack_reserve)
             phases['local_replay_projection'] = dict(local,
                 projection_private_clone_reservation=max(self.projection_private_bucket_reservations().values()))
             phases['local_replay_attention'] = dict(local,
@@ -515,10 +588,22 @@ class StreamedMemoryEstimate:
             if ordered_bytes:
                 phases['local_replay_attention']['ordered_attention_array_and_transport_reservation'] = ordered_bytes
             # Chain backward has consumed every checkpoint before clip/update.
-            # Retain all named gradients conservatively even after packing.
-            phases['clip_adamw']['bucket_private_operands'] = persistent + max(
-                sum(replace(g, sequence_length=s).bucket_backward_components().values())
-                for s in self.ledger.physical_sequences)
+            if self.serial_gradient_pack:
+                from .streamed_memory import _destination_dram_bytes
+
+                # The named-gradient dictionary and packing temporaries end
+                # at the chain boundary. Clipping already has its own persistent
+                # destination. The original batch input and scalar loss remain.
+                phases['clip_adamw'].update(
+                    bucket_private_operands=persistent,
+                    raw_packed_gradient_reservation=g.gradient_arena_bytes,
+                    resident_batch_input_and_loss_reservation=_destination_dram_bytes(
+                        (g.batch_size * max(self.ledger.physical_sequences), g.hidden_features), 'bfloat16')
+                        + _destination_dram_bytes((1, 1), 'bfloat16'))
+            else:
+                phases['clip_adamw']['bucket_private_operands'] = persistent + max(
+                    sum(replace(g, sequence_length=s).bucket_backward_components().values())
+                    for s in self.ledger.physical_sequences)
         if self.geometry_cache_reserve_bytes:
             for name,parts in phases.items():
                 if name not in ('frozen_bulk_upload','optimizer_layout_staging','causal_edge_upload'):
@@ -649,6 +734,22 @@ class StreamedMemoryEstimate:
             packed_update_workspace=self.ledger.initial.packed_update_workspace().provenance(),
             joint_l1_cb_noc_qualification=False, physical_capacity_proven=False,
             evidence_scope="source-derived conservative native DRAM reservation; actual execution/resources remain qualification gates")
+        if self.ledger.host_lookup_only_causal_edges:
+            value['host_lookup_only_causal_edges'] = True
+        if self.ledger.share_bucket_trainables:
+            value['shared_bucket_trainable_bank'] = dict(
+                bytes=self.ledger.initial.bucket_initial_components()['trainable_operand_destinations'],
+                banks=1, requires_idle_geometry_handoff=True, refresh_from_current_optimizer_each_forward=True)
+        if self.reuse_initial_state:
+            value['initial_state_rotation'] = dict(
+                initial_staged_owners=3, recurrent_owners=2, requires_completed_layout_boundary=True,
+                generation_bytes=self.ledger.initial.optimizer_initial_components()['canonical_parameters_and_moments'])
+        if self.serial_gradient_pack:
+            value['mutually_exclusive_private_phases'].append('gradient_pack')
+            value['packed_gradient_phase_lifetime'] = dict(
+                raw_and_pack_phase='gradient_pack', raw_only_phase='clip_adamw',
+                canonical_clipped_destination_reserved_separately=True,
+                completed_backward_retirement_required=True)
         if self.public_loss_policy is not None:
             from .public_bf16_nll_replay_memory import CONTRACT,SCHEDULE
             value['selected_public_replay_loss_memory']=dict(contract=CONTRACT,policy=self.public_loss_policy,

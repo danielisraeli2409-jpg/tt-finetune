@@ -5,7 +5,8 @@ No family/argument-name dispatch or invented ALiBi slopes. Structural block
 outputs stop all real attention/projection work. Actual tiny block callables
 establish the represented return envelope first. All frozen tensor words are
 captured at the requested physical geometry, shared once across layer bindings.
-Only the all-ones unpadded physical mask is represented by this observation.
+The default observation uses the all-ones physical mask. A prepared frame
+binds its exact binary mask to every captured argument and subsequent use.
 """
 from dataclasses import dataclass
 import hashlib
@@ -37,6 +38,8 @@ class DenseFrozenBlockInputPlan:
     bindings: tuple
     compiled_products: tuple=()
     batch_size: int=1
+    frame_mask_sha256: str | None = None
+    observed_arguments: tuple = ()
 
     def provenance(self):
         result=dict(contract='actual_full_bucket_frozen_block_inputs_v1', physical_tokens=self.tokens,
@@ -50,14 +53,31 @@ class DenseFrozenBlockInputPlan:
                 for index,product in self.compiled_products]
         if self.batch_size!=1:
             result['physical_batch_size']=self.batch_size
+        if self.frame_mask_sha256 is not None:
+            result.update(contract='actual_frame_frozen_block_inputs_v1',
+                          physical_mask='prepared_binary_frame', frame_mask_sha256=self.frame_mask_sha256)
+        if self.observed_arguments:
+            result['observed_arguments'] = self.observed_arguments
         return result
 
-    def argument(self, layer, name):
+    def _check_frame(self, attention_mask):
+        if self.frame_mask_sha256 is None and attention_mask is not None:
+            raise ValueError('an explicit attention-mask frame requires a frame-bound observation')
+        if self.frame_mask_sha256 is not None and (
+                not isinstance(attention_mask, torch.Tensor)
+                or _words_sha256(attention_mask) != self.frame_mask_sha256):
+            raise ValueError('frozen block inputs require their exact prepared attention-mask frame')
+
+    def argument(self, layer, name, *, attention_mask=None):
+        self._check_frame(attention_mask)
         entries = dict(dict(self.bindings)[layer])
         kind, value = entries[name]
+        if kind == 'rotary_pair':
+            return tuple(self.tables[i][1] for i in value)
         return self.tables[value][1] if kind == 'table' else value
 
-    def validate_integrity(self):
+    def validate_integrity(self, *, attention_mask=None):
+        self._check_frame(attention_mask)
         if type(self.batch_size) is not int or self.batch_size<=0:
             raise ValueError('frozen block inputs require a positive actual batch size')
         if any(_words_sha256(value) != checksum for checksum, value in self.tables):
@@ -121,23 +141,36 @@ class _AllInputsObserved(BaseException):
 
 
 class _Block(nn.Module):
-    def __init__(self, *, signature, envelope, mapping, tokens, batch_size, hidden_features, flow, pool, bindings, last):
+    def __init__(self, *, signature, envelope, mapping, tokens, batch_size, hidden_features, flow, pool, bindings, last,
+                 observed_arguments, captured_calls, rotary_tables):
         super().__init__()
         self.signature, self.envelope, self.mapping = signature, envelope, mapping
         self.tokens, self.hidden_features, self.flow = tokens, hidden_features, flow
         self.batch_size = batch_size
         self.pool, self.bindings, self.last = pool, bindings, last
+        self.observed_arguments = observed_arguments
+        self.captured_calls = captured_calls
+        self.rotary_tables = rotary_tables
 
     def forward(self, *args, **kwargs):
         actual = self.signature.bind(*args, **kwargs)
         actual.apply_defaults()
+        if not set(self.observed_arguments).issubset(actual.arguments):
+            raise ValueError('a requested frozen input is absent from the actual block call')
         source = actual.arguments.get('hidden_states')
         if (not isinstance(source, torch.Tensor) or source.shape != (self.batch_size, self.tokens, self.hidden_features)
                 or source.dtype != torch.bfloat16 or self.mapping.index in self.bindings):
             raise ValueError('frozen input producer repeats/skips or changes actual block geometry')
+        if self.captured_calls is not None:
+            # Preserve the exact outer caller, including optional positional
+            # tuples and non-None branch arguments. The evolving hidden input
+            # is supplied independently by the original attention operand probe.
+            hidden = actual.arguments["hidden_states"]
+            actual.arguments["hidden_states"] = torch.zeros((), dtype=hidden.dtype).expand(hidden.shape)
+            self.captured_calls[self.mapping.index] = (actual.args, actual.kwargs)
         entries = []
         for name, value in actual.arguments.items():
-            if name == 'hidden_states':
+            if name == 'hidden_states' or (self.observed_arguments and name not in self.observed_arguments):
                 continue
             parameter = self.signature.parameters[name]
             if parameter.kind in (parameter.VAR_KEYWORD, parameter.VAR_POSITIONAL):
@@ -153,6 +186,23 @@ class _Block(nn.Module):
                     found = len(self.pool)
                     self.pool.append((checksum, value.detach().clone()))
                 entries.append((name, ('table', found)))
+            elif (name == 'position_embeddings' and name in self.observed_arguments
+                    and isinstance(value, tuple) and len(value) == 2):
+                indices = []
+                # The mask taint analysis deliberately treats module buffers (including
+                # rotary frequencies) as unknown. Check both words against the actual
+                # frozen rotary producer, evaluated without token or layer activations.
+                for tensor, expected in zip(value, self.rotary_tables, strict=True):
+                    if (not isinstance(tensor, torch.Tensor) or tensor.device.type != 'cpu'
+                            or tensor.requires_grad or _words_sha256(tensor) != expected):
+                        raise ValueError("Rotary operands must be actual frozen position tables")
+                    checksum = _words_sha256(tensor)
+                    index = next((i for i, (key, _) in enumerate(self.pool) if key == checksum), None)
+                    if index is None:
+                        index = len(self.pool)
+                        self.pool.append((checksum, tensor.detach().clone()))
+                    indices.append(index)
+                entries.append((name, ('rotary_pair', tuple(indices))))
             elif value is None or type(value) in (bool, int, float, str):
                 entries.append((name, ('literal', value)))
             else:
@@ -165,13 +215,36 @@ class _Block(nn.Module):
         return result if self.envelope is None else (result, *(None for _ in range(self.envelope-1)))
 
 
-def observe_dense_frozen_block_inputs(model, canonical, *, tokens,capture_compiled_products=False,batch_size=1):
-    """Actual full physical all-ones producer, with token-dependency rejection."""
+def observe_dense_frozen_block_inputs(model, canonical, *, tokens, capture_compiled_products=False,
+                                      batch_size=1, attention_mask=None, observed_arguments=(), _captured_calls=None):
+    """Run the actual physical-frame producer and reject token-dependent inputs."""
     if (type(tokens) is not int or tokens < 2 or type(batch_size) is not int or batch_size<=0
             or not canonical.mapping.layers
             or canonical.global_projections or canonical.architecture.moe is not None
             or any(isinstance(module, nn.Embedding) and module.max_norm is not None for module in model.modules())):
         raise ValueError('frozen block input observation needs owned dense nonmutating physical geometry')
+    if _captured_calls is not None and (type(_captured_calls) is not dict or _captured_calls or attention_mask is None):
+        raise ValueError("frozen caller capture requires a fresh destination and an actual prepared frame")
+    frame_sha256 = None
+    if (not isinstance(observed_arguments, tuple)
+            or any(type(name) is not str or not name or name == 'hidden_states' for name in observed_arguments)
+            or len(set(observed_arguments)) != len(observed_arguments)
+            or observed_arguments and attention_mask is None):
+        raise ValueError('named frozen input observation requires actual frame-bound block arguments')
+    if attention_mask is not None:
+        if (not isinstance(attention_mask, torch.Tensor) or attention_mask.device.type != 'cpu'
+                or tuple(attention_mask.shape) != (batch_size, tokens)
+                or attention_mask.dtype not in (torch.int32, torch.int64, torch.bool)
+                or not bool(((attention_mask == 0) | (attention_mask == 1)).all())):
+            raise ValueError('frozen block observation requires a binary CPU attention-mask frame of the requested shape')
+        frame_sha256 = _words_sha256(attention_mask)
+    rotary_tables = ()
+    if "position_embeddings" in observed_arguments:
+        from .dense_executor import dense_rotary_provider
+        provider = dense_rotary_provider(model, canonical)
+        if not callable(provider):
+            raise ValueError("Explicit position pairs need a shared frozen rotary producer")
+        rotary_tables = tuple(_words_sha256(value) for value in provider(tokens))
     producer = _producer_identity(model, canonical)
     envelopes = {mapping.index: _return_envelope(model, mapping, canonical.architecture,batch_size=batch_size)
         for mapping in canonical.mapping.layers}
@@ -180,7 +253,7 @@ def observe_dense_frozen_block_inputs(model, canonical, *, tokens,capture_compil
         view = _isolated_modules(model)
         view.train()
         ids = (torch.arange(batch_size*tokens).reshape(batch_size, tokens)*variant) % canonical.embedding_weight.shape[0]
-        physical_mask = torch.ones_like(ids)
+        physical_mask = torch.ones_like(ids) if attention_mask is None else attention_mask.clone()
         if capture_compiled_products:
             from .dense_compiled_frozen_bias import FrozenProductFlow
             flow=FrozenProductFlow(view,ids,physical_mask)
@@ -193,7 +266,8 @@ def observe_dense_frozen_block_inputs(model, canonical, *, tokens,capture_compil
             owner._modules[attribute] = _Block(signature=inspect.signature(model.get_submodule(mapping.path).forward),
                 envelope=envelopes[mapping.index], mapping=mapping, tokens=tokens,batch_size=batch_size,
                 hidden_features=canonical.architecture.hidden_size, flow=flow, pool=pool, bindings=bindings,
-                last=mapping.index == len(canonical.mapping.layers)-1)
+                last=mapping.index == len(canonical.mapping.layers)-1, observed_arguments=observed_arguments,
+                captured_calls=_captured_calls if variant == 0 else None, rotary_tables=rotary_tables)
         try:
             with torch.random.fork_rng(devices=[]), torch.no_grad(), flow, _LiteralConstants(flow):
                 view(input_ids=ids, attention_mask=physical_mask, use_cache=False, output_attentions=False)
@@ -201,11 +275,13 @@ def observe_dense_frozen_block_inputs(model, canonical, *, tokens,capture_compil
             pass
         if set(bindings) != set(range(len(canonical.mapping.layers))):
             raise ValueError('actual frozen input producer did not reach every mapped layer')
+        if frame_sha256 is not None and _words_sha256(physical_mask) != frame_sha256:
+            raise ValueError('actual frozen input producer mutated its prepared attention-mask frame')
         products=flow.for_tables(pool) if capture_compiled_products else ()
         variants.append(DenseFrozenBlockInputPlan(tokens, producer, tuple(pool), tuple(sorted(bindings.items())),products,
-            batch_size=batch_size))
+            batch_size=batch_size, frame_mask_sha256=frame_sha256, observed_arguments=observed_arguments))
         del view, flow
     if variants[0].provenance() != variants[1].provenance():
         raise ValueError('actual frozen block inputs depend on unrepresented token values')
-    variants[0].validate_integrity()
+    variants[0].validate_integrity(attention_mask=attention_mask)
     return variants[0]

@@ -460,6 +460,10 @@ _HF_TOPOLOGY_HINTS: dict[str, _TopologyHint] = {
         "separate", "layer_norm", "ordinary", "none",
         position_kind="learned_absolute", lm_head_layout="linear",
     ),
+    "gpt_bigcode": _TopologyHint(
+        "fused_linear", "layer_norm", "ordinary", "none",
+        position_kind="learned_absolute", lm_head_layout="linear",
+    ),
     "opt": _TopologyHint(
         "separate", "layer_norm", "ordinary", "none",
         position_kind="learned_absolute", lm_head_layout="linear",

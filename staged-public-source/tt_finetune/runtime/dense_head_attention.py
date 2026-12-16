@@ -24,6 +24,9 @@ class DenseLogicalHeadAttention:
         if statistics_precision not in ('sdk','fp32-scratch-adjoint-v2'):
             raise ValueError('logical-head attention needs an owned statistics precision contract')
         self.statistics_precision=statistics_precision
+        self.masked_frame=None
+        self.requires_masked_frame=False
+        self.execution_contract=execution_contract
         self.aligned_partial_split_contract=aligned_partial_split_contract
         if aligned_partial_split_contract is not None and cosine is None:
             raise ValueError('aligned partial position needs its actual frozen rotary tables')
@@ -37,6 +40,9 @@ class DenseLogicalHeadAttention:
             if not isinstance(execution_contract,DenseAttentionExecutionContract):
                 raise ValueError('logical-head attention needs an actual observed execution contract')
             execution_contract.requires_streamed_sdpa()
+            self.requires_masked_frame=bool(dict(execution_contract.sdpa_source_call).get("original_boolean_mask_operand"))
+            if self.requires_masked_frame:
+                self.boundary_scratch_names=self._masked_boundary_scratch_names
             expected_scale=execution_contract.score_scale
             self.query_scale_operations=execution_contract.query_scale_operations
         if (self.device.type not in ('cpu','xla') or self.device!=destinations.device
@@ -69,6 +75,27 @@ class DenseLogicalHeadAttention:
                 sine=sine,device=device,destinations=destinations,fp32_split_contract=fp32_split_contract,
                 aligned_partial_split_contract=aligned_partial_split_contract,
                 bf16_split_contract=bf16_split_contract,prefix='logical_head.position.k')
+
+    def bind_original_masked_frame(self, frame):
+        from .dense_masked_module_sdpa import MaskedModuleFrame
+        if not self.requires_masked_frame or not isinstance(frame,MaskedModuleFrame):
+            raise ValueError('This attention owner requires its observed explicit-mask contract')
+        geo=frame.geometry
+        q,k=self.query_geometry,self.kv_geometry
+        if ((geo.batch,geo.heads,geo.kv,geo.tokens,geo.dimension)!=
+                (self.plan.batch,q.heads,k.heads,self.tokens,q.logical_dimension)
+                or q.logical_dimension!=q.physical_dimension or frame.scale!=self.scale
+                or frame.require_current().device!=self.device or
+                geo.gqa_mode!=dict(self.execution_contract.sdpa_source_call).get('observed_kv_mode')):
+            raise ValueError('Frame mask, compact KV lineage, geometry or scale changed')
+        if self.masked_frame is not None and self.masked_frame.producer_sha256!=frame.producer_sha256:
+            raise ValueError('A later frame changed the authoritative mask producer')
+        self.masked_frame=frame
+
+    def _masked_boundary_scratch_names(self):
+        if self.masked_frame is None:
+            return ()
+        return tuple('logical_head.masked.'+role for role,_,_ in self.masked_frame.geometry.destination_specs())
 
     @property
     def tensors(self):
@@ -120,7 +147,16 @@ class DenseLogicalHeadAttention:
         k=(self._heads(km,self.kv_transport,'k') if self.key_position is None else
            self.key_position.forward(km,name='k'))
         v=self._heads(value.transpose(1,2).reshape(rows,kg.logical_columns),self.kv_transport,'v')
-        if self.device.type=='xla' and self.statistics_precision!='sdk':
+        if self.requires_masked_frame:
+            from .dense_masked_module_sdpa import module_masked_sdpa_forward
+            if self.masked_frame is None:
+                raise ValueError('The explicit SDPA caller needs its actual prepared input frame')
+            frame=self.masked_frame
+            mask=frame.require_current()
+            result=module_masked_sdpa_forward(q,k,v,mask,scale=self.scale,gqa_mode=frame.geometry.gqa_mode)
+            context.masked_module_frame=frame
+            context.save_for_backward(q,k,v,mask)
+        elif self.device.type=='xla' and self.statistics_precision!='sdk':
             from tt_finetune.kernels.tt_lang_explicit_scale_sdpa import build_tt_lang_explicit_scale_sdpa
             fw=build_tt_lang_explicit_scale_sdpa(self.plan,statistics_precision=self.statistics_precision)
             out,stats=fw(q.reshape(self.plan.q_shape),k.reshape(self.plan.kv_shape),v.reshape(self.plan.kv_shape),
@@ -143,14 +179,23 @@ class DenseLogicalHeadAttention:
     def backward(self,context,gradient):
         qg,kg=self.query_geometry,self.kv_geometry
         batch=self.plan.batch
-        stable=self.device.type=='xla' and self.statistics_precision!='sdk'
+        stable=self.device.type=='xla' and self.statistics_precision!='sdk' and not self.requires_masked_frame
         if (gradient.shape!=(batch,qg.heads,self.tokens,qg.logical_dimension)
                 or gradient.device!=self.device or gradient.dtype!=torch.bfloat16
-                or len(context.saved_tensors)!=(5 if stable else 3)):
+                or len(context.saved_tensors)!=(4 if self.requires_masked_frame else 5 if stable else 3)):
             raise ValueError('logical-head backward needs its saved physical forward and logical gradient')
         q,k,v=context.saved_tensors[:3]
         do=self._heads(gradient.transpose(1,2).reshape(batch*self.tokens,qg.logical_columns),self.query_transport,'do')
-        if self.device.type=='xla':
+        if self.requires_masked_frame:
+            from .dense_masked_module_sdpa import module_masked_sdpa_backward
+            frame=context.masked_module_frame
+            frame.require_current()
+            # The standard layer boundary may rebind checkpoint leaves. This
+            # fourth tensor is the generation saved with q/k/v by this forward.
+            mask=context.saved_tensors[3]
+            dq,dk,dv=module_masked_sdpa_backward(q,k,v,do,mask,scale=self.scale,
+                gqa_mode=frame.geometry.gqa_mode,destinations=self.destinations,prefix='logical_head.masked')
+        elif self.device.type=='xla':
             from tt_finetune.kernels.tt_lang_explicit_scale_sdpa import build_tt_lang_explicit_scale_sdpa
             qm,km,vm=q.reshape(self.plan.q_shape),k.reshape(self.plan.kv_shape),v.reshape(self.plan.kv_shape)
             if stable:

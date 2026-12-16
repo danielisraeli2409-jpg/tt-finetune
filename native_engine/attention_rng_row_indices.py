@@ -14,6 +14,73 @@ _ORIGINAL = re.compile(
     r"(?P<body>(?:        [^\n]+\n)+?)"
     r"    \}\n"
 )
+_GEOMETRY = re.compile(r"constexpr uint32_t st=(\d+),dt=(\d+),capacity=\d+,bh=(\d+);")
+_PAIR_CALL = "prepare_dropout(dropout_mask,rng_k0,rng_k1,rng_base,group,qi,ki);"
+
+
+def _whole_tile_pairs(reader, tiles, groups, calls):
+    """Check the existing forward/adjoint producers of whole tile coordinates."""
+    if reader.count(_PAIR_CALL) != calls or reader.count("prepare_dropout(") != calls + 1:
+        return False
+    forward = (
+        re.search(r"for \(uint32_t job=output_worker;job<bh\*st;job\+=\d+u\) \{", reader)
+        and "const uint32_t group=job/st,qi=job%st;" in reader
+        and "for (uint32_t ki=0;ki<st;++ki) {" in reader
+    )
+    backward = (
+        re.search(
+            rf"for \(uint32_t output_job=output_worker;output_job<{groups * tiles}u;"
+            r"output_job\+=\d+u\) \{",
+            reader,
+        )
+        and f"const uint32_t group=output_job/{tiles}u,outer=output_job%{tiles}u;" in reader
+        and "for (uint32_t inner=0;inner<st;++inner) {" in reader
+        and any(
+            f"const uint32_t qi=({phase}==2)?inner:outer;\n"
+            f"                const uint32_t ki=({phase}==2)?outer:inner;" in reader
+            for phase in (0, 1, 2)
+        )
+    )
+    return bool(forward or backward)
+
+
+def whole_head_tile_coordinates(reader, operands, calls):
+    """Hoist one exact tile origin for FP32 SFPU readers with even head folding."""
+    matches = list(_ORIGINAL.finditer(reader))
+    geometries = list(_GEOMETRY.finditer(reader))
+    if len(matches) != 1 or len(geometries) != 1:
+        return None
+    match, = matches
+    geometry, = geometries
+    rows, tokens, heads, suffix = map(int, match.group("rows", "columns", "axis", "suffix"))
+    tiles, dimension_tiles, groups = map(int, geometry.groups())
+    if (not 0 < tokens < 2**32 or rows != tokens or tokens != 32 * tiles
+            or heads < 2 or heads % 2 or groups % heads or suffix != tokens * tokens
+            or min(dimension_tiles, groups) == 0 or groups * suffix >= 2**64
+            or groups * tiles >= 2**32):
+        return None
+    if len(operands) < 2 or any(
+        tensor["desc"]["shape"] != [groups * tokens, 32 * dimension_tiles]
+        or tensor["desc"]["layout"]["memory_desc"]["data_type"] != "Float32"
+        for tensor in operands[:2]
+    ):
+        return None
+    body = match["body"]
+    if (re.search(r"\b(?:row|flat|prefix)\b", body)
+            or not _whole_tile_pairs(reader, tiles, groups, calls)):
+        return None
+    # The group contributes head*S² to the original flat offset. An even
+    # head axis folds its quotient and remainder into head/2 for every element.
+    # Adding the tile and local offsets retains unsigned wraparound at base.
+    hoisted = (
+        f"    const uint64_t first=base+uint64_t(head/2)*{suffix}ull"
+        f"+uint64_t(qi)*32ull*{tokens}ull+uint64_t(ki)*32ull;\n"
+        "    const uint32_t coordinate=head&1u;\n"
+        "    for(uint32_t r=0;r<32;++r)for(uint32_t c=0;c<32;++c){\n"
+        f"        const uint64_t counter=first+uint64_t(r)*{tokens}ull+c;\n"
+        + body + "    }\n"
+    )
+    return reader[:match.start()] + hoisted + reader[match.end():]
 
 
 def transform(reader):

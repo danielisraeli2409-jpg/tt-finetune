@@ -37,7 +37,7 @@ BLOCK=1024*1024
 MAX_WHEEL_BYTES=100_000_000
 PAYLOAD_BYTES=89_000_000
 CORE_ROOTS={'__init__.py','_runtime_bootstrap.py','adapters.py','capabilities.py','cli.py',
- 'config.py','data_inspector.py','environment.py','errors.py','foundation.py','memory.py',
+ '_terminal.py','_diagnostics.py','config.py','data_inspector.py','environment.py','errors.py','foundation.py','memory.py',
  'model.py','multi_adapter.py','targeting.py','trainer.py','training_control.py','api_config.py',
  'public_contract.py','public_config.py'}
 DATA_ROOTS={'data.py','data_pipeline.py'}
@@ -203,8 +203,35 @@ def component_wheel_options(files):
     return dict(platform=native,purelib=True)
 
 
-def wheel(dist,version,files,destination,*,requires=(),extras=(),entrypoints=None,platform=False,purelib=None):
-    normalized=dist.replace('-','_');tag='cp312-cp312-linux_x86_64'if platform else'py3-none-any'
+def license_members(dist):
+    """Use the reviewed file list for each component, including payload shards."""
+    root = HERE / 'notices'
+    inventory = json.loads((root/'inventory.json').read_bytes())
+    if dist == 'tt-finetune':
+        role = 'base'
+    elif dist == 'tt-finetune-runtime' or re.fullmatch(r'tt-finetune-runtime-payload-\d+', dist):
+        role = 'runtime'
+    else:
+        role = dist.removeprefix('tt-finetune-')
+    members = inventory['packages'][role]
+    if (len(members) != len(set(members)) or
+            not {'LICENSE-tt-finetune.txt', 'NOTICE-tt-finetune.txt'}.issubset(members)):
+        raise ValueError(f'Invalid notice inventory for {dist}')
+    for member in sorted(members):
+        path = root / safe_name(member)
+        if path.resolve(strict=True) != path or any(ord(c) < 32 for c in member):
+            raise ValueError(f'Unsafe license path {member!r}')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != inventory['files'][member]:
+            raise ValueError(f'Changed notice {member}')
+        yield member, data
+
+
+def wheel(dist,version,files,destination,*,requires=(),extras=(),entrypoints=None,
+          platform=False,purelib=None,portable=False):
+    normalized=dist.replace('-','_')
+    target = 'manylinux_2_39_x86_64' if portable else 'linux_x86_64'
+    tag = f'cp312-cp312-{target}' if platform else 'py3-none-any'
     final=destination/f'{normalized}-{version}-{tag}.whl'
     fd,pending=tempfile.mkstemp(prefix='.'+normalized+'-',suffix='.whl.tmp',dir=destination);os.close(fd)
     records=[]
@@ -217,20 +244,18 @@ def wheel(dist,version,files,destination,*,requires=(),extras=(),entrypoints=Non
         with zipfile.ZipFile(pending,'w',compression=zipfile.ZIP_STORED if dist.startswith('tt-finetune-runtime-payload-')else zipfile.ZIP_DEFLATED,compresslevel=None if dist.startswith('tt-finetune-runtime-payload-')else 6,allowZip64=True)as z:
             for path,value,mode in sorted(files):put(z,path,value,mode)
             info=f'{normalized}-{version}.dist-info'
-            metadata=f'Metadata-Version: 2.4\nName: {dist}\nVersion: {version}\nSummary: TT-Finetune training component for Tenstorrent Blackhole\nRequires-Python: >=3.12,<3.13\n'
+            metadata=f'Metadata-Version: 2.4\nName: {dist}\nVersion: {version}\nSummary: TT-Finetune training on Tenstorrent Blackhole\nRequires-Python: >=3.12,<3.13\n'
             metadata+=''.join(f'Requires-Dist: {r}\n'for r in requires)
             for extra,deps in extras:
                 metadata+=f'Provides-Extra: {extra}\n'+''.join(f'Requires-Dist: {dep}; extra == "{extra}"\n'for dep in deps)
-            metadata+='Description-Content-Type: text/markdown\nProject-URL: Repository, https://github.com/danielisraeli2409-jpg/tt-finetune\n\nTT-Finetune training component for Tenstorrent Blackhole. Requires CPython 3.12 on supported Linux systems. Install the matching PyTorch CPU build before TT-Finetune.\n'
-            # These files describe first-party licensing only; the combined
-            # wheel's full license expression is pending third-party review.
-            for filename in ('LICENSE-tt-finetune.txt','NOTICE-tt-finetune.txt'):
-                put(z,info+'/licenses/'+filename,(HERE/filename).read_bytes())
-            marker='\n\n'
-            headers,separator,description=metadata.partition(marker)
-            if not separator:
-                headers=metadata.rstrip('\n')
-            metadata=headers+'\nLicense-File: LICENSE-tt-finetune.txt\nLicense-File: NOTICE-tt-finetune.txt\n\n'+description
+            for relative, data in license_members(dist):
+                put(z, info+'/licenses/'+relative, data)
+                metadata += f'License-File: {relative}\n'
+            metadata += ('Project-URL: Homepage, https://tt-finetune.is-a.dev\n'
+                         'Description-Content-Type: text/markdown\n\n'
+                         'TT-Finetune provides supervised fine-tuning on Tenstorrent Blackhole. '
+                         'Install the `tt-finetune` package to select the matching components. '
+                         'This build targets CPython 3.12 on Linux x86-64.\n')
             put(z,info+'/METADATA',metadata.encode())
             put(z,info+'/WHEEL',f'Wheel-Version: 1.0\nGenerator: tt-finetune-local-components\nRoot-Is-Purelib: {str(not platform if purelib is None else purelib).lower()}\nTag: {tag}\n'.encode())
             if entrypoints:put(z,info+'/entry_points.txt',('[console_scripts]\n'+''.join(f'{k} = {v}\n'for k,v in entrypoints.items())).encode())
@@ -386,7 +411,7 @@ def build(source,directory,*,sdk_only=False,sfpi=None,compat=None,sdk_cache=None
     return receipt
 
 
-def build_component(source,directory,name):
+def build_component(source,directory,name,*,portable=False):
     """Rebuild one Python/engine/kernel component without repacking the SDK."""
     allowed=('tt-finetune-core','tt-finetune-data','tt-finetune-engine','tt-finetune-kernels')
     if name not in allowed:raise ValueError('Component must be one of '+', '.join(allowed))
@@ -403,8 +428,11 @@ def build_component(source,directory,name):
     if name=='tt-finetune-core':requires=list(project['dependencies'])+[f'{n}=={version}'for n in ('tt-finetune-data','tt-finetune-engine','tt-finetune-kernels','tt-finetune-runtime')]
     elif name=='tt-finetune-engine':requires=[f'tt-finetune-kernels=={version}',f'tt-finetune-runtime=={version}']
     elif name=='tt-finetune-kernels':requires=[f'tt-finetune-runtime=={version}']
+    if name=='tt-finetune-engine':
+        sealed=json.loads((source/'native_engine/_deferred_identity.json').read_bytes())
+        requires.extend(f'{package}=={version}' for package in sealed['requires'])
     dist=directory/'dist';dist.mkdir(exist_ok=True)
-    result=wheel(name,version,files,dist,requires=requires,**component_wheel_options(files))
+    result=wheel(name,version,files,dist,requires=requires,portable=portable,**component_wheel_options(files))
     for row in seals:
         if sha256(source/row['path'])!=row['source_sha256']:raise ValueError('Source changed during component assembly')
     atomic_bytes(directory/'COMPONENT_BUILD_RESULT.json',canonical(dict(status='ONE_LOCAL_COMPONENT_BUILT;NOT_FULL_COORDINATED_ACCEPTANCE',

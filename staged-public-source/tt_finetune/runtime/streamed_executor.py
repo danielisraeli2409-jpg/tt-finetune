@@ -159,7 +159,9 @@ def build_streamed_executor(model, *, plan, decoder_path, device, data_report,
     # harness-only flag to make an otherwise admitted public path executable.
     if require_memory_contract or materialize_frozen_rotary:
         from .streamed_memory import StreamedStorageGeometry
-        from .streamed_memory_admission import cached_tail_geometry_reserve, estimate_streamed_memory
+        from .streamed_memory_admission import (
+            cached_tail_geometry_reserve, estimate_streamed_memory, select_streamed_causal_edge_storage,
+        )
 
         storage = StreamedStorageGeometry.from_packed(packed)
         if storage.norm_kind != "rms_norm":
@@ -223,6 +225,7 @@ def build_streamed_executor(model, *, plan, decoder_path, device, data_report,
                 public_loss_contract=('public_logits' if numerical.contract is not None else None),
                 geometry_cache_reserve_bytes=tail_reserve,
                 gradient_accumulation_steps=gradient_accumulation_steps, scheduled_optimizer=scheduled_optimizer)
+            estimate = select_streamed_causal_edge_storage(estimate, numerical.contract)
             estimate.require_admitted()
             if gradient_accumulation_steps > 1 or scheduled_optimizer:
                 from .memory_planner import P150A_GUARDED_DRAM_BYTES
@@ -268,24 +271,45 @@ def build_streamed_executor(model, *, plan, decoder_path, device, data_report,
         cosine,sine=rotary_tables(initial_sequence)
         packed=streamed_bucket_view(packed,sequence_length=initial_sequence,cosine=cosine,sine=sine)
         frozen_rotary_audit['streamed_frozen_rotary_factory']=rotary_tables.compiled_frozen_rotary_provenance
+    elif torch.device(device).type == "xla":
+        # Component discovery must also run for causal packets whose rotary
+        # constants did not require a device producer. Keep this before upload.
+        from .worker_fences import current_observer
+        observer = current_observer()
+        if observer is not None:
+            from .segmented_resident_engine import _device_data_leaves
+
+            def ready(*values):
+                return _device_data_leaves(tuple(values), allow_materialized_aliases=True)
+
+            observer.prepare_kv_topology(device, ready)
     geometry = SimpleNamespace(admitted=True,
         optimizer_state_rows=packed.trainable_pages.shape[0],
         optimizer_gradient_prefix_pages=packed.gradient_plan.scratch_pages,
         optimizer_gradient_pages=packed.shape.layers*packed.gradient_plan.layer_gradient_pages)
     descriptor = resolve_descriptor_bundle(cache_root,geometry,generate=True)
+    public_memory = memory_audit.get('streamed_memory_admission', {}).get('initial', {})
     engine = BucketedStreamedTrainingEngine(packed,descriptor_bundle=descriptor,device=device,
         sequence_buckets=buckets,max_seq_length=sequence_geometry.physical_sequence_length,rotary_provider=rotary_tables,
         resource_admission=resource_admission,
+        **({'share_bucket_trainables':True} if public_memory.get('shared_bucket_trainable_bank') else {}),
         **({'numerical_contract':numerical.contract} if numerical.contract is not None else {}))
     from .adamw_template_storage import selected_compact_adamw_templates
     if selected_compact_adamw_templates():
         from .streamed_memory import StreamedStorageGeometry
         memory_audit['streamed_packed_update_workspace']=StreamedStorageGeometry.from_packed(packed).packed_update_workspace().bind_owner(engine.update_engine)
         memory_audit['adamw_template_storage']=dict(engine.update_engine.adamw_template_storage)
+    if public_memory.get('initial_state_rotation'):
+        engine.bind_initial_state_rotation()
     if sequence_geometry.padding:
         engine.logical_sequence_ceiling=sequence_geometry.logical_sequence_length
         engine.sequence_padding_multiple = sequence_geometry.pad_to_multiple_of
-    edges = CausalLMHostEdges.from_model(model).to(device)
+    host_lookup_only = memory_audit.get('streamed_memory_admission', {}).get('initial', {}).get(
+        'host_lookup_only_causal_edges', False)
+    if host_lookup_only:
+        edges = CausalLMHostEdges.from_model(model, host_lookup_only=True).to(device, host_lookup_only=True)
+    else:
+        edges = CausalLMHostEdges.from_model(model).to(device)
     from .public_bf16_nll_storage import configure_public_bf16_nll_storage
     public_nll_binding=configure_public_bf16_nll_storage(edges,engine,
         batch_size=plan.batch_size,sequence_buckets=buckets,policy=requested_loss_policy)

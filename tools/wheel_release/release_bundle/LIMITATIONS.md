@@ -1,6 +1,6 @@
-# TT-Finetune beta limitations
+# TT-Finetune @DISTRIBUTION_VERSION@ limitations
 
-This beta supports BF16 parameter-efficient training on one Blackhole P150a
+This version targets BF16 parameter-efficient training on one Blackhole P150a
 per invocation. The [acceptance record](ACCEPTANCE.md) lists verified
 checkpoints, geometries, features and timings. Support depends on the loaded
 model configuration and the actual adapter, data and optimizer schedules.
@@ -14,7 +14,7 @@ model configuration and the actual adapter, data and optimizer schedules.
 - Encoder-only, encoder-decoder, multimodal and Mamba/state-space models,
   prefix/prompt tuning, data-dependent simultaneous adapter routing, multi-chip
   training, full-parameter training, four-bit base training and GGUF export are
-  outside this beta.
+  outside this release.
 - The standalone Source-free training qualification covers dense workloads.
   Sparse MoE's historical explicit legacy transport requires a HOST sleep
   inhibitor and card supervision, and remains unverified in the standalone

@@ -371,23 +371,25 @@ def prepare_training_program(template_identity, *, steps, output, profile_phases
 
         program = encode_direct_lifetimes(program)
         del original
-    if recording_retirement_rebind:
-        from native_engine.recording_retirement import bind as bind_recording_retirement
-
-        with original_scope(program.get("original_optimizer_resources")):
-            program = bind_recording_retirement(program, template_identity, observed_workspace_retry)
     if direct is not None and compiler_probe_steps is None:
         from native_engine.stock_metadata_workspace import FIELD, bind_finite_metadata_lifetimes
         from native_engine.stock_metadata_workspace import select as select_metadata_workspace
 
         with original_scope(program.get("original_optimizer_resources")):
-            metadata_workspace = select_metadata_workspace(program, complete=True)
+            metadata_workspace = select_metadata_workspace(program, complete=True,
+                sdk_libraries=(runtime_contract or {}).get("sdk_libraries"))
         if metadata_workspace is not None:
             from .native_literal_constants import cached_host_literal_functions
 
             metadata_workspace["cached_HOST_literal_functions"] = cached_host_literal_functions(program)
             program[FIELD] = metadata_workspace
             program = bind_finite_metadata_lifetimes(program)
+    if recording_retirement_rebind:
+        from native_engine.recording_retirement import bind as bind_recording_retirement
+
+        # The failed recording contains the stock workspace and its finite lifetimes.
+        with original_scope(program.get("original_optimizer_resources")):
+            program = bind_recording_retirement(program, template_identity, observed_workspace_retry)
     format_options = dict(separators=(",", ":")) if direct is not None else dict(indent=2)
     if command_reservation_retry:
         from native_engine.recorded_command_reservation import bind as bind_recorded_command_reservation

@@ -314,9 +314,22 @@ class DenseInputEdgePlan:
         owners=()
         if self.dropout_sites:
             from .dense_dropout import DenseDropoutOwner,DenseDropoutController
-            if dropout_controller is not None and not isinstance(dropout_controller,DenseDropoutController):
-                raise ValueError('input dropout requires its actual shared step authority')
-            owners=tuple(DenseDropoutOwner(site,device=device,destinations=destinations) for site in self.dropout_sites)
+            from .dense_phased_dropout import PhasedDropoutController
+            if type(dropout_controller) is PhasedDropoutController:
+                roster={site.identity:site for site in dropout_controller.frame().plan.sites}
+                observed=tuple(roster.get(site.identity) for site in self.dropout_sites)
+                if any(source is None or source.api!='functional_dropout'
+                       or source.torch_dtype!=site.dtype or source.probability!=site.probability
+                       or source.shape!=(self.batch_size,self.sequence_length,self.hidden_size)
+                       for site,source in zip(self.dropout_sites,observed,strict=True)):
+                    raise ValueError('input dropout differs from its observed functional source site')
+                owners=tuple(dropout_controller.owner(source,device=device,destinations=destinations,
+                    flattened=True) for source in observed)
+            else:
+                if dropout_controller is not None and not isinstance(dropout_controller,DenseDropoutController):
+                    raise ValueError('input dropout requires its actual shared step authority')
+                owners=tuple(DenseDropoutOwner(site,device=device,destinations=destinations)
+                    for site in self.dropout_sites)
         return DenseInputDeviceEdges(self,device,fixed,norms,owners,dropout_controller,numerical_contract,
                                      tuple(norm_owners) if native_norms else (),native_affine_contract)
 
@@ -355,9 +368,14 @@ class DenseInputDeviceEdges:
         plan=self.plan
         if plan.dropout_sites:
             from .dense_dropout import DenseDropoutFrame
+            from .dense_phased_dropout import PhasedDropoutController,PhasedDropoutFrame
             if dropout_frame is None and self.dropout_controller is not None:
                 dropout_frame=self.dropout_controller.frame(training=training)
-            if not isinstance(dropout_frame,DenseDropoutFrame):
+            if type(self.dropout_controller) is PhasedDropoutController:
+                if (type(dropout_frame) is not PhasedDropoutFrame
+                        or dropout_frame.plan is not self.dropout_controller.frame().plan):
+                    raise ValueError('input dropout requires its exact original phased frame')
+            elif not isinstance(dropout_frame,DenseDropoutFrame):
                 raise ValueError('input dropout needs an explicit frame before embedding execution')
         if (input_ids.device.type!='cpu' or input_ids.dtype!=torch.long
                 or tuple(input_ids.shape)!=(plan.batch_size,plan.sequence_length)):

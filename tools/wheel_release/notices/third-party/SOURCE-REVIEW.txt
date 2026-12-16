@@ -1,0 +1,1 @@
+Private release candidate. Source archives and complete third-party notices must be reviewed and made available before distribution. The first-party Apache-2.0 license does not relicense bundled SDK/toolchain code.

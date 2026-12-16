@@ -3,6 +3,8 @@
 Runs a tiny host-only tagged operand through a shallow, isolated attention
 view. No model weights, training RNG, full attention, or device program is
 used. The first score/SDPA operation is intercepted before it executes.
+Repeated eager KV needs a second probe through the PV consumer with a
+diagnostic score and distinct batch, token and channel tags.
 Unknown/custom consumers remain unrepresented rather than name-dispatched.
 This proves channel ordering only, not native execution or attention math.
 """
@@ -81,6 +83,34 @@ class FusedQKVObservation:
     intercepted_operation: str = 'first attention score or SDPA'
 
 
+def _observe_repeated_fused_consumers(attention, projection_attribute, supplied, *,
+                                      batch, tokens, query_heads, kv_heads, dimension, width):
+    """Use the existing tagged score/PV observation before grouping KV."""
+    from .dense_input_edges import _isolated_modules
+    from .dense_partial_qkv_observation import _Captured as _ConsumersCaptured
+    from .dense_partial_qkv_observation import _Consumers, _Functions, _Projection, _token_major
+
+    if batch * tokens * (width + 1) >= 2**24:
+        raise ValueError('Fused QKV diagnostic tags exceed exact FP32 integer geometry')
+    view = _isolated_modules(attention)
+    observer = _Consumers(view)
+    view._modules[projection_attribute] = _Projection('qkv', width, 0, width + 1, observer)
+    try:
+        with torch.random.fork_rng(devices=[]), torch.no_grad(), observer, _Functions(observer):
+            view(**supplied)
+    except _ConsumersCaptured:
+        pass
+    if (observer.kind != 'eager' or observer.calls != ['qkv']
+            or any(value is None for value in (observer.query, observer.key, observer.value))
+            or any(value.shape != (batch, query_heads, tokens, dimension)
+                   for value in (observer.query, observer.key, observer.value))):
+        raise ValueError('Fused grouped QKV requires actual head-major score and PV consumers')
+    operands = tuple(_token_major(value, heads=heads, query_heads=query_heads,
+        tokens=tokens, dimension=dimension, batch_size=batch) for value, heads in
+        ((observer.query, query_heads), (observer.key, kv_heads), (observer.value, kv_heads)))
+    return operands, observer.retained[0]
+
+
 def observe_fused_qkv_layout(attention, *, projection_attribute, query_heads, kv_heads,
                             head_dimension, hidden_dimension, rotary_dimension=0,batch_size=1):
     if type(batch_size) is not int or batch_size<=0:
@@ -126,13 +156,26 @@ def observe_fused_qkv_layout(attention, *, projection_attribute, query_heads, kv
             return value.reshape(batch_size,heads,sequence,head_dimension).transpose(1,2)
         raise ValueError('Observed score operands have unrepresented logical geometry')
 
+    tagged = None
     try:
         query = token_major(observer.query,query_heads)
         key = token_major(observer.key,kv_heads)
         value = None if observer.value is None else token_major(observer.value,kv_heads)
     except ValueError as error:
-        return FusedQKVObservation(None,str(error))
-    tagged = _TaggedProjection(width,batch_size)(arguments['hidden_states'])
+        if (batch_size == 1 or rotary_dimension or not 0 < kv_heads < query_heads or query_heads % kv_heads
+                or observer.value is not None
+                or observer.key.shape != (batch_size, query_heads, sequence, head_dimension)):
+            return FusedQKVObservation(None,str(error))
+        try:
+            (query, key, value), tagged = _observe_repeated_fused_consumers(
+                attention, projection_attribute, supplied, batch=batch_size, tokens=sequence,
+                query_heads=query_heads, kv_heads=kv_heads, dimension=head_dimension, width=width)
+        except (RuntimeError, TypeError, ValueError, AttributeError, KeyError) as grouped_error:
+            return FusedQKVObservation(None, str(grouped_error))
+    proved_grouped_consumers = tagged is not None
+    positions = slice(None) if proved_grouped_consumers else slice(1)
+    if tagged is None:
+        tagged = _TaggedProjection(width,batch_size)(arguments['hidden_states'])
     candidates = [FusedQKVLayout(order,query_heads,kv_heads,head_dimension)
                   for order in ('concat_qkv','kv_grouped_qkv')]
     candidates += [FusedQKVLayout('partitioned_qvk',query_heads,kv_heads,head_dimension,p)
@@ -145,8 +188,9 @@ def observe_fused_qkv_layout(attention, *, projection_attribute, query_heads, kv
         # The first position is identity for zero-phase rotary providers that
         # own their own cached tables instead of accepting supplied tables.
         # Unknown nonidentity transformations still cannot produce a match.
-        if (torch.equal(query[:,:1],expected[0][:,:1]) and torch.equal(key[:,:1],expected[1][:,:1])
-                and (value is None or torch.equal(value[:,:1],expected[2][:,:1]))):
+        if (torch.equal(query[:, positions], expected[0][:, positions])
+                and torch.equal(key[:, positions], expected[1][:, positions])
+                and (value is None or torch.equal(value[:, positions], expected[2][:, positions]))):
             matches.append(layout)
     if not matches:
         return FusedQKVObservation(None,'Observed channels do not match a represented fused layout')
@@ -154,4 +198,7 @@ def observe_fused_qkv_layout(attention, *, projection_attribute, query_heads, kv
     if any(any(not torch.equal(a,b) for a,b in zip(chosen.split(tagged),other.split(tagged)))
            for other in matches[1:]):
         return FusedQKVObservation(None,'Consumer leaves multiple distinct channel layouts ambiguous')
+    if proved_grouped_consumers:
+        return FusedQKVObservation(chosen, 'Actual grouped Q/K/V tags identify reversible fused storage',
+                                   'grouped QK score and PV')
     return FusedQKVObservation(chosen,'Actual tagged Q/K(/V) consumer identifies reversible fused storage')

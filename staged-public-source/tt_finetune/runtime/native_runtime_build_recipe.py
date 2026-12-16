@@ -8,6 +8,9 @@ import json
 import os
 from pathlib import Path
 
+# Pin the portable CPython distribution to the pre-GLIBC_ABI_GNU2_TLS
+# calling convention on x86_64. This does not change the device compiler.
+HOST_PORTABLE_FLAGS = ("-mtls-dialect=gnu",)
 RECIPE='TT_NATIVE_EXACT_SOURCE_SDK_COMPILER_RECIPE_V1'
 RECEIPT='TT_NATIVE_LOCAL_HOST_BUILD_RECIPE_RECEIPT_V1'
 SANITIZED_TOOLCHAIN_VARIABLES=('CPATH','CPLUS_INCLUDE_PATH','C_INCLUDE_PATH','OBJC_INCLUDE_PATH','LIBRARY_PATH','COMPILER_PATH','GCC_EXEC_PREFIX')
@@ -43,7 +46,8 @@ def _render(recipe,roots,compiler_path,*,portable=False):
     if roots['runtime_library_rpath']!=expected:
         raise ValueError('Native recorded relative runtime search path differs')
     values={**roots,'qualified_HOST_compiler':compiler_path}
-    return [item.format_map(values)for item in recipe['command_template']]
+    command = [item.format_map(values) for item in recipe["command_template"]]
+    return command + list(HOST_PORTABLE_FLAGS) if portable else command
 
 
 def record_build_recipe(source,compiler,source_manifest,command,output,*,reviewed_environment=False,

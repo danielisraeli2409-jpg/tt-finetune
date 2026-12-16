@@ -7,6 +7,7 @@ or numerical implementation here. All preparation precedes device launch.
 
 from __future__ import annotations
 
+from tt_finetune.runtime.native_portable_elf import pjrt_pin
 from contextlib import contextmanager, nullcontext
 from dataclasses import asdict
 import fcntl
@@ -56,10 +57,29 @@ def launch_profile(args):
         from tt_finetune.runtime.native_runtime_install import automatic_runtime_profile
         return automatic_runtime_profile(args)
     value = json.loads(path.read_text())
+    from .deferred_sdk import verify_profile
+    verify_profile(value)
     if value.get("schema") != "tt-finetune-native-launch-profile-v1":
         raise ValueError("Native runtime installation profile differs")
     value = {**value, "profile_path": str(path), "profile_sha256": digest(path)}
     return value
+
+
+def compiler_limits(args, *, portable):
+    """Only a standalone host build can proceed without device discovery.
+
+    This returns lock and memory limits only. It cannot grant any card
+    lease and is never used by numerical or device execution.
+    """
+    if (portable and not Path("/dev/tenstorrent").exists()
+            and not os.environ.get("TT_FINETUNE_NATIVE_RUNTIME_CONFIG")
+            and not (cache_root(args) / "native/runtime.json").exists()):
+        from tt_finetune.runtime.native_lease_namespace import installation_state_root
+        from tt_finetune.runtime.native_runtime_install import _private_directory
+
+        state = _private_directory(installation_state_root(None) / "host-build-locks")
+        return dict(lock_state=str(state), maximum_joint_host_gib=40, minimum_host_headroom_gib=10)
+    return launch_profile(args)
 
 
 def candidate_allowed(args):
@@ -213,7 +233,7 @@ def guarded_worker_environment(lane, profile, *, job):
     source = NativeRuntimeSource.packaged()
     source.verify()
     plugin = source.runtime_root / "pjrt_plugin_tt.so"
-    if digest(plugin) != source.live_pjrt_sha256():
+    if digest(plugin) != pjrt_pin(source):
         raise RuntimeError("Qualified Native PJRT identity changed")
     for path, expected in profile.get("files", {}).items():
         if digest(path) != expected:
@@ -283,17 +303,6 @@ def worker_environment(binding, lane, profile, *, job):
     return env
 
 
-# Preserve the caller's explicitly enabled, pinned qualification mode only.
-from functools import wraps as _ttf_worker_wraps
-_ttf_original_worker_environment = worker_environment
-@_ttf_worker_wraps(_ttf_original_worker_environment)
-def worker_environment(*args, **kwargs):
-    environment = _ttf_original_worker_environment(*args, **kwargs)
-    from tt_finetune.runtime.native_qualified_sdk_repairs import preserve_explicit_rebuild_worker_mode
-    return preserve_explicit_rebuild_worker_mode(environment)
-
-
-
 def _terminal_worker_recovery(job, returncode):
     if returncode < 0:
         return f"Native worker exited on signal {-returncode} without a device-close receipt"
@@ -349,6 +358,10 @@ def supervise(command, *, environment, descriptors, job, lane, profile, trace_ho
     started = time.monotonic()
     event = None
     from tt_finetune.runtime.native_progress import NativeProgressReader,finish_progress_monitor
+    from tt_finetune._terminal import current
+    display = current()
+    if display is not None:
+        display.log = job / "runtime.log"
     progress=NativeProgressReader.for_job(job)
     if trace_host_compiler_memory:
         (job / HOST_COMPILER_EVENTS).touch(exist_ok=False)
@@ -377,6 +390,8 @@ def supervise(command, *, environment, descriptors, job, lane, profile, trace_ho
                 if lane is not None:
                     device_health(lane)
                 if progress is not None:progress.drain()
+                if display is not None:
+                    display.poll(job)
                 try:
                     process.wait(timeout=1)
                 except subprocess.TimeoutExpired:
@@ -426,12 +441,15 @@ def supervise(command, *, environment, descriptors, job, lane, profile, trace_ho
             if terminal_recovery is not None:
                 raise RuntimeError(terminal_recovery)
     finish_progress_monitor(progress,job,completed=process.returncode==0)
+    if display is not None and process.returncode == 0:
+        display.poll(job)
     return process.returncode
 
 
 def launch_training(backend, *, binding, prepared_data, tokenizer, resume, stop_after,
                     inherited_lease=None, reserved_session=None, preparation=False, prepared_tape=None,
-                    preparation_timing=None, observe_prelaunch_allocations=False, allow_memory_handoff=False):
+                    preparation_timing=None, observe_prelaunch_allocations=False, allow_memory_handoff=False,
+                    allow_public_bf16_loss_handoff=False):
     from tt_finetune.native_public import _result, invocation_steps
     from tt_finetune.runtime.native_input_tape import write_input_tape
 
@@ -534,6 +552,9 @@ def launch_training(backend, *, binding, prepared_data, tokenizer, resume, stop_
                     binding.manifest['input_semantics'],directory=job/'evaluation',max_batches=backend.args.max_eval_batches)
         # Release the decoded ownership tables while the worker is running.
         full_loss_workspace_admission = "original_public_logits_workspace_admission" in program
+        discarded_training_prefix = (not preparation and getattr(backend, "_native_discarded_smoke", False)
+            and not training_only_smoke and stop_after is not None and not resume
+            and "terminal_evaluation" not in program and "evaluation_schedule" not in program)
         del program
         model = asdict(backend.model)
         model.pop("tokenizer", None)
@@ -589,16 +610,39 @@ def launch_training(backend, *, binding, prepared_data, tokenizer, resume, stop_
                 if resume:request["context"]["resume_checkpoint"]=resume
                 if evaluation_inputs is not None:request['context']['evaluation_inputs']=evaluation_inputs
                 if training_only_smoke:request["context"]["direct_training_only_smoke"] = True
+                if discarded_training_prefix:
+                    # A discarded training prefix has its own complete input tape
+                    # and no state transfer to a subsequent invocation.
+                    request["context"]["discarded_smoke_steps"] = steps
                 if prepared_tape is not None:
                     request['context']['discarded_preparation_updates']=steps
                 if observe_prelaunch_allocations:
                     request["context"]["observe_prelaunch_allocations"] = True
                 elif not preparation:
-                    print(f"tt-finetune | Native | device {lane['device']} | {steps} updates", flush=True)
+                    from tt_finetune._terminal import current
+                    if (display := current()) is not None:
+                        display.initial_step = initial
+                        display.selection(binding.manifest["execution_scope"], maximum, lane=lane)
+                        display.stage("Verifying placement and starting execution")
+                from .deferred_sdk import worker_builds, controller_env, retire_declined_recording, recording_scope
+                builds = worker_builds(profile, binding.manifest, request)
+                (job / "RESOURCE_SCOPE.json").write_text(json.dumps(dict(
+                    strategy=binding.manifest["execution_scope"],
+                    planner="deferred_recording" if builds is not None else "original_runtime",
+                    reason=recording_scope(profile, binding.manifest, request))) + "\n")
                 for attempt in range(3):
                     env = worker_environment(binding, lane, profile, job=job)
+                    if builds is not None:
+                        if env["LD_PRELOAD"] != binding.manifest["runtime"]["path"]:
+                            raise ValueError("Deferred SDK cannot drop an existing runtime interposer")
+                        controller_env(env, builds, "physical", lane["metal_root"])
+                        request["context"]["runtime_environment"] = {
+                            k: env[k] for k in ("TT_METAL_HOME", "TT_METAL_RUNTIME_ROOT")}
                     request_path = job / "request.json"
                     request_path.write_text(json.dumps(request, indent=2) + "\n")
+                    if builds is not None:
+                        from .deferred_sdk import release_preparation_heap
+                        release_preparation_heap()
                     if preparation_timing is not None:
                         preparation_timing["launcher_worker_submitted"] = time.monotonic_ns()
                     code = supervise([sys.executable, "-B", "-m", "tt_finetune.native_worker", str(request_path)],
@@ -607,7 +651,9 @@ def launch_training(backend, *, binding, prepared_data, tokenizer, resume, stop_
                     binding.verify()
                     if not code:
                         break
-                    if attempt < 2 and not preparation and not observe_prelaunch_allocations:
+                    if builds is not None:
+                        retire_declined_recording(request_path, output)
+                    elif attempt < 2 and not preparation and not observe_prelaunch_allocations:
                         from .memory_policy import retire_full_memory_decline
 
                         if attempt == 0 and full_loss_workspace_admission:
@@ -631,6 +677,14 @@ def launch_training(backend, *, binding, prepared_data, tokenizer, resume, stop_
                             retry = prepare_retry(
                                 program, template=template, job=job, output=output,
                                 retained_output=retained, manifest=binding.manifest)
+                            if retry is None and attempt == 1:
+                                from .recording_retirement import prepare as extend_metadata_preparation
+
+                                retry = extend_metadata_preparation(
+                                    program, template=template, job=job, output=output,
+                                    retained_output=retained, manifest=binding.manifest, extend_metadata=True)
+                        # Only the pinned retry receipt crosses into the next worker.
+                        del program
                         if retry is not None:
                             if retained.exists():
                                 raise FileExistsError(f"Workspace prelaunch evidence exists: {retained}")
@@ -642,11 +696,13 @@ def launch_training(backend, *, binding, prepared_data, tokenizer, resume, stop_
                                                       observed_workspace_retry=retry)
                             print("tt-finetune | retrying original workspace preparation for the observed arena", flush=True)
                             continue
-                    if allow_memory_handoff and not (resume or preparation or observe_prelaunch_allocations):
+                    if (builds is None and (allow_memory_handoff or allow_public_bf16_loss_handoff)
+                            and not (resume or preparation or observe_prelaunch_allocations)):
                         from .memory_policy import retire_full_memory_decline
 
                         retire_full_memory_decline(job=job, output=output, binding=binding,
-                                                   lane=lane, data_plan=prepared_data.fingerprint)
+                                                   lane=lane, data_plan=prepared_data.fingerprint,
+                                                   stock_public_loss_only=not allow_memory_handoff)
                     from tt_finetune.errors import classify_runtime_error
                     error_path = job / "error.json"
                     detail = (json.loads(error_path.read_text())["error"] if error_path.is_file()

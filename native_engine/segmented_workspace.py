@@ -11,7 +11,15 @@ from .structural import pin
 from .workspace_placement_replay import replay
 
 
-def verify_segmented_plan(snapshot, placement, failed):
+# The second tool uses the same authenticated source, sorting and gap
+# policy. Only lookup of occupied ranges changes. Keep the original valid.
+INTERVAL_PACKERS = frozenset({
+    "34671c28f4dbc4db3549ed63ddb6df5a3d1c49228f757893dd665cbd9fb88e7d",
+    "5445e38992f9ca5ce1234c2a0d61ab58df03e7a02fbc4726b66ff0419a27cc8e",
+})
+
+
+def verify_segmented_plan(snapshot, placement, failed=None):
     """Independently check placements against the observed allocation/free order."""
     capacities = [size for _, size in snapshot["physical_segments_base_and_per_bank_bytes"]]
     if (placement["contract"] != "SOURCE_BOUND_FIXED_WORKSPACE_OFFSETS_V1"
@@ -50,9 +58,16 @@ def verify_segmented_plan(snapshot, placement, failed):
             place(generation, row[8], row[10])
         elif kind == 1:
             segment, entry = live.pop(generation)
-            ordered[segment].remove(entry)
+            spans = ordered[segment]
+            index = bisect_left(spans, entry)
+            if index == len(spans) or spans[index] != entry:
+                raise ValueError("Lost live generation at retirement")
+            spans.pop(index)
             used -= entry[1]
-    place(count + 1, failed["bytes_per_bank"], failed["alignment"])
+    # Complete deferred-resource traces have no failed terminal allocation.
+    # Keep the original prefix-check behavior when a failed request is supplied.
+    if failed is not None:
+        place(count + 1, failed["bytes_per_bank"], failed["alignment"])
     if next(requests, None) is not None:
         raise ValueError("Workspace placement includes unobserved requests")
     return dict(requests=count, peak_per_bank=peak, final_live_per_bank=used,
@@ -83,13 +98,13 @@ def _recorded_allocation_intervals(events, final_generation, final_request):
     return intervals
 
 
-def _run_interval_packer(packer, input_path, output_path, capacity, rows):
+def _run_interval_packer(packer, input_path, output_path, capacity, rows, *, duration_only=False):
     with input_path.open("w") as stream:
         stream.write(f"{capacity} {len(rows)}\n")
         for interval in rows:
             stream.write(" ".join(map(str, interval)) + "\n")
-    for order, direction in (("size", "low"), ("size", "high"),
-                             ("area", "low"), ("duration", "low")):
+    orders = (("size", "low"), ("size", "high"), ("area", "low"), ("duration", "low"))
+    for order, direction in ((("duration", "low"),) if duration_only else orders):
         result = subprocess.run(
             [str(packer), str(input_path), str(output_path), order, direction],
             capture_output=True, text=True, timeout=180,
@@ -245,6 +260,109 @@ def _original_lifetime_placement(snapshot, request, *, allow_observed_repack):
             raise ValueError("Exported offsets differ from the original successful replay")
         solver.update(original_lifetime_threshold_receipts=threshold, long_lived_high=long_high)
     return offsets, solver
+
+
+def complete_workspace_placement(snapshot, *, place=True):
+    """Place the complete owner stream. Symbolic keys are never physical offsets."""
+    import hashlib
+    import struct
+    rows = snapshot["allocation_receipts"]
+    capacities = [n for _, n in snapshot["physical_segments_base_and_per_bank_bytes"]]
+    if not capacities or any(n <= 0 for n in capacities):
+        raise ValueError("Missing workspace segment capacity")
+    signed = hashlib.sha256()
+    peak = used = peak_index = last_index = count = retired = 0
+    live = {}
+    for i, row in enumerate(rows):
+        kind, block, step, event, binary, cell, owner, key, size, requested, align, segment, epoch = row
+        displacement = 0
+        if kind == 0:
+            count += 1
+            if (owner != count or not 0 < requested <= size or align <= 0
+                    or size != ((requested + align - 1) // align) * align):
+                raise ValueError("Invalid size, alignment or allocation generation")
+            last_index = i
+            live[owner] = row
+            used += size
+            if used > peak:
+                peak, peak_index = used, i
+        elif kind == 1:
+            prior = live.pop(owner, None)
+            if not prior or prior[7:10] != row[7:10] or prior[11] != segment or prior[12] > epoch:
+                raise ValueError("Retirement changed its live physical owner")
+            retired += 1
+            used -= size
+        elif kind == 2:
+            if owner:
+                prior = live.get(owner)
+                if (not prior or prior[11] != segment or prior[12] > epoch or key < prior[7]
+                        or key - prior[7] + size > prior[8]):
+                    raise ValueError("Cell binding escapes a live owner")
+                displacement = key - prior[7]
+        else:
+            raise ValueError("Unknown workspace operation")
+        signed.update(struct.pack("<12Q", *row[:7], displacement, size, requested, align, epoch))
+    if count != snapshot["SDK_allocations_routed"] or retired != snapshot["SDK_logical_retirements"]:
+        raise ValueError("Truncated workspace")
+    summary = dict(demand_sha256=signed.hexdigest(), requests=count, retirements=retired,
+                   peak_per_bank=peak, capacity_per_bank=sum(capacities), segments=capacities,
+                   final_live_per_bank=used, physical_admission=False)
+    if not count:
+        return dict(summary, status="EMPTY")
+    active = {}
+    for row in rows[:peak_index+1]:
+        if row[0] == 0:
+            active[row[6]] = row
+        elif row[0] == 1:
+            del active[row[6]]
+    summary.update(peak_at=rows[peak_index][:7], peak_live_count=len(active),
+                   largest_live_owners=[dict(generation=r[6], block=r[1], step=r[2], event=r[3],
+                                             binary=r[4], size=r[8], epoch=r[12])
+                                        for r in sorted(active.values(), key=lambda r:-r[8])[:16]])
+    if peak > sum(capacities):
+        return dict(summary, status="LIVE_DEMAND_EXCEEDS_CURRENT_ARENA",
+                    deficit_per_bank=peak-sum(capacities))
+    if not place:
+        return dict(summary, status="DEMAND_ONLY")
+    # The existing multi-segment replay ABI takes its last request separately.
+    # Retirements after the last allocation cannot make an earlier span legal.
+    # They are still verified against the full sequence below.
+    last = rows[last_index]
+    prefix = dict(snapshot, SDK_allocations_routed=count-1, allocation_receipts=rows[:last_index])
+    request = dict(bytes_per_bank=last[8], alignment=last[10])
+    result = _original_lifetime_placement(prefix, request, allow_observed_repack=False)
+    if result is None and len(capacities) == 1:
+        # An online direction policy can fragment a single span despite a
+        # legal offline packing. Feed true births and deaths, including the
+        # final allocation, to the original packer without any mock offsets.
+        packer, identity = _original_interval_packer()
+        intervals = {}
+        for index, row in enumerate(rows):
+            if row[0] == 0:
+                intervals[row[6]] = [index, len(rows)+1, row[8], row[10]]
+            elif row[0] == 1:
+                intervals[row[6]][1] = index
+        with tempfile.TemporaryDirectory(prefix="complete-intervals-") as name:
+            root = Path(name)
+            packed = _run_interval_packer(packer, root/"INPUT", root/"OFFSETS", capacities[0], list(intervals.values()))
+        if packed is not None:
+            positions, order, direction = packed
+            offsets = [dict(generation=key, segment=0, bytes_per_bank=row[2], alignment=row[3],
+                            offset_per_bank=offset)
+                       for (key,row),offset in zip(intervals.items(),positions,strict=True)]
+            result = offsets, dict(original_single_root_repack=dict(
+                segment=0, order=order, direction=direction, packer=identity))
+    if result is None:
+        return dict(summary, status="NO_INTERVAL_PLACEMENT_FOUND")
+    offsets, solver = result
+    placement = dict(contract="SOURCE_BOUND_FIXED_WORKSPACE_OFFSETS_V1",
+                     exact_SDK_free_sequence_retained=True, segments_per_bank=capacities,
+                     requests=offsets)
+    verified = verify_segmented_plan(snapshot, placement)
+    if verified["peak_per_bank"] != peak or verified["final_live_per_bank"] != used:
+        raise ValueError("Workspace interval proof changed peak or terminal ownership")
+    return dict(summary, status="INTERVALS_VERIFIED_PENDING_BOUND_RECORDING",
+                placement=placement, solver=solver, verification=verified)
 
 
 def original_segmented_placement(snapshot, request, previous):

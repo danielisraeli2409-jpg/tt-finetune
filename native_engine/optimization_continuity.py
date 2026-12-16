@@ -662,10 +662,17 @@ def verify_original_composition(program):
         work=Path(tempfile.mkdtemp(prefix=key+'-',dir=cache))
         request=work/'request.json'
         source=selection.get('source_root') or str(Path(selection['commands'][0]['source']['path']).parent)
-        request.write_text(_canonical(dict(program=before_binding['program'],
+        replay_request=dict(program=before_binding['program'],
             source_root=str(source),output=str(work/'replay'),
             metadata_helper=selection.get('metadata_helper'),
-            isolated_runtime=selection.get('isolated_runtime', True)))+'\n')
+            isolated_runtime=selection.get('isolated_runtime', True))
+        package_binding=str(Path(source)/'PACKAGE_BINDING.json')
+        if Path(package_binding).is_file():
+            bindings = [item for item in implementations if item['path'] == package_binding]
+            if len(bindings) != 1:
+                raise ValueError('Original continuity replay lacks its sealed optimizer package binding')
+            replay_request['original_optimizer_resources'] = bindings[0]
+        request.write_text(_canonical(replay_request)+'\n')
         environment=dict(os.environ)
         environment.pop('LD_PRELOAD',None)
         environment.update(PJRT_DEVICE='CPU',TORCH_DEVICE_BACKEND_AUTOLOAD='0',USE_TORCH_XLA='0')

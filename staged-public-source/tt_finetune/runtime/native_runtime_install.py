@@ -237,6 +237,14 @@ def automatic_runtime_profile(args,*,state_root=None,discovery=None,resolver=Non
                 path=receipt['path'],sha256=receipt['sha256'])
         encoded=_encoded(profile);identity=hashlib.sha256(encoded).hexdigest()
         path=profiles/(identity+'.json');_publish(path,encoded,immutable=True)
+        from native_engine.installed_sdk import profile_fields
+        extra=profile_fields(runtime)
+        if extra is not None:
+            profile=dict(profile,base_launch_profile=dict(path=str(path),sha256=identity),**extra)
+            encoded=_encoded(profile)
+            identity=hashlib.sha256(encoded).hexdigest()
+            path=profiles/(identity+'.json')
+            _publish(path,encoded,immutable=True)
         return dict(profile,profile_path=str(path),profile_sha256=identity)
 
 

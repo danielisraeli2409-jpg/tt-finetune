@@ -1,6 +1,6 @@
 # Security policy
 
-TT-Finetune is an experimental training library. Version 0.3 is a pre-release; no long-term security maintenance commitment is currently established.
+TT-Finetune is an experimental training library. The current release is 0.3.1. There is no long-term security maintenance commitment.
 
 ## Reporting a vulnerability
 

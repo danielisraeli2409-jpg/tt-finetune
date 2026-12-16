@@ -27,6 +27,7 @@ class _InputLifetime:
     hidden: object = None
     final_hidden: object = None
     loss_done: bool = False
+    probability_frame: object = None
 
 
 @dataclass(frozen=True)
@@ -184,14 +185,21 @@ class PromotedTrainingEngine(StreamedTrainingEngine):
         active = self._active
         if (self._failed or active is None or active.training is not training or hidden is not active.hidden
                 or self._pending_shape is not None or self._pending_gradients is not None
-                or self.dropout_controller.microstep != active.frame.microstep):
+                or self.dropout_controller.microstep != active.frame.microstep
+                or active.probability_frame is not None and (
+                    active.probability_frame.microstep!=active.frame.microstep
+                    or active.probability_frame.training is not active.training)):
             raise RuntimeError('promoted decoder requires its exact healthy input generation/lifetime')
         return active
 
     def forward_hidden(self, hidden):
         active = self._require_active(hidden, training=True)
         try:
-            result = self.chain.forward_hidden(hidden, self.current_parameter_pages(), active.values,**(dict(stochastic_frame=active.frame)if getattr(self.profile,'joint_projection_callers',None)is not None else{}))
+            arguments=(dict(stochastic_frame=active.frame)
+                if getattr(self.profile,'joint_projection_callers',None) is not None else {})
+            if active.probability_frame is not None:
+                arguments['probability_frame']=active.probability_frame
+            result = self.chain.forward_hidden(hidden,self.current_parameter_pages(),active.values,**arguments)
             self._pending_shape = tuple(hidden.shape)
             active.final_hidden = result
             return result
@@ -319,8 +327,18 @@ class PromotedTrainingEngine(StreamedTrainingEngine):
         return self.provenance()
 
     def validate_checkpoint_boundary(self):
+        if getattr(self, '_gradient_window', None) is not None:
+            raise RuntimeError('promoted checkpoint/export requires a complete healthy update boundary')
+        self.validate_geometry_boundary()
+
+    def validate_geometry_boundary(self):
+        window = getattr(self, '_gradient_window', None)
+        if window is not None:
+            window.require_next_microbatch(self)
+            self._require_accumulation_clock(window, retiring=False)
+            self._validate_idle_consumers()
         if (self._failed or self._active is not None or self._pending_shape is not None
-                or self._pending_gradients is not None or getattr(self,'_gradient_window',None)is not None):
+                or self._pending_gradients is not None):
             raise RuntimeError('promoted checkpoint/export requires a complete healthy update boundary')
         edges=getattr(self,'global_edges',None)
         if edges is not None and(edges.pending or edges.validation_pending or edges._failed):
@@ -353,13 +371,22 @@ class PromotedCausalDeviceEdges:
 
             self._bounded_fp32_loss = prepare_source_loss(
                 engine, self._runtime_mask_sequences, self.vocabulary_size, self.ignored_index)
+        if getattr(engine.profile,'promoted_layer_bindings',None) is not None:
+            from .dense_promoted_loss_memory import PromotedTiledNLLWorkspace
+
+            selected=any(bucket['causal_loss_workspace']['contract']==PromotedTiledNLLWorkspace.CONTRACT
+                         for bucket in engine.profile.memory.get('per_bucket',{}).values())
+            if selected!=(self._bounded_fp32_loss is not None):
+                raise RuntimeError('promoted causal loss must match the selected physical workspace')
         if self._runtime_mask_sequences and self._bounded_fp32_loss is None:
             from torch_xla.core import xla_model as xm
+            from .segmented_resident_engine import stream_initialized_input
 
             cpu_state = torch.get_rng_state()
             device = str(engine.device)
             device_state = xm.get_rng_state(device)
-            truth, = engine.canonicalize_device_tensors(torch.tensor(True, dtype=torch.bool).to(engine.device))
+            identity = stream_initialized_input('causal.mask_truth',torch.tensor(True,dtype=torch.bool),engine.device)
+            truth,=engine.canonicalize_device_tensors(identity)
             if (truth.shape != torch.Size([]) or truth.dtype != torch.bool or truth.device != engine.device
                     or truth.requires_grad or not torch.equal(torch.get_rng_state(), cpu_state)
                     or xm.get_rng_state(device) != device_state):
@@ -379,6 +406,9 @@ class PromotedCausalDeviceEdges:
         return self.prepare_initial_hidden(input_ids, training=training)
 
     def final_norm(self, hidden):
+        if getattr(self.engine.profile,'promoted_layer_bindings',None) is not None:
+            return F.layer_norm(hidden,(hidden.shape[-1],),self.engine.final_weight,self.engine.final_bias,
+                self.engine.packed.canonical.final_norm.epsilon)
         centered = hidden - hidden.mean(-1, keepdim=True)
         root = ((centered * centered).mean(-1, keepdim=True) + self.engine.packed.canonical.final_norm.epsilon).rsqrt()
         return (centered * root) * self.engine.final_weight.float() + self.engine.final_bias.float()

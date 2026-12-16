@@ -1,0 +1,12 @@
+{
+  "activation": "ISOLATED_EXPERIMENT_ONLY",
+  "default_engine_unchanged": true,
+  "commit": "9f06802f5494f41ccdce4d3f725462f7ce13cdc1",
+  "path": "runtime/lib/ttnn/operations/generic/generic_op.cpp",
+  "original_sha256": "452d90c4e466c564077b2ea7719d143e2f55e5f663a90a23ac3da1719176d6c5",
+  "patched_sha256": "a6258bab63bf9981a3ad888eb50f131d0bfede41a9f40cc10eec50193711c9b6",
+  "source_url": "https://raw.githubusercontent.com/tenstorrent/tt-mlir/9f06802f5494f41ccdce4d3f725462f7ce13cdc1/runtime/lib/ttnn/operations/generic/generic_op.cpp",
+  "sdk_bundle": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+  "baseline_runtime_sha256": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+  "scope": "Preserve original tensor address provenance using existing SDK RTArgList builders; numerical expressions and compile-time arguments unchanged"
+}

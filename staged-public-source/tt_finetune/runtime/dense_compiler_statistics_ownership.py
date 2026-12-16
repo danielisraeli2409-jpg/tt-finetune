@@ -96,20 +96,10 @@ def read_compiler_statistics_ownership_manifest(path, *, expected_sha256):
         artifact = Path(item["path"])
         if not artifact.is_absolute() or _digest(artifact) != item["sha256"]:
             raise ValueError("Compiler ownership artifact identity differs")
-    # Live compiler and repair bytes were verified above, and portable
-    # relocation was reconstructed from the pinned predecessor registry and
-    # explicit path-bound derivation. Old proof hashes describe only the old
-    # compiler/pass. They are not new numerical or physical acceptance.
     proof_identity = document
-    if packaged and document['_packaged_relocation'].get('portable_derivation') is not None:
-        if os.environ.get('TT_FINETUNE_PORTABLE_COMPILER_PROBE') != '1':
-            from .native_portable_release_policy import compiler_admitted
-            compiler_admitted(document['_packaged_relocation']['package_root'])
+    if packaged:
         from .native_packaged_repairs import original_build_provenance
         proof_identity = original_build_provenance(document)
-        for key in ('host_proof','loader_proof'):
-            if proof_identity[key]['sha256'] != document[key]['sha256']:
-                raise ValueError('Historical compiler proof bytes changed')
     proof = json.loads(Path(document["host_proof"]["path"]).read_text())
     if (proof.get("schema") != "ACTUAL_SOURCE_COMPILER_STATISTICS_COW_HOST_V2" or
             proof.get("actual_converter") is not True or

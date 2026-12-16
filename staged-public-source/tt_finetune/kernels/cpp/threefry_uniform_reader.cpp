@@ -9,18 +9,35 @@
 static inline uint32_t rotate_left(uint32_t x, uint32_t n) {
     return (x << n) | (x >> (32u - n));
 }
-static inline void threefry(uint32_t key0, uint32_t key1, uint32_t count0,
+FORCE_INLINE void threefry(uint32_t key0, uint32_t key1, uint32_t count0,
                            uint32_t count1, uint32_t& a, uint32_t& b) {
-    constexpr uint32_t rotations[8] = {13,15,26,6,17,29,16,24};
-    const uint32_t keys[3] = {key0,key1,key0^key1^0x1bd11bdau};
-    a = count0 + keys[0]; b = count1 + keys[1];
-    for (uint32_t round = 0; round < 20; ++round) {
-        a += b; b = rotate_left(b, rotations[round % 8]); b ^= a;
-        if ((round + 1) % 4 == 0) {
-            const uint32_t inject = (round + 1) / 4;
-            a += keys[inject % 3]; b += keys[(inject + 1) % 3] + inject;
-        }
-    }
+    const uint32_t key2=key0^key1^0x1bd11bdau;
+    a=count0+key0; b=count1+key1;
+    a+=b; b=rotate_left(b,13u)^a;
+    a+=b; b=rotate_left(b,15u)^a;
+    a+=b; b=rotate_left(b,26u)^a;
+    a+=b; b=rotate_left(b,6u)^a;
+    a+=key1; b+=key2+1u;
+    a+=b; b=rotate_left(b,17u)^a;
+    a+=b; b=rotate_left(b,29u)^a;
+    a+=b; b=rotate_left(b,16u)^a;
+    a+=b; b=rotate_left(b,24u)^a;
+    a+=key2; b+=key0+2u;
+    a+=b; b=rotate_left(b,13u)^a;
+    a+=b; b=rotate_left(b,15u)^a;
+    a+=b; b=rotate_left(b,26u)^a;
+    a+=b; b=rotate_left(b,6u)^a;
+    a+=key0; b+=key1+3u;
+    a+=b; b=rotate_left(b,17u)^a;
+    a+=b; b=rotate_left(b,29u)^a;
+    a+=b; b=rotate_left(b,16u)^a;
+    a+=b; b=rotate_left(b,24u)^a;
+    a+=key1; b+=key2+4u;
+    a+=b; b=rotate_left(b,13u)^a;
+    a+=b; b=rotate_left(b,15u)^a;
+    a+=b; b=rotate_left(b,26u)^a;
+    a+=b; b=rotate_left(b,6u)^a;
+    a+=key2; b+=key0+5u;
 }
 static inline uint32_t uniform_f32_bits(uint32_t word) {
     const uint32_t mantissa = word >> 9;

@@ -56,10 +56,20 @@ def _ensure_tt_sdpa_safe_autograd() -> None:
 
     def setup_context(ctx, inputs, output):
         del output
-        query, key, value, attention_mask, is_causal, scale, _window = inputs
+        query, key, value, attention_mask, is_causal, scale, sliding_window_size = inputs
         if attention_mask is not None or not is_causal:
             raise ValueError(
                 "native safe SDPA autograd requires internal causal masking"
+            )
+        # The registered backward owns the full causal triangle. A narrower
+        # forward window changes both probability reconstruction and its adjoint.
+        # A window covering the entire physical sequence has the same support.
+        if sliding_window_size is not None and (
+            type(sliding_window_size) is not int or sliding_window_size < query.shape[-2]
+        ):
+            raise ValueError(
+                "native safe SDPA autograd cannot apply full causal gradients "
+                "to a sliding-window forward"
             )
         ctx.save_for_backward(query, key, value)
         ctx.scale = (

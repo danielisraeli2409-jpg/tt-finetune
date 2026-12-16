@@ -1,0 +1,153 @@
+{
+  "bundle_id": "3db89f31d1f1a126df55d2d42acbd4ab43cac47e6334633509559ef498259635",
+  "derivation": {
+    "host_load_sha256": "e9c100dc178390bf0952ec8fde94358303ccfc7157e60d2db2e51488a25ad63c",
+    "manylinux_certified": false,
+    "new_numerical_or_physical_acceptance": false,
+    "original_bundle_id": "82341c34ccb0da8276307b8d70271d9abbd2d29ff3ce45ffda1608854a8e9e8c",
+    "relocation_plan_sha256": "b1689b0f7344b8511606f002c731ef57361dd27faca488c14bd473046bb821a0",
+    "relocation_report_sha256": "9bbb4e096a0f9ef1ba6ae5dd2b5f9e2bf0828668db3f08086c631f2b88172a2a"
+  },
+  "packages": {
+    "tt-finetune-runtime": {
+      "bytes": 984315,
+      "filename": "tt_finetune_runtime-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "0d89246a06dcfbad79725bce16beadadb396fd4a58bdf0617b456dc51294efb6",
+      "version": "0.3"
+    },
+    "tt-finetune-runtime-payload-001": {
+      "bytes": 83773804,
+      "filename": "tt_finetune_runtime_payload_001-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "58597cbc952a7870dca69cf54a5c1ab8dfd61e1a89e540f4e2c86bffa904d6cd",
+      "version": "0.3"
+    },
+    "tt-finetune-runtime-payload-002": {
+      "bytes": 83773804,
+      "filename": "tt_finetune_runtime_payload_002-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "58098ddcc8158329d7875b1a14eb5fa5da26dd170d7460dd2c611c918f3933d2",
+      "version": "0.3"
+    },
+    "tt-finetune-runtime-payload-003": {
+      "bytes": 83773804,
+      "filename": "tt_finetune_runtime_payload_003-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "ebacfdb8c5bfcf42df9e649b3370bfe095f49e201a9986fd8c9ef2c976c67c26",
+      "version": "0.3"
+    },
+    "tt-finetune-runtime-payload-004": {
+      "bytes": 83773804,
+      "filename": "tt_finetune_runtime_payload_004-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "bda3c8858fb27630a0b201d0db2e14c52f923c8142f18c64054435ea19692bf5",
+      "version": "0.3"
+    },
+    "tt-finetune-runtime-payload-005": {
+      "bytes": 83773804,
+      "filename": "tt_finetune_runtime_payload_005-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "ed87c28a34b21451a44a5e914a0c3eba1fefa23191d81ff7b64465d7059290c4",
+      "version": "0.3"
+    },
+    "tt-finetune-runtime-payload-006": {
+      "bytes": 83773799,
+      "filename": "tt_finetune_runtime_payload_006-0.3-cp312-cp312-manylinux_2_39_x86_64.whl",
+      "sha256": "64169239478d3d9a6f998f6cf16bdc5ea2bce0a1befa44d2940501dbc7e07d52",
+      "version": "0.3"
+    }
+  },
+  "patchelf": {
+    "bytes": 1481392,
+    "filename": "patchelf-0.19.3",
+    "sha256": "3acab15a88e5150b394a051fa573a0bc4faf354decfa8710c901bfa1a051ed56"
+  },
+  "sdk_elfs": {
+    "lib64/_ttnn.so": {
+      "after": "6314f1f865e015a7d073fe17368d9ad991d6e7c4f4be552a10399d76c0fca467",
+      "before": "c505b534cd0434f34ba11d025d929a451a71672fe47f14f87fb915576a91291d",
+      "bytes": 11504561
+    },
+    "lib64/_ttnncpp.so": {
+      "after": "021d8bf49b2a02d9672ac75ad7cf7512c9b85585792aefc86910e7d6620f1118",
+      "before": "08701b910ef63e9e125fad4aef1b643a80a8e4d67971a360996c9b48c6bc65c6",
+      "bytes": 42788329
+    },
+    "lib64/libTTMLIRCompiler.so": {
+      "after": "7af604107e0d0de7784ac72b2ceb10946f87aa5b0a9db5c11d7bdff18302ae5e",
+      "before": "75d6ebe4465b19eb9415fa2345418d8c115268f4ad6e4a2f9f7edeffe19cb1d1",
+      "bytes": 393977217
+    },
+    "lib64/libTTMLIRRuntime.so": {
+      "after": "0ad5a3d0dd38fbb7b3672e63f940373bbccbd4e9056ff27f67048dd8b99e3d4d",
+      "before": "9d81b8bf3e839d552597eef57151c185241d39d96124d65ea0ff60599c503375",
+      "bytes": 5063985
+    },
+    "lib64/libatomic.so.1": {
+      "after": "651e89dc3ef3296a20ad304484eb78ff33f354f28322404a6b6b5aa37e4fcdd4",
+      "before": "fd000171d141e02f138a4f1ea9e289bfeb7d9cfc0c380806d3dc593a3c6fa77f",
+      "bytes": 37993
+    },
+    "lib64/libfmt.so.11": {
+      "after": "615d968aee0e51f840a607c9f63d89862a2375b1e74d478d1339b7991222e9f5",
+      "before": "a78e014f380fa8b5a737a34c517ffeb6716fc8826774c957458415134652f8c0",
+      "bytes": 212209
+    },
+    "lib64/libprotobuf.so.32.0.12": {
+      "after": "f6b3d75e6a8a34f5d62dbb764ac1d47a6bff0f034331cf1d01b7c8dc58ea753e",
+      "before": "7b55969fb776114e4a117ca251ff7861158939275a7c51578a11bf8d6405284e",
+      "bytes": 4149497
+    },
+    "lib64/libtracy.so": {
+      "after": "aced54aec420d4b70e4098bc39835877e84056d5ed66954f2723042836c8b5a9",
+      "before": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "bytes": 511553
+    },
+    "lib64/libtracy.so.0.13.3": {
+      "after": "51d5ac5a7978efad9d2e76c8936def61c00fc0d68ab3af55e5e8b29ccaecdb99",
+      "before": "3c391e695a78395c18c4ec15d0ca349cb8f09031b0bab80e73507ff575d7751e",
+      "bytes": 511553
+    },
+    "lib64/libtt-alchemist-lib.so": {
+      "after": "72d1bcf74741c597dc9a0792257306535365e9b9f0f3e52fc3e03a5837e0d64a",
+      "before": "dfd459ceb4e83bfbcf525e3b825681d8a1d58530ad6e85399b352f4640622a5e",
+      "bytes": 117129
+    },
+    "lib64/libtt-alchemist-python-runner.so": {
+      "after": "98f64f06d9d73e7d14b997a3d62cbf1d17ec271e809f12a66bb6a55be5ac7143",
+      "before": "15c4e0d818b822c0b396cac7a8cc3600b95195a52f2d7decc0ae8a2dbd790aaa",
+      "bytes": 118921
+    },
+    "lib64/libtt-umd.so.0": {
+      "after": "a29ce5bb60a560b04b59f24839f1e15611170b35f389ad392506efd62710f386",
+      "before": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "bytes": 6980281
+    },
+    "lib64/libtt-umd.so.0.75.0": {
+      "after": "58a330db66b6dcc27c66154fe3ff207b2a014564fa6479d16ed5d42faf45b153",
+      "before": "9eb74582b89e094ea328c7c19a997019538e917b9482fe0bcdd647503935f7ee",
+      "bytes": 6980281
+    },
+    "lib64/libtt_metal.so": {
+      "after": "38cff9556b25dc9b0c1391aaa0d9fce8955e015f153af4c0108d60c1b83baae7",
+      "before": "9376f87cf7d21bf9a766faffcff1a17296641ecf27259e44509c61fba24d95f3",
+      "bytes": 32316817
+    },
+    "lib64/libtt_stl.so": {
+      "after": "e8766bd197da1c3b1c08dcf46969360ddc2d51f2b67b4638cdc32065b0db062c",
+      "before": "d3fa9206bafc01fe59001630cef321e43daae6bf83a2bbcb5998596f427844b9",
+      "bytes": 25753
+    },
+    "pjrt_plugin_tt.so": {
+      "after": "5ec683a8b80eb801f43e56fe047adba0e6d997f6a5c01236bd8b1f8b57c4382e",
+      "before": "6aba98b770415aeec79753072c21d247f8d4309bf4b004d1ed80e7d0bbcaec22",
+      "bytes": 1805801
+    },
+    "tt-metal/ttnn/ttnn/_ttnn.so": {
+      "after": "35d6ce4b7ec13c0a68bd7a9844af60e1b9b10b9242ec19c70016b0b63921f249",
+      "before": "fe8053ef682716d7d1c46400f3ca0f4f88593ff59da61a41e34ba785ca38ddb3",
+      "bytes": 11504417
+    }
+  },
+  "sfpi": {
+    "manylinux_certified": false,
+    "predecessor_bundle_id": "1e8fb878444f9853424d6cb5737e544956e93fe2bc7b51e328a07dd0fec4ae5f",
+    "receipt_sha256": "a932f1be679754414c44ce44f40446bbc41560b48745b34aec0330fa126804a4",
+    "scope": "SFPI_ONLY; bounded host target-code comparison"
+  }
+}

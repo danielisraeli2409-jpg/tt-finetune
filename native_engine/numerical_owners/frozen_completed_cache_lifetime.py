@@ -103,31 +103,35 @@ def completed_cache_memory(previous):
     return result
 
 
+def bind_completed_layer(layer):
+    """Bind the original cache retirement rule before the first numerical region."""
+    from tt_finetune.runtime.dense_two_axis_frozen_score_attention import DenseTwoAxisFrozenScoreAttention
+    from tt_finetune.runtime.dense_compiled_affine_norm import DenseCompiledAffineNorm
+    attention = getattr(getattr(layer, 'eager_attention', None), 'owner', None)
+    if not layer.compiled_frozen_frontend:
+        return
+    if (type(attention) is not DenseTwoAxisFrozenScoreAttention
+            or attention.destinations is not layer.destinations
+            or layer.dropout_controller is not None
+            or not layer.native_norms
+            or any(not isinstance(n, DenseCompiledAffineNorm) for n in layer.native_norms.values())):
+        raise ValueError('completed frozen cache lifetime requires actual compact attention and affine norm owners')
+    # Existing rebind retires/rebinds every checkpoint and cache wrapper
+    # BEFORE this capability releases references. No extra fence or wait.
+    layer.checkpoint_bound_destination_lifetime = True
+    layer.completed_frozen_cache_lifetime_contract = CONTRACT
+
 @contextmanager
 def completed_frozen_cache_lifetime():
     """One experiment scope; restore original methods even after failure."""
     from tt_finetune.runtime import dense_ordinary_layer as layer_module
     from tt_finetune.runtime import dense_frozen_training_memory as memory_module
-    from tt_finetune.runtime.dense_two_axis_frozen_score_attention import DenseTwoAxisFrozenScoreAttention
-    from tt_finetune.runtime.dense_compiled_affine_norm import DenseCompiledAffineNorm
     cls = layer_module.DenseOrdinaryLayer
     original_init, original_admit = cls.__init__, memory_module.admit_frozen_training_memory
 
     def initialize(self, *args, **kwargs):
         original_init(self, *args, **kwargs)
-        attention = getattr(getattr(self, 'eager_attention', None), 'owner', None)
-        if not self.compiled_frozen_frontend:
-            return
-        if (type(attention) is not DenseTwoAxisFrozenScoreAttention
-                or attention.destinations is not self.destinations
-                or self.dropout_controller is not None
-                or not self.native_norms
-                or any(not isinstance(n, DenseCompiledAffineNorm) for n in self.native_norms.values())):
-            raise ValueError('completed frozen cache lifetime requires actual compact attention and affine norm owners')
-        # Existing rebind retires/rebinds every checkpoint and cache wrapper
-        # BEFORE this capability releases references. No extra fence or wait.
-        self.checkpoint_bound_destination_lifetime = True
-        self.completed_frozen_cache_lifetime_contract = CONTRACT
+        bind_completed_layer(self)
 
     def admit(*args, **kwargs):
         return completed_cache_memory(original_admit(*args, **kwargs))

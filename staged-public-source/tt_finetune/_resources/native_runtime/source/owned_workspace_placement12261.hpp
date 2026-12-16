@@ -15,12 +15,16 @@
 #include <vector>
 #include <cstdlib>
 #include <cstring>
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+#include <tt-metalium/experimental/mock_device/mock_allocator.hpp>
+#include <tt-metalium/mesh_device.hpp>
+#endif
 namespace experimental_device_phase {
 class OwnedWorkspaceArena {
  using Buffer=tt::tt_metal::Buffer;
  struct Span {uint64_t offset,bytes;};
  struct Segment {std::shared_ptr<tt::tt_metal::distributed::MeshBuffer> owner;uint64_t bytes,high_water=0;std::vector<Span> free;};
- struct Live {size_t segment;Span span;uint64_t generation;};
+ struct Live {size_t segment;Span span;uint64_t generation;uint64_t extent;};
  std::vector<Segment> segments_;
  tt::tt_metal::distributed::MeshDevice* mesh_;void* allocator_;uint32_t banks_;tt::tt_metal::BufferType pool_;
  uint64_t epoch_=0,allocations_=0,retirements_=0,live_bytes_=0,peak_live_bytes_=0;
@@ -69,14 +73,18 @@ public:
    need(p[4]%p[2]==0&&p[4]<=segments_[p[3]].bytes&&p[1]<=segments_[p[3]].bytes-p[4],"offset plan outside owned/aligned root");}
   offset_plan_=std::move(rows);
  }
- void finish_metadata_observation(){
+ void verify_metadata_drain(bool discard_scope_offsets=false){
   thread();need(!in_flight_&&live_.empty()&&live_bytes_==0&&allocations_==retirements_&&
-   offset_plan_.empty()&&offset_checks_==0,"metadata preparation still owns recording workspace");
+   (discard_scope_offsets||(offset_plan_.empty()&&offset_checks_==0)),"metadata preparation still owns recording workspace");
   for(auto& segment:segments_){
    need(segment.free.size()==1&&segment.free[0].offset==0&&segment.free[0].bytes==segment.bytes,
     "metadata preparation did not return the full workspace span");
-   segment.high_water=0;
   }
+ }
+ void finish_metadata_observation(bool discard_scope_offsets=false){
+  verify_metadata_drain(discard_scope_offsets);
+  for(auto& segment:segments_)segment.high_water=0;
+  offset_plan_.clear();offset_checks_=0;
   allocations_=0;retirements_=0;peak_live_bytes_=0;receipts_.clear();block_ids_.clear();
   receipt_block_=receipt_step_=receipt_event_=receipt_binary_=0;
  }
@@ -94,7 +102,17 @@ public:
   if(buffer->buffer_type()!=pool_||tt::tt_metal::is_sharded(buffer->buffer_layout())){std::ostringstream e;e<<"unlowered workspace layout/type;expected_pool="<<int(pool_)<<";actual_pool="<<int(buffer->buffer_type())<<";layout="<<int(buffer->buffer_layout())<<";bytes="<<buffer->size()<<";page="<<buffer->page_size();throw std::runtime_error(e.str());}
   need(!live_.count(buffer),"duplicate live buffer identity");
   const uint64_t alignment=std::lcm(uint64_t(4096),uint64_t(buffer->alignment()));
-  const uint64_t bytes=up(buffer->aligned_size_per_bank(),alignment);need(bytes>0,"empty workspace allocation");
+  const uint64_t extent=up(buffer->aligned_size_per_bank(),alignment);need(extent>0,"empty workspace allocation");
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+  // Disjoint *keys* for the metadata-only operation walk. They are never
+  // storage. Preserve actual rounded extents for the lifetime solver and
+  // re-record its result with real offsets before any physical admission.
+  need(tt::tt_metal::experimental::get_mock_allocator(*mesh_) && offset_plan_.empty(),
+       "symbolic discovery requires an unbound SDK mock");
+  const uint64_t bytes=pool_==tt::tt_metal::BufferType::DRAM?alignment:extent;
+#else
+  const uint64_t bytes=extent;
+#endif
   // Only physical DRAM placement changes. L1 and the default path retain
   // the original best-fit/high algorithm, extents, lifetimes and all guards.
   const char* placement=std::getenv("TT_FINETUNE_EXPERIMENTAL_WORKSPACE_PLACEMENT");
@@ -133,15 +151,15 @@ public:
   auto& segment=segments_[chosen_segment];const auto span=segment.free[chosen_free];segment.free.erase(segment.free.begin()+chosen_free);
   if(chosen_offset>span.offset)segment.free.push_back({span.offset,chosen_offset-span.offset});
   if(chosen_offset+bytes<span.offset+span.bytes)segment.free.push_back({chosen_offset+bytes,span.offset+span.bytes-chosen_offset-bytes});
-  live_.emplace(buffer,Live{chosen_segment,Span{chosen_offset,bytes},allocations_+1});++allocations_;live_bytes_+=bytes;peak_live_bytes_=std::max(peak_live_bytes_,live_bytes_);
-  receipt(0,~uint64_t(0),allocations_,segment.owner->address()+chosen_offset,bytes,buffer->aligned_size_per_bank(),alignment,chosen_segment);
+  live_.emplace(buffer,Live{chosen_segment,Span{chosen_offset,bytes},allocations_+1,extent});++allocations_;live_bytes_+=extent;peak_live_bytes_=std::max(peak_live_bytes_,live_bytes_);
+  receipt(0,~uint64_t(0),allocations_,segment.owner->address()+chosen_offset,extent,buffer->aligned_size_per_bank(),alignment,chosen_segment);
   segment.high_water=std::max(segment.high_water,chosen_offset+bytes);return segment.owner->address()+chosen_offset;
  }
  bool retire(Buffer* buffer){
   auto it=live_.find(buffer);if(it==live_.end())return false;thread();need(!in_flight_,"workspace retired before terminal device completion");
   auto& segment=segments_[it->second.segment];
-  receipt(1,~uint64_t(0),it->second.generation,segment.owner->address()+it->second.span.offset,it->second.span.bytes,buffer->aligned_size_per_bank(),0,it->second.segment);
-  segment.free.push_back(it->second.span);live_bytes_-=it->second.span.bytes;live_.erase(it);++retirements_;
+  receipt(1,~uint64_t(0),it->second.generation,segment.owner->address()+it->second.span.offset,it->second.extent,buffer->aligned_size_per_bank(),0,it->second.segment);
+  segment.free.push_back(it->second.span);live_bytes_-=it->second.extent;live_.erase(it);++retirements_;
   std::sort(segment.free.begin(),segment.free.end(),[](auto a,auto b){return a.offset<b.offset;});
   std::vector<Span> joined;for(auto span:segment.free){if(!joined.empty()&&joined.back().offset+joined.back().bytes==span.offset)joined.back().bytes+=span.bytes;else joined.push_back(span);}segment.free=std::move(joined);return true;
  }
@@ -165,13 +183,41 @@ public:
   auto[it,inserted]=block_ids_.emplace(std::string(block),block_ids_.size()+1);
   receipt_block_=it->second;receipt_step_=step;receipt_event_=event;receipt_binary_=binary;
  }
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+ // Only unbound DRAM discovery uses address keys. Resolve views to the
+ // owning generation before comparing ranges. No key grants physical storage.
+ uint64_t symbolic_generation(Buffer* buffer,uint64_t& segment)const{
+   thread();need(!in_flight_&&pool_==tt::tt_metal::BufferType::DRAM,
+                 "symbolic generation outside DRAM discovery");
+   const uint64_t address=buffer->address(),extent=buffer->aligned_size_per_bank();
+   uint64_t generation=0;size_t matches=0;
+   auto parent=buffer->root_buffer();
+   const uint64_t key=parent->address();
+   for(const auto&[ptr,live]:live_){
+    const uint64_t base=segments_[live.segment].owner->address()+live.span.offset;
+    if(key!=base)continue;
+    need(address>=key&&extent>0&&extent<=live.extent&&address-key<=live.extent-extent,
+         "symbolic alias escapes actual owning extent");
+    generation=live.generation;segment=live.segment;++matches;
+   }
+   need(matches<=1&&(matches==1||!overlaps(key,1)),"unresolved symbolic cell generation");
+   return generation;
+ }
+#endif
  void bind_receipt(uint64_t cell,Buffer* buffer){
   thread();need(!in_flight_,"HOST cell receipt on training critical path");
   if(!buffer)return;
   const uint64_t address=buffer->address(),extent=buffer->aligned_size_per_bank();
   uint64_t generation=0,segment=~uint64_t(0);size_t matches=0;
+#ifdef TT_FINETUNE_SYMBOLIC_WORKSPACE
+  if(pool_==tt::tt_metal::BufferType::DRAM){
+   generation=symbolic_generation(buffer,segment);
+   receipt(2,cell,generation,address,extent,extent,buffer->alignment(),segment);
+   return;
+  }
+#endif
   for(const auto&[ptr,live]:live_){const uint64_t base=segments_[live.segment].owner->address()+live.span.offset;
-   if(extent>0&&address>=base&&extent<=live.span.bytes&&address-base<=live.span.bytes-extent){generation=live.generation;segment=live.segment;++matches;}}
+   if(extent>0&&address>=base&&extent<=live.extent&&address-base<=live.extent-extent){generation=live.generation;segment=live.segment;++matches;}}
   need(matches<=1,"ambiguous live backing generation in allocation receipt");
   receipt(2,cell,generation,address,extent,extent,buffer->alignment(),segment);
  }

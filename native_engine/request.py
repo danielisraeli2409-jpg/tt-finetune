@@ -171,9 +171,6 @@ def selected_layerwise(context, plan, *, declines=None):
     if layerwise is None:
         layerwise = prepare_original_layerwise(context, plan,
             batched_only=plan.batch_size > 1, before_compile=True, **options)
-        if layerwise is not None:
-            print("tt-finetune | selected original layerwise execution from its complete memory plan",
-                  flush=True)
     return layerwise
 
 
@@ -190,6 +187,12 @@ def _prepared_routes(context, plan, *, resume, allow_terminal_evaluation, declin
             declines.append(CandidateDeclined("direct", "autotune", "numerical_contract",
                 "Source-free Native tuning requires a fresh isolated Full Resident plan without scheduled evaluation"))
         return
+    if not resume and not tuning:
+        from .layerwise import prepare_explicit_mask_layerwise
+
+        masked = prepare_explicit_mask_layerwise(context, plan)
+        if masked is not None:
+            yield masked, None
     layerwise = selected_layerwise(context, plan, **options)
     if layerwise is not None:
         yield layerwise, None
@@ -201,8 +204,14 @@ def _prepared_routes(context, plan, *, resume, allow_terminal_evaluation, declin
 
     layerwise = prepare_mixed_layerwise(context, plan, direct, resume=resume)
     if layerwise is not None:
-        print("tt-finetune | selected original mixed parallel-affine Layerwise execution", flush=True)
         yield layerwise, None
+    if direct is None and not resume and not tuning and plan.batch_size == 1:
+        from .layerwise import prepare_original_layerwise
+
+        single = prepare_original_layerwise(
+            context, plan, before_compile=True, fixed_single_fallback=True, **options)
+        if single is not None:
+            yield single, None
     if (direct is None and not resume and plan.batch_size > 1
             and getattr(context.data_config, "_native_evaluation_descriptor", None) is not None):
         from .layerwise import prepare_original_layerwise
@@ -211,8 +220,6 @@ def _prepared_routes(context, plan, *, resume, allow_terminal_evaluation, declin
             context, plan, before_compile=True, batched_only=True, fixed_batched_evaluation=True,
             **options)
         if layerwise is not None:
-            print("tt-finetune | selected original layerwise execution from its complete memory plan",
-                  flush=True)
             yield layerwise, None
     if direct is not None:
         yield None, direct
@@ -309,7 +316,9 @@ def train_context(context, *, resume_from_checkpoint=False, stop_after=None,
     started = monotonic_ns() if fit_started_ns is None else fit_started_ns
     require_runtime(context.args)
     resume = prepare_resume_request(context, resume_from_checkpoint)
+    from tt_finetune._terminal import stage
     plan = prepare_context_data(context, stop_after=stop_after)
+    stage("Selecting execution strategy")
     # The five-update symbolic trace needs three matching generations of
     # the terminal cycle. At most two startup bodies can precede it.
     declines = []
@@ -322,6 +331,7 @@ def train_context(context, *, resume_from_checkpoint=False, stop_after=None,
             if tuning:
                 raise TTUnsupportedGeometryError("The selected Layerwise strategy does not support Native Full Resident tuning")
             try:
+                stage("Preparing Layerwise training")
                 return layerwise.train(resume=resume, stop_after=stop_after)
             except CandidateDeclined as decline:
                 declines.append(decline)
@@ -336,6 +346,16 @@ def train_context(context, *, resume_from_checkpoint=False, stop_after=None,
             if alternate is not None and any(alternate.numerical_candidate() == rejected
                                              for rejected in rejected_layerwise):
                 alternate = None
+            # The plain public-logits route cannot use the ordered packet
+            # adjoint for a partial final query block. Prefer the admitted
+            # worker that owns both the full blocks and their exact tail.
+            if plain_batched and alternate is not None and alternate.has_ordered_batched_tail():
+                try:
+                    return alternate.train(resume=resume, stop_after=stop_after)
+                except CandidateDeclined as decline:
+                    declines.append(decline)
+                    rejected_layerwise.append(alternate.numerical_candidate())
+                    alternate = None
         startup = None
         try:
             result = run_direct_fit(context, plan, direct, fit_started_ns=started, resume=resume,
@@ -352,7 +372,7 @@ def train_context(context, *, resume_from_checkpoint=False, stop_after=None,
                 raise
             startup = dict(decline.receipt, preparation_phases=decline.preparation_phases)
         if alternate is not None:
-            print("tt-finetune | evaluating the compatible original Layerwise plan", flush=True)
+            stage("Checking alternate Layerwise plan")
             try:
                 result = alternate.train(resume=resume, stop_after=stop_after)
             except CandidateDeclined as decline:

@@ -53,6 +53,8 @@ class PhasedSequentialTrainingEngine(PromotedTrainingEngine):
             device=device, boundary=self._boundary)
         self.chain = self._initial_chain = chain
         self._chains = {initial_sequence: chain}
+        # Phased keys are consumed directly. There are no staged masks.
+        self._stagers = {}
         self._input_edges, self._input_dropout = {}, {}
         self.edges = PromotedCausalDeviceEdges(self)
         # Account for the fixed wide loss's live word planes using the
@@ -66,11 +68,13 @@ class PhasedSequentialTrainingEngine(PromotedTrainingEngine):
         )
 
     def select_sequence_bucket(self, sequence):
-        self.validate_checkpoint_boundary()
+        self.validate_geometry_boundary()
         if type(sequence) is not int or sequence not in self.sequence_buckets:
             raise ValueError('phased bucket was not explicitly admitted at actual physical geometry')
         step = self.dropout_controller.microstep
         controller = self._controllers[sequence]
+        if getattr(self, '_gradient_window', None) is not None and controller is not self.dropout_controller:
+            raise RuntimeError('Phased accumulation requires one shared dropout clock per window')
         controller.set_microstep(step)
         if sequence not in self._chains:
             self._chains[sequence] = build_phased_sequential_chain(

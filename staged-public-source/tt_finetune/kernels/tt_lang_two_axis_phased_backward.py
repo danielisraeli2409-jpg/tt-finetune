@@ -5,7 +5,7 @@ QK/dS/dQ/dK phase BF16 or F32; P/dropout/dP/dY/PV remain F32.
 All score/probability/mask/dropout scratch is32x32; compact row statistics
 and linear vectors only. No current model or physical-peak acceptance.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from functools import lru_cache,wraps
 import hashlib
 import json
@@ -18,6 +18,7 @@ from tt_finetune.kernels import tt_lang_two_axis_bf16_score as bf16
 from tt_finetune.kernels import tt_lang_two_axis_fp32_probability as fp32
 from tt_finetune.kernels.tt_lang_two_axis_typed_attention import once
 from .tt_lang_two_axis_phased_forward import MixedLoopForwardPlan
+from .tt_lang_two_axis_canonical_score import CanonicalScorePhases, _scalar_fifo
 from .tt_lang_phased_dropout_boundary import dropout_fragment
 from .tt_lang_two_axis_finite_floor import maximum_adjoint
 
@@ -61,16 +62,31 @@ def score_gradient(bf16_phase):
 '''
 
 
+def additive_score_gradient(phases):
+    source=score_gradient(False)
+    source=once(source,'cb_wait_front(23,1);','')
+    source=once(source,'cb_pop_front(23,1);','')
+    pack='    cb_wait_front(20,1);compute_kernel_hw_startup(20,27);\n'
+    inverse=''.join(_scalar_fifo(20,phase) for phase in reversed(phases.operations))
+    transfer='    copy_tile_to_dst_init_short(20);tile_regs_acquire();copy_tile(20,0,0);\n'
+    source=once(source,pack+maximum_adjoint(20),inverse+pack+transfer)
+    return once(source,' before maximum VJP','')
+
+
 @dataclass(frozen=True)
 class MixedLoopBackwardPlan(NativeLoopBackwardPlan):
     qkv_dtype:torch.dtype=torch.bfloat16
     probability:float=.1
+    functional_fp32:bool=field(default=False,kw_only=True)
+    score_phases:CanonicalScorePhases|None=field(default=None,kw_only=True)
 
     def __post_init__(self):
         super().__post_init__();self.forward_plan
 
     @property
-    def forward_plan(self):return MixedLoopForwardPlan(self.geometry,self.qkv_dtype,self.probability)
+    def forward_plan(self):
+        return MixedLoopForwardPlan(self.geometry,self.qkv_dtype,self.probability,
+            functional_fp32=self.functional_fp32,score_phases=self.score_phases)
     @property
     def dropout_mask_cb(self):return 7 if (self.geometry.tokens//32)%2 else 6
     @property
@@ -111,7 +127,7 @@ class MixedLoopBackwardPlan(NativeLoopBackwardPlan):
 '''
         body=body[:end]+alias+body[end:]
         if self.qkv_dtype==torch.bfloat16:body=bf16._reader(body)
-        else:body=once(body,'))?0x3f800000u:0u;', '))?0u:0xff7f0000u;')
+        else:body=once(body,'))?0x3f800000u:0u;',f'))?0u:{self.forward_plan.mask_word}u;')
         offset=len(self.cbs())
         body=once(body,f'_offset<6,{offset}>(),6>()',f'_offset<7,{offset}>(),6>()')
         # Reader's final local argument is state; corrections retain local6.
@@ -148,14 +164,18 @@ class MixedLoopBackwardPlan(NativeLoopBackwardPlan):
         # Reuse exact score/exp/reduction grammar but retain actual masked
         # score23 for the floor-tie derivative. Row correction retires it here.
         stop=helpers.index('template <PoolType kind')
-        score=re.sub(r'\b21\b','23',helpers[:stop])
-        if phase:score=once(score,'cb_pop_front(23,1);','')
+        score=helpers[:stop]
+        if self.score_phases is None:
+            score=re.sub(r'\b21\b','23',score)
+            if phase:score=once(score,'cb_pop_front(23,1);','')
         helpers=score+helpers[stop:]+'} // namespace\n#include "api/compute/transpose.h"\n'
         body=helpers+body[start:]
         a=body.index('void backward_probability()');b=body.index('void probability_gradient()',a)
         body=body[:a]+fp32._fp32_probability(body[a:b],casts=1)+body[b:]
         a=body.index('void score_gradient()');b=body.index('template <uint32_t source,uint32_t output>',a)
-        body=body[:a]+score_gradient(self.qkv_dtype==torch.bfloat16)+body[b:]
+        gradient=(score_gradient(self.qkv_dtype==torch.bfloat16) if self.score_phases is None
+            else additive_score_gradient(self.score_phases))
+        body=body[:a]+gradient+body[b:]
         for out,role in ((19,'dq'),(21,'dk')):
             body=once(body,f'{out},{self.geometry.k_phase(role)},true>',f'{out},{self.geometry.k_phase(role)},false>')
         if self.qkv_dtype==torch.bfloat16:
@@ -171,8 +191,15 @@ class MixedLoopBackwardPlan(NativeLoopBackwardPlan):
         # Row-correction writer owns CB20 from entry; never publish dropout
         # intermediates there. dS27 is unused in that phase and is FP32.
         temporary=27 if phase==0 else 20
-        insert='\nvoid dropout_dp() {\n'+inplace_dropout(24,self.dropout_mask_cb,temporary,self.probability)+'}\n'
-        if phase==2:insert+='\nvoid dropout_probability() {\n'+inplace_dropout(13,self.dropout_mask_cb,temporary,self.probability)+'}\n'
+        if self.functional_fp32:
+            from .tt_lang_two_axis_ordinal_mqa import coefficient_product
+            dp=coefficient_product(24,self.dropout_mask_cb,24)
+            probability=coefficient_product(13,self.dropout_mask_cb,13)
+        else:
+            dp=inplace_dropout(24,self.dropout_mask_cb,temporary,self.probability)
+            probability=inplace_dropout(13,self.dropout_mask_cb,temporary,self.probability)
+        insert='\nvoid dropout_dp() {\n'+dp+'}\n'
+        if phase==2:insert+='\nvoid dropout_probability() {\n'+probability+'}\n'
         marker='void publish_correction() {';body=once(body,marker,insert+'\n'+marker)
         marker='score_tile();exponential_tile();backward_probability();probability_gradient();'
         replacement=marker+'dropout_dp();'+('dropout_probability();' if phase==2 else '')

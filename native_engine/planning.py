@@ -313,11 +313,16 @@ def _verify_direct_attention_images(program, ordered_blocks_digest):
             checked_reference(row["result"])
             if row["pass_name"] == EXACT_LAYERNORM_VALUE_REUSE:
                 verify_layernorm_value_reuse(row["result"])
-    if "original_packed_window_transport" in program and "direct_phased_input_completion" in program:
+    from .stochastic_attention import ordered_stochastic_window, WINDOW_FIELDS
+
+    ordered = ordered_stochastic_window(program)
+    if "original_packed_window_transport" in program and ("direct_phased_input_completion" in program or ordered):
         from .optimization import PACKED_WINDOW_CONTRACT, packed_window_runtime_contract, phased_packed_window_sources
         from .stochastic_attention import PASS_ORDER, phased_backward_dependencies, verify_phased_stochastic_modules
 
-        contract = DIRECT_PHASED_PACKED_COMPOSITION_CONTRACT
+        # Ordered windows use ordinary dense transport. The periodic
+        # completion contract only belongs to real phased marker schedules.
+        contract = DIRECT_DENSE_COMPOSITION_CONTRACT if ordered else DIRECT_PHASED_PACKED_COMPOSITION_CONTRACT
         required = {"original_packed_window_before_layout"}
         allowed = required | {"original_outer_layout_generation_reuse", "original_FP32_layout_flow",
                               "original_packed_matrix_transport", *PASS_ORDER}
@@ -334,6 +339,7 @@ def _verify_direct_attention_images(program, ordered_blocks_digest):
             program["layout_transport_contract"] == PACKED_WINDOW_CONTRACT
             and program["experimental_layout_transport"] is True
             and program["original_packed_window_transport"] == packed_window_runtime_contract(program, review)
+            and (not ordered or all(parent[k] == program[k] for k in WINDOW_FIELDS))
             and verify_phased_stochastic_modules(actual, program, record["selections"], changed.keys())
             and parent["blocks"] == actual["blocks"]
             and len(modules) == len(parent["modules"]) and len(selected) == len(actual["modules"])
@@ -451,6 +457,8 @@ def _verify_direct_attention_images(program, ordered_blocks_digest):
         linked = verify_direct_dense_prefixes(program, linked)
     fields = ("modules", "layouts", "initializers", "blocks", "ports", "variant_schedule",
               "completion_keep_cells", "experimental_device_prefix_initializers")
+    if ordered and any(linked[k] != program[k] for k in WINDOW_FIELDS):
+        raise ValueError("Direct window differs from the original stochastic linker output")
     linked_owner = linked["experimental_owned_forward"]
     memory_reservations = {"command_storage_bound_bytes", "actual_allocator_safety_reserve_bytes"}
     fixed_owner = {field: value for field, value in owner.items() if field not in memory_reservations}

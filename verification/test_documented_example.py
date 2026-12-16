@@ -28,10 +28,16 @@ def test_example_writes_cpu_only_config(tmp_path):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     doc = yaml.safe_load((tmp_path / "training.yaml").read_text())
-    targets = doc["adapter"]["target_modules"]
-    assert targets in ("all-linear", ["all-linear"])
-    assert doc["data"]["format"] == "text"
-    assert doc["data"]["loss"] == "causal"
+    assert doc["model"]["name_or_path"] == "Qwen/Qwen2.5-0.5B"
+    assert doc["model"]["revision"] == "060db6499f32faf8b98477b0a26969ef7d8b9987"
+    assert doc["adapter"]["target_modules"] == "auto"
+    assert doc["adapter"]["r"] == 8 and doc["adapter"]["lora_alpha"] == 16
+    assert doc["data"]["format"] == "prompt_response"
+    assert doc["data"]["loss"] is None
+    assert doc["data"]["max_seq_length"] == 128
+    assert doc["training"]["auto_smoke"] is False
+    assert doc["training"]["save_steps"] == 2
+    assert doc["training"]["save_optimizer_state"] is True
     assert doc["training"]["max_steps"] == 5
     assert not (tmp_path / "qwen-lora-run").exists()
     assert not (tmp_path / "qwen-adapter").exists()

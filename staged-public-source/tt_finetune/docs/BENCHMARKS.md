@@ -1,8 +1,8 @@
 # Historical development benchmarks
 
 The measurements below are development evidence. Use the release bundle's
-acceptance record for benchmarks of the installed beta. The historical
-reduced-weight BF4/BF8 modes are outside the BF16 beta scope.
+acceptance record for benchmarks of the installed release. The historical
+reduced-weight BF4/BF8 modes are outside the BF16 release scope.
 
 All reported performance uses one Tenstorrent Blackhole P150a. Compilation is
 excluded. Unless an artifact states otherwise, measurements use four warmups

@@ -16,6 +16,17 @@ from tt_finetune.architecture import describe_model
 from .packed_state import _active_adapter
 
 
+def frozen_projection_only(projection):
+    """Identify an observed frozen expression with no adapter slots."""
+    return (getattr(projection, 'frozen_source_module', None) is not None
+            and projection.logical_rank is None
+            and all(getattr(projection, field) is None for field in (
+                'lora_a', 'lora_b', 'a_parameter_name', 'b_parameter_name',
+                'trainable_source_module', 'trainable_bias_parameter_name',
+                'dora_magnitude', 'dora_magnitude_parameter_name', 'ia3_scale', 'ia3_parameter_name'))
+            and not any(p.requires_grad for p in projection.frozen_source_module.parameters()))
+
+
 def bind_dense_trainable_plan(canonical,plan):
     """Extend the original estimate with explicitly owned non-A/B parameters.
 

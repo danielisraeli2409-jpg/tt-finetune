@@ -135,9 +135,13 @@ def _device_sync(tensors: tuple[torch.Tensor, ...]) -> None:
 
     if not tensors:
         raise ValueError("a segmented device boundary needs an authority tensor")
+    from time import perf_counter_ns
+    from .worker_fences import observe_partition
+    started = perf_counter_ns()
     torch_xla._XLAC._xla_sync_multi(
         list(tensors), devices=[], wait=True, sync_xla_data=True
     )
+    observe_partition(perf_counter_ns() - started)
 
 
 def _is_single_device_data_root(ir: str) -> bool:

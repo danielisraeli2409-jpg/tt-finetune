@@ -370,7 +370,7 @@ class TrainingArguments(ConfigMethods):
     experimental_fx_fusion: bool = False
     verbose: bool = False
     seed: int = 3407
-    auto_smoke: bool = True
+    auto_smoke: bool = False
     smoke_steps: int = 2
     auto_tune: bool = False
     auto_tune_warmup_steps: int = 4

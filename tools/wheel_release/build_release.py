@@ -88,8 +88,8 @@ def fetch_dependencies(destination):
     dependency_manifest(destination, destination.parent)
 
 
-def sdk_wheels(tool_directory, wheelhouse):
-    authority = json.loads((tool_directory / "sdk-wheels.json").read_text())
+def sdk_wheels(tool_directory, wheelhouse, *, lock="sdk-wheels.json"):
+    authority = json.loads((tool_directory / lock).read_text())
     wheels = []
     for expected in authority["packages"].values():
         path = wheelhouse / expected["filename"]
@@ -120,10 +120,11 @@ def sdk_content_record(archive, members):
     return contents
 
 
-def version_sdk_wheel(source, version, destination, *, coordinated_names):
+def version_sdk_wheel(source, version, destination, *, coordinated_names, portable=False):
     record, members = wheel_record(source)
     name = record["name"]
-    if name not in coordinated_names or record["tag"] != ["cp312-cp312-linux_x86_64"]:
+    if name not in coordinated_names or record["tag"] not in (
+            ["cp312-cp312-linux_x86_64"], ["cp312-cp312-manylinux_2_39_x86_64"]):
         raise ValueError(f"Unexpected SDK distribution: {name}")
     requires = []
     for dependency in record["requires_dist"]:
@@ -131,14 +132,14 @@ def version_sdk_wheel(source, version, destination, *, coordinated_names):
         if dep_name not in coordinated_names or pin != record["version"]:
             raise ValueError(f"Unexpected coordinated SDK dependency: {dependency}")
         requires.append(f"{dep_name}=={version}")
-    if record["version"] == version:
-        return Path(shutil.copyfile(source, destination / source.name))
+    if portable and record["tag"] != ["cp312-cp312-manylinux_2_39_x86_64"]:
+        raise ValueError(f"Portable runtime requires a verified portable SDK input: {source}")
 
     with ZipFile(source) as archive, ExitStack() as streams:
         original = sdk_content_record(archive, members)
         files = [(member, streams.enter_context(archive.open(member)), original[member][2])
                  for member in members]
-        result = wheel(name, version, files, destination, requires=requires, platform=True)
+        result = wheel(name, version, files, destination, requires=requires, platform=True, portable=portable)
     output = Path(result["path"])
     with ZipFile(output) as archive:
         if sdk_content_record(archive, members) != original:
@@ -184,12 +185,12 @@ def prepare_host_artifacts(source, tools, sdk, dependencies, work, prebuilt, sdk
     active = {key: value for key, value in os.environ.items()
               if not key.startswith(("TT_", "PJRT_", "PYTHON"))}
     active.update(PYTHONPATH=str(source), PYTHONNOUSERSITE="1")
+    active["TT_FINETUNE_RUNTIME_CACHE"] = str(sdk_cache or work / "runtime-cache")
     if prebuilt is None:
         subprocess.run([str(python), str(tools / "build_native_host_artifacts.py"),
                         str(target), "--cache", str(work / "native-build-cache")],
                        cwd=work, env=active, check=True)
     else:
-        active["TT_FINETUNE_RUNTIME_CACHE"] = str(sdk_cache or work / "runtime-cache")
         shutil.copytree(prebuilt, target)
         check = ("from tt_finetune.runtime.native_runtime_artifact import NativeRuntimeSource; "
                  "from tt_finetune.runtime.native_prebuilt import load_packaged_components; "
@@ -255,13 +256,7 @@ def assemble(args):
     version = project["version"]
     bundle_id, sdk_inputs = sdk_wheels(tools / "wheel_release", args.sdk_wheelhouse)
     documentation_root = work / "bundle-documentation"
-    documentation = stage_documentation(
-        source, tools / "wheel_release/release_bundle", args.host_abi,
-        documentation_root, version, bundle_id,
-    )
-    for relative in documentation["files"]:
-        if (output.parent / relative).exists():
-            raise ValueError(f"Release documentation destination already exists: {relative}")
+    portable = json.loads((args.deferred_sdk/"manifest.json").read_bytes())["provenance"]["upstream"] != bundle_id
     delivered_dependencies = output.parent / "dependencies"
     if delivered_dependencies.exists() and not delivered_dependencies.samefile(args.dependencies):
         raise ValueError(f"Dependency destination already exists: {delivered_dependencies}")
@@ -271,7 +266,10 @@ def assemble(args):
     sdk_authority = json.loads((tools / "wheel_release/sdk-wheels.json").read_text())["packages"]
     wheelhouse = work / "wheelhouse"
     wheelhouse.mkdir()
-    sdk = [version_sdk_wheel(path, version, wheelhouse, coordinated_names=sdk_authority)
+    build_sdk = work/"original-wheels" if portable else wheelhouse
+    if portable:
+        build_sdk.mkdir()
+    sdk = [version_sdk_wheel(path, version, build_sdk, coordinated_names=sdk_authority)
            for path in sdk_inputs]
     dependency_manifest(args.dependencies, work)
     native, python, environment = prepare_host_artifacts(
@@ -279,10 +277,53 @@ def assemble(args):
     if native["sdk_bundle_id"] != bundle_id:
         raise ValueError("Native toolchain does not match the SDK wheel payload")
 
+    native_root = source/"tt_finetune/_resources/native_prebuilt"
+    build_native = native_root
+    deploy_inputs = []
+    abi_receipt = args.host_abi
+    if portable:
+        # Keep build inputs distinct from installed bytes. Host construction and
+        # the original build recipe both require the unmodified compiler bundle.
+        sys.path.insert(0, str(tools / "release_sdk"))
+        import host_elf
+        portable_lock = json.loads(host_elf.LOCK.read_text())
+        inputs = args.sdk_wheelhouse.parent
+        cache = Path(environment["TT_FINETUNE_RUNTIME_CACHE"])
+        bundle_id, deploy_inputs = sdk_wheels(host_elf.HERE, inputs/"portable-primary",
+                                              lock=host_elf.LOCK.name)
+        if sdk_authority.keys() != portable_lock["packages"].keys():
+            raise ValueError("Portable SDK changed the runtime component inventory")
+        sdk_authority = portable_lock["packages"]
+        for path in deploy_inputs:
+            version_sdk_wheel(path, version, wheelhouse, coordinated_names=sdk_authority, portable=True)
+        build_native = work/"original-host"
+        shutil.copytree(native_root, build_native)
+        native = host_elf.deploy(source, inputs, cache, work, native)
+        subprocess.run([str(python), "-B", "-m", "pip", "--isolated", "install", "--no-index",
+                        "--force-reinstall", *map(str, sorted(wheelhouse.glob("*.whl")))],
+                       env=environment, cwd=work, check=True)
+        # Check the actual delivered runtime against its packaged assets.
+        subprocess.run([str(python), "-B", "-c",
+                        "from tt_finetune.runtime.native_runtime_artifact import NativeRuntimeSource; "
+                        "from tt_finetune.runtime.native_prebuilt import load_packaged_components; "
+                        "src=NativeRuntimeSource.packaged(); "
+                        "assert load_packaged_components(src, src.verify()) is not None"],
+                       env=environment,cwd=work,check=True)
+    from deferred_payload import package
+    deferred = package(args.deferred_sdk, source, work, wheelhouse, version, bundle_id, sdk_authority, portable=portable)
+    if portable:
+        abi_receipt = host_elf.abi(work, source, cache/bundle_id, bundle_id, deferred["deferred"])
+    documentation = stage_documentation(
+        source, tools / "wheel_release/release_bundle", abi_receipt,
+        documentation_root, version, bundle_id,
+    )
+    for relative in documentation["files"]:
+        if (output.parent / relative).exists():
+            raise ValueError(f"Release documentation destination already exists: {relative}")
     sources, records, installed = [], {}, {}
     for name in COMPONENTS:
         component = work / name
-        result = build_component(source, component, name)
+        result = build_component(source, component, name, portable=portable)
         receipt = json.loads((component / "COMPONENT_BUILD_RESULT.json").read_text())
         sources.extend(dict(row, component=name) for row in receipt["source_files"])
         shutil.move(result["path"], wheelhouse)
@@ -302,14 +343,27 @@ def assemble(args):
             if member in installed:
                 raise ValueError(f"Conflicting installed file owners: {member}")
             installed[member] = name
-    if records.keys() != {*COMPONENTS, *sdk_authority, "tt-finetune"} or len(records) != 12:
-        raise ValueError("Release requires all twelve coordinated distributions")
+    if records.keys() != {*COMPONENTS, *sdk_authority, *deferred["requires"], "tt-finetune"}:
+        raise ValueError("Release requires the complete coordinated distribution roster")
     sdk_dependencies = verify_sdk_dependencies(python, environment, tools / "wheel_release",
                                                wheelhouse, args.dependencies, version, records, work)
     build_inputs = preserve_build_inputs(
-        commit, sdk_inputs, source / "tt_finetune/_resources/native_prebuilt", work, build_inputs_root
+        commit, sdk_inputs, build_native, work, build_inputs_root
     )
+    if portable:
+        for item in [*deploy_inputs, inputs/portable_lock["patchelf"]["filename"]]:
+            file = build_inputs_root / item.relative_to(inputs)
+            file.parent.mkdir(exist_ok=True)
+            subprocess.run(["cp", "-a", "--reflink=auto", item, file], check=True)
+            build_inputs[file.relative_to(output.parent).as_posix()] = dict(bytes=file.stat().st_size,sha256=sha256(file))
+    deferred_copy = build_inputs_root / "deferred"
+    deferred_copy.mkdir()
+    for name in ("manifest.json","archive.json","deferred.tar.gz"):
+        file = deferred_copy / name
+        shutil.copy2(args.deferred_sdk/name,file)
+        build_inputs[file.relative_to(output.parent).as_posix()] = {"bytes":file.stat().st_size,"sha256":sha256(file)}
     write_json(work / "WHEEL_BUILD.json", {
+        "deferred_runtime": deferred,
         "status": "LOCAL_ASSEMBLY_COMPLETE", "version": version, "canonical_commit": commit,
         "sdk_bundle_id": bundle_id, "native_host_artifacts": native,
         "sdk_wheel_inputs": sdk_authority,
@@ -345,20 +399,18 @@ def main():
     verify.add_argument("directory", type=lambda value: Path(value).resolve())
     build = commands.add_parser("assemble")
     build.add_argument("--revision", required=True)
-    for option in ("sdk-wheelhouse", "dependencies", "host-abi", "work", "output"):
+    for option in ("sdk-wheelhouse", "deferred-sdk", "dependencies", "host-abi", "work", "output"):
         build.add_argument(f"--{option}", type=lambda value: Path(value).resolve(), required=True)
     build.add_argument("--prebuilt", type=lambda value: Path(value).resolve(),
                        help="Reuse native tools only when their source and SDK manifest validates")
     build.add_argument("--sdk-cache", type=lambda value: Path(value).resolve(),
-                       help="Reuse a verified SDK extraction directory for --prebuilt")
+                       help="Reuse a runtime bundle extraction after full manifest verification")
     args = parser.parse_args()
     if args.command == "fetch-dependencies":
         fetch_dependencies(args.directory)
     elif args.command == "verify-dependencies":
         dependency_manifest(args.directory, args.directory.parent)
     else:
-        if args.sdk_cache is not None and args.prebuilt is None:
-            parser.error("--sdk-cache requires --prebuilt")
         assemble(args)
 
 
